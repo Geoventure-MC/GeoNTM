@@ -1,4 +1,16 @@
-# GeoNTM
+<div align="center">
+
+# ☢️ GeoNTM
+
+**Industrie nucléaire, satellites, missiles et radioactivité** pour Geoventure-MC (fork LGPL de NTM-Continuum).
+
+![Version](https://img.shields.io/badge/Version-0.1.22-f59e0b?style=flat-square) ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-brightgreen?style=flat-square) ![Forge](https://img.shields.io/badge/Forge-47.4.x-ea580c?style=flat-square) ![Licence](https://img.shields.io/badge/Licence-LGPL-38bdf8?style=flat-square)
+
+[Site](https://geoventure.fr) · [Rejoindre](https://geoventure.fr/join) · [Wiki](https://geoventure.fr/guide) · [Discord](https://discord.gg/GYc4rpSfgy)
+
+</div>
+
+---
 
 GeoNTM apporte à [Geoventure](https://geoventure.fr) une industrie nucléaire, des satellites, des missiles et une vraie radioactivité par zones. C'est un mod Forge 1.20.1 de la même famille que GeoMods, GeoWarfare, GeoCuisine et GeoDecor.
 
