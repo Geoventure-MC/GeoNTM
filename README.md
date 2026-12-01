@@ -4,7 +4,7 @@ GeoNTM apporte à [Geoventure](https://geoventure.fr) une industrie nucléaire, 
 
 Il part de [NTM-Continuum](https://github.com/Warfactory-Official/NTM-Continuum) 1.0.6, lui-même issu de HBM's Nuclear Tech Mod, et le recentre sur nos besoins : moins de contenu, nos ressources, notre progression et nos interfaces.
 
-> **État : fondations.** Le code est encore celui de NTM-Continuum 1.0.6. Rien n'est déployé en production.
+> **État : en production (v0.1.22+).** Déployé sur le réseau [Geoventure](https://geoventure.fr) et intégré au modpack officiel du [Nexus Launcher](https://geoventure.fr/join), relié à `GeoMods` (protection de pays, radioactivité et combinaisons spatiales).
 
 ## Ce que nous visons
 
