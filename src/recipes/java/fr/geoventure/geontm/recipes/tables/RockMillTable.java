@@ -3,6 +3,7 @@ package fr.geoventure.geontm.recipes.tables;
 import static fr.geoventure.geontm.inventory.OreDictManager.*;
 
 import fr.geoventure.geontm.blocks.ModBlocks;
+import fr.geoventure.geontm.blocks.ModDecoContent;
 import fr.geoventure.geontm.blocks.ModFallingBlocks;
 import fr.geoventure.geontm.blocks.ModOreBlocks;
 import fr.geoventure.geontm.inventory.RecipesCommon.ComparableStack;
@@ -16,7 +17,9 @@ import fr.geoventure.geontm.inventory.recipes.loader.GenericTableSource;
 import fr.geoventure.geontm.items.ItemEnums.EnumAshType;
 import fr.geoventure.geontm.items.ModFuelItems;
 import fr.geoventure.geontm.items.ModIngredientItems;
+import fr.geoventure.geontm.items.ModFinalConsumableItems;
 import fr.geoventure.geontm.items.ModItems;
+import fr.geoventure.geontm.items.ModTerrainItems;
 import fr.geoventure.geocore.Ids;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
@@ -139,6 +142,14 @@ public final class RockMillTable extends GenericTableSource<GenericRecipe> {
                         new OutputChoice(new ItemStack(Items.CLAY_BALL), 25),
                         new OutputChoice(new ItemStack(ModOreBlocks.stone_resource_hematite.get()), 25),
                         new OutputChoice(new ItemStack(ModBlocks.ore_titanium.get()), 25)
+                ).setIconToFirstIngredient().setGroup(groupCrush, this));
+
+        this.register(new GenericRecipe("rock.swamp").setup(duraShort, consumption).setNameWrapper("rock.crushing")
+                .inputItems(new ComparableStack(ModDecoContent.dirt_swamp.get().asItem()))
+                .outputChoices(
+                        new OutputChoice(new ItemStack(ModFinalConsumableItems.briquette_peat.get(), 4), 150),
+                        new OutputChoice(new ItemStack(Items.DIRT), 49),
+                        new OutputChoice(new ItemStack(ModTerrainItems.bacteria_anthrax_inert.get()), 1)
                 ).setIconToFirstIngredient().setGroup(groupCrush, this));
 
         // port: 1.7 takes the Sift backport's sculk grass and light sculk grass; vanilla sculk and sculk vein stand in

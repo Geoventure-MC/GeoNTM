@@ -47,7 +47,7 @@
     "depends": {
         "fabricloader": ">=${fabric_loader}",
         "fabric-api": "*",
-        "geocore": ">=1.0.6",
+        "geocore": ">=${geocore_version}",
         "minecraft": "${minecraft_range}",
         "java": ">=${java_version}"
     },

@@ -43,6 +43,7 @@ public final class FuelDataMapDeclarations {
         t.put("geontm:briquette_coal", 2000);
         t.put("geontm:briquette_lignite", 1600);
         t.put("geontm:briquette_wood", 400);
+        t.put("geontm:briquette_peat", 1200);
         t.put("geontm:solid_fuel_bf", 32000);
         t.put("geontm:solid_fuel_presto_bf", 80000);
         t.put("geontm:solid_fuel_presto_triplet_bf", 400000);

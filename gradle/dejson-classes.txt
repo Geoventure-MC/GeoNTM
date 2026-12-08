@@ -20,6 +20,7 @@ fr.geoventure.geontm.compat.computer.ComputerCraftRecipes
 fr.geoventure.geontm.inventory.recipes.RestoredCraftingRecipes
 fr.geoventure.geontm.inventory.recipes.GeoventureCraftingRecipes
 fr.geoventure.geontm.inventory.recipes.ConfigCraftingRecipes
+fr.geoventure.geontm.inventory.recipes.OreDyeRecipes
 fr.geoventure.geontm.inventory.recipes.gen.CraftingRecipesGenerated
 fr.geoventure.geontm.blocks.ModSecurityBlocks
 fr.geoventure.geontm.items.ModSecurityItems

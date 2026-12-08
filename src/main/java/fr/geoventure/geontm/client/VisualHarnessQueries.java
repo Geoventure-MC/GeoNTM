@@ -4,9 +4,11 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import fr.geoventure.geontm.client.particle.ParticleHaze;
 import fr.geoventure.geontm.client.render.LensBenchmark;
+import fr.geoventure.geontm.client.render.armor.ArmorRenderers;
 import fr.geoventure.geontm.entity.effect.EntityNukeTorex;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.harness.HarnessQueryRegistry;
+import fr.geoventure.geocore.render.BodyAnimations;
 import fr.geoventure.geocore.render.Particles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -21,6 +23,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import org.joml.Quaternionf;
 
 /**
  * Harness queries for the visual checks. Inert unless the harness listener is running.
@@ -42,6 +45,7 @@ public final class VisualHarnessQueries {
         HarnessQueryRegistry.register("geontm_torex", VisualHarnessQueries::torex);
         HarnessQueryRegistry.register("geontm_haze", VisualHarnessQueries::haze);
         HarnessQueryRegistry.register("geontm_swing", VisualHarnessQueries::swing);
+        HarnessQueryRegistry.register("geontm_limb_bends", VisualHarnessQueries::limbBends);
         LensBenchmark.register();
     }
 
@@ -81,6 +85,33 @@ public final class VisualHarnessQueries {
         Particles.add(new ParticleHaze(mc.level,
                 params.get("x").getAsDouble(), params.get("y").getAsDouble(), params.get("z").getAsDouble()).aged(age));
         json.addProperty("spawned", true);
+        return json;
+    }
+
+    private static float bendDegrees;
+    private static final BodyAnimations.Bends HARNESS_BENDS = (pose, limb) -> {
+        if (bendDegrees == 0F) return null;
+        float rad = (float) Math.toRadians(bendDegrees);
+        return switch (limb) {
+            case RIGHT_ARM, LEFT_ARM -> limb.about(new Quaternionf().rotateX(-rad));
+            case RIGHT_LEG, LEFT_LEG -> limb.about(new Quaternionf().rotateX(rad));
+            case BODY -> limb.about(new Quaternionf().rotateX(rad / 3F));
+        };
+    };
+
+    /**
+     * Bends every limb by {@code degrees} (elbows forward, knees back, the waist a third of it), or with {@code off}
+     * removes the bends; either way the suits are rebuilt, as they decide whether to cut when first drawn.
+     */
+    private static JsonObject limbBends(Minecraft mc, JsonObject params) {
+        BodyAnimations.BENDS.remove(HARNESS_BENDS);
+        if (!params.has("off")) {
+            bendDegrees = params.has("degrees") ? params.get("degrees").getAsFloat() : 0F;
+            BodyAnimations.BENDS.register(HARNESS_BENDS);
+        }
+        ArmorRenderers.reload();
+        JsonObject json = new JsonObject();
+        json.addProperty("bends", BodyAnimations.bendsLimbs());
         return json;
     }
 

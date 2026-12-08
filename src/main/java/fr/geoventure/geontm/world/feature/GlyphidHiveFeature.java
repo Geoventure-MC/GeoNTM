@@ -2,6 +2,8 @@ package fr.geoventure.geontm.world.feature;
 
 import fr.geoventure.geontm.config.MobConfig;
 import fr.geoventure.geontm.itempool.ItemPools;
+import fr.geoventure.geontm.world.gen.ConfigPlacement;
+import fr.geoventure.geontm.world.gen.WorldgenKeys;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -43,7 +45,7 @@ public class GlyphidHiveFeature extends Feature<GlyphidHiveFeature.Config> {
 
     @Override
     public boolean place(FeaturePlaceContext<Config> context) {
-        if (!MobConfig.enableHives) return false;
+        if (!MobConfig.enableHives || ConfigPlacement.value(WorldgenKeys.HIVE_SPAWN) <= 0) return false;
         WorldGenLevel level = context.level();
         // 1.7 GeoNtmWorldGen enableDungeons (config 2 = the world's Generate Structures option)
         if (!DungeonBlockFeature.dungeonsEnabled(level)) return false;

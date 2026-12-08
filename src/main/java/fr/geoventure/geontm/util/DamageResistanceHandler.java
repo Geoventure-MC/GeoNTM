@@ -2,9 +2,12 @@ package fr.geoventure.geontm.util;
 
 import fr.geoventure.geontm.api.data.ArmorDataMaps;
 import fr.geoventure.geontm.api.entity.IResistanceProvider;
+import fr.geoventure.geontm.capability.GeoNtmLivingProps;
+import fr.geoventure.geontm.config.GeneralConfig;
 import fr.geoventure.geontm.handler.ArmorModEvents;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.handler.ArmorUtil;
+import fr.geoventure.geontm.items.IProtectiveItem;
 import fr.geoventure.geontm.items.ModArmorItems;
 import fr.geoventure.geontm.items.ModGearItems;
 import fr.geoventure.geontm.items.armor.ItemArmorMod;
@@ -12,9 +15,11 @@ import fr.geoventure.geontm.items.armor.ArmorFSB;
 import fr.geoventure.geontm.items.armor.ArmorFSBFueled;
 import fr.geoventure.geontm.items.armor.ArmorFSBPowered;
 import fr.geoventure.geontm.lib.ModDamageSources.DamageClass;
+import fr.geoventure.geontm.potion.ModEffects;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geocore.world.DamageEvents;
+import fr.geoventure.geocore.world.Effects;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -174,9 +179,13 @@ public final class DamageResistanceHandler {
         return result[0];
     }
 
+    private static boolean setBonuses(LivingEntity entity) {
+        return entity instanceof Player || GeneralConfig.mobSetBonuses;
+    }
+
     private static void onEntityAttacked(DamageEvents.DamageEvent event) {
-        if (event.entity() instanceof Player player) {
-            ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (setBonuses(event.entity())) {
+            ItemStack chest = event.entity().getItemBySlot(EquipmentSlot.CHEST);
             if (chest.getItem() instanceof ArmorFSB fsb) fsb.handleAttack(event);
             if (event.isCanceled()) return;
         }
@@ -196,9 +205,12 @@ public final class DamageResistanceHandler {
     private static void onEntityHurt(DamageEvents.DamageEvent event) {
         // 1.7 onEntityDamaged: the player shield soaks first, then the armor modules run.
         ArmorModEvents.absorbShield(event);
+        LivingEntity living = event.entity();
+        if (GeoNtmLivingProps.getContagion(living) > 0 && event.amount() < 100) event.setAmount(event.amount() * 2F);
+        if (GeoNtmLivingProps.hasAnthrax(living)) event.setAmount(event.amount() * 1.5F);
         applyArmorModules(event);
-        if (event.entity() instanceof Player player) {
-            ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (setBonuses(event.entity())) {
+            ItemStack chest = event.entity().getItemBySlot(EquipmentSlot.CHEST);
             if (chest.getItem() instanceof ArmorFSB fsb) fsb.handleHurt(event);
             if (event.isCanceled()) return;
         }
@@ -270,6 +282,13 @@ public final class DamageResistanceHandler {
             resistance += values[1];
         }
 
+        ItemStack held = entity.getMainHandItem();
+        if (held.getItem() instanceof IProtectiveItem protective) {
+            float[] values = protective.getCurrentDTDR(held, entity, damage, amount, pierceDT, pierce);
+            threshold += values[0];
+            resistance += values[1];
+        }
+
         ArmorSet worn = new ArmorSet(item(entity, EquipmentSlot.HEAD), item(entity, EquipmentSlot.CHEST),
                 item(entity, EquipmentSlot.LEGS), item(entity, EquipmentSlot.FEET));
         ArmorDataMaps.ArmorSet dataSet = ArmorUtil.wornSet(entity);
@@ -283,6 +302,12 @@ public final class DamageResistanceHandler {
         }
 
         for (EquipmentSlot slot : ARMOR_SLOTS) {
+            if (slot == EquipmentSlot.CHEST && entity.getItemBySlot(slot).getItem() instanceof ArmorFSB chestplate
+                    && chestplate.reinforcedChest && CATEGORY_PHYSICAL.equals(typeToCategory(damage))
+                    && Effects.hasRegistered(entity, ModEffects.ESTRADIOL.get())) {
+                threshold += 5F;
+                resistance += 0.05F;
+            }
             ResistanceStats stats = itemStats(entity.getItemBySlot(slot).getItem());
             if (stats == null) continue;
             Resistance resistanceValue = stats.getResistance(damage);

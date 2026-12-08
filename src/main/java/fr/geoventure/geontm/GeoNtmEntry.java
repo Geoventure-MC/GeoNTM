@@ -19,6 +19,7 @@ import fr.geoventure.geocore.platform.ModEntry;
 import fr.geoventure.geocore.viewer.FluidIcons;
 import fr.geoventure.geocore.world.EntityLoot;
 import fr.geoventure.geocore.world.EntityTicks;
+import fr.geoventure.geocore.world.FlatWorlds;
 
 /**
  * HBM's common start-up, in GeoCore's three phases (see {@link fr.geoventure.geocore.platform.ModEntries}): the same on
@@ -46,6 +47,7 @@ public class GeoNtmEntry implements ModEntry {
         EntityLoot.register(); // geocore:looting, read by the entity loot tables
         FluidProperties.declare(); // fluid_property + fluid_property_patch
         GeoNtmScripts.declare(); // the GEONTM script global and GEONTMEvents (inert without KubeJS)
+        FlatWorlds.placeStructures(Constants.MOD_ID); // 1.7 world generation ran in superflat worlds too
     }
 
     @Override

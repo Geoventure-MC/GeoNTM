@@ -2,13 +2,13 @@ package fr.geoventure.geontm.items.special;
 
 import fr.geoventure.geontm.items.ModFinalConsumableItems;
 import fr.geoventure.geontm.items.ModItems;
+import fr.geoventure.geocore.fluid.WorldFluids;
 import fr.geoventure.geocore.hook.Hook;
 import fr.geoventure.geocore.world.CompatItem;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -38,7 +38,7 @@ public class ItemRag extends CompatItem {
         if (!stack.is(ModFinalConsumableItems.rag.get())) return;
         Level level = entity.level();
         BlockPos pos = BlockPos.containing(Mth.floor(entity.getX()), Mth.floor(entity.getY()), Mth.floor(entity.getZ()));
-        if (level.getFluidState(pos).is(FluidTags.WATER)) {
+        if (WorldFluids.isWater(level.getFluidState(pos))) {
             entity.setItem(new ItemStack(ModItems.rag_damp.get(), stack.getCount()));
         }
     }

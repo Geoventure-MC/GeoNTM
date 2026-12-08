@@ -15,6 +15,7 @@ import fr.geoventure.geocore.client.KeyMappings;
 import fr.geoventure.geocore.client.MouseInput;
 import fr.geoventure.geocore.client.PlayerInputs;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
+import fr.geoventure.geocore.world.ItemStacks;
 import java.util.Arrays;
 import java.util.UUID;
 import net.minecraft.client.KeyMapping;
@@ -49,6 +50,7 @@ public final class GeoNtmKeybindsClient {
     public static KeyMappings.Mapping jetpackHudKey;
     public static KeyMappings.Mapping toggleJetpackKey;
     public static KeyMappings.Mapping toggleHeadKey;
+    public static KeyMappings.Mapping cycleJetpackKey;
     /** 1.7 {@code calculatorKey} (N): opens {@link GUIScreenCalculator} from the world. */
     public static KeyMappings.Mapping calculatorKey;
 
@@ -77,6 +79,8 @@ public final class GeoNtmKeybindsClient {
         jetpackHudKey = KeyMappings.register(CATEGORY, "key.jetpack_hud", InputConstants.KEY_U, CATEGORY);
         toggleJetpackKey = KeyMappings.register(CATEGORY, "key.geontm.toggleBack", InputConstants.KEY_C, CATEGORY);
         toggleHeadKey = KeyMappings.register(CATEGORY, "key.geontm.toggleHUD", InputConstants.KEY_V, CATEGORY);
+        // port: 1.7 binds F, vanilla's swap-hands key here; H is shared with hover, which only the glider jetpack uses
+        cycleJetpackKey = KeyMappings.register(CATEGORY, "key.geontm.cycleJetpack", InputConstants.KEY_H, CATEGORY);
         calculatorKey = KeyMappings.register(CATEGORY, "key.geontm.calculator", InputConstants.KEY_N, CATEGORY);
 
         MouseInput.onButton(GeoNtmKeybindsClient::onMouseButton);
@@ -127,6 +131,7 @@ public final class GeoNtmKeybindsClient {
         lastJetpackHud = hud;
         lastToggleJetpack = toggleJetpack;
         lastToggleHead = toggleHead;
+        report(EnumKeybind.CYCLE_JETPACK, mc.screen == null && cycleJetpackKey.isHeld());
 
         boolean holdingGun = isGun(player.getMainHandItem()) || isGun(player.getOffhandItem());
         // A screen is open: report everything released, so opening the inventory mid-burst stops it.
@@ -135,6 +140,10 @@ public final class GeoNtmKeybindsClient {
         // The vanilla attack mapping is drained below, so poll its physical mouse button.
         // Keyboard rebindings retain their ordinary mapping state.
         boolean primary = !suppressed && KeyMappings.isHeld(mc.options.keyAttack);
+        // The sword beam reads the attack key from any weapon, not only guns.
+        if (!holdingGun && mc.screen == null && ItemStacks.hasAttackDamageModifier(player.getMainHandItem())) {
+            primary = KeyMappings.isHeld(mc.options.keyAttack);
+        }
         report(EnumKeybind.GUN_PRIMARY, primary);
         // isHeld, not isDown: on 1.20.1 vanilla tracks only one binding per key, so a bind sharing
         // a mouse button with Use or Pick Block never receives state at all (see KeyMappings.Mapping).

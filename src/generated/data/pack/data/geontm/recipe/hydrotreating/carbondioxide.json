@@ -1,0 +1,19 @@
+{
+  "type": "geontm:hydrotreating",
+  "input": "geontm:carbondioxide",
+  "hydrogen": {
+    "type": "geontm:hydrogen",
+    "amount": 10,
+    "pressure": 1
+  },
+  "outputs": [
+    {
+      "type": "geontm:spentsteam",
+      "amount": 50
+    },
+    {
+      "type": "geontm:petroleum",
+      "amount": 25
+    }
+  ]
+}

@@ -119,6 +119,7 @@ public final class ItemIds {
     public static final String ammo_standard_g10_shrapnel = "geontm:ammo_standard_g10_shrapnel";
     public static final String ammo_standard_g10_slug = "geontm:ammo_standard_g10_slug";
     public static final String ammo_standard_g12 = "geontm:ammo_standard_g12";
+    public static final String ammo_standard_g12_anthrax = "geontm:ammo_standard_g12_anthrax";
     public static final String ammo_standard_g12_bp = "geontm:ammo_standard_g12_bp";
     public static final String ammo_standard_g12_bp_magnum = "geontm:ammo_standard_g12_bp_magnum";
     public static final String ammo_standard_g12_bp_slug = "geontm:ammo_standard_g12_bp_slug";
@@ -260,6 +261,10 @@ public final class ItemIds {
     public static final String attachment_mask_mono = "geontm:attachment_mask_mono";
     public static final String australium_iii = "geontm:australium_iii";
     public static final String back_tesla = "geontm:back_tesla";
+    public static final String bacteria_agar = "geontm:bacteria_agar";
+    public static final String bacteria_anthrax_dead = "geontm:bacteria_anthrax_dead";
+    public static final String bacteria_anthrax_inert = "geontm:bacteria_anthrax_inert";
+    public static final String bacteria_anthrax_mutated = "geontm:bacteria_anthrax_mutated";
     public static final String balefire = "geontm:balefire";
     public static final String balefire_and_ham = "geontm:balefire_and_ham";
     public static final String balefire_and_steel = "geontm:balefire_and_steel";
@@ -595,7 +600,6 @@ public final class ItemIds {
     public static final String bj_plate = "geontm:bj_plate";
     public static final String bj_plate_jetpack = "geontm:bj_plate_jetpack";
     public static final String black_diamond = "geontm:black_diamond";
-    public static final String black_hole = "geontm:black_hole";
     public static final String blade_meteorite = "geontm:blade_meteorite";
     public static final String blade_titanium = "geontm:blade_titanium";
     public static final String blade_tungsten = "geontm:blade_tungsten";
@@ -749,6 +753,7 @@ public final class ItemIds {
     public static final String bobblehead_uffr = "geontm:bobblehead_uffr";
     public static final String bobblehead_vaer = "geontm:bobblehead_vaer";
     public static final String bobblehead_vt = "geontm:bobblehead_vt";
+    public static final String bobblehead_wolf = "geontm:bobblehead_wolf";
     public static final String bobmazon = "geontm:bobmazon";
     public static final String bobmazon_hidden = "geontm:bobmazon_hidden";
     public static final String bolt_compound = "geontm:bolt_compound";
@@ -882,6 +887,7 @@ public final class ItemIds {
     public static final String brick_red = "geontm:brick_red";
     public static final String briquette_coal = "geontm:briquette_coal";
     public static final String briquette_lignite = "geontm:briquette_lignite";
+    public static final String briquette_peat = "geontm:briquette_peat";
     public static final String briquette_wood = "geontm:briquette_wood";
     public static final String broadcaster_pc = "geontm:broadcaster_pc";
     public static final String broken_item = "geontm:broken_item";
@@ -1077,6 +1083,7 @@ public final class ItemIds {
     public static final String circuit_star_piece_cpu_logic = "geontm:circuit_star_piece_cpu_logic";
     public static final String circuit_star_piece_cpu_register = "geontm:circuit_star_piece_cpu_register";
     public static final String circuit_star_piece_cpu_socket = "geontm:circuit_star_piece_cpu_socket";
+    public static final String circuit_star_piece_graphical_card = "geontm:circuit_star_piece_graphical_card";
     public static final String circuit_star_piece_mem_16k_a = "geontm:circuit_star_piece_mem_16k_a";
     public static final String circuit_star_piece_mem_16k_b = "geontm:circuit_star_piece_mem_16k_b";
     public static final String circuit_star_piece_mem_16k_c = "geontm:circuit_star_piece_mem_16k_c";
@@ -1465,6 +1472,7 @@ public final class ItemIds {
     public static final String digamma_matter = "geontm:digamma_matter";
     public static final String dirt_dead = "geontm:dirt_dead";
     public static final String dirt_oily = "geontm:dirt_oily";
+    public static final String dirt_swamp = "geontm:dirt_swamp";
     public static final String disperser_canister = "geontm:disperser_canister";
     public static final String disperser_canister_empty = "geontm:disperser_canister_empty";
     public static final String dns_boots = "geontm:dns_boots";
@@ -1851,6 +1859,7 @@ public final class ItemIds {
     public static final String gun_heavy_revolver_lilmac = "geontm:gun_heavy_revolver_lilmac";
     public static final String gun_heavy_revolver_protege = "geontm:gun_heavy_revolver_protege";
     public static final String gun_henry = "geontm:gun_henry";
+    public static final String gun_henry_counter = "geontm:gun_henry_counter";
     public static final String gun_henry_lincoln = "geontm:gun_henry_lincoln";
     public static final String gun_jshotgun = "geontm:gun_jshotgun";
     public static final String gun_kit_1 = "geontm:gun_kit_1";
@@ -1871,8 +1880,10 @@ public final class ItemIds {
     public static final String gun_mas36 = "geontm:gun_mas36";
     public static final String gun_minigun = "geontm:gun_minigun";
     public static final String gun_minigun_dual = "geontm:gun_minigun_dual";
+    public static final String gun_minigun_hell = "geontm:gun_minigun_hell";
     public static final String gun_minigun_lacunae = "geontm:gun_minigun_lacunae";
     public static final String gun_missile_launcher = "geontm:gun_missile_launcher";
+    public static final String gun_missile_launcher_laser = "geontm:gun_missile_launcher_laser";
     public static final String gun_mk108 = "geontm:gun_mk108";
     public static final String gun_n_i_4_n_i = "geontm:gun_n_i_4_n_i";
     public static final String gun_pa_melee = "geontm:gun_pa_melee";
@@ -2136,6 +2147,7 @@ public final class ItemIds {
     public static final String item_secret_canister = "geontm:item_secret_canister";
     public static final String item_secret_controller = "geontm:item_secret_controller";
     public static final String item_secret_folly = "geontm:item_secret_folly";
+    public static final String item_secret_glob = "geontm:item_secret_glob";
     public static final String item_secret_selenium_steel = "geontm:item_secret_selenium_steel";
     public static final String iv_blood = "geontm:iv_blood";
     public static final String iv_empty = "geontm:iv_empty";
@@ -2147,6 +2159,15 @@ public final class ItemIds {
     public static final String jetpack_break = "geontm:jetpack_break";
     public static final String jetpack_fly = "geontm:jetpack_fly";
     public static final String jetpack_glider = "geontm:jetpack_glider";
+    public static final String jetpack_modular = "geontm:jetpack_modular";
+    public static final String jetpack_part_extension_tanks = "geontm:jetpack_part_extension_tanks";
+    public static final String jetpack_part_stabilizer = "geontm:jetpack_part_stabilizer";
+    public static final String jetpack_part_tank_coalgas = "geontm:jetpack_part_tank_coalgas";
+    public static final String jetpack_part_tank_jetfuel = "geontm:jetpack_part_tank_jetfuel";
+    public static final String jetpack_part_tank_kerosene = "geontm:jetpack_part_tank_kerosene";
+    public static final String jetpack_part_thruster_large = "geontm:jetpack_part_thruster_large";
+    public static final String jetpack_part_thrusters = "geontm:jetpack_part_thrusters";
+    public static final String jetpack_part_wings = "geontm:jetpack_part_wings";
     public static final String jetpack_tank = "geontm:jetpack_tank";
     public static final String jetpack_vector = "geontm:jetpack_vector";
     public static final String journal_bj = "geontm:journal_bj";
@@ -2344,6 +2365,7 @@ public final class ItemIds {
     public static final String machine_thresher = "geontm:machine_thresher";
     public static final String machine_tower_large = "geontm:machine_tower_large";
     public static final String machine_tower_small = "geontm:machine_tower_small";
+    public static final String machine_tracking_radar = "geontm:machine_tracking_radar";
     public static final String machine_transformer = "geontm:machine_transformer";
     public static final String machine_transformer_20 = "geontm:machine_transformer_20";
     public static final String machine_transformer_dnt = "geontm:machine_transformer_dnt";
@@ -2801,6 +2823,7 @@ public final class ItemIds {
     public static final String oil_tar_wax = "geontm:oil_tar_wax";
     public static final String oil_tar_wood = "geontm:oil_tar_wood";
     public static final String orbital_assembly_crystal_circuit = "geontm:orbital_assembly_crystal_circuit";
+    public static final String orbital_assembly_singularity = "geontm:orbital_assembly_singularity";
     public static final String ore_alexandrite = "geontm:ore_alexandrite";
     public static final String ore_aluminium = "geontm:ore_aluminium";
     public static final String ore_aluminium_deepslate = "geontm:ore_aluminium_deepslate";
@@ -3155,13 +3178,6 @@ public final class ItemIds {
     public static final String plate_dineutronium = "geontm:plate_dineutronium";
     public static final String plate_dura_steel = "geontm:plate_dura_steel";
     public static final String plate_euphemium = "geontm:plate_euphemium";
-    public static final String plate_fuel_mox = "geontm:plate_fuel_mox";
-    public static final String plate_fuel_pu238be = "geontm:plate_fuel_pu238be";
-    public static final String plate_fuel_pu239 = "geontm:plate_fuel_pu239";
-    public static final String plate_fuel_ra226be = "geontm:plate_fuel_ra226be";
-    public static final String plate_fuel_sa326 = "geontm:plate_fuel_sa326";
-    public static final String plate_fuel_u233 = "geontm:plate_fuel_u233";
-    public static final String plate_fuel_u235 = "geontm:plate_fuel_u235";
     public static final String plate_gold = "geontm:plate_gold";
     public static final String plate_gunmetal = "geontm:plate_gunmetal";
     public static final String plate_iron = "geontm:plate_iron";
@@ -3428,6 +3444,7 @@ public final class ItemIds {
     public static final String radio_torch_logic = "geontm:radio_torch_logic";
     public static final String radio_torch_reader = "geontm:radio_torch_reader";
     public static final String radio_torch_receiver = "geontm:radio_torch_receiver";
+    public static final String radio_torch_relay = "geontm:radio_torch_relay";
     public static final String radio_torch_sender = "geontm:radio_torch_sender";
     public static final String radiobox = "geontm:radiobox";
     public static final String radiorec = "geontm:radiorec";
@@ -3751,6 +3768,8 @@ public final class ItemIds {
     public static final String sat_relay = "geontm:sat_relay";
     public static final String sat_resonator = "geontm:sat_resonator";
     public static final String sat_scanner = "geontm:sat_scanner";
+    public static final String satellite_asat = "geontm:satellite_asat";
+    public static final String satellite_asat_ammo = "geontm:satellite_asat_ammo";
     public static final String satellite_death_ray = "geontm:satellite_death_ray";
     public static final String satellite_detector = "geontm:satellite_detector";
     public static final String satellite_miner_astro = "geontm:satellite_miner_astro";
@@ -3798,6 +3817,7 @@ public final class ItemIds {
     public static final String scrap_plastic_cpu_logic = "geontm:scrap_plastic_cpu_logic";
     public static final String scrap_plastic_cpu_register = "geontm:scrap_plastic_cpu_register";
     public static final String scrap_plastic_cpu_socket = "geontm:scrap_plastic_cpu_socket";
+    public static final String scrap_plastic_graphical_card = "geontm:scrap_plastic_graphical_card";
     public static final String scrap_plastic_mem_16k_a = "geontm:scrap_plastic_mem_16k_a";
     public static final String scrap_plastic_mem_16k_b = "geontm:scrap_plastic_mem_16k_b";
     public static final String scrap_plastic_mem_16k_c = "geontm:scrap_plastic_mem_16k_c";
@@ -3846,10 +3866,10 @@ public final class ItemIds {
     public static final String shimmer_sledge = "geontm:shimmer_sledge";
     public static final String silo_hatch = "geontm:silo_hatch";
     public static final String silo_hatch_large = "geontm:silo_hatch_large";
-    public static final String singularity = "geontm:singularity";
-    public static final String singularity_counter_resonant = "geontm:singularity_counter_resonant";
+    public static final String singularity_bhole = "geontm:singularity_bhole";
+    public static final String singularity_proto = "geontm:singularity_proto";
     public static final String singularity_spark = "geontm:singularity_spark";
-    public static final String singularity_super_heated = "geontm:singularity_super_heated";
+    public static final String singularity_standard = "geontm:singularity_standard";
     public static final String siox = "geontm:siox";
     public static final String siphon = "geontm:siphon";
     public static final String siren_track_air_raid = "geontm:siren_track_air_raid";
@@ -3903,6 +3923,7 @@ public final class ItemIds {
     public static final String sphere_steel = "geontm:sphere_steel";
     public static final String spider_milk = "geontm:spider_milk";
     public static final String spikes = "geontm:spikes";
+    public static final String spinny_light = "geontm:spinny_light";
     public static final String spongebob_macaroni = "geontm:spongebob_macaroni";
     public static final String spotlight_fluoro = "geontm:spotlight_fluoro";
     public static final String spotlight_fluoro_off = "geontm:spotlight_fluoro_off";
@@ -4224,13 +4245,6 @@ public final class ItemIds {
     public static final String waste_mycelium = "geontm:waste_mycelium";
     public static final String waste_natural_uranium = "geontm:waste_natural_uranium";
     public static final String waste_planks = "geontm:waste_planks";
-    public static final String waste_plate_mox = "geontm:waste_plate_mox";
-    public static final String waste_plate_pu238be = "geontm:waste_plate_pu238be";
-    public static final String waste_plate_pu239 = "geontm:waste_plate_pu239";
-    public static final String waste_plate_ra226be = "geontm:waste_plate_ra226be";
-    public static final String waste_plate_sa326 = "geontm:waste_plate_sa326";
-    public static final String waste_plate_u233 = "geontm:waste_plate_u233";
-    public static final String waste_plate_u235 = "geontm:waste_plate_u235";
     public static final String waste_plutonium = "geontm:waste_plutonium";
     public static final String waste_schrabidium = "geontm:waste_schrabidium";
     public static final String waste_thorium = "geontm:waste_thorium";

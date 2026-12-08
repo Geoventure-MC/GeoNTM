@@ -40,7 +40,7 @@
     }
   },
   "name_wrapper": "precass.recycle",
-  "order": 9,
+  "order": 11,
   "requires": [
     "enable_528",
     "!expensive_mode"

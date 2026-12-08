@@ -1,0 +1,28 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.growinertanthrax",
+  "input_items": [
+    {
+      "ingredient": "geontm:bacteria_anthrax_inert"
+    },
+    {
+      "ingredient": "geontm:bacteria_agar"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "minecraft:water",
+      "amount": 4000
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geontm:bacteria_anthrax_inert",
+      "count": 2
+    }
+  ],
+  "duration": 600,
+  "power": 500,
+  "custom_localization": true,
+  "order": 91
+}

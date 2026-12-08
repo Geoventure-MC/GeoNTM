@@ -2,6 +2,7 @@ package fr.geoventure.geontm.client.render.armor;
 
 import fr.geoventure.geontm.client.jetpack.JetpackClientVisuals;
 import fr.geoventure.geontm.items.armor.ArmorFSB;
+import fr.geoventure.geontm.items.armor.jetpack.JetpackModular;
 import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.render.CompatHumanoidLayer;
 import fr.geoventure.geocore.render.CameraInfo;
@@ -54,6 +55,19 @@ public class ArmorRenderLayer extends CompatHumanoidLayer {
         pose.popPose();
     }
 
+    /**
+     * For a mod whose first-person view draws its own arms: draws a modelled chestplate's sleeves on them.
+     * Returns false for a chestplate without a worn model.
+     */
+    public static boolean submitSleeves(ItemStack chest, PoseStack pose, SubmitSink sink, int light,
+            ArmorRenderer.ArmFrames arms) {
+        if (!(chest.getItem() instanceof ArmorFSB piece) || piece.slot != ArmorSlot.CHESTPLATE) return false;
+        ArmorRenderer renderer = renderer(piece, chest);
+        if (renderer == null) return false;
+        renderer.submitSleeves(pose, sink, light, arms);
+        return true;
+    }
+
     /** The worn model of a suit piece, or null for a piece drawn as a flat armour layer. */
     static ArmorRenderer renderer(ArmorFSB piece, ItemStack stack) {
         String modelName = piece.armorModel();
@@ -68,6 +82,10 @@ public class ArmorRenderLayer extends CompatHumanoidLayer {
     private static void submitSuits(Worn worn, PoseStack pose, SubmitSink sink, int light, HumanoidPose armorPose) {
         for (ArmorSlot slot : SLOTS) {
             ItemStack stack = worn.get(slot);
+            if (stack.getItem() instanceof JetpackModular) {
+                JetpackModularRenderer.submitWorn(pose, sink, light, armorPose, stack);
+                continue;
+            }
             if (!(stack.getItem() instanceof ArmorFSB piece)) continue;
 
             ArmorRenderer renderer = renderer(piece, stack);

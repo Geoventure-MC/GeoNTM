@@ -1,6 +1,7 @@
 package fr.geoventure.geontm.client.particle;
 
 import fr.geoventure.geontm.blocks.generic.BlockGasBase;
+import fr.geoventure.geontm.client.render.world.RenderSkyEffects;
 import fr.geoventure.geontm.particle.helper.GeoNtmEffectNT;
 import fr.geoventure.geocore.data.Tags;
 import fr.geoventure.geocore.render.Particles;
@@ -93,6 +94,7 @@ public final class GeoNtmParticleHandlers {
                     Tags.getDoubleOr(data, "mY", 0D), Tags.getDoubleOr(data, "mZ", 0D), color));
         });
         AmatFlashParticles.register();
+        RenderSkyEffects.RENDER_INSTANCE.register();
         RBMKFlameParticles.register();
         GeoNtmEffectNT.RBMKFlame.setHandler((level, x, y, z, data) -> RBMKFlameParticles.spawn(level, x, y, z,
                 Tags.getIntOr(data, "maxAge", 0)));

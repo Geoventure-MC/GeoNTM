@@ -55,6 +55,8 @@ public final class ConfigGameTests {
             "fix8_config_keys_gate_behaviour", 20, () -> ConfigGameTests::gates);
     public static final GameTests.Function PLACEMENT = TESTS.function(
             "fix8_config_placement_reads_cfg", 20, () -> ConfigGameTests::placement);
+    public static final GameTests.Function OVERRIDE = TESTS.function(
+            "config_override_wins_and_is_not_written", 20, () -> ConfigGameTests::override);
 
     /**
      * Port-only keys: category, key, default (a list joined with "|"). Cables exchange HE with other mods' FE; ores drop
@@ -65,6 +67,7 @@ public final class ConfigGameTests {
             {"01_general", "1.91_sableHardnessMass", "false"},
             {"01_general", "1.92_sableBlockMasses", ""},
             {"01_general", "1.93_deImportBackup", "true"},
+            {"01_general", "1.94_mobSetBonuses", "false"},
             {"09_machines", "9.52_foreignExportReserve", "0.0"},
             {"04_dungeons", "4.25_lanternSpawn", "2000"},
             {"04_dungeons", "4.26_blueprintChestGrid", "5000"},
@@ -125,10 +128,10 @@ public final class ConfigGameTests {
                     helper.assertTrue(expected.contains(category + "/" + key), "geontm.cfg holds an unlisted key: " + category + "/" + key);
                 }
             }
-            // 247 + 61 hook keys (6.04, 10.04, RADWORLD_03, POL_01/03/06/07, 5.01/5.02/5.05-5.49, 9 dungeon
-            // chances) + 1 (1.31_enableSkyboxes) = 309 written, 33 not applicable. The check is exact:
+            // 247 + 62 hook keys (6.04, 10.04, RADWORLD_03, POL_01/03/06/07, 5.01/5.02/5.05-5.49, 5.57, 9 dungeon
+            // chances) + 1 (1.31_enableSkyboxes) = 310 written, 33 not applicable. The check is exact:
             // a key added to or dropped from the writer without its table row is drift and must fail here.
-            helper.assertTrue(written + absent == 342 && written == 309 && absent == 33, "342 1.7 keys = 309 written + 33 not applicable, got "
+            helper.assertTrue(written + absent == 343 && written == 310 && absent == 33, "343 1.7 keys = 310 written + 33 not applicable, got "
                     + written + " + " + absent);
             // the parsed values are the 1.7 effective defaults too (spot checks of the reported mismatches)
             helper.assertTrue(MobConfig.scoutThreshold == 1D && MobConfig.scoutSwarmSpawnChance == 3 && MobConfig.largeHiveThreshold == 20
@@ -178,6 +181,43 @@ public final class ConfigGameTests {
         } catch (Exception e) {
             throw new RuntimeException(e);
         } finally {
+            restore();
+        }
+        helper.succeed();
+    }
+
+    /** An addon's override wins over the file on every load, whichever way the key is read, and is never saved. */
+    private static void override(GameTestHelper helper) {
+        String general = "01_general", ores = "02_ores", mobs = "12_mobs";
+        try {
+            Configuration.override(general, "1.90_enableRawOres", false);
+            Configuration.override(ores, "2.00_uraniumSpawnrate", 3);
+            Configuration.override(mobs, "12.GC01_glyphidChance", new int[] {1, 2, 3});
+            Path file = Files.createTempDirectory("hbmcfg").resolve("hbm.cfg");
+            for (int load = 0; load < 2; load++) {
+                MainRegistry.loadConfig(new Configuration(file));
+                helper.assertTrue(!GeneralConfig.enableRawOres, "a getBoolean key reads its override");
+                helper.assertTrue(WorldConfig.uraniumSpawn == 3, "a createConfigInt key reads its override");
+                helper.assertTrue(MobConfig.glyphidChance[0] == 1 && MobConfig.glyphidChance[2] == 3, "a list key reads its override");
+            }
+            String text = Files.readString(file);
+            helper.assertTrue(text.contains("B:1.90_enableRawOres=true") && text.contains("I:2.00_uraniumSpawnrate=7")
+                    && text.contains("        50"), "overrides are never written to hbm.cfg");
+
+            Configuration.override(ores, "2.00_uraniumSpawnrate", true);
+            boolean refused = false;
+            try {
+                MainRegistry.loadConfig(new Configuration(file));
+            } catch (IllegalStateException e) {
+                refused = e.getMessage().contains("2.00_uraniumSpawnrate");
+            }
+            helper.assertTrue(refused, "an override of the wrong type fails naming the key");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            Configuration.clearOverride(general, "1.90_enableRawOres");
+            Configuration.clearOverride(ores, "2.00_uraniumSpawnrate");
+            Configuration.clearOverride(mobs, "12.GC01_glyphidChance");
             restore();
         }
         helper.succeed();

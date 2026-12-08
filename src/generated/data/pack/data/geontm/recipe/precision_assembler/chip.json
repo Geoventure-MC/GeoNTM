@@ -37,7 +37,7 @@
   "blueprint_pools": [
     "528.chip"
   ],
-  "order": 2,
+  "order": 4,
   "requires": [
     "enable_528"
   ],

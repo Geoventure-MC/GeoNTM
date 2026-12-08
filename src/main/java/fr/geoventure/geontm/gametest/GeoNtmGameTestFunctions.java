@@ -212,6 +212,8 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("mass_storage_output_sync", 40, () -> MassStorageGameTests::manualOutputAndSync);
     public static final GameTests.Function MASS_STORAGE_MENU =
             TESTS.function("mass_storage_menu", 40, () -> MassStorageGameTests::menuAndControls);
+    public static final GameTests.Function MASS_STORAGE_TYPE_SLOT =
+            TESTS.function("mass_storage_type_slot_never_taken", 20, () -> MassStorageGameTests::typeSlotNeverTaken);
     public static final GameTests.Function MASS_STORAGE_ASSETS =
             TESTS.function("mass_storage_assets", 20, () -> MassStorageGameTests::assets);
     public static final GameTests.Function MASS_STORAGE_FACING =
@@ -228,6 +230,14 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("advanced_oil_refueler_gate", 40, 8, () -> AdvancedOilParityGameTests::refuelerIdleGate);
     public static final GameTests.Function ADVANCED_OIL_REFUELER_TRANSFER =
             TESTS.function("advanced_oil_refueler_transfer", 40, 8, () -> AdvancedOilParityGameTests::refuelerFillsAcrossTicks);
+    public static final GameTests.Function GH254_REFUELER_BARREL_BEHIND = TESTS.function("gh254_refueler_barrel_behind", 100, 8,
+            () -> h -> AdvancedOilParityGameTests.refuelerTakesFuelFromBehind(h, 0, true, Fluids.KEROSENE));
+    public static final GameTests.Function GH254_REFUELER_DUCT_LINE = TESTS.function("gh254_refueler_duct_line", 100, 8,
+            () -> h -> AdvancedOilParityGameTests.refuelerTakesFuelFromBehind(h, 3, false, Fluids.KEROSENE));
+    public static final GameTests.Function GH254_REFUELER_DIESEL_IDENTIFIED = TESTS.function("gh254_refueler_diesel_identified", 100, 8,
+            () -> h -> AdvancedOilParityGameTests.refuelerTakesFuelFromBehind(h, 0, false, Fluids.DIESEL));
+    public static final GameTests.Function GH254_REFUELER_WORN_MODS_ONLY =
+            TESTS.function("gh254_refueler_worn_mods_only", 40, 8, () -> AdvancedOilParityGameTests::refuelerFillsWornModsOnly);
     public static final GameTests.Function FLUID_TANK_EXTRACTION =
             TESTS.function("fluid_tank_extraction", 40, 8, () -> FluidTankGameTests::extractionUsesOutputBay);
     public static final GameTests.Function FLUID_TANK_INVALID_FLUID =
@@ -283,6 +293,14 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("satellite_assets", 20, () -> SatelliteGameTests::assets);
     public static final GameTests.Function SATELLITE_PERSISTENCE =
             TESTS.function("satellite_persistence", 20, () -> SatelliteGameTests::persistence);
+    public static final GameTests.Function SATELLITE_ASAT =
+            TESTS.function("satellite_asat", 20, () -> AntiSatelliteGameTests::asat);
+    public static final GameTests.Function SATELLITE_POSITIONS =
+            TESTS.function("satellite_positions", 20, () -> AntiSatelliteGameTests::positions);
+    public static final GameTests.Function SATELLITE_TRACKING_RADAR =
+            TESTS.function("satellite_tracking_radar", 20, () -> AntiSatelliteGameTests::trackingRadar);
+    public static final GameTests.Function RADIO_RELAY_EXPRESSION =
+            TESTS.function("radio_relay_expression", 20, () -> AntiSatelliteGameTests::relay);
     public static final GameTests.Function SATELLITE_WEAPONS =
             TESTS.function("satellite_weapons", 100, 4, () -> SatelliteGameTests::weapons);
     public static final GameTests.Function SATELLITE_SURVEY =
@@ -593,6 +611,9 @@ public final class GeoNtmGameTestFunctions {
     public static final GameTests.Function FUSION_PLASMA_FORGE_CONTAINER_LAYOUT =
             TESTS.function("fusion_plasma_forge_container_layout", 20,
                     () -> PlasmaForgeContainerGameTests::layoutAndValidation);
+    public static final GameTests.Function GH221_PLASMA_FORGE_TICKING_U238M2 =
+            TESTS.function("gh221_plasma_forge_takes_ticking_u238m2", 20,
+                    () -> PlasmaForgeContainerGameTests::tickingU238m2Accepted);
     public static final GameTests.Function FUSION_PLASMA_FORGE_CONTAINER_TRANSFER =
             TESTS.function("fusion_plasma_forge_container_transfer", 20,
                     () -> PlasmaForgeContainerGameTests::transferRouting);
@@ -667,15 +688,19 @@ public final class GeoNtmGameTestFunctions {
     public static final GameTests.Function SILEX_MODE_RESET =
             TESTS.function("silex_mode_reset", 100, () -> SilexGameTests::silexModeReset);
 
+    // 1.7 X5894 content (implementations in X5894ContentGameTests)
+    public static final GameTests.Function X5894_SINGULARITIES =
+            TESTS.function("x5894_singularities", 20, () -> X5894ContentGameTests::singularities);
+    public static final GameTests.Function X5894_BOG_DIRT_ANTHRAX =
+            TESTS.function("x5894_bog_dirt_anthrax", 40, () -> X5894ContentGameTests::bogDirtAndAnthrax);
+    public static final GameTests.Function X5894_ALTAR_PEDESTAL =
+            TESTS.function("x5894_altar_pedestal_hydrotreating", 20, () -> X5894ContentGameTests::altarAndPedestal);
+
     // Ingredient items (implementations in IngredientGameTests)
     public static final GameTests.Function INGREDIENT_REGISTRY =
             TESTS.function("ingredient_registry", 20, () -> IngredientGameTests::registry);
-    public static final GameTests.Function INGREDIENT_PLATE_FUEL =
-            TESTS.function("ingredient_plate_fuel", 20, () -> IngredientGameTests::plateFuelBehavior);
     public static final GameTests.Function INGREDIENT_TAGS_RECIPES =
             TESTS.function("ingredient_tags_recipes", 20, () -> IngredientGameTests::tagsAndRecipes);
-    public static final GameTests.Function INGREDIENT_ANVIL =
-            TESTS.function("ingredient_anvil", 20, () -> IngredientGameTests::plateFuelAnvilRecipes);
 
     // Material catalogue and integration
     public static final GameTests.Function MATERIAL_CATALOGUE_COMPLETE =
@@ -805,10 +830,6 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("nuclear_misc_recipes", 20, () -> NuclearMiscGameTests::recipes);
     public static final GameTests.Function NUCLEAR_MISC_RADIOLYSIS =
             TESTS.function("nuclear_misc_radiolysis_cracking", 60, 8, () -> NuclearMiscGameTests::radiolysisCracking);
-    public static final GameTests.Function NUCLEAR_MISC_RESEARCH_BREEDER =
-            TESTS.function("nuclear_misc_research_feeds_breeder", 60, 8, () -> NuclearMiscGameTests::researchReactorFeedsBreeder);
-    public static final GameTests.Function NUCLEAR_MISC_CONTROLLER =
-            TESTS.function("nuclear_misc_controller_links", 40, 8, () -> NuclearMiscGameTests::controllerLinks);
     public static final GameTests.Function NUCLEAR_MISC_PILE_INSERT =
             TESTS.function("nuclear_misc_pile_insert", 40, () -> NuclearMiscGameTests::pileInsert);
     public static final GameTests.Function NUCLEAR_MISC_MENUS =
@@ -886,10 +907,6 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("rc_nuke2_watz_cooling", 200, 8, () -> RcNuke2GameTests::watzCoolingAndIdle);
     public static final GameTests.Function RC_NUKE2_PWR_RUN =
             TESTS.function("rc_nuke2_pwr_run", 100, 8, () -> RcNuke2GameTests::pwrFuelRun);
-    public static final GameTests.Function RC_NUKE2_RESEARCH =
-            TESTS.function("rc_nuke2_research_reactor", 400, 8, () -> RcNuke2GameTests::researchReactorRun);
-    public static final GameTests.Function RC_NUKE2_REACTOR_BREEDER =
-            TESTS.function("rc_nuke2_reactor_breeder", 600, 8, () -> RcNuke2GameTests::reactorBreederRun);
     public static final GameTests.Function RC_NUKE2_WASTE_DRUM =
             TESTS.function("rc_nuke2_waste_drum", 1000, RcNuke2GameTests.WASTE_PADDING, () -> RcNuke2GameTests::wasteDrumCooling);
     public static final GameTests.Function RC_NUKE2_WASTE_ITEMS =
@@ -958,6 +975,11 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("door_declarations", 20, () -> DoorGameTests::declarationsAreConsistent);
     public static final GameTests.Function DOOR_BLAST_DOOR_LEAF =
             TESTS.function("door_blast_door_leaf", 200, 8, () -> DoorGameTests::blastDoorLeaf);
+    public static final GameTests.Function DOOR_WATER_DOOR_HOLDS_WATER =
+            TESTS.function("door_water_door_holds_water", 400, 12, () -> DoorGameTests::waterDoorHoldsWater);
+    public static final GameTests.Function DOOR_CELL_IN_FEATURE_REGION =
+            TESTS.function("dc_door_cell_in_feature_region", 40, DoorGameTests.REGION_PADDING,
+                    () -> DoorGameTests::cellInFeatureRegion);
 
     public static final GameTests.Function ELECTROLYSER_CONSTRUCTION =
             TESTS.function("electrolyser_construction", 40, () -> ElectrolyserGameTests::constructionRecipe);
@@ -987,6 +1009,18 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("giant_tank_drops", 100, 8, () -> GiantTankGameTests::dropsAndReplacesWithFluid);
 
     // --- Albion particle accelerator ---
+    public static final GameTests.Function GH213_PA_RFC_POWER =
+            TESTS.function("gh213_pa_rfc_takes_power", 100, 20, () -> AlbionGameTests::rfcTakesPower);
+    public static final GameTests.Function GH213_PA_QUADRUPOLE_POWER =
+            TESTS.function("gh213_pa_quadrupole_takes_power", 100, 20, () -> AlbionGameTests::quadrupoleTakesPower);
+    public static final GameTests.Function GH213_PA_DIPOLE_POWER =
+            TESTS.function("gh213_pa_dipole_takes_power", 100, 20, () -> AlbionGameTests::dipoleTakesPower);
+    public static final GameTests.Function GH213_PA_SOURCE_POWER =
+            TESTS.function("gh213_pa_source_takes_power", 100, 20, () -> AlbionGameTests::sourceTakesPower);
+    public static final GameTests.Function GH213_PA_DETECTOR_POWER =
+            TESTS.function("gh213_pa_detector_takes_power", 100, 20, () -> AlbionGameTests::detectorTakesPower);
+    public static final GameTests.Function GH213_PA_CABLE_FED_RUN =
+            TESTS.function("gh213_pa_cable_fed_run", 260, 56, () -> AlbionGameTests::cableFedRun);
     public static final GameTests.Function PA_STRUCTURE =
             TESTS.function("pa_structure", 40, 16, () -> AlbionGameTests::structure);
     public static final GameTests.Function PA_SOURCE_FIRES =
@@ -1387,6 +1421,8 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("armor_table_lifecycle", 40, () -> ArmorWaveGameTests::tableSlotsAndLifecycle);
     public static final GameTests.Function ARMOR_MOD_MODIFIERS =
             TESTS.function("armor_mod_modifiers", 40, () -> ArmorModGameTests::modifiersFollowTheWornStack);
+    public static final GameTests.Function GH226_ARMOR_MOD_HEALTH_RELOAD =
+            TESTS.function("gh226_armor_mod_health_survives_reload", 40, () -> ArmorModGameTests::healthSurvivesReload);
     public static final GameTests.Function ARMOR_MOD_TICK =
             TESTS.function("armor_mod_tick", 40, () -> ArmorModGameTests::medalAndMilkTick);
     public static final GameTests.Function ARMOR_MOD_REVIVE =
@@ -1550,6 +1586,10 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("volcano_lava_blast", 20, 24, () -> VolcanoGameTests::lavaBlastFillsDestroyedCubesOnly);
 
     // World fluid flow (implementations in FlowingFluidGameTests)
+    public static final GameTests.Function FLUID_WATER_TAG_MEMBERS =
+            TESTS.function("fluid_water_tag_members", 20, () -> FlowingFluidGameTests::waterTagMembers);
+    public static final GameTests.Function FLUID_SULFURIC_MEETS_LAVA =
+            TESTS.function("fluid_sulfuric_meets_lava", 40, 14, () -> FlowingFluidGameTests::sulfuricMeetsLava);
     public static final GameTests.Function FLUID_MUD_REACH =
             TESTS.function("fluid_mud_reach", 400, 14, () -> FlowingFluidGameTests::mudReach);
     public static final GameTests.Function FLUID_TOXIC_REACH =
@@ -1833,6 +1873,8 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("structure_bundled_build", 20, () -> StructureWandGameTests::bundledStructure);
     public static final GameTests.Function STRUCTURE_SAVE_LOAD =
             TESTS.function("structure_save_load", 20, () -> StructureWandGameTests::saveAndLoad);
+    public static final GameTests.Function STRUCTURE_WANDS_CREATIVE_ONLY =
+            TESTS.function("structure_wands_creative_only", 20, () -> StructureWandGameTests::wandsAreCreativeOnly);
     // --- NBT structure world generation (implementations live in NTMStructureGameTests) ---
     public static final GameTests.Function NTM_STRUCTURE_REGION_PICK =
             TESTS.function("ntm_structure_region_pick", 20, () -> NTMStructureGameTests::regionPick);
@@ -1853,6 +1895,8 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("ntm_structure_new_biomes", 20, () -> NTMStructureGameTests::newStructureBiomes);
     public static final GameTests.Function NTM_STRUCTURE_BOUNDS_MISMATCH =
             TESTS.function("ntm_structure_bounds_mismatch", 40, 48, () -> NTMStructureGameTests::boundsMismatch);
+    public static final GameTests.Function GH215_FLAT_WORLD_STRUCTURES =
+            TESTS.function("gh215_flat_world_structures", 20, () -> NTMStructureGameTests::flatWorldStructures);
     // --- legacy hardcoded dungeons + scattered world blocks, WG-D (implementations live in LegacyDungeonGameTests) ---
     public static final GameTests.Function WGD_BUILDERS = TESTS.function("wgd_builders", 200, () -> LegacyDungeonGameTests::builders);
     public static final GameTests.Function WGD_APPLY = TESTS.function("wgd_apply", 40, 16, () -> LegacyDungeonGameTests::apply);
@@ -2850,9 +2894,10 @@ public final class GeoNtmGameTestFunctions {
         recipes.registerRecipes();
         // 20 base recipes; +12 ICF parts (plsm.icf*) and plsm.schrabhammer make 33 of
         // the original's 34; plsm.gerald (the construction satellite) completes them; the 35th is
-        // ass.fensusan (the REDD); the nine expensive-mode parts and the CMB tubes make 45.
-        helper.assertTrue(recipes.recipeOrderedList.size() == 45,
-                "Expected 45 plasma-forge recipes, found " + recipes.recipeOrderedList.size());
+        // ass.fensusan (the REDD); the nine expensive-mode parts and the CMB tubes make 45;
+        // plsm.bhole and plsm.sparksing (the singularities) make 47.
+        helper.assertTrue(recipes.recipeOrderedList.size() == 47,
+                "Expected 47 plasma-forge recipes, found " + recipes.recipeOrderedList.size());
         helper.assertTrue(recipes.autoSwitchGroups.getOrDefault("autoswitch.weldPlates", List.of()).size() == 11,
                 "Expected 11 welded-plate variants in the auto-switch group");
 

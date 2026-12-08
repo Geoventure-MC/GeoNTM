@@ -1,0 +1,14 @@
+{
+  "type": "geontm:space_assembler",
+  "name": "space.singularity",
+  "input_items": [
+    {
+      "ingredient": "geontm:orbital_assembly_singularity"
+    }
+  ],
+  "output_items": [
+    "geontm:singularity_standard"
+  ],
+  "duration": 6000,
+  "order": 1
+}

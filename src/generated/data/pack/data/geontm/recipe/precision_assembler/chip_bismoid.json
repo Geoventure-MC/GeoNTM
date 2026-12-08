@@ -48,7 +48,7 @@
   "blueprint_pools": [
     "528.chip_bismoid"
   ],
-  "order": 4,
+  "order": 6,
   "requires": [
     "enable_528"
   ],

@@ -3283,6 +3283,8 @@
   "item.geontm.mirror_tool.desc.0": "Clique com o botão direito na caldeira para memorizar a posição.",
   "item.geontm.mirror_tool.desc.1": "Clique nos espelhos para apontá-los para a caldeira.",
   "item.geontm.mirror_tool.linked": "Posição de alinhamento definida!",
+  "item.geontm.mirror_tool.reach": "Espelho fora de alcance! (máx. 100 m)",
+  "item.geontm.mirror_tool.angle": "Ângulo do espelho muito baixo! (mín. 45°)",
   "block.geontm.machine_arc_welder": "Soldador a Arco",
   "block.geontm.machine_assembly_factory": "Fábrica de Montagem",
   "block.geontm.machine_assembly_factory.desc.0": "Máquina de montagem quádrupla.",

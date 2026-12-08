@@ -8,8 +8,6 @@ import fr.geoventure.geontm.client.render.RenderRadiolysis;
 import fr.geoventure.geontm.client.render.RenderSmallReactor;
 import fr.geoventure.geontm.inventory.gui.GUIMachineReactorBreeding;
 import fr.geoventure.geontm.inventory.gui.GUIRadiolysis;
-import fr.geoventure.geontm.inventory.gui.GUIReactorControl;
-import fr.geoventure.geontm.inventory.gui.GUIReactorResearch;
 
 /** Screens and block-entity renderers for the miscellaneous nuclear machines. */
 public final class NuclearMiscClientRegistrations {
@@ -18,8 +16,6 @@ public final class NuclearMiscClientRegistrations {
     public static void registerScreens(GeoNtmClientRegistrations.ScreenSink sink) {
         sink.register(ModNuclearMiscMenus.RADIOLYSIS.get(), GUIRadiolysis::new);
         sink.register(ModNuclearMiscMenus.REACTOR_BREEDING.get(), GUIMachineReactorBreeding::new);
-        sink.register(ModNuclearMiscMenus.REACTOR_RESEARCH.get(), GUIReactorResearch::new);
-        sink.register(ModNuclearMiscMenus.REACTOR_CONTROL.get(), GUIReactorControl::new);
     }
 
     public static void registerRenderers(GeoNtmBlockEntityRenderers.Sink sink) {

@@ -2,16 +2,16 @@
   "type": "geontm:anvil_construction",
   "inputs": [
     {
-      "ingredient": "#c:billets/zirconium",
-      "count": 3
+      "ingredient": "#c:billets/zirconium"
     }
   ],
   "outputs": [
     {
-      "id": "geontm:pile_rod_mk2_zr"
+      "id": "geontm:pile_rod_mk2_zr",
+      "count": 3
     }
   ],
   "tier": 2,
   "overlay": "recycling",
-  "order": 235
+  "order": 248
 }

@@ -37,7 +37,7 @@
   ],
   "duration": 300,
   "power": 10000,
-  "order": 24,
+  "order": 26,
   "requires": [
     "enable_528"
   ],

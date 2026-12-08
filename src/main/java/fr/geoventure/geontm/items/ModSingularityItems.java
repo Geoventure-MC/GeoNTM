@@ -8,12 +8,19 @@ import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.creativetabs.GeoNtmTab;
 import fr.geoventure.geontm.creativetabs.ModTabs;
 import fr.geoventure.geontm.items.special.ItemSingularity;
+import fr.geoventure.geontm.items.special.ItemSingularity.EnumSingularityType;
 import fr.geoventure.geontm.items.special.ItemCell;
 import fr.geoventure.geontm.items.special.ItemAntimatterPellet;
+import fr.geoventure.geontm.inventory.fluid.FluidType;
+import fr.geoventure.geontm.inventory.fluid.Fluids;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.world.item.ItemStack;
 import fr.geoventure.geocore.registry.DeferredRegister;
 import fr.geoventure.geocore.registry.RegistryObject;
 
-/** The five legacy drop capsules needed by the Spark Singularity progression. */
+/** The cell, the antimatter pellet and the singularities: the drop items of the antimatter and singularity chain. */
 public final class ModSingularityItems {
     private ModSingularityItems() {}
 
@@ -41,28 +48,45 @@ public final class ModSingularityItems {
                     "pellet_antimatter", p -> new ItemAntimatterPellet(ItemAntimatterPellet.properties(p)))
             .transform(Presets.sprite());
 
-    public static final RegistryObject<ItemSingularity> singularity = register(
-            "singularity", ItemSingularity.Kind.SINGULARITY);
-    public static final RegistryObject<ItemSingularity> singularity_counter_resonant = register(
-            "singularity_counter_resonant", ItemSingularity.Kind.COUNTER_RESONANT);
-    public static final RegistryObject<ItemSingularity> singularity_super_heated = register(
-            "singularity_super_heated", ItemSingularity.Kind.SUPER_HEATED);
-    public static final RegistryObject<ItemSingularity> black_hole = register(
-            "black_hole", ItemSingularity.Kind.BLACK_HOLE);
-    public static final RegistryObject<ItemSingularity> singularity_spark = register(
-            "singularity_spark", ItemSingularity.Kind.SPARK);
+    // 1.7 ItemSingularity, one item per EnumSingularityType
+    public static final RegistryObject<ItemSingularity> singularity_proto = register(EnumSingularityType.PROTO);
+    public static final RegistryObject<ItemSingularity> singularity_standard = register(EnumSingularityType.STANDARD);
+    public static final RegistryObject<ItemSingularity> singularity_bhole = register(EnumSingularityType.BHOLE);
+    public static final RegistryObject<ItemSingularity> singularity_spark = register(EnumSingularityType.SPARK);
 
     static {
         ModTabs.addTo(GeoNtmTab.CONTROL, cell);
+        ModTabs.displayStacks(GeoNtmTab.CONTROL, cell, ModSingularityItems::cellStacks);
         ModTabs.addTo(GeoNtmTab.CONTROL, pellet_antimatter);
     }
 
-    private static RegistryObject<ItemSingularity> register(String name, ItemSingularity.Kind kind) {
-        RegistryObject<ItemSingularity> item = REG.item(name,
-                        p -> new ItemSingularity(ItemSingularity.properties(p), kind))
-                .transform(Presets.sprite());
+    /** 1.7 registers one item per cell in this order: empty, uf6, puf6, deuterium, tritium, sas3, antimatter, anti-schrabidium. */
+    private static List<ItemStack> cellStacks() {
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(new ItemStack(cell.get()));
+        for (FluidType fluid : new FluidType[]{Fluids.UF6, Fluids.PUF6, Fluids.DEUTERIUM, Fluids.TRITIUM, Fluids.SAS3,
+                Fluids.AMAT, Fluids.ASCHRAB}) {
+            stacks.add(ItemCell.getFullCell(fluid));
+        }
+        return stacks;
+    }
+
+    private static RegistryObject<ItemSingularity> register(EnumSingularityType type) {
+        String name = type.name().toLowerCase(Locale.ROOT);
+        RegistryObject<ItemSingularity> item = REG.item("singularity_" + name,
+                        p -> new ItemSingularity(ItemSingularity.properties(p), type))
+                .transform(Presets.sprite("geontm:items/singularity." + name));
         ModTabs.addTo(GeoNtmTab.CONTROL, item);
         return item;
+    }
+
+    public static ItemSingularity singularity(EnumSingularityType type) {
+        return switch (type) {
+            case PROTO -> singularity_proto.get();
+            case STANDARD -> singularity_standard.get();
+            case BHOLE -> singularity_bhole.get();
+            case SPARK -> singularity_spark.get();
+        };
     }
 
     public static void init() {}

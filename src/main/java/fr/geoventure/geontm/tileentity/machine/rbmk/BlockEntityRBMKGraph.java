@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine.rbmk;
 
+import fr.geoventure.geontm.api.redstoneoverradio.IRORInteractive;
 import fr.geoventure.geontm.interfaces.IControlReceiver;
 import fr.geoventure.geontm.tileentity.ModRBMKBlockEntities;
 import fr.geoventure.geontm.tileentity.TileEntityLoadedBase;
@@ -82,7 +83,7 @@ public class BlockEntityRBMKGraph extends TileEntityLoadedBase implements IContr
             long sigVal = 0;
             if (chan != null && chan.timeStamp < level.getGameTime() - 1) chan = null;
             if (chan != null && chan.signal != null) {
-                try { sigVal = Long.parseLong(chan.signal.toString()); } catch (Exception ignored) { }
+                try { sigVal = IRORInteractive.parseLong(chan.signal.toString()); } catch (Exception ignored) { }
                 pushValue(sigVal);
             } else if (polling) {
                 pushValue(0);

@@ -189,7 +189,7 @@
           "type": "potion_sickness"
         },
         {
-          "effect": "geontm:death",
+          "effect": "geontm:estradiol",
           "duration": 72000,
           "type": "effect"
         }

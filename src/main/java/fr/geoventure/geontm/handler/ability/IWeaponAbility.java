@@ -6,15 +6,17 @@ import fr.geoventure.geontm.blocks.generic.BlockBobble;
 import fr.geoventure.geontm.items.ModAbilityToolItems;
 import fr.geoventure.geontm.items.ModItems;
 import fr.geoventure.geontm.items.weapon.sedna.factory.ConfettiUtil;
+import fr.geoventure.geontm.lib.ModDamageSources;
 import fr.geoventure.geontm.potion.ModEffects;
 import fr.geoventure.geontm.util.ContaminationUtil;
 import fr.geoventure.geontm.util.ContaminationUtil.ContaminationType;
 import fr.geoventure.geontm.util.ContaminationUtil.HazardType;
+import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geocore.world.Effects;
+import fr.geoventure.geocore.world.LivingHurtAccess;
 import fr.geoventure.geocore.world.ItemStacks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -86,10 +88,15 @@ public interface IWeaponAbility extends IBaseAbility {
 
             if (victim instanceof LivingEntity living) {
                 if (living.getHealth() <= 0) return;
-                living.setHealth(living.getHealth() - amount);
-                // 1.7 called onDeath(DamageSource.magic) itself once the health it set ran out.
-                if (living.getHealth() <= 0) living.die(world.damageSources().magic());
-                player.heal(amount);
+                // 1.7 set the health directly; a damage type that bypasses what that bypassed lets other mods veto it.
+                // The sword hit's cooldown is kept as setHealth left it.
+                LivingHurtAccess access = (LivingHurtAccess) living;
+                float lastHurt = access.geocore$lastHurt();
+                int invulnerable = living.invulnerableTime;
+                boolean hurt = Compat.hurt(living, world, ModDamageSources.source(world, ModDamageSources.VAMPIRE), amount);
+                access.geocore$setLastHurt(lastHurt);
+                living.invulnerableTime = invulnerable;
+                if (hurt) player.heal(amount);
             }
         }
     };

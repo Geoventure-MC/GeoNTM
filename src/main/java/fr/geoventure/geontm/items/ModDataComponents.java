@@ -47,7 +47,6 @@ public final class ModDataComponents {
     public static final GeoCoreComponent<String> MATERIAL = GeoCoreComponent.string(Constants.MOD_ID, "material");
     public static final GeoCoreComponent<Integer> MAT_AMOUNT = GeoCoreComponent.integer(Constants.MOD_ID, "mat_amount");
     public static final GeoCoreComponent<Long> BATTERY_CHARGE = GeoCoreComponent.longValue(Constants.MOD_ID, "battery_charge");
-    public static final GeoCoreComponent<Integer> PLATE_FUEL_LIFE = GeoCoreComponent.integer(Constants.MOD_ID, "plate_fuel_life");
     /** Fixed-fuel amount carried by ordinary jetpacks. */
     public static final GeoCoreComponent<Integer> JETPACK_FUEL = GeoCoreComponent.integer(Constants.MOD_ID, "jetpack_fuel");
     public static final GeoCoreComponent<Float> HAZARD_RADIATION = GeoCoreComponent.floatValue(Constants.MOD_ID, "hazard_radiation");
@@ -225,8 +224,6 @@ public final class ModDataComponents {
     public static void setMaterialAmount(ItemStack stack, int value) { MAT_AMOUNT.set(stack, value); }
     public static long batteryCharge(ItemStack stack) { return BATTERY_CHARGE.getOr(stack, 0L); }
     public static void batteryCharge(ItemStack stack, long value) { BATTERY_CHARGE.set(stack, value); }
-    public static int plateFuelLife(ItemStack stack) { return PLATE_FUEL_LIFE.getOr(stack, 0); }
-    public static void plateFuelLife(ItemStack stack, int value) { PLATE_FUEL_LIFE.set(stack, value); }
     public static Float hazardRadiation(ItemStack stack) { return HAZARD_RADIATION.get(stack).orElse(null); }
     public static int zirnoxLife(ItemStack stack) { return ZIRNOX_LIFE.getOr(stack, 0); }
     public static void zirnoxLife(ItemStack stack, int value) { ZIRNOX_LIFE.set(stack, value); }

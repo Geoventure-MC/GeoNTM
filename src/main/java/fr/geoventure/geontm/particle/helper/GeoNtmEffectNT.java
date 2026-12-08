@@ -181,6 +181,8 @@ public final class GeoNtmEffectNT {
      * and {@code yaw} in radians.
      */
     public static final GeoNtmEffectNT Casing = geontm("Casing");
+    /** A satellite shot down by an ASAT, drawn in the sky of every player in the level. */
+    public static final GeoNtmEffectNT ASAT = geontm("asat");
 
     private final String name;
 

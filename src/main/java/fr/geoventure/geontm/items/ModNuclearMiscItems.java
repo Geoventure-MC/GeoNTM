@@ -4,13 +4,10 @@ import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.creativetabs.GeoNtmTab;
 import fr.geoventure.geontm.registration.Presets;
 import fr.geoventure.geontm.registration.Reg;
-import fr.geoventure.geocore.dejson.Models;
-import fr.geoventure.geocore.dejson.Tints;
 import fr.geoventure.geontm.items.machine.ItemBreedingRod;
 import fr.geoventure.geontm.items.machine.ItemBreedingRod.BreedingRodType;
 import fr.geoventure.geontm.items.machine.ItemBreedingRod.RodSize;
 import fr.geoventure.geontm.items.special.ItemDemonCore;
-import fr.geoventure.geontm.items.machine.ItemDepletedFuel;
 import fr.geoventure.geontm.items.armor.ItemModQuartz;
 import fr.geoventure.geontm.items.machine.ItemPileRod;
 import fr.geoventure.geontm.items.machine.ItemReactorSensor;
@@ -56,15 +53,6 @@ public final class ModNuclearMiscItems {
     public static final RegistryObject<ItemPileRod> PILE_ROD_LITHIUM = REG.item("pile_rod_lithium", ItemPileRod::new).transform(Presets.sprite());
     public static final RegistryObject<ItemPileRod> PILE_ROD_DETECTOR = REG.item("pile_rod_detector", ItemPileRod::new).transform(Presets.sprite());
 
-    // Spent research-reactor plate fuel (1.7 ItemDepletedFuel, partsTab).
-    public static final RegistryObject<ItemDepletedFuel> WASTE_PLATE_U233 = waste("waste_plate_u233", "waste_plate_uranium");
-    public static final RegistryObject<ItemDepletedFuel> WASTE_PLATE_U235 = waste("waste_plate_u235", "waste_plate_uranium");
-    public static final RegistryObject<ItemDepletedFuel> WASTE_PLATE_MOX = waste("waste_plate_mox", "waste_plate_mox");
-    public static final RegistryObject<ItemDepletedFuel> WASTE_PLATE_PU239 = waste("waste_plate_pu239", "waste_plate_mox");
-    public static final RegistryObject<ItemDepletedFuel> WASTE_PLATE_SA326 = waste("waste_plate_sa326", "waste_plate_sa326");
-    public static final RegistryObject<ItemDepletedFuel> WASTE_PLATE_RA226BE = waste("waste_plate_ra226be", "waste_plate_ra226be");
-    public static final RegistryObject<ItemDepletedFuel> WASTE_PLATE_PU238BE = waste("waste_plate_pu238be", "waste_plate_pu238be");
-
     /** 1.7: {@code new ItemUnstable(350, 200)}, no creative tab. */
     public static final RegistryObject<ItemUnstable> INGOT_U238M2 = REG.item("ingot_u238m2",
                     (Item.Properties p) -> new ItemUnstable(p, 350, 200))
@@ -95,13 +83,6 @@ public final class ModNuclearMiscItems {
             case DUAL -> ModItems.rod_dual_empty;
             case QUAD -> ModItems.rod_quad_empty;
         };
-    }
-
-    /** 1.7 ItemDepletedFuel: subtype 1 (hot) tinted 0xFFBFA5, carried as custom model data here. */
-    /** 1.7 deprecates the waste plates: no creative tab. */
-    private static RegistryObject<ItemDepletedFuel> waste(String id, String texture) {
-        return REG.item(id, ItemDepletedFuel::new)
-                .transform(Presets.sprite("geontm:items/" + texture).tints(Tints.customModelData(0, 0xFFFFFF)));
     }
 
     public static ItemBreedingRod rod(RodSize size, BreedingRodType type) {

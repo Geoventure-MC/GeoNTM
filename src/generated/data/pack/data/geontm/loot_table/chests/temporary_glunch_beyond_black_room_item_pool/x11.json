@@ -1,0 +1,21 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:mod_loaded",
+            "modid": "lootr"
+        }
+    ],
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 11,
+            "bonus_rolls": 0,
+            "entries": [
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "geontm:chests/temporary_glunch_beyond_black_room_item_pool"
+                }
+            ]
+        }
+    ]
+}

@@ -43,7 +43,7 @@
   },
   "name_wrapper": "purex.recycle",
   "auto_switch_group": "autoswitch.watz",
-  "order": 49,
+  "order": 42,
   "requires": [
     "#c:nuggets/naquadria"
   ]

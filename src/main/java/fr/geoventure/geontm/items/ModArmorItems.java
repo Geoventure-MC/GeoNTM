@@ -27,6 +27,9 @@ import fr.geoventure.geontm.items.armor.JetpackBreak;
 import fr.geoventure.geontm.items.armor.JetpackVectorized;
 import fr.geoventure.geontm.items.armor.JetpackBooster;
 import fr.geoventure.geontm.items.armor.JetpackGlider;
+import fr.geoventure.geontm.items.armor.JetpackPart;
+import fr.geoventure.geontm.items.armor.JetpackPart.EnumJetpackPart;
+import fr.geoventure.geontm.items.armor.jetpack.JetpackModular;
 import fr.geoventure.geontm.items.armor.IArmorDisableModel.EnumPlayerPart;
 import fr.geoventure.geontm.sound.ModSounds;
 import fr.geoventure.geontm.inventory.fluid.Fluids;
@@ -220,6 +223,17 @@ public final class ModArmorItems {
             jetpack("wings_murk", p -> new WingsMurk(true, p));
     public static final RegistryObject<WingsMurk> wings_limp =
             jetpack("wings_limp", p -> new WingsMurk(false, p));
+    /** 1.7 tabCombat; the port has no combat tab, so CONTROL as for regular armour. */
+    public static final RegistryObject<JetpackModular> jetpack_modular = REG.item("jetpack_modular",
+                    JetpackModular::new, p -> p.stacksTo(1)).tab(GeoNtmTab.CONTROL)
+            .andThen(h -> ItemRendererDeclarations.model(h.path(), "jetpack_modular", "machine"));
+    public static final ItemFamily<EnumJetpackPart, JetpackPart> jetpack_part = ItemFamily.of(EnumJetpackPart.class,
+            e -> REG.item("jetpack_part_" + e.id(), p -> new JetpackPart(p, e), p -> p)
+                    .transform(Presets.sprite()).tab(GeoNtmTab.CONTROL));
+
+    public static Item jetpack_part(EnumJetpackPart part) {
+        return jetpack_part.get(part);
+    }
 
     static {
         ModTabs.addTo(GeoNtmTab.CONSUMABLES, bj_plate_jetpack);
@@ -412,7 +426,7 @@ public final class ModArmorItems {
 
         ArmorFSBPowered ncrpa = ncrpa_helmet.get();
         ncrpa.addEffect(Effects.instance(Effects.strength(), 20, 3)).enableVATS(true)
-                .setHasGeigerSound(true).setHasHardLanding(true)
+                .setHasGeigerSound(true).setHasHardLanding(true).setReinforcedChest()
                 .setStep(ModSounds.STEP_POWERED)
                 .setJump(ModSounds.STEP_POWERED)
                 .setFall(ModSounds.STEP_POWERED);

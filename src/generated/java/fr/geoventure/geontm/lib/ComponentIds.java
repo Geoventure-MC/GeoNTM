@@ -86,7 +86,6 @@ public final class ComponentIds {
     public static final String pile_rod_depletion = "geontm:pile_rod_depletion";
     public static final String pipette = "geontm:pipette";
     public static final String plastic_bag = "geontm:plastic_bag";
-    public static final String plate_fuel_life = "geontm:plate_fuel_life";
     public static final String potatos_timer = "geontm:potatos_timer";
     public static final String rbmk_fuel = "geontm:rbmk_fuel";
     public static final String rbmk_pellet = "geontm:rbmk_pellet";

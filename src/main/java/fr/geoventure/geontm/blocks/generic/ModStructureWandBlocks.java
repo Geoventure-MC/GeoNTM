@@ -1,6 +1,5 @@
 package fr.geoventure.geontm.blocks.generic;
 
-import fr.geoventure.geocore.registry.BlockTag;
 import fr.geoventure.geocore.registry.Loot;
 import fr.geoventure.geocore.registry.Preset;
 import fr.geoventure.geontm.registration.Presets;
@@ -66,32 +65,32 @@ public final class ModStructureWandBlocks {
             // The 1..15 px box with outside faces plus six inward faces (1.7 renderFromInside) is hand-built
             // geometry, so its model is authored: assets/geontm/models/block/wand_air.json (cutout).
             .transform(Presets.statesOnly(Variants.simple()))
-            .loot(Loot.self());
-    // 1.7 Material.iron, no hardness
+            .loot(Loot.nothing());
+    // 1.7 Material.iron, unbreakable outside creative, drops nothing
     public static final RegistryObject<BlockWandLoot> wand_loot = REG.block("wand_loot",
-            BlockWandLoot::new, p -> p.requiresCorrectToolForDrops().instabreak().sound(SoundType.METAL))
+            BlockWandLoot::new, p -> p.strength(-1.0F, 0.0F).sound(SoundType.METAL))
             .transform(topRotated())
-            .loot(Loot.self()).tag(BlockTag.PICKAXE);
+            .loot(Loot.nothing());
     public static final RegistryObject<BlockWandJigsaw> wand_jigsaw = REG.block("wand_jigsaw",
-            BlockWandJigsaw::new, p -> p.requiresCorrectToolForDrops().instabreak().sound(SoundType.METAL))
+            BlockWandJigsaw::new, p -> p.strength(-1.0F, 0.0F).sound(SoundType.METAL))
             .transform(oriented())
-            .loot(Loot.self()).tag(BlockTag.PICKAXE);
+            .loot(Loot.nothing());
     public static final RegistryObject<BlockWandLogic> wand_logic = REG.block("wand_logic",
-            BlockWandLogic::new, p -> p.requiresCorrectToolForDrops().instabreak().sound(SoundType.METAL))
+            BlockWandLogic::new, p -> p.strength(-1.0F, 0.0F).sound(SoundType.METAL))
             .transform(topRotated())
-            .loot(Loot.self()).tag(BlockTag.PICKAXE);
+            .loot(Loot.nothing());
     public static final RegistryObject<BlockWandTandem> wand_tandem = REG.block("wand_tandem",
-            BlockWandTandem::new, p -> p.requiresCorrectToolForDrops().instabreak().sound(SoundType.METAL))
+            BlockWandTandem::new, p -> p.strength(-1.0F, 0.0F).sound(SoundType.METAL))
             .transform(oriented())
-            .loot(Loot.self()).tag(BlockTag.PICKAXE);
+            .loot(Loot.nothing());
     public static final RegistryObject<BlockWandStructure> wand_structure = REG.block("wand_structure",
-            BlockWandStructure::new, p -> p.requiresCorrectToolForDrops().instabreak().sound(SoundType.METAL))
+            BlockWandStructure::new, p -> p.strength(-1.0F, 0.0F).sound(SoundType.METAL))
             .transform(Presets.shape(Models.group()
                             .and("", Models.cubeAll("geontm:blocks/wand_structure_save"))
                             .and("_load", Models.cubeAll("geontm:blocks/wand_structure_load")))
                     .states(Variants.select("mode", "save", "", "load", "_load"))
                     .noItem())
-            .loot(Loot.self()).tag(BlockTag.PICKAXE);
+            .loot(Loot.nothing());
 
     static {
         REG.blockItem(wand_air, Compat::blockDescription).transform(Presets.sprite("geontm:blocks/wand_air"));

@@ -75,7 +75,7 @@ public final class ConsumableTreatmentSource extends DataMapSource<ConsumableTre
         pill("pill_iodine", new RemoveEffects(Gate.ALWAYS, NEGATIVE));
         pill("plan_c", new Damage(Gate.ALWAYS, List.of("geontm:euthanized_self", "geontm:euthanized_self2"), 1000F, 10,
                 List.of()));
-        pill("pill_red", effect("geontm:death", 60 * 60 * 20, 0));
+        pill("pill_red", effect("geontm:estradiol", 60 * 60 * 20, 0));
         // 1.7: rand.nextInt(25) == 0
         pill("chocolate", new Damage(new Gate(1F / 25F, false), List.of("geontm:overdose"), 1000F, 1, List.of()),
                 effect("haste", 60 * 20, 3), effect("speed", 60 * 20, 3), effect("jump_boost", 60 * 20, 3));

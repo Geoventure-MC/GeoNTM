@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine;
 
+import fr.geoventure.geontm.util.LiquidBlocks;
 import fr.geoventure.geontm.util.Owners;
 import fr.geoventure.geocore.world.Protection;
 import fr.geoventure.geontm.blocks.ModOilBlocks;
@@ -13,6 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import fr.geoventure.geontm.api.energymk2.IEnergyReceiverMK2;
 import fr.geoventure.geontm.api.fluidmk2.IFluidStandardSenderMK2;
+import fr.geoventure.geontm.blocks.ModSecurityBlocks;
 import fr.geoventure.geontm.blocks.machine.ModMachineBlocks;
 import fr.geoventure.geontm.interfaces.IControlReceiver;
 import fr.geoventure.geontm.inventory.UpgradeManagerNT;
@@ -73,7 +75,7 @@ import fr.geoventure.geontm.tileentity.TilePortShapes;
  * crack overlay via {@code destroyBlockProgress}), breaks with FORTUNE-enchanted loot, vacuums the drops
  * into 21 buffer slots, and descends a layer when one is cleared. Mined {@code ore_oil} converts into
  * 500 mB of crude oil (sent out the side arms); liquids in the path are deleted and dammed with
- * {@code sandbags}. All formulas are ported unchanged (old update() lines 116 to 212).
+ * 1.7's {@code barricade}. All formulas are ported unchanged (old update() lines 116 to 212).
  *
  * <p>Slots: 0 battery, 1–8 upgrades, 9–29 output buffer. Deferred (documented): old
  * {@code IDrillInteraction} blocks and the gas-block check (neither system exists in the port).
@@ -176,7 +178,7 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
                 BlockPos targetPos = new BlockPos(te.targetX, te.targetY, te.targetZ);
                 BlockState block = level.getBlockState(targetPos);
 
-                if (block.liquid()) {
+                if (LiquidBlocks.isLiquid(block)) {
                     if (Protection.mayAlter(level, targetPos, Owners.source(te), Protection.Cause.TERRAFORM)) {
                         level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                     }
@@ -224,7 +226,7 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
                 BlockPos p = new BlockPos(x + worldPosition.getX(), targetY, z + worldPosition.getZ());
                 BlockState state = level.getBlockState(p);
 
-                if (state.liquid()) continue;
+                if (LiquidBlocks.isLiquid(state)) continue;
 
                 if (canBreak(state, p)) {
                     targetX = p.getX();
@@ -246,7 +248,7 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
         if (!Protection.mayAlter(level, p, Owners.source(this), Protection.Cause.TERRAFORM)) return false;
         float hardness = state.getDestroySpeed(level, p);
         if (hardness < 0 || hardness > 3_500_000) return false;
-        return !state.liquid();
+        return !LiquidBlocks.isLiquid(state);
     }
 
     /** Old getBreakSpeed: progress per cycle = speed / (hardness * 15); instant for zero-hardness blocks. */
@@ -395,18 +397,15 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
         }
     }
 
-    /** Dams the target's horizontal neighbors with sandbags when they are liquid (old buildDam). */
+    /** 1.7 buildDam: every liquid neighbour of the target becomes a barricade, which drops nothing. */
     private void buildDam() {
-        placeBags(new BlockPos(targetX + 1, targetY, targetZ));
-        placeBags(new BlockPos(targetX - 1, targetY, targetZ));
-        placeBags(new BlockPos(targetX, targetY, targetZ + 1));
-        placeBags(new BlockPos(targetX, targetY, targetZ - 1));
-    }
-
-    private void placeBags(BlockPos wallPos) {
-        BlockState state = level.getBlockState(wallPos);
-        if (state.canBeReplaced() && state.liquid() && Protection.mayAlter(level, wallPos, Owners.source(this), Protection.Cause.PLACEMENT))
-            level.setBlockAndUpdate(wallPos, ModMachineBlocks.sandbags.get().defaultBlockState());
+        BlockPos target = new BlockPos(targetX, targetY, targetZ);
+        for (Direction dir : Direction.values()) {
+            BlockPos wallPos = target.relative(dir);
+            if (LiquidBlocks.isLiquid(level.getBlockState(wallPos))
+                    && Protection.mayAlter(level, wallPos, Owners.source(this), Protection.Cause.PLACEMENT))
+                level.setBlockAndUpdate(wallPos, ModSecurityBlocks.barricade.get().defaultBlockState());
+        }
     }
 
     /** Pushes buffered output into an adjacent inventory at the side arms (old tryFillContainer). */

@@ -678,6 +678,10 @@ public final class ObjItemDeclarations {
                 .definition(MachineObjModel.of("geontm:models/blocks/demon_lamp.obj", "geontm:textures/models/machines/demon_lamp.png")
                         .scale(1.0).ty(0.0).yaw(0.0).guiScale(8.0).rawLegacyTransform().noCull()
                         .itemTranslate(0.0, 0.0, 0.0).itemPreTranslate(0.0, 0.0, 0.0).guiTranslate(0.0, -3.0, 0.0)).oversizedInGui().register();
+        Dejson.item(NS, "spinny_light")
+                // 1.12.2 RenderSpinnyLight item: renderAll, centred like a block
+                .definition(MachineObjModel.of("geontm:models/lights/spinny_light.obj", "geontm:textures/blocks/spinnylight.png")
+                        .scale(1.2).guiScale(2.0).ty(0.0).yaw(0.0).frame("block").noCull()).register();
         Dejson.item(NS, "large_vehicle_door")
                 .definition(MachineObjModel.of("geontm:models/pheodoors/vehicle_door.obj", "geontm:textures/models/pheodoors/vehicle_door.png")
                         .scale(1.0).ty(0.0).yaw(90.0).guiScale(1.8).rawLegacyTransform().noCull().animation("door_skins/large_vehicle_door")
@@ -916,6 +920,17 @@ public final class ObjItemDeclarations {
                         .overlayTexture("geontm:textures/models/machines/cobblestone.png")
                         .passes(MachineObjModel.pass("geontm:textures/models/machines/hephaestus.png").parts("Rotor").rotateStep(0.0, 120.0, 0.0),
                                 MachineObjModel.pass("geontm:textures/models/machines/hephaestus.png").parts("Rotor").rotateStep(0.0, 240.0, 0.0)))
+                .oversizedInGui().register();
+        Dejson.item(NS, "machine_tracking_radar")
+                .definition(MachineObjModel.of("geontm:models/machines/tracking_radar.obj", "geontm:textures/models/machines/tracking_radar.png")
+                        .scale(0.5).ty(0.0).yaw(-90.0).guiScale(2.25).rawLegacyTransform()
+                        .itemTranslate(0.0, 0.0, 0.0).itemPreTranslate(0.0, 0.0, 0.0)
+                        .guiTranslate(0.0, -5.0, 0.0).parts("Base")
+                        .passes(MachineObjModel.pass("geontm:textures/models/machines/tracking_radar.png").parts("Mount")
+                                        .rotateStep(0.0, 15.0, 0.0),
+                                MachineObjModel.pass("geontm:textures/models/machines/tracking_radar.png").parts("Dish")
+                                        .rotateStep(0.0, 15.0, 0.0).translateStep(0.0, 9.375, 0.0)
+                                        .rotateStep(45.0, 0.0, 0.0).translateStep(0.0, -9.375, 0.0)))
                 .oversizedInGui().register();
         Dejson.item(NS, "machine_hydrotreater")
                 .definition(MachineObjModel.of("geontm:models/machines/hydrotreater.obj", "geontm:textures/models/machines/hydrotreater.png")

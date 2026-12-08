@@ -3,8 +3,7 @@
   "name": "purex.pwrbfbam",
   "input_items": [
     {
-      "ingredient": "geontm:pwr_fuel_depleted_bfb_am_mix",
-      "exact": true
+      "ingredient": "geontm:pwr_fuel_depleted_bfb_am_mix"
     }
   ],
   "input_fluids": [
@@ -39,5 +38,5 @@
   },
   "name_wrapper": "purex.recycle",
   "auto_switch_group": "autoswitch.pwr",
-  "order": 36
+  "order": 29
 }

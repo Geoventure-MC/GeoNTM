@@ -2,6 +2,7 @@ package fr.geoventure.geontm.inventory.container;
 
 import fr.geoventure.geontm.blocks.machine.ModMachineBlocks;
 import fr.geoventure.geontm.inventory.ModMenus;
+import fr.geoventure.geontm.inventory.SlotSmelting;
 import fr.geoventure.geontm.tileentity.machine.TileEntityFurnaceBrick;
 import fr.geoventure.geocore.world.Compat;
 import net.minecraft.core.BlockPos;
@@ -38,7 +39,7 @@ public class ContainerFurnaceBrick extends AbstractContainerMenu {
         this.access = access;
         addSlot(validated(0, 62, 35));
         addSlot(validated(1, 35, 17));
-        addSlot(takeOnly(2, 116, 35));
+        addSlot(new SlotSmelting(inventory.player, machine, 2, 116, 35));
         addSlot(takeOnly(3, 35, 53));
         Compat.addPlayerInventory(this::addSlot, inventory, 8, 84);
     }

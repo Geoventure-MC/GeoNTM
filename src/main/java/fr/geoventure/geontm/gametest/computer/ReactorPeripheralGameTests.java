@@ -19,8 +19,8 @@ import fr.geoventure.geontm.compat.computer.machine.MicrowavePeripheral;
 import fr.geoventure.geontm.compat.computer.machine.PWRControllerPeripheral;
 import fr.geoventure.geontm.compat.computer.machine.PileControlPeripheral;
 import fr.geoventure.geontm.compat.computer.machine.PileLoaderPeripheral;
+import fr.geoventure.geontm.compat.computer.machine.RadSensorPeripheral;
 import fr.geoventure.geontm.compat.computer.machine.RadarPeripheral;
-import fr.geoventure.geontm.compat.computer.machine.ReactorControlPeripheral;
 import fr.geoventure.geontm.compat.computer.machine.ResearchReactorPeripheral;
 import fr.geoventure.geontm.compat.computer.machine.SatLinkPeripheral;
 import fr.geoventure.geontm.compat.computer.machine.WatzPeripheral;
@@ -39,8 +39,8 @@ import fr.geoventure.geontm.tileentity.machine.TileEntityICF;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineRadarLarge;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineRadarNT;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMicrowave;
+import fr.geoventure.geontm.tileentity.machine.TileEntityRadSensor;
 import fr.geoventure.geontm.tileentity.machine.TileEntityPWRController;
-import fr.geoventure.geontm.tileentity.machine.TileEntityReactorControl;
 import fr.geoventure.geontm.tileentity.machine.TileEntityReactorResearch;
 import fr.geoventure.geontm.tileentity.machine.TileEntityReactorZirnox;
 import fr.geoventure.geocore.computer.ComputerComponent;
@@ -54,7 +54,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
 
 /** Peripheral GameTests for {@code ReactorRows}; registered only with CC: Tweaked loaded. */
@@ -68,6 +67,8 @@ public final class ReactorPeripheralGameTests {
 
     public static final GameTests.Function GEIGER = TESTS.function(
             "cc_geiger", 40, () -> ReactorPeripheralGameTests::geiger);
+    public static final GameTests.Function RAD_SENSOR = TESTS.function(
+            "cc_rad_sensor", 40, () -> ReactorPeripheralGameTests::radSensor);
     public static final GameTests.Function MICROWAVE = TESTS.function(
             "cc_microwave", 40, () -> ReactorPeripheralGameTests::microwave);
     public static final GameTests.Function ZIRNOX = TESTS.function(
@@ -76,8 +77,6 @@ public final class ReactorPeripheralGameTests {
             "cc_research_reactor", 40, () -> ReactorPeripheralGameTests::research);
     public static final GameTests.Function BREEDING = TESTS.function(
             "cc_breeding_reactor", 40, () -> ReactorPeripheralGameTests::breeding);
-    public static final GameTests.Function CONTROL = TESTS.function(
-            "cc_reactor_control", 40, () -> ReactorPeripheralGameTests::control);
     public static final GameTests.Function PWR = TESTS.function(
             "cc_pwr_control", 40, () -> ReactorPeripheralGameTests::pwr);
     public static final GameTests.Function WATZ = TESTS.function(
@@ -103,6 +102,25 @@ public final class ReactorPeripheralGameTests {
         double rads = PeripheralTestSupport.number(helper, geiger.getRads(), 0);
         helper.assertTrue(rads >= 0.0D, "negative rads " + rads);
         helper.succeed();
+    }
+
+    private static void radSensor(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModMachineBlocks.radsensor.get().defaultBlockState());
+        RadSensorPeripheral sensor = PeripheralTestSupport.expect(helper, pos, Direction.NORTH,
+                RadSensorPeripheral.class, "radsensor");
+        TileEntityRadSensor be = GameTestHelpers.blockEntity(helper, pos, TileEntityRadSensor.class);
+        be.recievedDose = 100;
+        // the computer-thread getters read the snapshot taken after the next server tick
+        helper.runAfterDelay(2, () -> {
+            double dose = PeripheralTestSupport.number(helper, sensor.getDose(), 0);
+            helper.assertTrue(dose >= 100, "getDose " + dose + ", expected at least 100");
+            double rads = PeripheralTestSupport.number(helper, sensor.getRads(), 0);
+            helper.assertTrue(rads >= 0, "negative rads " + rads);
+            sensor.resetDose();
+            helper.assertTrue(be.recievedDose == 0, "resetDose left " + be.recievedDose);
+            helper.succeed();
+        });
     }
 
     private static void microwave(GameTestHelper helper) {
@@ -256,27 +274,6 @@ public final class ReactorPeripheralGameTests {
                     "an idle breeder reports int flux 0 and float progress 0: " + java.util.Arrays.toString(info));
             helper.assertTrue(breeder.getProgress()[0] instanceof Float, "1.7 progress is a float");
             helper.assertTrue(PeripheralTestSupport.number(helper, breeder.getFlux(), 0) == 0, "getFlux");
-            helper.succeed();
-        });
-    }
-
-    private static void control(GameTestHelper helper) {
-        BlockPos pos = new BlockPos(1, 1, 1);
-        helper.setBlock(pos, ModNuclearMiscBlocks.MACHINE_CONTROLLER.get().defaultBlockState());
-        TileEntityReactorControl be = GameTestHelpers.blockEntity(helper, pos, TileEntityReactorControl.class);
-        ReactorControlPeripheral control = PeripheralTestSupport.expect(helper, pos, Direction.SOUTH,
-                ReactorControlPeripheral.class, "reactor_control");
-        control.setParams(1.9D, 12_000D, 100D, 80D, -5D);
-        helper.assertTrue(be.function == TileEntityReactorControl.RodFunction.QUAD, "function 1.9 truncates to QUAD");
-        helper.assertTrue(be.heatUpper == 9999D && be.heatLower == 100D, "heat bounds " + be.heatUpper + "/" + be.heatLower);
-        helper.assertTrue(be.levelUpper == 0.8D && be.levelLower == 0D, "level bounds " + be.levelUpper + "/" + be.levelLower);
-        helper.runAfterDelay(2, () -> {
-            Object[] params = control.getParams();
-            helper.assertTrue(PeripheralTestSupport.number(helper, params, 0) == 1
-                    && PeripheralTestSupport.number(helper, params, 1) == 9999D
-                    && PeripheralTestSupport.number(helper, params, 3) == 0.8D, "getParams " + java.util.Arrays.toString(params));
-            helper.assertTrue(Boolean.FALSE.equals(control.isLinked()[0]), "no sensor, not linked");
-            helper.assertTrue(List.of(0, 0, 0).equals(control.getReactor()[0]), "an unlinked getReactor is {0, 0, 0}");
             helper.succeed();
         });
     }

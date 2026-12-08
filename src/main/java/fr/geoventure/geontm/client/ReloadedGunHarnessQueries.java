@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import fr.geoventure.geontm.client.gun.GluonGunClient;
 import fr.geoventure.geontm.client.gun.JadeShotgunClient;
 import fr.geoventure.geontm.client.particle.GluonParticles;
+import fr.geoventure.geontm.client.render.SpinnyLightRenderer;
 import fr.geoventure.geontm.client.render.item.ItemRenderJShotgun;
 import fr.geoventure.geontm.handler.GeoNtmKeybinds.EnumKeybind;
 import fr.geoventure.geontm.items.weapon.sedna.ItemGunBaseNT;
@@ -25,6 +26,7 @@ public final class ReloadedGunHarnessQueries {
     public static void register() {
         HarnessQueryRegistry.register("geontm_reloaded_guns", ReloadedGunHarnessQueries::query);
         HarnessQueryRegistry.register("geontm_lamp_lights", (mc, params) -> LampLights.query(params));
+        HarnessQueryRegistry.register("geontm_spinny_lights", (mc, params) -> SpinnyLightRenderer.query());
     }
 
     private static JsonObject query(Minecraft mc, JsonObject params) {

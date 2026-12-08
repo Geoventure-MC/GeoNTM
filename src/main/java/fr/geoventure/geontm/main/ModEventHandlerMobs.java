@@ -12,6 +12,7 @@ import fr.geoventure.geontm.items.ModMeleeKitItems;
 import fr.geoventure.geontm.items.weapon.sedna.ItemGunBaseNT;
 import fr.geoventure.geontm.util.MobUtil;
 import fr.geoventure.geontm.util.ShadyUtil;
+import fr.geoventure.geontm.items.IStatTrack;
 import fr.geoventure.geocore.platform.Platform;
 import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geocore.world.Deaths;
@@ -50,6 +51,7 @@ public final class ModEventHandlerMobs {
     public static void init() {
         Deaths.install();
         Deaths.onDeath(ModEventHandlerMobs::onEntityDeath);
+        Deaths.onDeath(ModEventHandlerMobs::tickUpStatTrack);
         // 1.7 decorateMob listens to LivingSpawnEvent, whose CheckSpawn fires before a natural spawn is placed and before
         // onSpawnWithEgg (so vanilla's own equipment roll still runs after it). The check never refuses a spawn.
         // Patrols, phantoms and wandering traders (WORLD_SPAWNER) have no 1.7 counterpart that reached decorateMob.
@@ -61,6 +63,13 @@ public final class ModEventHandlerMobs {
     }
 
     /** 1.7 {@code onEntityDeath} (the parts not ported elsewhere). */
+    /** 1.7 {@code onEntityDeath}: a stat-tracking weapon in the killer's hand counts the kill. */
+    private static void tickUpStatTrack(LivingEntity entity, DamageSource source) {
+        if (source.getEntity() instanceof LivingEntity killer && killer.getMainHandItem().getItem() instanceof IStatTrack weapon) {
+            weapon.tickUp(killer.getMainHandItem(), entity);
+        }
+    }
+
     public static void onEntityDeath(LivingEntity entity, DamageSource source) {
         GeoNtmLivingProps.setRadiation(entity, 0);
         if (!(entity.level() instanceof ServerLevel level)) return;

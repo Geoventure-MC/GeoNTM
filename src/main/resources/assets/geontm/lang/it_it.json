@@ -5621,6 +5621,8 @@
   "block.geontm.floodlight": "Faro Alimentato",
   "block.geontm.floodlight_beam": "Fascio del Faro",
   "block.geontm.lamp_demon": "Lampada del Nucleo Demoniaco",
+  "block.geontm.spinny_light": "Spinny Light",
+  "desc.spinnylight": "Cambia colore facendo clic con il tasto destro del mouse su colorante",
   "block.geontm.lantern": "Lanterna",
   "block.geontm.deco_toaster_iron": "Tostapane Rotto",
   "block.geontm.deco_toaster_steel": "Tostapane Rotto",

@@ -41,7 +41,7 @@
   "blueprint_pools": [
     "528.strontium"
   ],
-  "order": 8,
+  "order": 10,
   "requires": [
     "enable_528"
   ],

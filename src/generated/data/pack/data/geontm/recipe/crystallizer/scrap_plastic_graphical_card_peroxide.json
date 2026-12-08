@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geontm:scrap_plastic_graphical_card"
+  },
+  "acid": {
+    "type": "geontm:peroxide",
+    "amount": 500
+  },
+  "output": "geontm:circuit_star_piece_graphical_card",
+  "duration": 600,
+  "order": 94
+}

@@ -3,8 +3,7 @@
   "name": "purex.pwrmep",
   "input_items": [
     {
-      "ingredient": "geontm:pwr_fuel_depleted_mep",
-      "exact": true
+      "ingredient": "geontm:pwr_fuel_depleted_mep"
     }
   ],
   "input_fluids": [
@@ -42,5 +41,5 @@
   },
   "name_wrapper": "purex.recycle",
   "auto_switch_group": "autoswitch.pwr",
-  "order": 29
+  "order": 22
 }

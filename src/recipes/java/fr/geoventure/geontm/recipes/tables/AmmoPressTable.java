@@ -18,6 +18,7 @@ import fr.geoventure.geontm.items.ModAmmoItems;
 import fr.geoventure.geontm.items.ModCasingItems;
 import fr.geoventure.geontm.items.ModFuelItems;
 import fr.geoventure.geontm.items.ModItems;
+import fr.geoventure.geontm.items.ModTerrainItems;
 import fr.geoventure.geontm.items.weapon.sedna.factory.GunFactory.EnumAmmo;
 import fr.geoventure.geocore.world.RecipeSource;
 import java.util.ArrayList;
@@ -64,6 +65,7 @@ public final class AmmoPressTable extends RecipeSource<Row> {
         AStack gunmetal = GUNMETAL.plate();
         AStack smokeful = new ComparableStack(Items.GUNPOWDER);
         AStack rocket = new ComparableStack(ModFuelItems.rocket_fuel.get());
+        AStack atx = new ComparableStack(ModTerrainItems.bacteria_anthrax_mutated.get());
         AStack cSmall = casing(EnumCasingType.SMALL);
         AStack cBig = casing(EnumCasingType.LARGE);
         AStack sSmall = casing(EnumCasingType.SMALL_STEEL);
@@ -279,6 +281,10 @@ public final class AmmoPressTable extends RecipeSource<Row> {
                 null,    sShell,        null));
         add(new AmmoPressRecipe(standard(EnumAmmo.G12_PHOSPHORUS, 6),
                 null,    wp,            null,
+                null,    smokeless,    null,
+                null,    sShell,        null));
+        add(new AmmoPressRecipe(standard(EnumAmmo.G12_ANTHRAX, 6),
+                null,    atx,        null,
                 null,    smokeless,    null,
                 null,    sShell,        null));
 

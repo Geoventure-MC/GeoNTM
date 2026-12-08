@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine.rbmk;
 
+import fr.geoventure.geontm.api.redstoneoverradio.IRORInteractive;
 import fr.geoventure.geontm.interfaces.IControlReceiver;
 import fr.geoventure.geontm.tileentity.ModRBMKBlockEntities;
 import fr.geoventure.geontm.tileentity.TileEntityLoadedBase;
@@ -45,7 +46,7 @@ public class BlockEntityRBMKGauge extends TileEntityLoadedBase implements IContr
             RTTYChannel channel = RTTYSystem.listen(level, rtty);
             if (channel != null && channel.timeStamp < level.getGameTime() - 1) channel = null;
             if (channel != null && channel.signal != null) {
-                try { value = Integer.parseInt(channel.signal.toString()); } catch (Exception ignored) { }
+                try { value = IRORInteractive.parseInt(channel.signal.toString()); } catch (Exception ignored) { }
             } else if (polling) value = 0;
         }
         void serialize(FriendlyByteBuf buffer) { buffer.writeBoolean(active); buffer.writeBoolean(polling); buffer.writeInt(color); buffer.writeUtf(label); buffer.writeUtf(rtty); buffer.writeLong(min); buffer.writeLong(max); buffer.writeLong(value); }

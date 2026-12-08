@@ -12,6 +12,7 @@
     "geontm:satellite_detector": "detector",
     "geontm:satellite_ray_scan": "ray_scan",
     "geontm:satellite_science": "science",
-    "geontm:sat_gerald": "horizons"
+    "geontm:sat_gerald": "horizons",
+    "geontm:satellite_asat": "asat"
   }
 }

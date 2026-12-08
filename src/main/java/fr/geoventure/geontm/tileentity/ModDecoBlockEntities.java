@@ -3,6 +3,7 @@ package fr.geoventure.geontm.tileentity;
 import fr.geoventure.geontm.registration.Reg;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.tileentity.deco.TileEntityLantern;
+import fr.geoventure.geontm.tileentity.deco.TileEntitySpinnyLight;
 import fr.geoventure.geocore.registry.BlockEntities;
 import fr.geoventure.geocore.registry.DeferredRegister;
 import fr.geoventure.geocore.registry.RegistryObject;
@@ -34,6 +35,9 @@ public final class ModDecoBlockEntities {
     public static final RegistryObject<BlockEntityType<FloodlightBeam.TileEntityFloodlightBeam>> FLOODLIGHT_BEAM =
             REG.blockEntity("floodlight_beam", () -> BlockEntities.serverTicking(FloodlightBeam.TileEntityFloodlightBeam::new,
                     (level, pos, state, be) -> be.serverTick(), ModDecoContent.floodlight_beam.get()));
+
+    public static final RegistryObject<BlockEntityType<TileEntitySpinnyLight>> SPINNY_LIGHT =
+            REG.blockEntity("spinny_light", () -> BlockEntities.type(TileEntitySpinnyLight::new, ModDecoContent.spinny_light.get()));
 
     public static final RegistryObject<BlockEntityType<DemonLamp.TileEntityDemonLamp>> DEMON_LAMP =
             REG.blockEntity("lamp_demon", () -> BlockEntities.serverTicking(DemonLamp.TileEntityDemonLamp::new,

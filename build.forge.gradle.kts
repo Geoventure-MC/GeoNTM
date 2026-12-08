@@ -7,7 +7,8 @@ fun prop(name: String): String = property(name) as String
 fun propOrNull(name: String): String? = (findProperty(name) as String?)?.takeIf { it.isNotBlank() }
 
 val mcVersion = stonecutter.current.version
-apply(from = rootProject.file("../GeoCore/gradle/mod/gemrender-local.gradle.kts"))
+val geoCoreDir = propOrNull("geocore.dir") ?: "../GeoCore"
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/gemrender-local.gradle.kts"))
 val localGemRender = extra.properties["geocore.gemrender.local"]
 val javaVersion = prop("java_version").toInt()
 val modId = prop("mod.id")
@@ -277,6 +278,7 @@ tasks.processResources {
         "mod_credits" to prop("mod.credits"),
         "mod_description" to prop("mod.description"),
         "minecraft_range" to prop("deps.minecraft_range"),
+        "geocore_version" to prop("deps.geocore"),
         "forge_loader_range" to prop("deps.forge_loader_range"),
         "java_version" to javaVersion.toString(),
         "mixin_compatibility" to if (javaVersion <= 17) "JAVA_17" else "JAVA_21",
@@ -314,30 +316,30 @@ extra["java_version"] = javaVersion.toString()
 // Forge nodes at 1.21+ (should any be added) would drop this line rather than change it.
 extra["convention_namespace"] = "forge"
 // GeoCore's shared build layer; HBM's parameters for it (geocore.build.*) are in gradle.properties.
-apply(from = rootProject.file("../GeoCore/gradle/mod/run-toolchain.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/run-toolchain.gradle.kts"))
 // Visual test harness launch capture (shared by every GeoCore mod); see harness.json and ../GeoCore/harness/README.md.
-apply(from = rootProject.file("../GeoCore/gradle/mod/harness-spec.gradle.kts"))
-apply(from = rootProject.file("../GeoCore/gradle/mod/legacy-recipes.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/harness-spec.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/legacy-recipes.gradle.kts"))
 extra["loader"] = "forge"
 // Orders the mod before KubeJS (optional dependency) so its script groups and bindings reach the startup scripts.
-apply(from = rootProject.file("../GeoCore/gradle/mod/kubejs-order.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/kubejs-order.gradle.kts"))
 // Neutral "geocore:conditions" in data JSON, rewritten to this loader's spelling; see the script.
-apply(from = rootProject.file("../GeoCore/gradle/mod/recipe-conditions.gradle.kts"))
-apply(from = rootProject.file("../GeoCore/gradle/mod/legacy-biomes.gradle.kts"))
-apply(from = rootProject.file("../GeoCore/gradle/mod/legacy-assets.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/recipe-conditions.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/legacy-biomes.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/legacy-assets.gradle.kts"))
 // HBM's own item-model resource checks; after legacy-assets, whose parentModelOf export they read.
 apply(from = rootProject.file("gradle/asset-checks.gradle.kts"))
-apply(from = rootProject.file("../GeoCore/gradle/mod/dejson.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/dejson.gradle.kts"))
 // HBM's machine recipe tables, generated from src/recipes on 26.1 NeoForge (build.neoforge.gradle.kts); see the script.
-apply(from = rootProject.file("../GeoCore/gradle/mod/generated-data.gradle.kts"))
-apply(from = rootProject.file("../GeoCore/gradle/mod/mixin-validation.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/generated-data.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/mixin-validation.gradle.kts"))
 
 // The uploaded jar: no GameTests or harness queries (see the script).
-apply(from = rootProject.file("../GeoCore/gradle/mod/release-jar.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/release-jar.gradle.kts"))
 // Credits and links in the loader metadata, from the mod.* properties.
-apply(from = rootProject.file("../GeoCore/gradle/mod/mod-metadata.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/mod-metadata.gradle.kts"))
 // Modrinth + CurseForge upload of this node's jar; run every node with the root `publishAllMods`.
-apply(from = rootProject.file("../GeoCore/gradle/mod/publish.gradle.kts"))
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/publish.gradle.kts"))
 
 dependencies { compileOnly("org.jspecify:jspecify:1.0.0") }
 

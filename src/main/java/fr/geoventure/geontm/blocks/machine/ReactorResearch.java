@@ -3,10 +3,10 @@ package fr.geoventure.geontm.blocks.machine;
 import fr.geoventure.geontm.blocks.multiblock.BlockMultiblockMachine;
 import fr.geoventure.geontm.blocks.multiblock.MultiblockSurface;
 import fr.geoventure.geontm.handler.BossSpawnHandler;
+import fr.geoventure.geocore.fluid.WorldFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.WorldlyContainer;
@@ -54,7 +54,7 @@ public final class ReactorResearch extends BlockMultiblockMachine implements Wor
 
         for (Direction dir : Direction.Plane.HORIZONTAL) {
             BlockPos side = pos.relative(dir);
-            if (!level.getFluidState(side).is(FluidTags.WATER)) continue;
+            if (!WorldFluids.isWater(level.getFluidState(side))) continue;
 
             double ix = pos.getX() + 0.5F + dir.getStepX() + rand.nextDouble() - 0.5D;
             double iy = pos.getY() + 0.5F + dir.getStepY() + rand.nextDouble() - 0.5D;
@@ -67,12 +67,13 @@ public final class ReactorResearch extends BlockMultiblockMachine implements Wor
         }
     }
 
-    /** 1.7 {@code onBlockActivated}: {@code BossSpawnHandler.markFBI} on every non-sneaking use. */
+    /** 1.7 {@code onBlockActivated}: {@code BossSpawnHandler.markFBI} and a consumed click, with no screen to open. */
     @Override
     protected InteractionResult useAtCore(BlockState state,
             Level level, BlockPos core, Player player,
             BlockHitResult hit) {
-        if (!level.isClientSide() && !player.isShiftKeyDown()) BossSpawnHandler.markFBI(player);
-        return super.useAtCore(state, level, core, player, hit);
+        if (player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!level.isClientSide()) BossSpawnHandler.markFBI(player);
+        return InteractionResult.SUCCESS;
     }
 }

@@ -11,10 +11,11 @@ import fr.geoventure.geontm.items.ModDataComponents;
 import fr.geoventure.geontm.items.ModEntityItems;
 import fr.geoventure.geontm.items.ModFluidItems;
 import fr.geoventure.geontm.items.ModUtilityToolItems;
+import fr.geoventure.geontm.items.ModZirnoxItems;
 import fr.geoventure.geontm.items.machine.ItemFluidDuct;
 import fr.geoventure.geontm.items.machine.ItemFluidIDMulti;
 import fr.geoventure.geontm.items.machine.ItemScraps;
-import fr.geoventure.geontm.items.machine.ItemZirnoxWaste;
+import fr.geoventure.geontm.items.machine.ZirnoxFuel;
 import fr.geoventure.geontm.items.tool.ItemModMinecart;
 import fr.geoventure.geontm.items.weapon.grenade.GrenadeData;
 import fr.geoventure.geontm.items.weapon.grenade.ItemGrenadeExtra.EnumGrenadeExtra;
@@ -25,6 +26,7 @@ import fr.geoventure.geontm.items.weapon.grenade.ItemGrenadeUniversal;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gametest.GameTests;
 import fr.geoventure.geocore.world.Ingredients;
+import fr.geoventure.geocore.world.ItemStacks;
 import fr.geoventure.geocore.world.Recipes;
 import java.util.ArrayList;
 import java.util.List;
@@ -281,13 +283,18 @@ public final class Fix1BGameTests {
         helper.succeed();
     }
 
+    /** Every depleted rod with a waste gives two hot waste, the same stack the reactor makes, and leaves the empty rod. */
     public static void zirnox(GameTestHelper helper) {
-        ItemStack rod = of("geontm:rod_zirnox_depleted_uranium_fuel");
-        ItemStack waste = craft(helper, rod);
-        expect(helper, waste, "geontm:waste_uranium", 2, "zirnox waste");
-        helper.assertTrue(ItemZirnoxWaste.isHot(waste), "1.7 waste meta 1 is hot");
-        List<ItemStack> left = Recipes.craftingRemainders(helper.getLevel(), 3, 3, grid(9, rod)).orElse(List.of());
-        helper.assertTrue(left.stream().anyMatch(s -> s.is(item("geontm:rod_zirnox_empty"))), "the empty rod stays, got " + left);
+        for (ZirnoxFuel fuel : ZirnoxFuel.values()) {
+            if (!ModZirnoxItems.hasDepleted(fuel)) continue;
+            ItemStack rod = new ItemStack(ModZirnoxItems.depleted(fuel));
+            ItemStack waste = craft(helper, rod);
+            helper.assertTrue(ItemStacks.sameItemAndData(waste, ModZirnoxItems.hotWaste(fuel, 1)) && waste.getCount() == 2,
+                    fuel + " gave " + waste + ", 1.7 gives two of its hot waste");
+            List<ItemStack> left = Recipes.craftingRemainders(helper.getLevel(), 3, 3, grid(9, rod)).orElse(List.of());
+            helper.assertTrue(left.stream().anyMatch(s -> s.is(item("geontm:rod_zirnox_empty"))),
+                    fuel + ": the empty rod stays, got " + left);
+        }
         helper.succeed();
     }
 

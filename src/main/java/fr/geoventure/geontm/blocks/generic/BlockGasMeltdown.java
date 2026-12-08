@@ -1,7 +1,9 @@
 package fr.geoventure.geontm.blocks.generic;
 
 import fr.geoventure.geocore.world.Protection;
+import fr.geoventure.geontm.blocks.ModNuclearBlocks;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
+import fr.geoventure.geontm.handler.radiation.ChunkRadiationManager;
 import fr.geoventure.geontm.handler.ArmorUtil;
 import fr.geoventure.geontm.potion.ModEffects;
 import fr.geoventure.geocore.world.Effects;
@@ -36,17 +38,24 @@ public class BlockGasMeltdown extends BlockGasBase {
     }
 
     @Override
-    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(10) == 0) {
+    protected Direction firstDirection(RandomSource random) {
+        return random.nextInt(2) == 0 ? Direction.UP : Direction.DOWN;
+    }
+
+    /** 1.7: each tick may seed dense radon beside it and, under open sky, adds 5 rads to the chunk. */
+    @Override
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        BlockPos side = pos.relative(Direction.getRandom(random));
+        if (random.nextInt(7) == 0 && level.getBlockState(side).is(Blocks.AIR)
+                && Protection.mayAlter(level, side, Protection.Source.NONE, Protection.Cause.FLUID)) {
+            level.setBlock(side, ModNuclearBlocks.gas_radon_dense.get().defaultBlockState(), 3);
+        }
+        if (level.canSeeSky(pos)) ChunkRadiationManager.proxy.incrementRad(level, pos, 5);
+        if (random.nextInt(350) == 0) {
             level.removeBlock(pos, false);
             return;
         }
-        BlockPos target = pos.relative(random.nextInt(5) == 0 ? Direction.UP
-                : Direction.Plane.HORIZONTAL.getRandomDirection(random));
-        if (level.getBlockState(target).isAir() && Protection.mayAlter(level, target, Protection.Source.NONE, Protection.Cause.FLUID)) {
-            level.setBlock(target, state, 2);
-            level.removeBlock(pos, false);
-        }
+        super.tick(state, level, pos, random);
     }
 
     @Override

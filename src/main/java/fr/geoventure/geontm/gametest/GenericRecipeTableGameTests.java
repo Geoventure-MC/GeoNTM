@@ -98,10 +98,10 @@ public final class GenericRecipeTableGameTests {
 
     static {
         // one port-only row (ass.bobbleclawd) more than 1.7 in every mode
-        EXPECTED_COUNTS.put("assembly_machine.noex_no528", 632);
-        EXPECTED_COUNTS.put("assembly_machine.ex_no528", 632);
-        EXPECTED_COUNTS.put("assembly_machine.noex_528", 622);
-        EXPECTED_COUNTS.put("assembly_machine.ex_528", 622);
+        EXPECTED_COUNTS.put("assembly_machine.noex_no528", 635);
+        EXPECTED_COUNTS.put("assembly_machine.ex_no528", 635);
+        EXPECTED_COUNTS.put("assembly_machine.noex_528", 625);
+        EXPECTED_COUNTS.put("assembly_machine.ex_528", 625);
         EXPECTED_COUNTS.put("blast_furnace.noex_no528", 18);
         EXPECTED_COUNTS.put("blast_furnace.ex_no528", 18);
         EXPECTED_COUNTS.put("blast_furnace.noex_528", 18);
@@ -122,22 +122,22 @@ public final class GenericRecipeTableGameTests {
         EXPECTED_COUNTS.put("mixer.ex_no528", 50);
         EXPECTED_COUNTS.put("mixer.noex_528", 50);
         EXPECTED_COUNTS.put("mixer.ex_528", 50);
-        EXPECTED_COUNTS.put("outgasser.noex_no528", 19);
-        EXPECTED_COUNTS.put("outgasser.ex_no528", 19);
-        EXPECTED_COUNTS.put("outgasser.noex_528", 19);
-        EXPECTED_COUNTS.put("outgasser.ex_528", 19);
-        EXPECTED_COUNTS.put("purex.noex_no528", 57);
-        EXPECTED_COUNTS.put("purex.ex_no528", 57);
-        EXPECTED_COUNTS.put("purex.noex_528", 57);
-        EXPECTED_COUNTS.put("purex.ex_528", 57);
-        EXPECTED_COUNTS.put("plasma_forge.noex_no528", 45);
-        EXPECTED_COUNTS.put("plasma_forge.ex_no528", 45);
-        EXPECTED_COUNTS.put("plasma_forge.noex_528", 45);
-        EXPECTED_COUNTS.put("plasma_forge.ex_528", 45);
-        EXPECTED_COUNTS.put("precision_assembler.noex_no528", 8);
-        EXPECTED_COUNTS.put("precision_assembler.ex_no528", 8);
-        EXPECTED_COUNTS.put("precision_assembler.noex_528", 48);
-        EXPECTED_COUNTS.put("precision_assembler.ex_528", 48);
+        EXPECTED_COUNTS.put("outgasser.noex_no528", 20);
+        EXPECTED_COUNTS.put("outgasser.ex_no528", 20);
+        EXPECTED_COUNTS.put("outgasser.noex_528", 20);
+        EXPECTED_COUNTS.put("outgasser.ex_528", 20);
+        EXPECTED_COUNTS.put("purex.noex_no528", 50);
+        EXPECTED_COUNTS.put("purex.ex_no528", 50);
+        EXPECTED_COUNTS.put("purex.noex_528", 50);
+        EXPECTED_COUNTS.put("purex.ex_528", 50);
+        EXPECTED_COUNTS.put("plasma_forge.noex_no528", 47);
+        EXPECTED_COUNTS.put("plasma_forge.ex_no528", 47);
+        EXPECTED_COUNTS.put("plasma_forge.noex_528", 47);
+        EXPECTED_COUNTS.put("plasma_forge.ex_528", 47);
+        EXPECTED_COUNTS.put("precision_assembler.noex_no528", 10);
+        EXPECTED_COUNTS.put("precision_assembler.ex_no528", 10);
+        EXPECTED_COUNTS.put("precision_assembler.noex_528", 50);
+        EXPECTED_COUNTS.put("precision_assembler.ex_528", 50);
         EXPECTED_COUNTS.put("exposure_chamber.noex_no528", 4);
         EXPECTED_COUNTS.put("exposure_chamber.ex_no528", 4);
         EXPECTED_COUNTS.put("exposure_chamber.noex_528", 4);
@@ -318,9 +318,9 @@ public final class GenericRecipeTableGameTests {
             {"outgasser", "ex_528", "outgasser.wax_tar",
                     "outgasser.wax_tar d=10000 p=0 in=geontm:oil_tar_waxx1, fin= out= fout=radiosolventx100@0, icon=- named=false wrap=null pools=- group=null"},
             {"purex", "noex_no528", "purex.pwrmeu",
-                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meu!exactx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
+                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meux1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
             {"purex", "noex_no528", "purex.schrabmen",
-                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_men!exactx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
+                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_menx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
             {"purex", "noex_no528", "purex.thoriumsalt",
                     "purex.thoriumsalt d=20 p=10000 in=#c:nuggets/thoriumx2, fin=thorium_salt_depletedx16000@0, out=geontm:nugget_u233x1%0.5,geontm:nuclear_waste_tinyx1%0.25, fout=thorium_saltx16000@0, icon=geontm:fluid_iconx1{fluid=thorium_salt} named=false wrap=null pools=- group=null"},
             {"purex", "noex_no528", "purex.uzh",
@@ -328,9 +328,9 @@ public final class GenericRecipeTableGameTests {
             {"purex", "noex_no528", "purex.zirnoxnu",
                     "purex.zirnoxnu d=100 p=1000 in=cold:geontm:waste_natural_uraniumx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x1%1.0,geontm:nugget_pu_mixx2%1.0,geontm:nugget_pu239x1%1.0,geontm:nuclear_waste_tinyx2%1.0, fout= icon=geontm:waste_natural_uraniumx1 named=false wrap=purex.recycle pools=- group=autoswitch.zirnox"},
             {"purex", "ex_no528", "purex.pwrmeu",
-                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meu!exactx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
+                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meux1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
             {"purex", "ex_no528", "purex.schrabmen",
-                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_men!exactx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
+                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_menx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
             {"purex", "ex_no528", "purex.thoriumsalt",
                     "purex.thoriumsalt d=20 p=10000 in=#c:nuggets/thoriumx2, fin=thorium_salt_depletedx16000@0, out=geontm:nugget_u233x1%0.5,geontm:nuclear_waste_tinyx1%0.25, fout=thorium_saltx16000@0, icon=geontm:fluid_iconx1{fluid=thorium_salt} named=false wrap=null pools=- group=null"},
             {"purex", "ex_no528", "purex.uzh",
@@ -338,9 +338,9 @@ public final class GenericRecipeTableGameTests {
             {"purex", "ex_no528", "purex.zirnoxnu",
                     "purex.zirnoxnu d=100 p=1000 in=cold:geontm:waste_natural_uraniumx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x1%1.0,geontm:nugget_pu_mixx2%1.0,geontm:nugget_pu239x1%1.0,geontm:nuclear_waste_tinyx2%1.0, fout= icon=geontm:waste_natural_uraniumx1 named=false wrap=purex.recycle pools=- group=autoswitch.zirnox"},
             {"purex", "noex_528", "purex.pwrmeu",
-                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meu!exactx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
+                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meux1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
             {"purex", "noex_528", "purex.schrabmen",
-                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_men!exactx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
+                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_menx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
             {"purex", "noex_528", "purex.thoriumsalt",
                     "purex.thoriumsalt d=20 p=10000 in=#c:nuggets/thoriumx2, fin=thorium_salt_depletedx16000@0, out=geontm:nugget_u233x1%0.5,geontm:nuclear_waste_tinyx1%0.25, fout=thorium_saltx16000@0, icon=geontm:fluid_iconx1{fluid=thorium_salt} named=false wrap=null pools=- group=null"},
             {"purex", "noex_528", "purex.uzh",
@@ -348,9 +348,9 @@ public final class GenericRecipeTableGameTests {
             {"purex", "noex_528", "purex.zirnoxnu",
                     "purex.zirnoxnu d=100 p=1000 in=cold:geontm:waste_natural_uraniumx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x1%1.0,geontm:nugget_pu_mixx2%1.0,geontm:nugget_pu239x1%1.0,geontm:nuclear_waste_tinyx2%1.0, fout= icon=geontm:waste_natural_uraniumx1 named=false wrap=purex.recycle pools=- group=autoswitch.zirnox"},
             {"purex", "ex_528", "purex.pwrmeu",
-                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meu!exactx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
+                    "purex.pwrmeu d=100 p=2500 in=geontm:pwr_fuel_depleted_meux1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x3%1.0,geontm:nugget_plutoniumx4%1.0,geontm:nugget_technetiumx2%1.0,geontm:nuclear_waste_tinyx3%1.0, fout= icon=geontm:pwr_fuel_depleted_meux1 named=false wrap=purex.recycle pools=- group=autoswitch.pwr"},
             {"purex", "ex_528", "purex.schrabmen",
-                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_men!exactx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
+                    "purex.schrabmen d=200 p=50000 in=geontm:pwr_fuel_depleted_menx1, fin=solventx4000@0,schrabidicx250@0, out=geontm:powder_schrabidiumx1%1.0,geontm:nugget_technetiumx3%1.0,geontm:nuclear_waste_tinyx4%1.0, fout= icon=geontm:pwr_fuel_depleted_menx1 named=false wrap=purex.schrab pools=- group=autoswitch.schrab"},
             {"purex", "ex_528", "purex.thoriumsalt",
                     "purex.thoriumsalt d=20 p=10000 in=#c:nuggets/thoriumx2, fin=thorium_salt_depletedx16000@0, out=geontm:nugget_u233x1%0.5,geontm:nuclear_waste_tinyx1%0.25, fout=thorium_saltx16000@0, icon=geontm:fluid_iconx1{fluid=thorium_salt} named=false wrap=null pools=- group=null"},
             {"purex", "ex_528", "purex.uzh",
@@ -358,7 +358,7 @@ public final class GenericRecipeTableGameTests {
             {"purex", "ex_528", "purex.zirnoxnu",
                     "purex.zirnoxnu d=100 p=1000 in=cold:geontm:waste_natural_uraniumx1, fin=kerosenex500@0,nitric_acidx250@0, out=geontm:nugget_u238x1%1.0,geontm:nugget_pu_mixx2%1.0,geontm:nugget_pu239x1%1.0,geontm:nuclear_waste_tinyx2%1.0, fout= icon=geontm:waste_natural_uraniumx1 named=false wrap=purex.recycle pools=- group=autoswitch.zirnox"},
             {"plasma_forge", "noex_no528", "ass.fensusan",
-                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx32,mat:magnetized_tungsten/DENSEWIREx32,geontm:plate_dineutroniumx64,geontm:powder_magicx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
+                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx32,mat:magnetized_tungsten/DENSEWIREx32,geontm:plate_dineutroniumx64,geontm:powder_magicx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
             {"plasma_forge", "noex_no528", "plsm.dfcstabilizer",
                     "plsm.dfcstabilizer d=1200 p=10000000 in=mat:osmiridium/WELDEDPLATEx16,mat:schrabidate/DENSEWIREx16,geontm:circuit_controller_quantumx8, fin=stellar_fluxx4000@0, out=geontm:dfc_stabilizerx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ignition=50000000"},
             {"plasma_forge", "noex_no528", "plsm.gerald",
@@ -368,7 +368,7 @@ public final class GenericRecipeTableGameTests {
             {"plasma_forge", "noex_no528", "plsm.weldiron",
                     "plsm.weldiron d=50 p=100 in=mat:iron/CASTPLATEx2, fin= out=geontm:plate_welded_ironx1%1.0, fout= icon=- named=false wrap=null pools=- group=autoswitch.weldPlates ignition=500000"},
             {"plasma_forge", "ex_no528", "ass.fensusan",
-                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
+                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
             {"plasma_forge", "ex_no528", "plsm.dfcstabilizer",
                     "plsm.dfcstabilizer d=1200 p=10000000 in=mat:osmiridium/WELDEDPLATEx16,mat:schrabidate/DENSEWIREx16,geontm:circuit_controller_quantumx8, fin=stellar_fluxx4000@0, out=geontm:dfc_stabilizerx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ignition=50000000"},
             {"plasma_forge", "ex_no528", "plsm.gerald",
@@ -378,7 +378,7 @@ public final class GenericRecipeTableGameTests {
             {"plasma_forge", "ex_no528", "plsm.weldiron",
                     "plsm.weldiron d=50 p=100 in=mat:iron/CASTPLATEx2, fin= out=geontm:plate_welded_ironx1%1.0, fout= icon=- named=false wrap=null pools=- group=autoswitch.weldPlates ignition=500000"},
             {"plasma_forge", "noex_528", "ass.fensusan",
-                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx32,mat:magnetized_tungsten/DENSEWIREx32,geontm:plate_dineutroniumx64,geontm:powder_magicx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
+                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx32,mat:magnetized_tungsten/DENSEWIREx32,geontm:plate_dineutroniumx64,geontm:powder_magicx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
             {"plasma_forge", "noex_528", "plsm.dfcstabilizer",
                     "plsm.dfcstabilizer d=1200 p=10000000 in=mat:osmiridium/WELDEDPLATEx16,mat:schrabidate/DENSEWIREx16,geontm:circuit_controller_quantumx8, fin=stellar_fluxx4000@0, out=geontm:dfc_stabilizerx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ignition=50000000"},
             {"plasma_forge", "noex_528", "plsm.gerald",
@@ -388,7 +388,7 @@ public final class GenericRecipeTableGameTests {
             {"plasma_forge", "noex_528", "plsm.weldiron",
                     "plsm.weldiron d=50 p=100 in=mat:iron/CASTPLATEx2, fin= out=geontm:plate_welded_ironx1%1.0, fout= icon=- named=false wrap=null pools=- group=autoswitch.weldPlates ignition=500000"},
             {"plasma_forge", "ex_528", "ass.fensusan",
-                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2!exactx1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
+                    "ass.fensusan d=6000 p=50000000 in=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, fin= out=geontm:machine_battery_reddx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ex=geontm:ingot_electroniumx64,geontm:battery_quantumx1,geontm:item_expensive_cmb_tubesx64,geontm:item_expensive_ferro_platingx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,mat:osmiridium/WELDEDPLATEx64,#c:plates_cast/any_bismoid_bronzex64,mat:combine_steel/CASTPLATEx64,geontm:ingot_u238m2x1,geontm:ingot_cftx64,geontm:ingot_cftx64, ignition=50000000"},
             {"plasma_forge", "ex_528", "plsm.dfcstabilizer",
                     "plsm.dfcstabilizer d=1200 p=10000000 in=mat:osmiridium/WELDEDPLATEx16,mat:schrabidate/DENSEWIREx16,geontm:circuit_controller_quantumx8, fin=stellar_fluxx4000@0, out=geontm:dfc_stabilizerx1%1.0, fout= icon=- named=false wrap=null pools=- group=null ignition=50000000"},
             {"plasma_forge", "ex_528", "plsm.gerald",

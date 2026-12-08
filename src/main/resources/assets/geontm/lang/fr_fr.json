@@ -5566,6 +5566,8 @@
   "block.geontm.floodlight": "Projecteur alimenté",
   "block.geontm.floodlight_beam": "Faisceau de projecteur",
   "block.geontm.lamp_demon": "Lampe à noyau démoniaque",
+  "block.geontm.spinny_light": "Lumière filante",
+  "desc.spinnylight": "Changer la couleur en faisant un clic droit avec un colorant",
   "block.geontm.lantern": "Lanterne",
   "block.geontm.deco_toaster_iron": "Grille-pain cassé",
   "block.geontm.deco_toaster_steel": "Grille-pain cassé",

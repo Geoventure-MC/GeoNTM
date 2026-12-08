@@ -28,5 +28,6 @@ public final class SatelliteSource extends DataMapSource<String> {
         put("geontm:satellite_ray_scan", "ray_scan");
         put("geontm:satellite_science", "science");
         put("geontm:sat_gerald", "horizons");
+        put("geontm:satellite_asat", "asat");
     }
 }

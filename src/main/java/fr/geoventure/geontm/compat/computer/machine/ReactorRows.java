@@ -10,7 +10,7 @@ import fr.geoventure.geontm.tileentity.machine.TileEntityMachineReactorBreeding;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineSatLink;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMicrowave;
 import fr.geoventure.geontm.tileentity.machine.TileEntityPWRController;
-import fr.geoventure.geontm.tileentity.machine.TileEntityReactorControl;
+import fr.geoventure.geontm.tileentity.machine.TileEntityRadSensor;
 import fr.geoventure.geontm.tileentity.machine.TileEntityReactorResearch;
 import fr.geoventure.geontm.tileentity.machine.TileEntityReactorZirnox;
 import fr.geoventure.geontm.tileentity.machine.TileEntityWatz;
@@ -26,6 +26,7 @@ public final class ReactorRows {
 
     public static final List<Peripherals.Row<?>> ROWS = List.of(
             Peripherals.row(TileEntityGeiger.class, GeigerPeripheral::new, Reach.BLOCK),
+            Peripherals.row(TileEntityRadSensor.class, RadSensorPeripheral::new, Reach.BLOCK),
             Peripherals.row(TileEntityMicrowave.class, MicrowavePeripheral::new, Reach.BLOCK),
             // 1.7 makeExtra cells: TileEntityProxyCombo(true, true, true)
             Peripherals.row(TileEntityReactorZirnox.class, ZirnoxPeripheral::new, Reach.CELLS),
@@ -33,7 +34,6 @@ public final class ReactorRows {
             Peripherals.row(TileEntityReactorResearch.class, ResearchReactorPeripheral::new, Reach.BLOCK),
             // 1.7 MachineReactorBreeding's cells are TileEntityProxyInventory, never a component
             Peripherals.row(TileEntityMachineReactorBreeding.class, BreedingReactorPeripheral::new, Reach.BLOCK),
-            Peripherals.row(TileEntityReactorControl.class, ReactorControlPeripheral::new, Reach.BLOCK),
             Peripherals.row(TileEntityPWRController.class, PWRControllerPeripheral::new, Reach.BLOCK),
             Peripherals.row(TileEntityPileLoader.class, PileLoaderPeripheral::new, Reach.BLOCK),
             Peripherals.row(TileEntityPileControl.class, PileControlPeripheral::new, Reach.BLOCK),

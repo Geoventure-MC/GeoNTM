@@ -46,7 +46,7 @@
     }
   },
   "name_wrapper": "precass.recycle",
-  "order": 27,
+  "order": 29,
   "requires": [
     "enable_528"
   ],

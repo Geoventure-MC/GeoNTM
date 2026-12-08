@@ -2,6 +2,7 @@ package fr.geoventure.geontm.blocks.network;
 
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
+import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.blocks.multiblock.BlockMultiblockMachine;
 import fr.geoventure.geontm.blocks.multiblock.MultiblockSurface;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
@@ -33,7 +34,7 @@ import java.util.function.Consumer;
  * 1.7 {@code FlowControlPump}: three blocks across the facing, the pump in the middle and a fluid port on each end.
  * An identifier sets the fluid; a plain click opens the settings screen.
  */
-public class FlowControlPump extends BlockMultiblockMachine implements IFluidConnectorBlockMK2, ILookOverlay {
+public class FlowControlPump extends BlockMultiblockMachine implements IFluidConnectorBlockMK2, ILookOverlay, ITooltipProvider {
 
     /** Installed by the client registrations; the screen is not a container. */
     public static Consumer<TileEntityFlowControlPump> OPEN_SCREEN = pump -> {};

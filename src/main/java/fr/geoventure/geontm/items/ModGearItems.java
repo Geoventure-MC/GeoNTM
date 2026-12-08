@@ -8,6 +8,7 @@ import fr.geoventure.geontm.creativetabs.GeoNtmTab;
 import fr.geoventure.geontm.creativetabs.ModTabs;
 import fr.geoventure.geontm.handler.ArmorUtil;
 import fr.geoventure.geontm.handler.HazmatRegistry;
+import fr.geoventure.geontm.items.armor.ArmorHazmatMask;
 import fr.geoventure.geontm.items.armor.ItemGasMask;
 import fr.geoventure.geontm.items.machine.ItemGear;
 import fr.geoventure.geontm.util.ArmorRegistry;
@@ -56,17 +57,17 @@ public final class ModGearItems {
     }
 
     // Hazmat suits (yellow / red / grey)
-    public static final RegistryObject<Item> hazmat_helmet = armor("hazmat_helmet", () -> GeoNtmArmorMaterials.HAZMAT, ArmorSlot.HELMET);
+    public static final RegistryObject<ArmorHazmatMask> hazmat_helmet = hood("hazmat_helmet", () -> GeoNtmArmorMaterials.HAZMAT);
     public static final RegistryObject<Item> hazmat_plate = armor("hazmat_plate", () -> GeoNtmArmorMaterials.HAZMAT, ArmorSlot.CHESTPLATE);
     public static final RegistryObject<Item> hazmat_legs = armor("hazmat_legs", () -> GeoNtmArmorMaterials.HAZMAT, ArmorSlot.LEGGINGS);
     public static final RegistryObject<Item> hazmat_boots = armor("hazmat_boots", () -> GeoNtmArmorMaterials.HAZMAT, ArmorSlot.BOOTS);
 
-    public static final RegistryObject<Item> hazmat_helmet_red = armor("hazmat_helmet_red", () -> GeoNtmArmorMaterials.HAZMAT_RED_HOOD, ArmorSlot.HELMET);
+    public static final RegistryObject<ArmorHazmatMask> hazmat_helmet_red = hood("hazmat_helmet_red", () -> GeoNtmArmorMaterials.HAZMAT_RED_HOOD);
     public static final RegistryObject<Item> hazmat_plate_red = armor("hazmat_plate_red", () -> GeoNtmArmorMaterials.HAZMAT_RED, ArmorSlot.CHESTPLATE);
     public static final RegistryObject<Item> hazmat_legs_red = armor("hazmat_legs_red", () -> GeoNtmArmorMaterials.HAZMAT_RED, ArmorSlot.LEGGINGS);
     public static final RegistryObject<Item> hazmat_boots_red = armor("hazmat_boots_red", () -> GeoNtmArmorMaterials.HAZMAT_RED, ArmorSlot.BOOTS);
 
-    public static final RegistryObject<Item> hazmat_helmet_grey = armor("hazmat_helmet_grey", () -> GeoNtmArmorMaterials.HAZMAT_GREY_HOOD, ArmorSlot.HELMET);
+    public static final RegistryObject<ArmorHazmatMask> hazmat_helmet_grey = hood("hazmat_helmet_grey", () -> GeoNtmArmorMaterials.HAZMAT_GREY_HOOD);
     public static final RegistryObject<Item> hazmat_plate_grey = armor("hazmat_plate_grey", () -> GeoNtmArmorMaterials.HAZMAT_GREY, ArmorSlot.CHESTPLATE);
     public static final RegistryObject<Item> hazmat_legs_grey = armor("hazmat_legs_grey", () -> GeoNtmArmorMaterials.HAZMAT_GREY, ArmorSlot.LEGGINGS);
     public static final RegistryObject<Item> hazmat_boots_grey = armor("hazmat_boots_grey", () -> GeoNtmArmorMaterials.HAZMAT_GREY, ArmorSlot.BOOTS);
@@ -86,6 +87,14 @@ public final class ModGearItems {
     private static RegistryObject<Item> armor(String name, Supplier<GeoCoreArmorMaterial> material, ArmorSlot slot) {
         RegistryObject<Item> ro = REG.<Item>item(name, p -> new CompatArmorItem(material.get(), slot, p), p -> p)
                 .transform(Presets.sprite());
+        ModTabs.addTo(GeoNtmTab.CONSUMABLES, ro);
+        return ro;
+    }
+
+    /** 1.7 {@code ArmorHazmatMask}: the hood takes a gas-mask filter. */
+    private static RegistryObject<ArmorHazmatMask> hood(String name, Supplier<GeoCoreArmorMaterial> material) {
+        RegistryObject<ArmorHazmatMask> ro = REG.item(name,
+                p -> new ArmorHazmatMask(material.get(), ArmorSlot.HELMET, p), p -> p).transform(Presets.sprite());
         ModTabs.addTo(GeoNtmTab.CONSUMABLES, ro);
         return ro;
     }

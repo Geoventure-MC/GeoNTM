@@ -50,6 +50,7 @@ import fr.geoventure.geontm.tileentity.machine.TileEntityMachineRockMill;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineSuperComputer;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineTapeDrive;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineSatLink;
+import fr.geoventure.geontm.tileentity.machine.TileEntityMachineTrackingRadar;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineSteamEngine;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineTurbineGas;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineTurbofan;
@@ -213,6 +214,7 @@ import fr.geoventure.geontm.tileentity.network.TileEntityRadioTelex;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchController;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchCounter;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchReceiver;
+import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchRelay;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchSender;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchReader;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchLogic;
@@ -425,6 +427,12 @@ public final class ModBlockEntities {
                             TileEntityMachineSatLink::clientTick, TileEntityMachineSatLink::serverTick,
                             ModMachineBlocks.machine_satlink.get()));
 
+    public static final RegistryObject<BlockEntityType<TileEntityMachineTrackingRadar>> MACHINE_TRACKING_RADAR =
+            REG.blockEntity("machine_tracking_radar",
+                    () -> BlockEntities.ticking(TileEntityMachineTrackingRadar::new,
+                            TileEntityMachineTrackingRadar::clientTick, TileEntityMachineTrackingRadar::serverTick,
+                            ModMachineBlocks.machine_tracking_radar.get()));
+
 
     public static final RegistryObject<BlockEntityType<TileEntityReactorZirnox>> MACHINE_ZIRNOX =
             REG.blockEntity("machine_zirnox",
@@ -432,7 +440,7 @@ public final class ModBlockEntities {
 
     public static final RegistryObject<BlockEntityType<TileEntityZirnoxDestroyed>> ZIRNOX_DESTROYED =
             REG.blockEntity("zirnox_destroyed",
-                    () -> BlockEntities.ticking(TileEntityZirnoxDestroyed::new, TileEntityZirnoxDestroyed::clientTick, TileEntityZirnoxDestroyed::serverTick, ModMachineBlocks.zirnox_destroyed.get()));
+                    () -> BlockEntities.serverTicking(TileEntityZirnoxDestroyed::new, TileEntityZirnoxDestroyed::serverTick, ModMachineBlocks.zirnox_destroyed.get()));
 
     public static final RegistryObject<BlockEntityType<TileEntityWasteDrum>> MACHINE_WASTE_DRUM =
             REG.blockEntity("machine_waste_drum",
@@ -1026,6 +1034,10 @@ public final class ModBlockEntities {
             REG.blockEntity("radio_torch_controller", () -> BlockEntities.serverTicking(
                     TileEntityRadioTorchController::new,
                     (level, pos, state, be) -> be.serverTick(), ModMachineBlocks.radio_torch_controller.get()));
+    public static final RegistryObject<BlockEntityType<TileEntityRadioTorchRelay>> RADIO_TORCH_RELAY =
+            REG.blockEntity("radio_torch_relay", () -> BlockEntities.serverTicking(
+                    TileEntityRadioTorchRelay::new,
+                    (level, pos, state, be) -> be.serverTick(), ModMachineBlocks.radio_torch_relay.get()));
     public static final RegistryObject<BlockEntityType<TileEntityRadioTelex>> RADIO_TELEX =
             REG.blockEntity("radio_telex", () -> BlockEntities.serverTicking(
                     TileEntityRadioTelex::new,

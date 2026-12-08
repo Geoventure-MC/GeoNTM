@@ -16,6 +16,7 @@ import fr.geoventure.geontm.inventory.material.Mats;
 import fr.geoventure.geontm.inventory.material.NTMMaterial;
 import fr.geoventure.geontm.inventory.recipes.ChemicalPlantRecipes;
 import fr.geoventure.geontm.inventory.recipes.loader.GenericRecipe;
+import fr.geoventure.geontm.inventory.recipes.loader.GenericRecipe.OutputChoice;
 import fr.geoventure.geontm.inventory.recipes.loader.GenericRecipes;
 import fr.geoventure.geontm.items.ItemEnums.EnumPartType;
 import fr.geoventure.geontm.items.ModBatteryItems;
@@ -25,6 +26,7 @@ import fr.geoventure.geontm.items.ModFuelItems;
 import fr.geoventure.geontm.items.ModIngredientItems;
 import fr.geoventure.geontm.items.ModItems;
 import fr.geoventure.geontm.items.ModMedicineItems;
+import fr.geoventure.geontm.items.ModTerrainItems;
 import fr.geoventure.geontm.items.machine.ItemBatteryPack.EnumBatteryPack;
 import fr.geoventure.geontm.items.machine.ItemFluidContainerNT;
 import fr.geoventure.geontm.items.machine.ItemFluidIcon;
@@ -433,6 +435,38 @@ public final class ChemicalPlantTable extends GenericTableSource<GenericRecipe> 
         this.register(new GenericRecipe("chem.dhc").setup(400, 500).setIcon(ItemFluidIcon.make(Fluids.DHC))
                 .inputFluids(new FluidStack(Fluids.DEUTERIUM, 500), new FluidStack(Fluids.REFORMGAS, 250), new FluidStack(Fluids.SYNGAS, 250))
                 .outputFluids(new FluidStack(Fluids.DHC, 500)));
+
+        /// BACTERIA ///
+        this.register(new GenericRecipe("chem.agar").setup(100, 250)
+                .inputFluids(new FluidStack(Fluids.SALIENT, 1_000))
+                .inputItems(new ComparableStack(Items.SUGAR), new ComparableStack(ModItems.powder_sawdust.get()))
+                .outputItems(new ItemStack(ModTerrainItems.bacteria_agar.get())));
+
+        this.register(new GenericRecipe("chem.anthraxrecycling").setupNamed(100, 250)
+                .inputFluids(new FluidStack(Fluids.SALIENT, 250))
+                .inputItems(new ComparableStack(ModTerrainItems.bacteria_anthrax_dead.get(), 4))
+                .outputItems(new ItemStack(ModTerrainItems.bacteria_agar.get())));
+
+        this.register(new GenericRecipe("chem.growinertanthrax").setupNamed(600, 500)
+                .inputFluids(new FluidStack(Fluids.WATER, 4_000))
+                .inputItems(new ComparableStack(ModTerrainItems.bacteria_anthrax_inert.get()), new ComparableStack(ModTerrainItems.bacteria_agar.get()))
+                .outputItems(new ItemStack(ModTerrainItems.bacteria_anthrax_inert.get(), 2)));
+
+        this.register(new GenericRecipe("chem.growmutatedanthrax").setupNamed(600, 500)
+                .inputFluids(new FluidStack(Fluids.WATER, 4_000))
+                .inputItems(new ComparableStack(ModTerrainItems.bacteria_anthrax_mutated.get()), new ComparableStack(ModTerrainItems.bacteria_agar.get()))
+                .outputItems(new ItemStack(ModTerrainItems.bacteria_anthrax_mutated.get(), 2)));
+
+        // port: 1.7 also gives a tiny pile of nuclear waste beside the weighted pick; GenericRecipe has one weighted slot only
+        this.register(new GenericRecipe("chem.mutateanthrax").setupNamed(600, 2_000)
+                .inputFluids(new FluidStack(Fluids.WATER, 4_000))
+                .inputItems(new ComparableStack(ModTerrainItems.bacteria_anthrax_inert.get()),
+                        new ComparableStack(ModTerrainItems.bacteria_agar.get()),
+                        CO60.nugget())
+                .outputChoices(
+                        new OutputChoice(new ItemStack(ModTerrainItems.bacteria_anthrax_mutated.get()), 1),
+                        new OutputChoice(new ItemStack(ModTerrainItems.bacteria_anthrax_dead.get()), 79),
+                        new OutputChoice(new ItemStack(ModTerrainItems.bacteria_anthrax_inert.get()), 20)));
 
         /// OSMIRIDIUM ///
         this.register(new GenericRecipe("chem.osmiridiumdeath").setup(240, 1_000)

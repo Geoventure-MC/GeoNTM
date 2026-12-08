@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import fr.geoventure.geontm.blocks.ModNuclearMiscBlocks;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineRadiolysis;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineReactorBreeding;
-import fr.geoventure.geontm.tileentity.machine.TileEntityReactorControl;
 import fr.geoventure.geontm.tileentity.machine.TileEntityReactorResearch;
 
 /** Feature-local block-entity types for the miscellaneous nuclear machines and the legacy pile. */
@@ -37,10 +36,6 @@ public final class ModNuclearMiscBlockEntities {
             REG.blockEntity("machine_reactor_small", () -> BlockEntities.ticking(
                     TileEntityReactorResearch::new, TileEntityReactorResearch::clientTick,
                     TileEntityReactorResearch::serverTick, ModNuclearMiscBlocks.REACTOR_RESEARCH.get()));
-    public static final RegistryObject<BlockEntityType<TileEntityReactorControl>> REACTOR_CONTROL =
-            REG.blockEntity("machine_controller", () -> BlockEntities.serverTicking(
-                    TileEntityReactorControl::new, TileEntityReactorControl::serverTick,
-                    ModNuclearMiscBlocks.MACHINE_CONTROLLER.get()));
 
     public static final RegistryObject<BlockEntityType<TileEntityPileFuel>> PILE_FUEL =
             REG.blockEntity("pile_fuel", () -> BlockEntities.serverTicking(

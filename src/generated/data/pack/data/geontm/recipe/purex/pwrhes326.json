@@ -3,8 +3,7 @@
   "name": "purex.pwrhes326",
   "input_items": [
     {
-      "ingredient": "geontm:pwr_fuel_depleted_hes326",
-      "exact": true
+      "ingredient": "geontm:pwr_fuel_depleted_hes326"
     }
   ],
   "input_fluids": [
@@ -39,5 +38,5 @@
   },
   "name_wrapper": "purex.recycle",
   "auto_switch_group": "autoswitch.pwr",
-  "order": 34
+  "order": 27
 }

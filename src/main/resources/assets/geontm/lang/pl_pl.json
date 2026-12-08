@@ -5670,6 +5670,8 @@
   "block.geontm.floodlight": "Zasilany reflektor",
   "block.geontm.floodlight_beam": "Wiązka reflektora",
   "block.geontm.lamp_demon": "Lampa Diabelskiego Rdzenia",
+  "block.geontm.spinny_light": "Kręcące Światło",
+  "desc.spinnylight": "Zmień kolor klikając prawym przyciskiem myszy na barwnik",
   "block.geontm.lantern": "Latarnia",
   "block.geontm.deco_toaster_iron": "Zepsuty toster",
   "block.geontm.deco_toaster_steel": "Zepsuty toster",

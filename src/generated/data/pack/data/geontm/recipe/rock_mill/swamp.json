@@ -1,0 +1,36 @@
+{
+  "type": "geontm:rock_mill",
+  "name": "rock.swamp",
+  "input_items": [
+    {
+      "ingredient": "geontm:dirt_swamp"
+    }
+  ],
+  "output_items": [
+    [
+      {
+        "data": {
+          "id": "geontm:briquette_peat",
+          "count": 4
+        },
+        "weight": 150
+      },
+      {
+        "data": "minecraft:dirt",
+        "weight": 49
+      },
+      {
+        "data": "geontm:bacteria_anthrax_inert",
+        "weight": 1
+      }
+    ]
+  ],
+  "duration": 100,
+  "power": 25,
+  "icon": {
+    "id": "geontm:dirt_swamp"
+  },
+  "name_wrapper": "rock.crushing",
+  "auto_switch_group": "autoswitch.crushing",
+  "order": 9
+}

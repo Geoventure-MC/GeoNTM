@@ -10,5 +10,5 @@
   "output": "geontm:ingot_phosphorus",
   "duration": 100,
   "requires": "c:dusts/white_phosphorus",
-  "order": 344
+  "order": 345
 }

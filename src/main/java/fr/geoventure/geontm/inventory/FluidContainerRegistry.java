@@ -12,6 +12,7 @@ import fr.geoventure.geontm.items.machine.ItemFluidTank;
 import fr.geoventure.geontm.items.special.ItemCell;
 import fr.geoventure.geontm.lib.ItemIds;
 import fr.geoventure.geocore.Ids;
+import fr.geoventure.geocore.world.ComponentIngredient;
 import fr.geoventure.geocore.world.FilledContainers;
 import fr.geoventure.geocore.world.Ingredients;
 import java.util.TreeSet;
@@ -111,6 +112,10 @@ public final class FluidContainerRegistry implements FilledContainers.Dictionary
     /** Hands the dictionary to Core's recipe ingredients. Called once from common bootstrap. */
     public static void register() {
         FilledContainers.register(INSTANCE);
+        // a recipe's full tank shows in viewers with its fluid's tint, as make() writes it
+        ComponentIngredient.DISPLAY.register(stack -> {
+            if (stack.getItem() instanceof ItemFluidTank tank) tank.setFluid(stack, ItemFluidTank.getType(stack), tank.getFill(stack));
+        });
     }
 
     @Override

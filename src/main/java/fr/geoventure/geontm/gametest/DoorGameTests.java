@@ -4,13 +4,20 @@ import fr.geoventure.geontm.blocks.multiblock.MultiblockHandlerXR;
 import fr.geoventure.geontm.blocks.generic.BlockDoorGeneric;
 import fr.geoventure.geontm.tileentity.DoorDecl;
 import fr.geoventure.geontm.blocks.ModDoorBlocks;
+import fr.geoventure.geontm.blocks.ModOreBlocks;
+import fr.geoventure.geontm.blocks.multiblock.MultiblockSurface;
+import fr.geoventure.geocore.gametest.GameTestHelpers;
+import fr.geoventure.geocore.gametest.GameTests;
 import fr.geoventure.geontm.tileentity.TileEntityDoorGeneric;
 import fr.geoventure.geontm.tileentity.machine.TileEntityBlastDoor;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.Shapes;
 
 /**
  * The generic door's server-side contract: an assembled door toggles through OPENING to OPEN in
@@ -58,6 +65,40 @@ public final class DoorGameTests {
         });
     }
 
+    /** 1.7 doors are {@code Material.iron}: water around a door, closed or open, neither flows into nor breaks a cell. */
+    public static void waterDoorHoldsWater(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockDoorGeneric block = ModDoorBlocks.WATER_DOOR.get();
+        BlockPos core = helper.absolutePos(new BlockPos(8, 1, 8));
+        MultiblockHandlerXR.placeAssembled(level, core, block, Direction.NORTH);
+        TileEntityDoorGeneric door = (TileEntityDoorGeneric) level.getBlockEntity(core);
+        helper.assertTrue(door != null, "water door core has no block entity");
+        int cells = countCells(level, core, block);
+        for (BlockPos pos : BlockPos.betweenClosed(core.offset(-4, 0, -4), core.offset(4, 5, 4))) {
+            if (level.getBlockState(pos).isAir()) level.setBlock(pos, Blocks.WATER.defaultBlockState(), 3);
+        }
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(countCells(level, core, block) == cells, "water broke a closed water door");
+            helper.assertTrue(door.tryToggle(null), "the water door refused to open");
+            helper.runAfterDelay(DoorDecl.WATER_DOOR.timeToOpen() + 20, () -> {
+                helper.assertTrue(door.state == TileEntityDoorGeneric.STATE_OPEN, "the water door did not open; state=" + door.state);
+                helper.assertTrue(countCells(level, core, block) == cells, "water broke an open water door");
+                for (BlockPos pos : BlockPos.betweenClosed(core.offset(-12, 0, -12), core.offset(12, 6, 12))) {
+                    if (!level.getFluidState(pos).isEmpty() && !level.getBlockState(pos).is(block)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                }
+                helper.succeed();
+            });
+        });
+    }
+
+    private static int countCells(ServerLevel level, BlockPos core, BlockDoorGeneric block) {
+        int count = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(core.offset(-4, 0, -4), core.offset(4, 5, 4))) {
+            if (level.getBlockState(pos).is(block)) count++;
+        }
+        return count;
+    }
+
     /** Every declaration's open ranges stay inside its own footprint so the moving leaf only ever flags its own cells. */
     public static void declarationsAreConsistent(GameTestHelper helper) {
         for (BlockDoorGeneric block : new BlockDoorGeneric[] {
@@ -101,5 +142,38 @@ public final class DoorGameTests {
                     "the top leaf block must stay");
             helper.succeed();
         });
+    }
+
+    public static final int REGION_PADDING = 24;
+
+    /**
+     * A silo hatch cell asked for its shape or for cave-spike support while chunks generate reads its core only where
+     * the generation region holds it (eight chunks out): past the edge it is a full cube and holds no spike, never a
+     * crash. The first region leaves the core as the remembered hint, which the second must not read.
+     */
+    public static void cellInFeatureRegion(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockDoorGeneric block = ModDoorBlocks.SILO_HATCH_LARGE.get();
+        BlockPos base = helper.absolutePos(GameTests.paddedCentre(REGION_PADDING, 4));
+        BlockPos core = new BlockPos((base.getX() + 15) & ~15, base.getY(), base.getZ());
+        MultiblockHandlerXR.placeAssembled(level, core, block, Direction.NORTH);
+        BlockPos cell = core.west();
+        BlockState state = level.getBlockState(cell);
+        helper.assertTrue(state.is(block) && state.getValue(BlockDoorGeneric.CELL), "no hatch cell west of the core");
+        BlockPos stone = core.offset(-16, 0, 0);
+        level.setBlock(stone, Blocks.STONE.defaultBlockState(), 3);
+        BlockState spike = ModOreBlocks.stalactite_sulfur.get().defaultBlockState();
+        int chunkX = core.getX() >> 4, chunkZ = core.getZ() >> 4;
+        GameTestHelpers.featureRegion(level, chunkX - 1, chunkZ, region -> helper.assertTrue(
+                core.equals(MultiblockSurface.coreOfCell(region, cell)), "the region holding both chunks did not resolve the core"));
+        GameTestHelpers.featureRegion(level, chunkX - 9, chunkZ, region -> {
+            helper.assertTrue(MultiblockSurface.coreOfCell(region, cell) == null, "a core outside the generation region was resolved");
+            helper.assertTrue(state.getShape(region, cell).equals(Shapes.block()), "a cell whose core is outside the region is not a full cube");
+            helper.assertFalse(spike.canSurvive(region, cell.below()), "a cave spike hangs from a door cell (1.7: never)");
+            helper.assertTrue(spike.canSurvive(region, stone.below()), "a cave spike does not hang from stone");
+        });
+        GameTestHelpers.featureRegion(level, chunkX - 1, chunkZ, region -> helper.assertFalse(
+                spike.canSurvive(region, cell.below()), "a cave spike hangs from a door cell (1.7: never)"));
+        helper.succeed();
     }
 }

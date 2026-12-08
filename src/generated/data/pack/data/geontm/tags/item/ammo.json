@@ -47,6 +47,7 @@
     "geontm:ammo_standard_g10_shrapnel",
     "geontm:ammo_standard_g10_slug",
     "geontm:ammo_standard_g12",
+    "geontm:ammo_standard_g12_anthrax",
     "geontm:ammo_standard_g12_bp",
     "geontm:ammo_standard_g12_bp_magnum",
     "geontm:ammo_standard_g12_bp_slug",
@@ -115,6 +116,8 @@
     "geontm:ammo_standard_stone_iron",
     "geontm:ammo_standard_stone_shot",
     "geontm:ammo_standard_tau_uranium",
-    "geontm:gun_b92_ammo"
+    "geontm:bolt_steel",
+    "geontm:gun_b92_ammo",
+    "geontm:nugget_lead"
   ]
 }

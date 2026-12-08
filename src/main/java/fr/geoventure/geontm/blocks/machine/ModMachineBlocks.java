@@ -60,6 +60,7 @@ import fr.geoventure.geontm.blocks.network.RadioTorchCounter;
 import fr.geoventure.geontm.blocks.network.RadioTorchLogic;
 import fr.geoventure.geontm.blocks.network.RadioTorchReader;
 import fr.geoventure.geontm.blocks.network.RadioTorchReceiver;
+import fr.geoventure.geontm.blocks.network.RadioTorchRelay;
 import fr.geoventure.geontm.blocks.network.RadioTorchSender;
 import fr.geoventure.geocore.dejson.Shape;
 import net.minecraft.world.item.Item;
@@ -101,6 +102,13 @@ public final class ModMachineBlocks {
             "machine_satlink", MachineSatLink::new,
             p -> dummyable(p.strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()))
             .model(d -> d.models(Models.cubeAll("geontm:blocks/machine_satlinker_side")).states(Variants.simple()))
+            .loot(Loot.self())
+            .tag(BlockTag.PICKAXE);
+
+    public static final RegistryObject<MachineTrackingRadar> machine_tracking_radar = REG.<MachineTrackingRadar>block(
+            "machine_tracking_radar", MachineTrackingRadar::new,
+            p -> dummyable(p.strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()))
+            .transform(FOLDED)
             .loot(Loot.self())
             .tag(BlockTag.PICKAXE);
 
@@ -157,7 +165,8 @@ public final class ModMachineBlocks {
 
     public static final RegistryObject<BlockCargoElevator> cargo_elevator = REG.<BlockCargoElevator>block(
             "cargo_elevator", BlockCargoElevator::new,
-            p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().dynamicShape())
+            // forceSolidOn: 1.7 Material.iron; a dynamic shape alone is never solid and water would break it
+            p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().dynamicShape().forceSolidOn())
             .model(d -> d.models(Models.parented("minecraft:block/block", Slots.of("particle", "geontm:blocks/block_steel")))
                     .states(Variants.simple())).tag(BlockTag.PICKAXE);
 
@@ -1253,6 +1262,7 @@ public final class ModMachineBlocks {
         ModTabs.addTo(GeoNtmTab.MACHINES, machine_rtg_grey_item);
         tabItem(radsensor);
         tabItem(machine_satlink);
+        tabItem(GeoNtmTab.MISSILES, machine_tracking_radar);
         tabItem(geiger);
         tabItem(cargo_elevator);
         tabItem(pa_source);
@@ -1263,7 +1273,7 @@ public final class ModMachineBlocks {
         tabItem(pa_detector);
         tabItem(red_cable);
         tabItem(creative_generator);
-        tabItem(machine_large_turbine);
+        REG.blockItem(machine_large_turbine);
         tabItem(machine_turbine_gas);
         tabItem(machine_turbofan);
         tabItem(machine_steam_engine);
@@ -1308,7 +1318,7 @@ public final class ModMachineBlocks {
          REG.blockItem(machine_uf6_tank);
          REG.blockItem(machine_puf6_tank);
          tabItem(machine_bigasstank);
-         tabItem(machine_bat9000);
+         REG.blockItem(machine_bat9000);
         tabItem(fluid_valve);
         tabItem(machine_drain);
         tabItem(machine_electric_furnace_off);
@@ -1394,8 +1404,8 @@ public final class ModMachineBlocks {
         tabItem(foundry_basin);
         tabItem(foundry_outlet);
         tabItem(foundry_slagtap);
-        tabItem(machine_difurnace_off);
-        tabItem(machine_difurnace_ext);
+        REG.blockItem(machine_difurnace_off);
+        REG.blockItem(machine_difurnace_ext);
         tabItem(GeoNtmTab.MISSILES, launch_pad);
         tabItem(GeoNtmTab.MISSILES, launchpad_soyuz);
         tabItem(GeoNtmTab.MISSILES, launchpad_lambda);
@@ -1450,6 +1460,11 @@ public final class ModMachineBlocks {
             properties -> properties.strength(0.1F, 6.0F).sound(SoundType.WOOD)
                     .noCollission().noOcclusion())
             .transform(radioSteady("rtty_controller"));
+    public static final RegistryObject<RadioTorchRelay> radio_torch_relay = REG.block(
+            "radio_torch_relay", RadioTorchRelay::new,
+            properties -> properties.strength(0.1F, 6.0F).sound(SoundType.WOOD)
+                    .noCollission().noOcclusion())
+            .transform(radioSteady("rtty_relay"));
     public static final RegistryObject<RadioTelex> radio_telex = REG.block(
             "radio_telex", RadioTelex::new,
             properties -> properties.strength(3.0F, 6.0F).sound(SoundType.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().noOcclusion())
@@ -1468,6 +1483,7 @@ public final class ModMachineBlocks {
         radioItem("radio_torch_logic", radio_torch_logic, "rtty_logic_on");
         radioItem("radio_torch_counter", radio_torch_counter, "rtty_counter");
         radioItem("radio_torch_controller", radio_torch_controller, "rtty_controller");
+        radioItem("radio_torch_relay", radio_torch_relay, "rtty_relay");
         radioItem("radio_telex", radio_telex, null);
         radioItem("radio_autocal", radio_autocal, null);
     }

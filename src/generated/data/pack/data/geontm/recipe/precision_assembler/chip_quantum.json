@@ -53,7 +53,7 @@
   "blueprint_pools": [
     "528.chip_quantum"
   ],
-  "order": 6,
+  "order": 8,
   "requires": [
     "enable_528"
   ],

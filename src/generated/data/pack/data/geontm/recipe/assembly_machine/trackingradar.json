@@ -1,0 +1,35 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.trackingradar",
+  "input_items": [
+    {
+      "ingredient": "#c:concretes",
+      "count": 32
+    },
+    {
+      "ingredient": "#c:plates_cast/any_resistant_alloy",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:mechanisms/weaponsteel",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:magnetron",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:circuit_controller",
+      "count": 3
+    },
+    {
+      "ingredient": "geontm:drive_disk_flightdata_processed"
+    }
+  ],
+  "output_items": [
+    "geontm:machine_tracking_radar"
+  ],
+  "duration": 200,
+  "power": 2500,
+  "order": 90624
+}

@@ -3,9 +3,8 @@ package fr.geoventure.geontm.inventory.container;
 import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geontm.blocks.machine.ModMachineBlocks;
 import fr.geoventure.geontm.inventory.ModMenus;
-import fr.geoventure.geontm.items.machine.IItemFluidId;
-import fr.geoventure.geontm.lib.Library;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineMixer;
+import fr.geoventure.geontm.util.InventoryUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -18,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jspecify.annotations.Nullable;
 
-/** The legacy Mixer menu: battery, solid input, output-fluid identifier, and two upgrades. */
+/** The legacy Mixer menu: battery, solid input, output-fluid identifier, and two upgrades. Shift-click asks each slot. */
 public class ContainerMixer extends AbstractContainerMenu {
 
     public static final int MACHINE_SLOTS = 5;
@@ -80,18 +79,13 @@ public class ContainerMixer extends AbstractContainerMenu {
             int invStart = MACHINE_SLOTS;
             int invEnd = MACHINE_SLOTS + 36;
             if (index < invStart) {
-                if (!moveItemStackTo(stack, invStart, invEnd, true)) return ItemStack.EMPTY;
-            } else if (Library.isBattery(stack)) {
-                if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
-            } else if (stack.getItem() instanceof IItemFluidId) {
-                if (!moveItemStackTo(stack, 2, 3, false)) return ItemStack.EMPTY;
-            } else if (Library.isMachineUpgrade(stack)) {
-                if (!moveItemStackTo(stack, 3, 5, false)) return ItemStack.EMPTY;
-            } else {
-                if (!moveItemStackTo(stack, 1, 2, false)) return ItemStack.EMPTY;
+                if (!InventoryUtil.mergeItemStack(this.slots, stack, invStart, invEnd, true)) return ItemStack.EMPTY;
+            } else if (!InventoryUtil.mergeItemStack(this.slots, stack, 0, invStart, false)) {
+                return ItemStack.EMPTY;
             }
             if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
             else slot.setChanged();
+            slot.onTake(player, stack);
         }
         return result;
     }

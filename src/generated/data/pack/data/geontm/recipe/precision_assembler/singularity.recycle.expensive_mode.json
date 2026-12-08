@@ -1,0 +1,54 @@
+{
+  "type": "geontm:precision_assembler",
+  "name": "precass.singularity.recycle",
+  "input_items": [
+    {
+      "ingredient": "geontm:broken_item",
+      "exact": true,
+      "item_data": {
+        "broken_item": "geontm:orbital_assembly_singularity"
+      }
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geontm:singularity_proto",
+      "chance": 1.0
+    },
+    {
+      "id": "geontm:powder_schrabidium",
+      "count": 32,
+      "chance": 1.0
+    },
+    {
+      "id": "geontm:plate_welded_tcalloy",
+      "count": 16,
+      "chance": 1.0
+    },
+    {
+      "id": "geontm:wire_dense_bscco",
+      "count": 16,
+      "chance": 1.0
+    },
+    {
+      "id": "geontm:item_expensive_degenerate_matter",
+      "chance": 1.0
+    }
+  ],
+  "duration": 600,
+  "power": 20000,
+  "icon": {
+    "id": "geontm:broken_item",
+    "item_data": {
+      "broken_item": "geontm:orbital_assembly_singularity"
+    }
+  },
+  "name_wrapper": "precass.recycle",
+  "order": 3,
+  "requires": [
+    "expensive_mode"
+  ],
+  "geocore:requires": [
+    "expensive_mode"
+  ]
+}

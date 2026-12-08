@@ -104,8 +104,8 @@ public final class ModMaterialTags {
                 "geontm:powder_ash_soot", "geontm:powder_coal", "geontm:oil_tar_crack", "geontm:oil_tar_crude",
                 "minecraft:black_dye");
         tag("dyes/blue", "geontm:chemical_dye_blue", "geontm:crayon_blue", "geontm:powder_lapis", "minecraft:blue_dye");
-        tag("dyes/brown", "geontm:chemical_dye_brown", "geontm:crayon_brown", "geontm:powder_ash_fly", "geontm:powder_lignite",
-                "minecraft:brown_dye");
+        tag("dyes/brown", "geontm:chemical_dye_brown", "geontm:crayon_brown", "geontm:oil_tar_wood", "geontm:powder_ash_fly",
+                "geontm:powder_lignite", "minecraft:brown_dye");
         tag("dyes/cyan", "geontm:chemical_dye_cyan", "geontm:crayon_cyan", "geontm:oil_tar_wax", "minecraft:cyan_dye");
         tag("dyes/gray", "geontm:chemical_dye_gray", "geontm:crayon_gray", "geontm:oil_tar_coal", "geontm:powder_ash_misc",
                 "minecraft:gray_dye");
@@ -133,6 +133,8 @@ public final class ModMaterialTags {
                 "minecraft:gray_stained_glass", "minecraft:light_gray_stained_glass", "minecraft:cyan_stained_glass",
                 "minecraft:purple_stained_glass", "minecraft:blue_stained_glass", "minecraft:brown_stained_glass",
                 "minecraft:green_stained_glass", "minecraft:red_stained_glass", "minecraft:black_stained_glass");
+        // 1.7 KEY_CLEARGLASS "blockGlassColorless", for the same reason
+        tag("glass_blocks/colorless", "minecraft:glass");
         tag("glass_panes", "minecraft:glass_pane", "minecraft:white_stained_glass_pane",
                 "minecraft:orange_stained_glass_pane", "minecraft:magenta_stained_glass_pane",
                 "minecraft:light_blue_stained_glass_pane", "minecraft:yellow_stained_glass_pane",

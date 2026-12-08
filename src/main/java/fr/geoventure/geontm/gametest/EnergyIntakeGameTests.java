@@ -69,6 +69,8 @@ public final class EnergyIntakeGameTests {
         Case(String id, Predicate<Direction> open) { this(id, open, true); }
     }
 
+    private record FaceCheck(BlockPos cell, Direction side) {}
+
     private EnergyIntakeGameTests() {}
 
     public static void init() {}
@@ -113,35 +115,63 @@ public final class EnergyIntakeGameTests {
             List<BlockPos> footprint = ForeignEnergySweep.footprint(level, core);
             if (!(level.getBlockEntity(core) instanceof IEnergyHandlerMK2 machine)) {
                 problems.add(current.id() + " has no energy handler at its core");
-            } else {
-                int pushed = 0;
-                for (BlockPos cell : footprint) {
-                    for (Direction side : Direction.values()) {
-                        if (!level.getBlockState(cell.relative(side)).isAir()) continue;
-                        EnergyView view = EnergyCompat.find(level, cell, side);
-                        String where = current.id() + " " + helper.relativePos(cell) + " " + side;
-                        if (!current.open().test(side)) {
-                            if (view != null) problems.add(where + " is open though NTM closes it");
-                            continue;
-                        }
-                        if (view == null) {
-                            problems.add(where + " exposes no energy");
-                            continue;
-                        }
-                        machine.setPower(0);
-                        long taken = view.insert(PUSH_FE);
-                        if (taken != PUSH_FE || current.readBack() && machine.getPower() != EnergyConversion.heFromFe(PUSH_FE)) {
-                            problems.add(where + " took " + taken + " FE, core holds " + machine.getPower() + " HE");
-                        }
-                        pushed++;
-                    }
-                }
-                if (pushed == 0) problems.add(current.id() + " has no face that takes a push");
-                machine.setPower(0);
+                clear(level, footprint);
+                next(helper, cases, index + 1, problems);
+                return;
             }
-            clear(level, footprint);
-            next(helper, cases, index + 1, problems);
+            List<FaceCheck> faces = new ArrayList<>();
+            for (BlockPos cell : footprint) {
+                for (Direction side : Direction.values()) {
+                    if (level.getBlockState(cell.relative(side)).isAir()) faces.add(new FaceCheck(cell, side));
+                }
+            }
+            pushFaces(helper, cases, index, current, footprint, machine, faces, 0, 0, problems);
         });
+    }
+
+    private static void pushFaces(GameTestHelper helper, List<Case> cases, int index, Case current,
+                                  List<BlockPos> footprint, IEnergyHandlerMK2 machine, List<FaceCheck> faces,
+                                  int faceIndex, int pushedTotal, List<String> problems) {
+        ServerLevel level = helper.getLevel();
+        long pushHe = EnergyConversion.heFromFe(PUSH_FE);
+        long maxPerTick = machine.getReceiverSpeed();
+        long pushedHeThisTick = 0;
+        int pushed = pushedTotal;
+        for (int i = faceIndex; i < faces.size(); i++) {
+            FaceCheck check = faces.get(i);
+            BlockPos cell = check.cell();
+            Direction side = check.side();
+            EnergyView view = EnergyCompat.find(level, cell, side);
+            String where = current.id() + " " + helper.relativePos(cell) + " " + side;
+            if (!current.open().test(side)) {
+                if (view != null) problems.add(where + " is open though NTM closes it");
+                continue;
+            }
+            if (view == null) {
+                problems.add(where + " exposes no energy");
+                continue;
+            }
+            // MachineEnergyStaging enforces per-tick receiverSpeed across all faces of a machine:
+            // yield to the next tick before exhausting the machine's per-tick intake budget.
+            if (pushedHeThisTick > 0 && pushedHeThisTick + pushHe > maxPerTick) {
+                final int resumeAt = i;
+                final int resumePushed = pushed;
+                helper.runAfterDelay(1, () -> pushFaces(helper, cases, index, current, footprint, machine,
+                        faces, resumeAt, resumePushed, problems));
+                return;
+            }
+            machine.setPower(0);
+            long taken = view.insert(PUSH_FE);
+            pushedHeThisTick += EnergyConversion.heFromFe(taken);
+            if (taken != PUSH_FE || current.readBack() && machine.getPower() != pushHe) {
+                problems.add(where + " took " + taken + " FE, core holds " + machine.getPower() + " HE");
+            }
+            pushed++;
+        }
+        if (pushed == 0) problems.add(current.id() + " has no face that takes a push");
+        machine.setPower(0);
+        clear(level, footprint);
+        next(helper, cases, index + 1, problems);
     }
 
     /** A machine that is off (no buffer) refuses and says so; the same machine switched on takes the push. */
