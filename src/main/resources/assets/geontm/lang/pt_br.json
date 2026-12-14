@@ -4052,7 +4052,7 @@
   "desc.chargeadds": "Cada Carga Adiciona:",
   "desc.radius": "Raio: %sm",
   "item.geontm.ingot_tungsten_carbide": "Lingote de Carbeto de Tungstênio",
-  "geontm.gemrender.missing": "O GemRender não está instalado. Sem ele, as máquinas do GEONTM são renderizadas muito mais lentamente; instale o GemRender para um desempenho muito melhor.",
+  "geontm.georender.missing": "O GeoRender não está instalado. Sem ele, as máquinas do GEONTM são renderizadas muito mais lentamente; instale o GeoRender para um desempenho muito melhor.",
   "item.geontm.raw_aluminium": "Alumínio Bruto",
   "item.geontm.raw_beryllium": "Berílio Bruto",
   "item.geontm.raw_lead": "Chumbo Bruto",
@@ -6897,11 +6897,11 @@
   "item.geontm.bedrock_ore.type.light": "Metal Leve",
   "item.geontm.bedrock_ore.type.nonmetal": "Não Metal",
   "item.geontm.bedrock_ore.type.rare": "Terra Rara",
-  "desc.ntmspace.infiniteFluid.dry": "O ambiente atual tem pressão de vapor insuficiente",
-  "desc.ntmspace.infiniteFluid.incompatible": "O ambiente atual tem uma tabela de fluidos incompatível",
-  "desc.ntmspace.infiniteFluid.requires": "Requer: tabela de %s",
-  "desc.ntmspace.infiniteFluid.release": "Liberar 0,2 atm de vapor na atmosfera adicionará uma tabela em corpos celestes secos",
-  "desc.ntmspace.infiniteFluid.current": "Ambiente atual: tabela de %s",
+  "desc.geospace.infiniteFluid.dry": "O ambiente atual tem pressão de vapor insuficiente",
+  "desc.geospace.infiniteFluid.incompatible": "O ambiente atual tem uma tabela de fluidos incompatível",
+  "desc.geospace.infiniteFluid.requires": "Requer: tabela de %s",
+  "desc.geospace.infiniteFluid.release": "Liberar 0,2 atm de vapor na atmosfera adicionará uma tabela em corpos celestes secos",
+  "desc.geospace.infiniteFluid.current": "Ambiente atual: tabela de %s",
   "chat.surveyScanner.foundOil": "PETRÓLEO ENCONTRADO!",
   "chat.surveyScanner.foundBedrockOil": "PETRÓLEO DE BEDROCK ENCONTRADO!",
   "chat.surveyScanner.foundColtan": "COLTAN ENCONTRADO!",
@@ -7029,5 +7029,5 @@
   "item.geontm.scuttertail": "Cauda Scuttertail",
   "item.geontm.core_angel": "Núcleo Angelical",
   "item.geontm.spawn_angel": "Invocar Anjo Radioativo",
-  "chat.hbmspace.angel.flicker": "As estrelas começam a cintilar..."
+  "chat.geospace.angel.flicker": "As estrelas começam a cintilar..."
 }

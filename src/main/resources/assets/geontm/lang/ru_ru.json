@@ -4147,7 +4147,7 @@
   "desc.chargeadds": "Каждый заряд добавляет:",
   "desc.radius": "Радиус: %sм",
   "item.geontm.ingot_tungsten_carbide": "Слиток карбида вольфрама",
-  "geontm.gemrender.missing": "GemRender не установлен. Без него машины GEONTM отрисовываются заметно медленнее; установите GemRender для значительно лучшей производительности.",
+  "geontm.georender.missing": "GeoRender не установлен. Без него машины GEONTM отрисовываются заметно медленнее; установите GeoRender для значительно лучшей производительности.",
   "item.geontm.raw_aluminium": "Сырой алюминий",
   "item.geontm.raw_beryllium": "Сырой бериллий",
   "item.geontm.raw_lead": "Сырой свинец",
@@ -7080,11 +7080,11 @@
   "item.geontm.bedrock_ore.type.light": "Лёгкая металлическая",
   "item.geontm.bedrock_ore.type.nonmetal": "Неметаллическая",
   "item.geontm.bedrock_ore.type.rare": "Редкоземельная",
-  "desc.ntmspace.infiniteFluid.dry": "В текущей среде недостаточное давление паров",
-  "desc.ntmspace.infiniteFluid.incompatible": "В текущей среде несовместимая таблица жидкостей",
-  "desc.ntmspace.infiniteFluid.requires": "Требуется таблица: %s",
-  "desc.ntmspace.infiniteFluid.release": "Выпуск 0,2 атм пара в атмосферу добавит таблицу на сухих небесных телах",
-  "desc.ntmspace.infiniteFluid.current": "Текущая среда: таблица %s",
+  "desc.geospace.infiniteFluid.dry": "В текущей среде недостаточное давление паров",
+  "desc.geospace.infiniteFluid.incompatible": "В текущей среде несовместимая таблица жидкостей",
+  "desc.geospace.infiniteFluid.requires": "Требуется таблица: %s",
+  "desc.geospace.infiniteFluid.release": "Выпуск 0,2 атм пара в атмосферу добавит таблицу на сухих небесных телах",
+  "desc.geospace.infiniteFluid.current": "Текущая среда: таблица %s",
   "chat.surveyScanner.foundOil": "Найдена нефть!",
   "chat.surveyScanner.foundBedrockOil": "Найдена БЕДРОК-НЕФТЬ!",
   "chat.surveyScanner.foundColtan": "Найден колтан!",
@@ -7217,5 +7217,5 @@
   "item.geontm.scuttertail": "Хвост скаттера",
   "item.geontm.core_angel": "Ангельское жар-ядро",
   "item.geontm.spawn_angel": "Жар-Ангел",
-  "chat.hbmspace.angel.flicker": "Звёзды начинают мерцать..."
+  "chat.geospace.angel.flicker": "Звёзды начинают мерцать..."
 }

@@ -138,11 +138,11 @@ public class ItemInfiniteFluid extends CompatItem implements IInfiniteFluidItem,
         var table = WRONG_WATER_TABLE.getOr(stack, null);
         if (table != null && mine != null) {
             var dry = table == Fluids.NONE;
-            adder.accept(Component.translatable(dry ? "desc.ntmspace.infiniteFluid.dry"
-                    : "desc.ntmspace.infiniteFluid.incompatible"));
-            adder.accept(Component.translatable("desc.ntmspace.infiniteFluid.requires", mine.getDisplayNameString()));
-            adder.accept(dry ? Component.translatable("desc.ntmspace.infiniteFluid.release")
-                    : Component.translatable("desc.ntmspace.infiniteFluid.current", table.getDisplayNameString()));
+            adder.accept(Component.translatable(dry ? "desc.geospace.infiniteFluid.dry"
+                    : "desc.geospace.infiniteFluid.incompatible"));
+            adder.accept(Component.translatable("desc.geospace.infiniteFluid.requires", mine.getDisplayNameString()));
+            adder.accept(dry ? Component.translatable("desc.geospace.infiniteFluid.release")
+                    : Component.translatable("desc.geospace.infiniteFluid.current", table.getDisplayNameString()));
         }
     }
 }

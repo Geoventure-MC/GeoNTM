@@ -10,7 +10,7 @@ final class StructureTileData {
     private StructureTileData() {}
 
     static void register() {
-        for (var id : new String[]{"tileentity_stardar", "tileentity_air_vent", "tileentity_chungus", "ntmspace:plushie"}) {
+        for (var id : new String[]{"tileentity_stardar", "tileentity_air_vent", "tileentity_chungus", "geospace:plushie"}) {
             LegacyStructureTiles.registerDataMigration(id, UnaryOperator.identity());
         }
         for (var id : new String[]{"tileentity_radiator", "tileentity_condenser_powered"}) {

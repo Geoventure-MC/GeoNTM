@@ -470,7 +470,7 @@ public final class LegacyStructurePalette {
         // geontm-space re-registers the aluminium ladder under its own namespace and its structures keep
         // referring to it by the 1.7 name; prefer it when present, HBM's stays for HBM's content.
         if (geontm.equals("ladder_aluminium")) {
-            Block space = BuiltInRegistries.BLOCK.getOptional(Ids.of("ntmspace", "ladder_aluminium")).orElse(null);
+            Block space = BuiltInRegistries.BLOCK.getOptional(Ids.of("geospace", "ladder_aluminium")).orElse(null);
             if (space != null) {
                 Rule ladder = RULES.get(geontm);
                 BlockState base = space.defaultBlockState();

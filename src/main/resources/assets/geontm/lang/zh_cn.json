@@ -4140,7 +4140,7 @@
   "desc.chargeadds": "每次充电增加:",
   "desc.radius": "半径: %s m",
   "item.geontm.ingot_tungsten_carbide": "碳化钨锭",
-  "geontm.gemrender.missing": "未安装 GemRender。没有它，GEONTM的机器渲染会慢得多；安装 GemRender 可大幅提升性能。",
+  "geontm.georender.missing": "未安装 GeoRender。没有它，GEONTM的机器渲染会慢得多；安装 GeoRender 可大幅提升性能。",
   "item.geontm.raw_aluminium": "粗铝矿",
   "item.geontm.raw_beryllium": "粗铍矿",
   "item.geontm.raw_lead": "粗铅矿",
@@ -7059,11 +7059,11 @@
   "item.geontm.bedrock_ore.type.light": "轻金属",
   "item.geontm.bedrock_ore.type.nonmetal": "非金属",
   "item.geontm.bedrock_ore.type.rare": "稀土",
-  "desc.ntmspace.infiniteFluid.dry": "当前环境的蒸气压不足",
-  "desc.ntmspace.infiniteFluid.incompatible": "当前环境的流体表不兼容",
-  "desc.ntmspace.infiniteFluid.requires": "需要：%s 表",
-  "desc.ntmspace.infiniteFluid.release": "在干燥天体上向大气释放0.2atm的蒸气将添加一张表",
-  "desc.ntmspace.infiniteFluid.current": "当前环境：%s 表",
+  "desc.geospace.infiniteFluid.dry": "当前环境的蒸气压不足",
+  "desc.geospace.infiniteFluid.incompatible": "当前环境的流体表不兼容",
+  "desc.geospace.infiniteFluid.requires": "需要：%s 表",
+  "desc.geospace.infiniteFluid.release": "在干燥天体上向大气释放0.2atm的蒸气将添加一张表",
+  "desc.geospace.infiniteFluid.current": "当前环境：%s 表",
   "chat.surveyScanner.foundOil": "发现石油！",
   "chat.surveyScanner.foundBedrockOil": "发现基岩石油！",
   "chat.surveyScanner.foundColtan": "发现钶钽铁矿！",
@@ -7196,5 +7196,5 @@
   "item.geontm.scuttertail": "斯卡特螈尾巴",
   "item.geontm.core_angel": "天使核心",
   "item.geontm.spawn_angel": "生成放射性天使",
-  "chat.hbmspace.angel.flicker": "星星开始闪烁……"
+  "chat.geospace.angel.flicker": "星星开始闪烁……"
 }

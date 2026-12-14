@@ -4014,7 +4014,7 @@
   "desc.chargeadds": "Ogni addebito aggiunge:",
   "desc.radius": "Raggio: %sm",
   "item.geontm.ingot_tungsten_carbide": "Lingotto di carburo di tungsteno",
-  "geontm.gemrender.missing": "GemRender non è installato. Senza di esso, le macchine di GEONTM vengono disegnate molto più lentamente; installa GemRender per prestazioni nettamente migliori.",
+  "geontm.georender.missing": "GeoRender non è installato. Senza di esso, le macchine di GEONTM vengono disegnate molto più lentamente; installa GeoRender per prestazioni nettamente migliori.",
   "item.geontm.raw_aluminium": "Alluminio grezzo",
   "item.geontm.raw_beryllium": "Berillio grezzo",
   "item.geontm.raw_lead": "Piombo grezzo",
@@ -6854,11 +6854,11 @@
   "item.geontm.bedrock_ore.type.light": "Metallo leggero",
   "item.geontm.bedrock_ore.type.nonmetal": "Non metallo",
   "item.geontm.bedrock_ore.type.rare": "Terre rare",
-  "desc.ntmspace.infiniteFluid.dry": "L'ambiente attuale ha una pressione di vapore insufficiente",
-  "desc.ntmspace.infiniteFluid.incompatible": "L'ambiente attuale ha una tabella dei fluidi incompatibile",
-  "desc.ntmspace.infiniteFluid.requires": "Richiede: tabella %s",
-  "desc.ntmspace.infiniteFluid.release": "Rilasciare 0,2 atm di vapore nell'atmosfera aggiungerà una tabella sui corpi celesti aridi",
-  "desc.ntmspace.infiniteFluid.current": "Ambiente attuale: tabella %s",
+  "desc.geospace.infiniteFluid.dry": "L'ambiente attuale ha una pressione di vapore insufficiente",
+  "desc.geospace.infiniteFluid.incompatible": "L'ambiente attuale ha una tabella dei fluidi incompatibile",
+  "desc.geospace.infiniteFluid.requires": "Richiede: tabella %s",
+  "desc.geospace.infiniteFluid.release": "Rilasciare 0,2 atm di vapore nell'atmosfera aggiungerà una tabella sui corpi celesti aridi",
+  "desc.geospace.infiniteFluid.current": "Ambiente attuale: tabella %s",
   "chat.surveyScanner.foundOil": "Trovato PETROLIO!",
   "chat.surveyScanner.foundBedrockOil": "Trovato PETROLIO DA BEDROCK!",
   "chat.surveyScanner.foundColtan": "Trovato COLTAN!",
@@ -6985,5 +6985,5 @@
   "item.geontm.scuttertail": "Coda di scutter",
   "item.geontm.core_angel": "Nucleo angelico",
   "item.geontm.spawn_angel": "Genera Angelo radioattivo",
-  "chat.hbmspace.angel.flicker": "Le stelle iniziano a tremolare..."
+  "chat.geospace.angel.flicker": "Le stelle iniziano a tremolare..."
 }

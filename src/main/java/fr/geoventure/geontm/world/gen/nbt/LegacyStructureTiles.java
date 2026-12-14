@@ -318,7 +318,7 @@ public final class LegacyStructureTiles {
         }
         Item item = item(path);
         // Addon items kept their 1.7 geontm: names in these files (Space's ores, tools, flora).
-        if (item == null && path.startsWith("geontm:")) item = item("ntmspace:" + path.substring("geontm:".length()));
+        if (item == null && path.startsWith("geontm:")) item = item("geospace:" + path.substring("geontm:".length()));
         return item;
     }
 

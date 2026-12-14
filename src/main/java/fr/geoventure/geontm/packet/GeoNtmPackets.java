@@ -212,7 +212,7 @@ public final class GeoNtmPackets {
                 (payload, context) -> handlePropsSync(context.player(), payload));
         GeoCoreNetwork.registerPlayToClient(GemRenderNoticePayload.CODEC, (payload, context) -> {
             if (!Instancing.isAvailable()) {
-                context.player().sendSystemMessage(Component.translatable("geontm.gemrender.missing").withStyle(ChatFormatting.GOLD));
+                context.player().sendSystemMessage(Component.translatable("geontm.georender.missing").withStyle(ChatFormatting.GOLD));
             }
         });
         GeoCoreNetwork.registerPlayToClient(MachineConfigPayload.CODEC, (payload, context) ->

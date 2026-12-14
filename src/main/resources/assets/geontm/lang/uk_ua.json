@@ -4143,7 +4143,7 @@
   "desc.chargeadds": "Кожен заряд додає:",
   "desc.radius": "Радіус: %sm",
   "item.geontm.ingot_tungsten_carbide": "Зливок карбіду вольфраму",
-  "geontm.gemrender.missing": "GemRender не встановлено. Без нього машини GEONTM відображаються значно повільніше; встановіть GemRender для значно кращої продуктивності.",
+  "geontm.georender.missing": "GeoRender не встановлено. Без нього машини GEONTM відображаються значно повільніше; встановіть GeoRender для значно кращої продуктивності.",
   "item.geontm.raw_aluminium": "Сирий алюміній",
   "item.geontm.raw_beryllium": "Сирий берилій",
   "item.geontm.raw_lead": "Сирий свинець",
@@ -7054,11 +7054,11 @@
   "item.geontm.bedrock_ore.type.light": "Легкометальна",
   "item.geontm.bedrock_ore.type.nonmetal": "Неметалева",
   "item.geontm.bedrock_ore.type.rare": "Рідкоземельна",
-  "desc.ntmspace.infiniteFluid.dry": "Поточне середовище має недостатній тиск пари",
-  "desc.ntmspace.infiniteFluid.incompatible": "Поточне середовище має несумісну таблицю рідин",
-  "desc.ntmspace.infiniteFluid.requires": "Потрібна таблиця: %s",
-  "desc.ntmspace.infiniteFluid.release": "Випуск 0,2 атм пари в атмосферу додасть таблицю на сухих небесних тілах",
-  "desc.ntmspace.infiniteFluid.current": "Поточне середовище: таблиця %s",
+  "desc.geospace.infiniteFluid.dry": "Поточне середовище має недостатній тиск пари",
+  "desc.geospace.infiniteFluid.incompatible": "Поточне середовище має несумісну таблицю рідин",
+  "desc.geospace.infiniteFluid.requires": "Потрібна таблиця: %s",
+  "desc.geospace.infiniteFluid.release": "Випуск 0,2 атм пари в атмосферу додасть таблицю на сухих небесних тілах",
+  "desc.geospace.infiniteFluid.current": "Поточне середовище: таблиця %s",
   "chat.surveyScanner.foundOil": "Знайдено НАФТУ!",
   "chat.surveyScanner.foundBedrockOil": "Знайдено НАФТУ З БЕДРОКУ!",
   "chat.surveyScanner.foundColtan": "Знайдено КОЛТАН!",
@@ -7190,5 +7190,5 @@
   "item.geontm.scuttertail": "Скаттерів хвіст",
   "item.geontm.core_angel": "Ангельське ядро",
   "item.geontm.spawn_angel": "Викликати радіоактивного ангела",
-  "chat.hbmspace.angel.flicker": "Зорі починають мерехтіти..."
+  "chat.geospace.angel.flicker": "Зорі починають мерехтіти..."
 }

@@ -4055,7 +4055,7 @@
   "desc.chargeadds": "Każde ładowanie dodaje:",
   "desc.radius": "Promień: %sm",
   "item.geontm.ingot_tungsten_carbide": "Sztabka Węglika Wolframu",
-  "geontm.gemrender.missing": "GemRender nie jest zainstalowany. Bez niego maszyny GEONTM renderują się znacznie wolniej; zainstaluj GemRender, aby uzyskać znacznie lepszą wydajność.",
+  "geontm.georender.missing": "GeoRender nie jest zainstalowany. Bez niego maszyny GEONTM renderują się znacznie wolniej; zainstaluj GeoRender, aby uzyskać znacznie lepszą wydajność.",
   "item.geontm.raw_aluminium": "Surowy Glin",
   "item.geontm.raw_beryllium": "Surowy Beryl",
   "item.geontm.raw_lead": "Surowy Ołów",
@@ -6917,11 +6917,11 @@
   "item.geontm.bedrock_ore.type.light": "Lekki metal",
   "item.geontm.bedrock_ore.type.nonmetal": "Niemetal",
   "item.geontm.bedrock_ore.type.rare": "Pierwiastek ziem rzadkich",
-  "desc.ntmspace.infiniteFluid.dry": "Aktualne środowisko ma zbyt niskie ciśnienie pary",
-  "desc.ntmspace.infiniteFluid.incompatible": "Aktualne środowisko ma niezgodną tablicę płynów",
-  "desc.ntmspace.infiniteFluid.requires": "Wymaga: tablicy %s",
-  "desc.ntmspace.infiniteFluid.release": "Uwolnienie 0,2 atm pary do atmosfery doda tablicę na suchych ciałach niebieskich",
-  "desc.ntmspace.infiniteFluid.current": "Aktualne środowisko: tablica %s",
+  "desc.geospace.infiniteFluid.dry": "Aktualne środowisko ma zbyt niskie ciśnienie pary",
+  "desc.geospace.infiniteFluid.incompatible": "Aktualne środowisko ma niezgodną tablicę płynów",
+  "desc.geospace.infiniteFluid.requires": "Wymaga: tablicy %s",
+  "desc.geospace.infiniteFluid.release": "Uwolnienie 0,2 atm pary do atmosfery doda tablicę na suchych ciałach niebieskich",
+  "desc.geospace.infiniteFluid.current": "Aktualne środowisko: tablica %s",
   "chat.surveyScanner.foundOil": "Znaleziono ROPĘ!",
   "chat.surveyScanner.foundBedrockOil": "Znaleziono ROPĘ Z BEDROCKA!",
   "chat.surveyScanner.foundColtan": "Znaleziono COLTAN!",
@@ -7051,5 +7051,5 @@
   "item.geontm.scuttertail": "Ogon Scuttera",
   "item.geontm.core_angel": "Anielski Rdzeń",
   "item.geontm.spawn_angel": "Przywołaj Promieniotwórczego Anioła",
-  "chat.hbmspace.angel.flicker": "Gwiazdy zaczynają migotać..."
+  "chat.geospace.angel.flicker": "Gwiazdy zaczynają migotać..."
 }

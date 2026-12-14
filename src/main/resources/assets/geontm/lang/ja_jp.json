@@ -4170,7 +4170,7 @@
   "desc.chargeadds": "Each Charge Adds:",
   "desc.radius": "範囲：%sm",
   "item.geontm.ingot_tungsten_carbide": "炭化タングステンインゴット",
-  "geontm.gemrender.missing": "GemRender is not installed. Without it, HBM's machines render far slower; install GemRender for much better performance.",
+  "geontm.georender.missing": "GeoRender is not installed. Without it, HBM's machines render far slower; install GeoRender for much better performance.",
   "item.geontm.raw_aluminium": "アルミニウムの原石",
   "item.geontm.raw_beryllium": "ベリリウムの原石",
   "item.geontm.raw_lead": "鉛の原石",
@@ -7110,11 +7110,11 @@
   "item.geontm.bedrock_ore.type.light": "軽金属質",
   "item.geontm.bedrock_ore.type.nonmetal": "非金属質",
   "item.geontm.bedrock_ore.type.rare": "レアアース質",
-  "desc.ntmspace.infiniteFluid.dry": "Current environment has insufficient vapor pressure",
-  "desc.ntmspace.infiniteFluid.incompatible": "Current environment has an incompatible fluid table",
-  "desc.ntmspace.infiniteFluid.requires": "Requires: %s table",
-  "desc.ntmspace.infiniteFluid.release": "Releasing 0.2atm of vapor into the atmosphere will add a table on dry celestial bodies",
-  "desc.ntmspace.infiniteFluid.current": "Current environment: %s table",
+  "desc.geospace.infiniteFluid.dry": "Current environment has insufficient vapor pressure",
+  "desc.geospace.infiniteFluid.incompatible": "Current environment has an incompatible fluid table",
+  "desc.geospace.infiniteFluid.requires": "Requires: %s table",
+  "desc.geospace.infiniteFluid.release": "Releasing 0.2atm of vapor into the atmosphere will add a table on dry celestial bodies",
+  "desc.geospace.infiniteFluid.current": "Current environment: %s table",
   "chat.surveyScanner.foundOil": "油田を探知！",
   "chat.surveyScanner.foundBedrockOil": "岩盤油田を探知！",
   "chat.surveyScanner.foundColtan": "コルタンを探知！",
@@ -7246,5 +7246,5 @@
   "item.geontm.scuttertail": "スカッターテイル",
   "item.geontm.core_angel": "天使のコア",
   "item.geontm.spawn_angel": "放射線の天使の召喚器",
-  "chat.hbmspace.angel.flicker": "星が瞬き始めた..."
+  "chat.geospace.angel.flicker": "星が瞬き始めた..."
 }
