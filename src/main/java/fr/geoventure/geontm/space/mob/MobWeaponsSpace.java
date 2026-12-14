@@ -23,7 +23,7 @@ public final class MobWeaponsSpace {
     private MobWeaponsSpace() {}
 
     private static BulletConfig still(String name, BulletConfig source) {
-        return BulletConfigs.register(Ids.of("geospace", name), source.copy().setKnockback(0));
+        return BulletConfigs.register(Ids.of("geontm_space", name), source.copy().setKnockback(0));
     }
 
     /** Register every config during bootstrap, before either side receives a projectile's numeric config id. */
