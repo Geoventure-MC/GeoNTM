@@ -5,6 +5,7 @@ import fr.geoventure.geontm.config.MobConfig;
 import fr.geoventure.geontm.config.RadiationConfig;
 import fr.geoventure.geontm.entity.ModNtmEntities;
 import fr.geoventure.geontm.entity.mob.glyphid.EntityGlyphid;
+import fr.geoventure.geocore.hook.Hook;
 import fr.geoventure.geontm.entity.mob.glyphid.EntityGlyphidDigger;
 import fr.geoventure.geontm.entity.mob.glyphid.EntityGlyphidScout;
 import fr.geoventure.geontm.handler.pollution.PollutionSavedData.PollutionData;
@@ -242,8 +243,22 @@ public final class PollutionHandler {
         if (MobConfig.rampantGlyphidGuidance) targetCoords = bedPos.immutable();
     }
 
+    /** Any listener returning false stops pollution-driven glyphid scout spawns at that position. */
+    public static final Hook<ScoutSpawnGate> SCOUT_SPAWN = Hook.of(listeners -> (level, pos) -> {
+        for (ScoutSpawnGate listener : listeners) {
+            if (!listener.allows(level, pos)) return false;
+        }
+        return true;
+    });
+
+    @FunctionalInterface
+    public interface ScoutSpawnGate {
+        boolean allows(ServerLevel level, BlockPos pos);
+    }
+
     public static void rampantScoutPopulator(ServerLevel level, MobCategory category, BlockPos pos) {
         if (!MobConfig.rampantNaturalScoutSpawn) return;
+        if (!SCOUT_SPAWN.isEmpty() && !SCOUT_SPAWN.invoker().allows(level, pos)) return;
         if (!landSpawnPosition(level, category, pos)) return;
         if (level.dimension() != Level.OVERWORLD) return;
         if (!level.canSeeSky(pos)) return;

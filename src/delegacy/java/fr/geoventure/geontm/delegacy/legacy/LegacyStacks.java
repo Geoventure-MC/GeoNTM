@@ -1,9 +1,9 @@
 package fr.geoventure.geontm.delegacy.legacy;
 
-import fr.geoventure.geontm.delegacy.AtomicNbt;
 import fr.geoventure.geontm.delegacy.ContinuumStacks;
 import fr.geoventure.geontm.delegacy.de7.StackContext;
 import fr.geoventure.geontm.delegacy.de7.Walker;
+import fr.geoventure.geontm.portimport.engine.AtomicNbt;
 import com.mojang.logging.LogUtils;
 import fr.geoventure.geocore.data.ItemContents;
 import java.io.IOException;

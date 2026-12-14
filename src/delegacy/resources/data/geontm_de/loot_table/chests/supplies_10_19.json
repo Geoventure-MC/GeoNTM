@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "geontm:chests/supplies"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 19.0,
+        "min": 10.0
+      }
+    }
+  ],
+  "random_sequence": "geontm_de:chests/supplies_10_19"
+}

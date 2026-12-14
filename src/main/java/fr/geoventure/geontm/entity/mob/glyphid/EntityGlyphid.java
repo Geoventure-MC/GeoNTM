@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.entity.mob.glyphid;
 
+import fr.geoventure.geocore.hook.Hook;
 import fr.geoventure.geontm.entity.mob.ai.EntityAIMobAttack;
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geocore.data.Tags;
@@ -71,6 +72,23 @@ import java.util.Collections;
 import java.util.List;
 
 public class EntityGlyphid extends CompatMonster implements IResistanceProvider {
+
+    @FunctionalInterface
+    public interface SpawnGate {
+        boolean allows(ServerLevel level, BlockPos pos);
+    }
+
+    /** Hive spawner swarms, worldgen hives and scout-built hives; any false answer stops them. */
+    public static final Hook<SpawnGate> SPAWN = Hook.of(listeners -> (level, pos) -> {
+        for (SpawnGate listener : listeners) {
+            if (!listener.allows(level, pos)) return false;
+        }
+        return true;
+    });
+
+    public static boolean spawns(ServerLevel level, BlockPos pos) {
+        return SPAWN.isEmpty() || SPAWN.invoker().allows(level, pos);
+    }
 
     public static final int TASK_IDLE = 0;
     public static final int TASK_RETREAT_FOR_REINFORCEMENTS = 1;

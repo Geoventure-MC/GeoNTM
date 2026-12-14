@@ -14,6 +14,7 @@ import fr.geoventure.geontm.util.ArmorRegistry.HazardClass;
 import fr.geoventure.geontm.util.ContaminationUtil;
 import fr.geoventure.geontm.util.DamageResistanceHandler;
 import fr.geoventure.geontm.util.ShadyUtil;
+import fr.geoventure.geocore.hook.Hook;
 import fr.geoventure.geocore.render.Worn;
 import fr.geoventure.geocore.world.ArmorSlot;
 import fr.geoventure.geocore.world.Compat;
@@ -53,6 +54,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Full-set-bonus armour: the base every modelled GEONTM suit is built on.
@@ -250,6 +252,27 @@ public class ArmorFSB extends CompatArmorItem implements IArmorDisableModel, IFi
         return true;
     }
 
+    /** A full set this class cannot see (another mod's armour standing in for an FSB suit). */
+    public interface SetView {
+        @Nullable ArmorFSB view(LivingEntity entity, boolean requireEnabled);
+    }
+
+    /** The suit's chestplate config, or null when the entity wears no such set; the first non-null answer wins. */
+    public static final Hook<SetView> SET_VIEW = Hook.of(listeners -> (entity, requireEnabled) -> {
+        for (SetView view : listeners) {
+            ArmorFSB fsb = view.view(entity, requireEnabled);
+            if (fsb != null) return fsb;
+        }
+        return null;
+    });
+
+    /** The worn full set's chestplate config, real or from SET_VIEW; effects, step size and resistance read real sets only. */
+    public static @Nullable ArmorFSB worn(LivingEntity entity, boolean requireEnabled) {
+        if (entity == null) return null;
+        if (hasSet(entity, requireEnabled)) return chestplate(entity);
+        return SET_VIEW.isEmpty() ? null : SET_VIEW.invoker().view(entity, requireEnabled);
+    }
+
     /** The worn chestplate if it is an {@link ArmorFSB}, else null. */
     public static ArmorFSB chestplate(LivingEntity player) {
         return player != null && player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorFSB fsb
@@ -300,16 +323,17 @@ public class ArmorFSB extends CompatArmorItem implements IArmorDisableModel, IFi
             }
         }
 
-        if (!hasFSBArmor(player)) return;
+        boolean real = hasFSBArmor(player);
+        if (real) applyEffects(player, chestplate(player));
 
-        ArmorFSB chestplate = chestplate(player);
-        if (chestplate == null) return;
-        applyEffects(player, chestplate);
-
-        if (step && chestplate.step != null && player.level().isClientSide() && player.onGround()
+        ArmorFSB set = real ? chestplate(player) : worn(player, true);
+        if (set == null) return;
+        if (step && set.step != null && player.level().isClientSide() && player.onGround()
                 && !player.isShiftKeyDown()) {
-            steppy(player, chestplate.step.get());
+            steppy(player, set.step.get());
         }
+        // a real set clicks from its own armorTick
+        if (!real && set.geigerSound) geiger(player.level(), player);
     }
 
     /** port: {@code 1.94_mobSetBonuses}, a full set's effects and step size on a mob; 1.7 ran them for players only. */
@@ -375,8 +399,7 @@ public class ArmorFSB extends CompatArmorItem implements IArmorDisableModel, IFi
 
     /** The jump sound, from the vanilla jump path. */
     public static void handleJump(Player entity) {
-        if (!hasFSBArmor(entity)) return;
-        ArmorFSB chestplate = chestplate(entity);
+        ArmorFSB chestplate = worn(entity, true);
         if (chestplate != null && chestplate.jump != null) {
             entity.playSound(chestplate.jump.get(), 1.0F, 1.0F);
         }
@@ -399,9 +422,7 @@ public class ArmorFSB extends CompatArmorItem implements IArmorDisableModel, IFi
      * multiplying by {@code -2} pushes outward.
      */
     public static void handleFall(Player player, float fallDistance) {
-        if (!hasFSBArmor(player)) return;
-
-        ArmorFSB chestplate = chestplate(player);
+        ArmorFSB chestplate = worn(player, true);
         if (chestplate == null) return;
 
         if (chestplate.hardLanding && fallDistance > 10 && player.level() instanceof ServerLevel level) {
@@ -439,6 +460,10 @@ public class ArmorFSB extends CompatArmorItem implements IArmorDisableModel, IFi
     public void armorTick(Level level, Player entity, ItemStack stack) {
         if (this.slot != ArmorSlot.CHESTPLATE) return;
         if (!hasFSBArmor(entity) || !this.geigerSound) return;
+        geiger(level, entity);
+    }
+
+    private static void geiger(Level level, Player entity) {
         if (carriesCounter(entity)) return;
         if (!TickPhase.every(entity, 5)) return;
 

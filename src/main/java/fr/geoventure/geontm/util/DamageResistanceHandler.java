@@ -17,6 +17,7 @@ import fr.geoventure.geontm.items.armor.ArmorFSBPowered;
 import fr.geoventure.geontm.lib.ModDamageSources.DamageClass;
 import fr.geoventure.geontm.potion.ModEffects;
 import fr.geoventure.geocore.Ids;
+import fr.geoventure.geocore.hook.Hook;
 import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geocore.world.DamageEvents;
 import fr.geoventure.geocore.world.Effects;
@@ -71,6 +72,30 @@ public final class DamageResistanceHandler {
     }
 
     private DamageResistanceHandler() {}
+
+    @FunctionalInterface
+    public interface ResistanceOwner {
+        boolean owns(LivingEntity entity, DamageSource source);
+    }
+
+    /** Any true answer makes the listener's mod own the hit's reduction; GEONTM's threshold/resistance step is skipped. */
+    public static final Hook<ResistanceOwner> RESISTANCE_OWNER = Hook.notifying();
+
+    /** Flat threshold and percentage piercing of the hit being processed on this thread. */
+    public record Piercing(float threshold, float resistance) {}
+
+    public static Piercing activePiercing() {
+        DamageEvents.DamageEvent active = DamageEvents.event(null, null, 0F);
+        return new Piercing(active.piercingThreshold(), active.piercingResistance());
+    }
+
+    private static boolean ownedElsewhere(LivingEntity entity, DamageSource source) {
+        if (RESISTANCE_OWNER.isEmpty()) return false;
+        for (ResistanceOwner owner : RESISTANCE_OWNER) {
+            if (owner.owns(entity, source)) return true;
+        }
+        return false;
+    }
 
     /** Registers the exact built-in profiles after item registries have been flushed. */
     public static void init() {
@@ -190,7 +215,7 @@ public final class DamageResistanceHandler {
             if (event.isCanceled()) return;
         }
         DamageSource source = event.source();
-        if (isAbsolute(source)) return;
+        if (isAbsolute(source) || ownedElsewhere(event.entity(), source)) return;
 
         float[] values = getDTDR(event.entity(), source, event.originalAmount(),
                 event.piercingThreshold(), event.piercingResistance());
@@ -218,8 +243,9 @@ public final class DamageResistanceHandler {
                 && event.entity().getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorFSBPowered) {
             event.setAmount(event.amount() * 5F);
         }
-        float amount = calculateDamage(event.entity(), event.source(), event.amount(),
-                event.piercingThreshold(), event.piercingResistance());
+        float amount = ownedElsewhere(event.entity(), event.source()) ? event.amount()
+                : calculateDamage(event.entity(), event.source(), event.amount(),
+                        event.piercingThreshold(), event.piercingResistance());
         event.setAmount(amount);
         dischargePoweredArmor(event.entity(), event.source(), amount);
         if (event.entity() instanceof IResistanceProvider provider) {

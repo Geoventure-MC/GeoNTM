@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine;
 
+import fr.geoventure.geontm.module.machine.ModuleMachineBase;
 import fr.geoventure.geontm.api.energymk2.IEnergyReceiverMK2;
 import fr.geoventure.geontm.api.fluidmk2.IFluidStandardTransceiverMK2;
 import fr.geoventure.geontm.interfaces.IControlReceiver;
@@ -43,7 +44,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** 1.7 {@code TileEntityMachineRockMill}. Slots: 0 battery, 1 blueprint, 2-4 inputs, 5-7 outputs. */
 public class TileEntityMachineRockMill extends TileEntityMachineBase
-        implements MenuProvider, IEnergyReceiverMK2, IFluidStandardTransceiverMK2, IControlReceiver, WorldlyContainer {
+        implements MenuProvider, IEnergyReceiverMK2, IFluidStandardTransceiverMK2, IControlReceiver, WorldlyContainer, ModuleMachineBase.Holder {
 
     private static final int[] IO_SLOTS = {2, 3, 4, 5, 6, 7};
     public static final float ACCELERATION = 0.1F;
@@ -223,5 +224,10 @@ public class TileEntityMachineRockMill extends TileEntityMachineBase
         power = input.getLongOr("power", 0L);
         maxPower = input.getLongOr("maxPower", 2_500L);
         rockMillModule.load(input);
+    }
+
+    @Override
+    public ModuleMachineBase[] machineModules() {
+        return new ModuleMachineBase[] {rockMillModule};
     }
 }

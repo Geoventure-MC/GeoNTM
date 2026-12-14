@@ -1039,6 +1039,8 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("pa_dipole", 40, 16, () -> AlbionGameTests::dipoleSteers);
     public static final GameTests.Function PA_DETECTOR =
             TESTS.function("pa_detector", 40, 20, () -> AlbionGameTests::detectorRuns);
+    public static final GameTests.Function PA_DETECTOR_SUPER_DENSE =
+            TESTS.function("pa_detector_super_dense_matter", 40, 20, () -> AlbionGameTests::detectorSuperDenseMatter);
     public static final GameTests.Function PA_COOLING =
             TESTS.function("pa_cooling", 40, 8, () -> AlbionGameTests::coolingAndTanks);
     public static final GameTests.Function PA_RADIO =

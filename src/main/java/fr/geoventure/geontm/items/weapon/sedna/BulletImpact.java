@@ -2,6 +2,7 @@ package fr.geoventure.geontm.items.weapon.sedna;
 
 import fr.geoventure.geocore.world.Protection;
 import fr.geoventure.geontm.Constants;
+import fr.geoventure.geontm.blocks.bomb.BlockDetonatable;
 import fr.geoventure.geontm.entity.projectile.EntityBulletBaseMK4;
 import fr.geoventure.geontm.entity.projectile.EntityBulletBeamBase;
 import fr.geoventure.geontm.items.weapon.sedna.factory.ConfettiUtil;
@@ -73,6 +74,10 @@ public final class BulletImpact {
             level.destroyBlock(pos, false);
             bullet.setPos(hit.getLocation());
             return;
+        }
+
+        if (state.getBlock() instanceof BlockDetonatable detonatable) {
+            detonatable.onShot(level, pos);
         }
 
         Direction face = blockHit.getDirection();

@@ -7,7 +7,7 @@ fun prop(name: String): String = property(name) as String
 fun propOrNull(name: String): String? = (findProperty(name) as String?)?.takeIf { it.isNotBlank() }
 
 val mcVersion = stonecutter.current.version
-val geoCoreDir = propOrNull("geocore.dir") ?: "../GeoCore"
+val geoCoreDir = propOrNull("geocore.dir") ?: "../_wt-geocore-amont108"
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/gemrender-local.gradle.kts"))
 val localGemRender = extra.properties["geocore.gemrender.local"]
 val javaVersion = prop("java_version").toInt()
@@ -333,6 +333,8 @@ apply(from = rootProject.file("$geoCoreDir/gradle/mod/dejson.gradle.kts"))
 // HBM's machine recipe tables, generated from src/recipes on 26.1 NeoForge (build.neoforge.gradle.kts); see the script.
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/generated-data.gradle.kts"))
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/mixin-validation.gradle.kts"))
+// World importers (src/portimport and the source roots that plug into it), per node feature flags; see the script.
+apply(from = rootProject.file("gradle/port-import.gradle.kts"))
 
 // The uploaded jar: no GameTests or harness queries (see the script).
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/release-jar.gradle.kts"))

@@ -6,15 +6,20 @@ import fr.geoventure.geontm.util.ShadyUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import fr.geoventure.geocore.render.BodyAnimations;
+import fr.geoventure.geocore.render.BodyAnimations.Bone;
 import fr.geoventure.geocore.render.CameraInfo;
 import fr.geoventure.geocore.render.CompatHumanoidLayer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.HumanoidPose;
+import fr.geoventure.geocore.render.Poses;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.Worn;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.world.entity.player.Player;
+import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
 
 /**
  * 1.7 {@code ModEventHandlerClient.onRenderArmorEvent}'s accessory branch: with no chestplate and not invisible,
@@ -57,20 +62,23 @@ public final class SpecialPlayerRenderLayer extends CompatHumanoidLayer {
         if (bob) JetpackClientVisuals.submitWings(pose, sink, light, parts, JetpackWornModels.WINGS_BOB);
         if (ncr) JetpackClientVisuals.submitWings(pose, sink, light, parts, JetpackWornModels.WINGS_BLACK);
         if (pheo) {
-            JetpackWornModels.axePack().submit(pose, sink, light, parts.body());
-            submitFlames(pose, sink, parts.sneaking);
+            JetpackWornModels.axePack().submit(pose, sink, light, parts);
+            submitFlames(pose, sink, parts);
         }
-        if (peep) JetpackWornModels.tail().submit(pose, sink, light, parts.body());
+        if (peep) JetpackWornModels.tail().submit(pose, sink, light, parts);
         pose.popPose();
     }
 
     /**
      * {@code ModelArmorWingsPheo}'s six flames: untextured, fullbright, additive ({@code SRC_ALPHA, ONE}) cones in the
-     * model's root frame, tipped forward by the body's crouch angle (0.5 rad) when sneaking.
+     * model's root frame, tipped forward by the body's crouch angle (0.5 rad) when sneaking. A posing mod's chest frame
+     * replaces the tilt, so the flames stay on the pack.
      */
-    private static void submitFlames(PoseStack pose, SubmitSink sink, boolean sneaking) {
+    private static void submitFlames(PoseStack pose, SubmitSink sink, HumanoidPose parts) {
         pose.pushPose();
-        if (sneaking) pose.mulPose(Axis.XP.rotationDegrees(28.6479F));
+        Matrix4fc frame = BodyAnimations.frame(parts, Bone.CHEST);
+        if (frame != null) Poses.mulPose(pose, new Matrix4f(frame));
+        else if (parts.sneaking) pose.mulPose(Axis.XP.rotationDegrees(28.6479F));
         // 1.7 order: the left group (-25, -90), then the right; each starts with the same centre flame, drawn twice
         for (int side = 1; side >= -1; side -= 2) {
             pose.pushPose();

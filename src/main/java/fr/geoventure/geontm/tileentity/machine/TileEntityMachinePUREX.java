@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine;
 
+import fr.geoventure.geontm.module.machine.ModuleMachineBase;
 import fr.geoventure.geocore.data.Tags;
 import fr.geoventure.geontm.api.energymk2.IEnergyReceiverMK2;
 import fr.geoventure.geontm.api.fluidmk2.IFluidStandardTransceiverMK2;
@@ -65,7 +66,7 @@ import fr.geoventure.geontm.tileentity.TilePortShapes;
  */
 public class TileEntityMachinePUREX extends TileEntityMachineBase
         implements MenuProvider, IEnergyReceiverMK2, IFluidStandardTransceiverMK2, IControlReceiver,
-        IUpgradeInfoProvider, WorldlyContainer, IRORValueProvider {
+        IUpgradeInfoProvider, WorldlyContainer, IRORValueProvider, ModuleMachineBase.Holder {
 
     /** Slots automation may touch: the three item inputs and the six outputs. */
     private static final int[] IO_SLOTS = {4, 5, 6, 7, 8, 9, 10, 11, 12};
@@ -299,5 +300,10 @@ public class TileEntityMachinePUREX extends TileEntityMachineBase
         outputTanks[0].readFromNBT(input, "o0");
         power = input.getLongOr("power", 0L); maxPower = input.getLongOr("maxPower", BASE_MAX_POWER);
         purexModule.load(input);
+    }
+
+    @Override
+    public ModuleMachineBase[] machineModules() {
+        return new ModuleMachineBase[] {purexModule};
     }
 }

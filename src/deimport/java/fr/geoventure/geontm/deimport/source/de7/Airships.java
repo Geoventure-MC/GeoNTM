@@ -1,9 +1,9 @@
 package fr.geoventure.geontm.deimport.source.de7;
 
-import fr.geoventure.geontm.deimport.engine.ChunkBlocks;
-import fr.geoventure.geontm.deimport.engine.Ctx;
-import fr.geoventure.geontm.deimport.engine.PackedSection;
+import fr.geoventure.geontm.deimport.engine.DeCtx;
 import fr.geoventure.geontm.delegacy.de7.Walker;
+import fr.geoventure.geontm.portimport.engine.ChunkBlocks;
+import fr.geoventure.geontm.portimport.engine.PackedSection;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -30,7 +30,7 @@ public final class Airships {
     private Airships() {}
 
     /** The plot's chunks go through the chunk converter; cells are rebuilt inside the plot, never through the world. */
-    public static void convert(Ctx ctx, String dim, CompoundTag ship, String where) {
+    public static void convert(DeCtx ctx, String dim, CompoundTag ship, String where) {
         plot(ctx, dim, ship, where, new ChunkConverter(ctx, dim, true), pos -> true);
         CompoundTag rest = ship.copy();
         rest.remove("plot");
@@ -46,7 +46,7 @@ public final class Airships {
      * again, and what that importer put in the level is recorded for the live phase to take out. True when the ship
      * itself changed.
      */
-    public static boolean replot(Ctx ctx, String dim, CompoundTag ship) {
+    public static boolean replot(DeCtx ctx, String dim, CompoundTag ship) {
         CompoundTag plot = ship.getCompound("plot"), chunks = plot.getCompound("chunks");
         int log = plot.getInt("log_size");
         int baseX = (PLOT_ORIGIN + plot.getInt("plot_x")) << log, baseZ = (PLOT_ORIGIN + plot.getInt("plot_z")) << log;
@@ -140,7 +140,7 @@ public final class Airships {
         return ChunkPos.asLong((chunk.x >> PLOT_CHUNKS) - PLOT_ORIGIN, (chunk.z >> PLOT_CHUNKS) - PLOT_ORIGIN);
     }
 
-    static void plot(Ctx ctx, String dim, CompoundTag ship, String where, ChunkConverter converter, Predicate<BlockPos> room) {
+    static void plot(DeCtx ctx, String dim, CompoundTag ship, String where, ChunkConverter converter, Predicate<BlockPos> room) {
         CompoundTag plot = ship.getCompound("plot");
         int baseX = (PLOT_ORIGIN + plot.getInt("plot_x")) << plot.getInt("log_size");
         int baseZ = (PLOT_ORIGIN + plot.getInt("plot_z")) << plot.getInt("log_size");

@@ -2,7 +2,6 @@ package fr.geoventure.geontm.tileentity.machine;
 
 import fr.geoventure.geontm.util.Owners;
 import fr.geoventure.geocore.world.Protection;
-import fr.geoventure.geontm.client.sound.FELSoundHandler;
 import fr.geoventure.geocore.data.Tags;
 
 import fr.geoventure.geontm.api.energymk2.IEnergyReceiverMK2;
@@ -19,6 +18,9 @@ import fr.geoventure.geontm.main.MainRegistry;
 import fr.geoventure.geontm.tileentity.MachineCore;
 import fr.geoventure.geontm.tileentity.ModBlockEntities;
 import fr.geoventure.geontm.tileentity.TileEntityMachineBase;
+import fr.geoventure.geontm.sound.AudioWrapper;
+import fr.geoventure.geontm.sound.MachineAudio;
+import fr.geoventure.geontm.sound.ModSounds;
 import fr.geoventure.geontm.util.ContaminationUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,6 +48,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import fr.geoventure.geontm.tileentity.TilePort.PortDef;
 
 /**
@@ -94,6 +97,7 @@ public class TileEntityFEL extends TileEntityMachineBase implements MenuProvider
     // client-only
     private int prevDistance;
     public int audioDuration;
+    private @Nullable AudioWrapper audio;
 
     public TileEntityFEL(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MACHINE_FEL.get(), pos, state, 2);
@@ -338,7 +342,17 @@ public class TileEntityFEL extends TileEntityMachineBase implements MenuProvider
         boolean firing = te.power > powerReq * Math.pow(2, te.mode.strength())
                 && te.isOn && te.mode != EnumWavelengths.NULL && te.distance - 3 > 0;
         te.audioDuration = Mth.clamp(te.audioDuration + (firing ? 2 : -3), 0, 60);
-        FELSoundHandler.tickLoop(te);
+        te.audio = MachineAudio.tick(te.audio, te.isAudioPlaying(), ModSounds.FEL.get(), SoundSource.BLOCKS, pos,
+                te.getVolume(2F), 10F, te.audioPitch(), 10);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (audio != null) {
+            audio.stopSound();
+            audio = null;
+        }
     }
 
     public boolean isAudioPlaying() { return audioDuration > 10; }

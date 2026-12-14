@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.util;
 
+import fr.geoventure.geontm.explosion.ExplosionNukeGeneric;
 import fr.geoventure.geocore.world.Protection;
 import java.util.Objects;
 import fr.geoventure.geontm.entity.mob.EntityDuck;
@@ -497,6 +498,8 @@ public class ContaminationUtil {
                     && Protection.mayHarm(level, e, Protection.Source.NONE, Protection.Hazard.BLAST)) {
                 float blastDmg = blast3d;
                 blastDmg /= (float) (dmgLen * dmgLen * res);
+                if (!ExplosionNukeGeneric.ENTITY.isEmpty()
+                        && ExplosionNukeGeneric.ENTITY.invoker().handle(level, e, x, y, z, len, blastRange, blastDmg)) continue;
                 if (blastDmg > 0.025) {
                     // TODO(damage): dedicated nuclearBlast/blast damage types
                     Compat.hurt(e, serverLevel, serverLevel.damageSources().explosion(null, null), blastDmg);

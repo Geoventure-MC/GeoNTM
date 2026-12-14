@@ -2,6 +2,7 @@ package fr.geoventure.geontm.inventory.material;
 
 import fr.geoventure.geocore.dejson.Tags;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -70,6 +71,7 @@ public final class ModMaterialTags {
             Tags.member("item", NS, "ores/" + ore, "geontm:ore_" + ore + "_deepslate");
         }
         oreConventions();
+        oreDictSpellings();
         tag("cobblestones", "minecraft:cobblestone");
         tag("cokes", "geontm:coke_coal", "geontm:coke_lignite", "geontm:coke_petroleum");
         tag("concretes", "geontm:concrete", "geontm:concrete_smooth", "geontm:concrete_asbestos", "geontm:ducrete",
@@ -200,6 +202,48 @@ public final class ModMaterialTags {
         }
         both("ore_rates/dense", dense.toArray(String[]::new));
         both("ore_rates/singular", singular.toArray(String[]::new));
+    }
+
+    /**
+     * 1.7's ore names for these materials ({@code dustAluminum}, {@code dustSaltpeter}) are the spellings other
+     * mods' tags use, while the port's tags keep its own material names. Each of our tags takes the 1.7 spelling's
+     * tag in, and our items join that tag; {@code Gh268GameTests} fails when a member is missing here.
+     */
+    private static void oreDictSpellings() {
+        spelling("aluminium", "aluminum",
+                "crystals", "geontm:crystal_aluminium", "dusts", "geontm:powder_aluminium",
+                "fragments", "geontm:bedrock_ore_fragment_aluminium", "ingots", "geontm:ingot_aluminium",
+                "nuggets", "geontm:nugget_raw_aluminium", "ores", "geontm:ore_aluminium", "ores", "geontm:ore_aluminium_deepslate",
+                "pipes", "geontm:pipe_aluminium", "plates", "geontm:plate_aluminium", "plates_cast", "geontm:plate_cast_aluminium",
+                "plates_welded", "geontm:plate_welded_aluminium", "raw_materials", "geontm:raw_aluminium",
+                "shells", "geontm:shell_aluminium", "storage_blocks", "geontm:block_aluminium", "wires", "geontm:wire_fine_aluminium");
+        spelling("lanthanium", "lanthanum",
+                "dusts", "geontm:powder_lanthanium", "dusts_tiny", "geontm:powder_lanthanium_tiny",
+                "fragments", "geontm:bedrock_ore_fragment_lanthanium", "fragments", "geontm:fragment_lanthanium",
+                "ingots", "geontm:ingot_lanthanium", "nuggets", "geontm:fragment_lanthanium",
+                "storage_blocks", "geontm:block_lanthanium");
+        spelling("tantalium", "tantalum",
+                "dusts", "geontm:powder_tantalium", "fragments", "geontm:bedrock_ore_fragment_tantalium",
+                "gems", "geontm:gem_tantalium", "ingots", "geontm:ingot_tantalium", "nuggets", "geontm:nugget_tantalium",
+                "storage_blocks", "geontm:block_tantalium");
+        spelling("niter", "saltpeter",
+                "crystals", "geontm:crystal_niter", "dusts", "geontm:niter", "fragments", "geontm:bedrock_ore_fragment_niter",
+                "ores", "geontm:ore_niter", "ores", "geontm:ore_niter_deepslate", "storage_blocks", "geontm:block_niter");
+        spelling("rare", "rare_earth",
+                "crystals", "geontm:crystal_rare", "fragments", "geontm:bedrock_ore_fragment_rare", "ingots", "geontm:chunk_ore_rare",
+                "ores", "geontm:ore_rare", "ores", "geontm:ore_gneiss_rare", "ores", "geontm:ore_rare_deepslate");
+    }
+
+    /** {@code pluralsAndMembers} alternates a tag plural and one of our items in it. */
+    private static void spelling(String ours, String oreDict, String... pluralsAndMembers) {
+        Set<String> included = new HashSet<>();
+        for (int i = 0; i < pluralsAndMembers.length; i += 2) {
+            String plural = pluralsAndMembers[i];
+            Tags.member("item", NS, plural + "/" + oreDict, pluralsAndMembers[i + 1]);
+            if (included.add(plural)) {
+                Tags.member("item", NS, plural + "/" + ours, "#" + NS + ":" + plural + "/" + oreDict);
+            }
+        }
     }
 
     private static void both(String path, String... values) {

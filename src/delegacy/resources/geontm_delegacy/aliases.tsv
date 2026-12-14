@@ -23,6 +23,7 @@ item	geontm:bedrock_ore_fragment_saltpeter	geontm:bedrock_ore_fragment_niter
 item	geontm:bedrock_ore_fragment_tantalum	geontm:bedrock_ore_fragment_tantalium
 item	geontm:bedrock_ore_fragment_technetium_99	geontm:bedrock_ore_fragment_technetium
 item	geontm:bedrock_ore_fragment_uranium_238	geontm:bedrock_ore_fragment_u238
+item	geontm:black_hole	geontm:singularity_bhole
 item	geontm:bomb_caller_agent_orange	geontm:bomb_caller_orange
 item	geontm:bomb_caller_atomic_bomb	geontm:bomb_caller_abomb
 item	geontm:bomb_caller_carpet_bombing	geontm:bomb_caller_carpet
@@ -86,6 +87,13 @@ item	geontm:machine_fensu	geontm:machine_battery_redd
 item	geontm:machine_furnace_brick	geontm:machine_furnace_brick_off
 item	geontm:machine_turbinegas	geontm:machine_turbine_gas
 item	geontm:mass_storage_tcalloy	geontm:mass_storage
+item	geontm:nugget_aluminium	geontm:nugget_raw_aluminium
+item	geontm:nugget_boron	geontm:nugget_raw_boron
+item	geontm:nugget_copper	geontm:nugget_raw_copper
+item	geontm:nugget_lithium	geontm:nugget_raw_lithium
+item	geontm:nugget_sodium	geontm:nugget_raw_sodium
+item	geontm:nugget_titanium	geontm:nugget_raw_titanium
+item	geontm:nugget_tungsten	geontm:nugget_raw_tungsten
 item	geontm:ore_bedrock	geontm:ore_bedrock_block
 item	geontm:part_barrel_heavy_cd_alloy	geontm:part_barrel_heavy_cdalloy
 item	geontm:part_barrel_heavy_gun_metal	geontm:part_barrel_heavy_gunmetal
@@ -135,6 +143,7 @@ item	geontm:reactor_zirnox	geontm:machine_zirnox
 item	geontm:reinforced_lamp	geontm:reinforced_lamp_off
 item	geontm:shell_aluminum	geontm:shell_aluminium
 item	geontm:shell_weapon_steel	geontm:shell_weaponsteel
+item	geontm:singularity	geontm:singularity_standard
 item	geontm:tem_flakes_cheap	geontm:tem_flakes
 item	geontm:tnt	geontm:tnt_ntm
 item	geontm:watz_end	geontm:watz_casing

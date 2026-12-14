@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.entity.projectile;
 
+import fr.geoventure.geontm.api.entity.ProjectileHits;
 import fr.geoventure.geontm.entity.ModEntities;
 import fr.geoventure.geocore.data.Tags;
 
@@ -109,7 +110,7 @@ public final class EntityB92Beam extends CompatEntity {
         List<Entity> entities = level().getEntities(this, search);
         for (Entity candidate : entities) {
             if (!candidate.isPickable() || (candidate != shootingEntity && ticksInAir < 5)) continue;
-            var intercept = candidate.getBoundingBox().inflate(0.3D).clip(from, to);
+            var intercept = ProjectileHits.clip(this, candidate, 0.3D, from, to);
             if (intercept.isPresent()) {
                 double distance = from.distanceTo(intercept.get());
                 if (entity == null || distance < nearest) {

@@ -6,6 +6,7 @@ import fr.geoventure.geontm.items.armor.ItemArmorMod;
 import fr.geoventure.geontm.items.armor.JetpackBase;
 import fr.geoventure.geontm.items.armor.JetpackGlider;
 import fr.geoventure.geocore.data.ItemContents;
+import fr.geoventure.geocore.hook.Hook;
 import fr.geoventure.geocore.world.ArmorSlot;
 import fr.geoventure.geocore.world.Armors;
 import java.util.ArrayList;
@@ -44,6 +45,35 @@ public final class ArmorModHandler {
 
     private ArmorModHandler() {}
 
+    @FunctionalInterface
+    public interface ModVeto {
+        boolean refuses(ItemStack armor, ItemStack mod);
+    }
+
+    /** Any true answer makes {@link #isApplicable} false. */
+    public static final Hook<ModVeto> MOD_VETO = Hook.notifying();
+
+    /** Another mod's storage for a piece's {@link #MOD_SLOTS} module slots, in place of {@code geontm:armor_mods}. */
+    public interface ModStorage {
+        boolean handles(ItemStack armor);
+
+        /** {@link #MOD_SLOTS} copies, EMPTY where none. */
+        List<ItemStack> read(ItemStack armor);
+
+        void write(ItemStack armor, List<ItemStack> values);
+    }
+
+    /** First storage that {@link ModStorage#handles} the piece owns its modules. */
+    public static final Hook<ModStorage> STORAGE = Hook.notifying();
+
+    private static ModStorage storage(ItemStack armor) {
+        if (armor == null || armor.isEmpty() || STORAGE.isEmpty()) return null;
+        for (ModStorage storage : STORAGE) {
+            if (storage.handles(armor)) return storage;
+        }
+        return null;
+    }
+
     /**
      * 1.7 {@code isApplicable}: any armour piece ({@code instanceof ItemArmor} - vanilla's, another mod's or HBM's, through
      * GeoCore's {@link Armors}) takes a module whose flags allow that piece. The direct-wear jetpacks are armour in the
@@ -54,6 +84,9 @@ public final class ArmorModHandler {
         ArmorSlot slot = Armors.slotOf(armor);
         if (slot == null) return false;
         if (mod == null || mod.isEmpty()) return false;
+        for (ModVeto veto : MOD_VETO) {
+            if (veto.refuses(armor, mod)) return false;
+        }
 
         int type = getModuleSlot(mod);
         if (type == plate_only && (mod.getItem() instanceof JetpackBase || mod.getItem() instanceof JetpackGlider
@@ -94,7 +127,7 @@ public final class ArmorModHandler {
 
         List<ItemStack> values = read(armor);
         values.set(type, mod.copyWithCount(1));
-        ModDataComponents.ARMOR_MODS.set(armor, new ItemContents(values));
+        writeOrClear(armor, values);
     }
 
     /** Returns the ordered armor-table slot for a supported module, or -1 for a normal item. */
@@ -115,15 +148,31 @@ public final class ArmorModHandler {
     }
 
     public static void clearMods(ItemStack armor) {
-        if (armor != null) ModDataComponents.ARMOR_MODS.remove(armor);
+        ModStorage storage = storage(armor);
+        if (storage != null) {
+            List<ItemStack> empty = new ArrayList<>(MOD_SLOTS);
+            for (int i = 0; i < MOD_SLOTS; i++) empty.add(ItemStack.EMPTY);
+            storage.write(armor, empty);
+        } else if (armor != null) {
+            ModDataComponents.ARMOR_MODS.remove(armor);
+        }
     }
 
     public static boolean hasMods(ItemStack armor) {
-        return armor != null && ModDataComponents.ARMOR_MODS.has(armor);
+        if (armor == null) return false;
+        ModStorage storage = storage(armor);
+        if (storage == null) return ModDataComponents.ARMOR_MODS.has(armor);
+        for (ItemStack mod : read(armor)) {
+            if (!mod.isEmpty()) return true;
+        }
+        return false;
     }
 
     /** The installed module's item identity, without copying the armour's module stacks. */
     public static Item modItem(ItemStack armor, int slot) {
+        ModStorage storage = storage(armor);
+        if (storage != null) return slot < 0 || slot >= MOD_SLOTS ? Items.AIR
+                : read(armor).get(slot).getItem();
         return ModDataComponents.ARMOR_MODS.getOr(armor, ItemContents.EMPTY).itemAt(slot);
     }
 
@@ -140,11 +189,14 @@ public final class ArmorModHandler {
     }
 
     private static List<ItemStack> read(ItemStack armor) {
-        List<ItemStack> stored = armor == null ? List.of() : ModDataComponents.ARMOR_MODS
-                .getOr(armor, ItemContents.EMPTY).copies();
+        ModStorage storage = storage(armor);
+        List<ItemStack> stored = storage != null ? storage.read(armor) : armor == null ? List.of()
+                : ModDataComponents.ARMOR_MODS.getOr(armor, ItemContents.EMPTY).copies();
+        // an addon storage's list is padded and null-mapped like the component's
         List<ItemStack> values = new ArrayList<>(MOD_SLOTS);
         for (int i = 0; i < MOD_SLOTS; i++) {
-            values.add(i < stored.size() && !stored.get(i).isEmpty() ? stored.get(i).copy() : ItemStack.EMPTY);
+            ItemStack mod = i < stored.size() ? stored.get(i) : null;
+            values.add(mod != null && !mod.isEmpty() ? mod.copy() : ItemStack.EMPTY);
         }
         return values;
     }
@@ -157,7 +209,9 @@ public final class ArmorModHandler {
                 break;
             }
         }
-        if (empty) clearMods(armor);
+        ModStorage storage = storage(armor);
+        if (storage != null) storage.write(armor, values);
+        else if (empty) clearMods(armor);
         else ModDataComponents.ARMOR_MODS.set(armor, new ItemContents(values));
     }
 }

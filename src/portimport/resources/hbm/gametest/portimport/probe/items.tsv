@@ -1,0 +1,6 @@
+port_id	match	continuum_id	components	note
+portprobe:steel_ingot	*	geontm:ingot_steel		
+portprobe:canister	fluid=oil	geontm:ingot_lead		1.20.1 data
+portprobe:canister	portprobe:fluid=oil	geontm:ingot_lead		1.21.1 component
+portprobe:canister	*	geontm:plate_steel		
+portprobe:secret	*	park		no Continuum item

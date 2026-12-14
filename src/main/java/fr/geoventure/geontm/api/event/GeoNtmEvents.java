@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.api.event;
 
+import fr.geoventure.geontm.explosion.vanillant.ExplosionVNT;
 import fr.geoventure.geontm.interfaces.IBomb;
 import fr.geoventure.geontm.interfaces.IBomb.BombReturnCode;
 import fr.geoventure.geocore.hook.Hook;
@@ -42,14 +43,25 @@ public final class GeoNtmEvents {
      *             blast), {@code "large"} for {@code ExplosionLarge} (a vanilla blast plus HBM's smoke, rubble and
      *             shrapnel)
      * @param exploder the entity the blast is attributed to, if any
+     * @param vnt the configured blast for {@code "vnt"}, otherwise null
      */
-    public record Explosion(Level level, double x, double y, double z, float size, @Nullable Entity exploder, String kind) {}
+    public record Explosion(Level level, double x, double y, double z, float size, @Nullable Entity exploder, String kind,
+                            @Nullable ExplosionVNT vnt) {
+        public Explosion(Level level, double x, double y, double z, float size, @Nullable Entity exploder, String kind) {
+            this(level, x, y, z, size, exploder, kind, null);
+        }
+    }
 
     public static final Hook<Consumer<Explosion>> EXPLOSION = Hook.notifying();
 
     public static void explosion(Level level, double x, double y, double z, float size, @Nullable Entity exploder, String kind) {
+        explosion(level, x, y, z, size, exploder, kind, null);
+    }
+
+    public static void explosion(Level level, double x, double y, double z, float size, @Nullable Entity exploder, String kind,
+                                 @Nullable ExplosionVNT vnt) {
         if (EXPLOSION.isEmpty() || level.isClientSide()) return;
-        Explosion event = new Explosion(level, x, y, z, size, exploder, kind);
+        Explosion event = new Explosion(level, x, y, z, size, exploder, kind, vnt);
         for (Consumer<Explosion> listener : EXPLOSION) listener.accept(event);
     }
 

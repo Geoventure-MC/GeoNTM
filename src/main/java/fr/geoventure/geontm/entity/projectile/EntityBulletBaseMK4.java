@@ -1,6 +1,8 @@
 package fr.geoventure.geontm.entity.projectile;
 
+import fr.geoventure.geontm.api.entity.ProjectileHits;
 import java.util.UUID;
+import fr.geoventure.geontm.util.HitscanUtil;
 import fr.geoventure.geontm.util.Owners;
 import fr.geoventure.geocore.data.Tags;
 
@@ -30,7 +32,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -130,7 +131,8 @@ public class EntityBulletBaseMK4 extends CompatEntity implements Owners.Carrier 
         Vec3 offset = new Vec3(sideOffset, heightOffset, frontOffset)
                 .xRot(-pitch * ((float) Math.PI / 180F))
                 .yRot(-yaw * ((float) Math.PI / 180F));
-        setPos(shooter.getX() + offset.x, shooter.getEyeY() + offset.y, shooter.getZ() + offset.z);
+        Vec3 eye = shooter.getEyePosition();
+        setPos(eye.x + offset.x, eye.y + offset.y, eye.z + offset.z);
 
         double headingX = -Math.sin(yaw * Math.PI / 180D) * Math.cos(pitch * Math.PI / 180D);
         double headingZ = Math.cos(yaw * Math.PI / 180D) * Math.cos(pitch * Math.PI / 180D);
@@ -309,9 +311,8 @@ public class EntityBulletBaseMK4 extends CompatEntity implements Owners.Carrier 
         // bullet cannot reach through a wall to something standing behind it.
         HitResult hit = null;
         if (!config.isSpectral) {
-            BlockHitResult blockHit = level().clip(new ClipContext(from, to,
-                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-            if (blockHit.getType() != HitResult.Type.MISS) {
+            BlockHitResult blockHit = HitscanUtil.hitscanBlocks(level(), from, to, 200, this);
+            if (blockHit != null) {
                 hit = blockHit;
                 to = blockHit.getLocation();
             }
@@ -402,8 +403,7 @@ public class EntityBulletBaseMK4 extends CompatEntity implements Owners.Carrier 
     private List<EntityHitResult> entitiesAlong(Vec3 from, Vec3 to) {
         List<EntityHitResult> hits = new ArrayList<>();
         for (Entity entity : candidates(from, to)) {
-            AABB box = entity.getBoundingBox().inflate(HITBOX_GRACE);
-            Optional<Vec3> clip = box.clip(from, to);
+            Optional<Vec3> clip = ProjectileHits.clip(this, entity, HITBOX_GRACE, from, to);
             if (clip.isPresent()) hits.add(new EntityHitResult(entity, clip.get()));
         }
         hits.sort((a, b) -> Double.compare(a.getLocation().distanceToSqr(from),
@@ -419,7 +419,7 @@ public class EntityBulletBaseMK4 extends CompatEntity implements Owners.Carrier 
     private List<Entity> candidates(Vec3 from, Vec3 to) {
         // The shooter is only exempt for the first few ticks, so a bullet can still hit its own firer
         // once it has had time to travel, which is how upstream's ricochets can come back at you.
-        Predicate<Entity> filter = entity -> entity.isPickable()
+        Predicate<Entity> filter = entity -> ProjectileHits.shootable(entity)
                 && !(entity == thrower && tickCount < config.selfDamageDelay);
         return level().getEntities(this, new AABB(from, to).inflate(1.0D), filter);
     }

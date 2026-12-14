@@ -33,5 +33,6 @@ public final class GeoNtmHarnessQueries {
         TurretHarnessQueries.register();
         ClientMotionHarnessQueries.register();
         PlayerHarnessQueries.register();
+        OffThreadLoadHarnessQueries.register();
     }
 }

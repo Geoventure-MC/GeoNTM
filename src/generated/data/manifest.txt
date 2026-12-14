@@ -55,7 +55,7 @@ geontm/recipe/pyrolysis 41
 geontm/recipe/radiolysis 1
 geontm/recipe/refinery 4
 geontm/recipe/reforming 9
-geontm/recipe/rock_mill 10
+geontm/recipe/rock_mill 11
 geontm/recipe/rotary_furnace 10
 geontm/recipe/sawmill 5
 geontm/recipe/shredder 123

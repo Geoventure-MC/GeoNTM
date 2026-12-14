@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine;
 
+import fr.geoventure.geontm.module.machine.ModuleMachineBase;
 import fr.geoventure.geontm.api.fluidmk2.IFluidMultiUserMK2;
 import fr.geoventure.geontm.inventory.container.ContainerMachineChemicalFactory;
 import fr.geoventure.geontm.tileentity.MachineCore;
@@ -51,7 +52,7 @@ import fr.geoventure.geontm.uninos.networkproviders.FluidNetProvider;
 /** Four-lane Chemical Factory, ported from the legacy TileEntityMachineChemicalFactory. */
 public class TileEntityMachineChemicalFactory extends TileEntityMachineBase
         implements MenuProvider, IEnergyReceiverMK2, IFluidStandardTransceiverMK2, IControlReceiver,
-        WorldlyContainer, IUpgradeInfoProvider, IRORValueProvider, IFluidMultiUserMK2 {
+        WorldlyContainer, IUpgradeInfoProvider, IRORValueProvider, IFluidMultiUserMK2, ModuleMachineBase.Holder {
 
     /**
      * 1.7: a duct at a coolant position reached the coolant {@code delegate} (water in, low-pressure steam out), not
@@ -506,5 +507,10 @@ public class TileEntityMachineChemicalFactory extends TileEntityMachineBase
         power = input.getLongOr("power", 0L);
         maxPower = input.getLongOr("maxPower", BASE_MAX_POWER);
         for (ModuleMachineChemplant module : chemplantModule) module.load(input);
+    }
+
+    @Override
+    public ModuleMachineBase[] machineModules() {
+        return chemplantModule;
     }
 }

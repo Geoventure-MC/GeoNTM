@@ -1,8 +1,8 @@
 package fr.geoventure.geontm.deimport.gate;
 
-import fr.geoventure.geontm.deimport.engine.Dimensions;
-import fr.geoventure.geontm.deimport.engine.RegionIo;
 import fr.geoventure.geontm.deimport.source.de7.ChunkConverter;
+import fr.geoventure.geontm.portimport.engine.Dimensions;
+import fr.geoventure.geontm.portimport.engine.RegionIo;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

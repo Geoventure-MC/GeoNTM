@@ -14,6 +14,7 @@ import fr.geoventure.geocore.client.ClientTicks;
 import fr.geoventure.geocore.client.KeyMappings;
 import fr.geoventure.geocore.client.MouseInput;
 import fr.geoventure.geocore.client.PlayerInputs;
+import fr.geoventure.geocore.hook.Hook;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.world.ItemStacks;
 import java.util.Arrays;
@@ -133,7 +134,7 @@ public final class GeoNtmKeybindsClient {
         lastToggleHead = toggleHead;
         report(EnumKeybind.CYCLE_JETPACK, mc.screen == null && cycleJetpackKey.isHeld());
 
-        boolean holdingGun = isGun(player.getMainHandItem()) || isGun(player.getOffhandItem());
+        boolean holdingGun = holdingGun(player);
         // A screen is open: report everything released, so opening the inventory mid-burst stops it.
         boolean suppressed = mc.screen != null || !holdingGun;
 
@@ -191,7 +192,7 @@ public final class GeoNtmKeybindsClient {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null || mc.screen != null
-                || (!isGun(player.getMainHandItem()) && !isGun(player.getOffhandItem()))) {
+                || !holdingGun(player)) {
             return;
         }
 
@@ -256,6 +257,25 @@ public final class GeoNtmKeybindsClient {
         // Predict the edge locally; the glider's normal armor tick remains the single local movement tick.
         JetpackHandler.handleKeybind(player, keybind, state);
         GeoCoreNetwork.sendToServer(KeybindPayload.CODEC, new KeybindPayload(keybind.ordinal(), state));
+    }
+
+    @FunctionalInterface
+    public interface GunInputVeto {
+        /** True when another mod's weapon owns attack/use input for {@code player}, so NTM must leave the keys alone. */
+        boolean owns(LocalPlayer player);
+    }
+
+    /** Stops NTM treating the player as gun-holding (no reporting, no draining of attack/use); any true answer wins. */
+    public static final Hook<GunInputVeto> GUN_INPUT_VETO = Hook.of(listeners -> player -> {
+        for (GunInputVeto listener : listeners) {
+            if (listener.owns(player)) return true;
+        }
+        return false;
+    });
+
+    private static boolean holdingGun(LocalPlayer player) {
+        if (!isGun(player.getMainHandItem()) && !isGun(player.getOffhandItem())) return false;
+        return GUN_INPUT_VETO.isEmpty() || !GUN_INPUT_VETO.invoker().owns(player);
     }
 
     private static boolean isGun(ItemStack stack) {

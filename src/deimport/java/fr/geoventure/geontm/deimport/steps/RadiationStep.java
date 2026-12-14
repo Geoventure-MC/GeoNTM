@@ -1,11 +1,11 @@
 package fr.geoventure.geontm.deimport.steps;
 
-import fr.geoventure.geontm.deimport.engine.Ctx;
-import fr.geoventure.geontm.deimport.engine.Dimensions;
-import fr.geoventure.geontm.deimport.engine.RegionIo;
-import fr.geoventure.geontm.deimport.engine.Step;
-import fr.geoventure.geontm.deimport.engine.Unit;
+import fr.geoventure.geontm.deimport.engine.DeCtx;
 import fr.geoventure.geontm.deimport.source.de7.Radiation;
+import fr.geoventure.geontm.portimport.engine.Dimensions;
+import fr.geoventure.geontm.portimport.engine.RegionIo;
+import fr.geoventure.geontm.portimport.engine.Step;
+import fr.geoventure.geontm.portimport.engine.Unit;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,20 +20,20 @@ import org.jetbrains.annotations.Nullable;
  * DE's radiation ({@code <dim>/geontm/radiation/}) becomes one density per pocket for the live phase to set; DE's folder is
  * then renamed {@code radiation.imported}, so nothing reads it twice.
  */
-public final class RadiationStep implements Step {
+public final class RadiationStep implements Step<DeCtx> {
     @Override
     public String id() {
         return "radiation@1";
     }
 
     @Override
-    public boolean applies(Ctx ctx) throws IOException {
-        for (Path dim : Dimensions.all(ctx.world).values()) if (Files.isDirectory(dim.resolve("geontm/radiation"))) return true;
+    public boolean applies(DeCtx ctx) throws IOException {
+        for (Path dim : Dimensions.all(ctx.world).values()) if (Files.isDirectory(dim.resolve("hbm/radiation"))) return true;
         return false;
     }
 
     @Override
-    public boolean run(Ctx ctx, @Nullable MinecraftServer server) throws IOException {
+    public boolean run(DeCtx ctx, @Nullable MinecraftServer server) throws IOException {
         for (Map.Entry<String, Path> dim : Dimensions.all(ctx.world).entrySet()) {
             Path folder = dim.getValue().resolve("geontm/radiation");
             if (!Files.isDirectory(folder)) continue;

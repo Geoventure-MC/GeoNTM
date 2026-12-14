@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine;
 
+import fr.geoventure.geontm.module.machine.ModuleMachineBase;
 import fr.geoventure.geontm.api.energymk2.IEnergyReceiverMK2;
 import fr.geoventure.geontm.api.fluidmk2.IFluidStandardTransceiverMK2;
 import fr.geoventure.geontm.interfaces.IControlReceiver;
@@ -36,7 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** 1.7 {@code TileEntityMachineSuperComputer}. Slots: 0 battery, 1 blueprint, 2-4 inputs, 5-7 outputs. */
 public class TileEntityMachineSuperComputer extends TileEntityMachineBase
-        implements MenuProvider, IEnergyReceiverMK2, IFluidStandardTransceiverMK2, IControlReceiver, WorldlyContainer {
+        implements MenuProvider, IEnergyReceiverMK2, IFluidStandardTransceiverMK2, IControlReceiver, WorldlyContainer, ModuleMachineBase.Holder {
 
     private static final int[] IO_SLOTS = {2, 3, 4, 5, 6, 7};
 
@@ -171,5 +172,10 @@ public class TileEntityMachineSuperComputer extends TileEntityMachineBase
         power = input.getLongOr("power", 0L);
         maxPower = input.getLongOr("maxPower", 100_000L);
         computerModule.load(input);
+    }
+
+    @Override
+    public ModuleMachineBase[] machineModules() {
+        return new ModuleMachineBase[] {computerModule};
     }
 }

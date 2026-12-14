@@ -92,7 +92,7 @@ public final class PendingDetonations extends CompatSavedData<PendingDetonations
             int chunkZ = ChunkPos.getZ(packed);
             claim(level, chunkX, chunkZ);
             LevelChunk chunk = level.getChunkSource().getChunkNow(chunkX, chunkZ);
-            if (chunk != null) onChunkLoaded(level, chunk);
+            if (chunk != null) fire(level, chunk);
         }
 
         LoadingState state = LOADING.get(level);
@@ -109,8 +109,8 @@ public final class PendingDetonations extends CompatSavedData<PendingDetonations
         }
     }
 
-    /** Consumes every request as soon as its forced target chunk becomes resident. */
-    public static void onChunkLoaded(ServerLevel level, LevelChunk chunk) {
+    /** Fires the requests in a resident chunk; from the tick, as the load event runs inside the chunk's own load. */
+    private static void fire(ServerLevel level, LevelChunk chunk) {
         PendingDetonations data = get(level);
         ChunkPos loaded = chunk.getPos();
         int loadedX = Compat.chunkX(loaded);
@@ -131,7 +131,8 @@ public final class PendingDetonations extends CompatSavedData<PendingDetonations
         for (Entry entry : ready) {
             BlockPos pos = BlockPos.of(entry.pos());
             ServerPlayer player = level.getServer().getPlayerList().getPlayer(entry.detonator());
-            if (!(chunk.getBlockState(pos).getBlock() instanceof IBomb bomb)) {
+            IBomb bomb = IBomb.at(level, pos, chunk.getBlockState(pos));
+            if (bomb == null) {
                 if (player != null) {
                     player.sendSystemMessage(Component.translatable("chat.postoofarerror")
                             .withStyle(ChatFormatting.RED));

@@ -5,6 +5,7 @@ import fr.geoventure.geontm.config.BombConfig;
 import fr.geoventure.geontm.config.GeneralConfig;
 import fr.geoventure.geontm.interfaces.IExplosionRay;
 import fr.geoventure.geontm.util.ChunkCarver;
+import fr.geoventure.geocore.world.BlockStorage;
 import fr.geoventure.geocore.world.Chunks;
 import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geocore.world.Protection;
@@ -60,7 +61,9 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
  * to each ray's last solid cell; the bitsets here mark the same cells (every solid sample while the ray
  * still had strength).
  *
- * <p>The bit-packing covers the level's real height rather than a fixed 0..255 column.
+ * <p>The bit-packing covers the level's real height rather than a fixed 0..255 column. Where the blast's column
+ * keeps its blocks outside the chunk sections ({@link BlockStorage}, Earth Platform), rays and destruction go through
+ * {@code Level} on the server thread, a tick budget at a time, and rays stop at unloaded blocks.
  * Not carried: the 1.12.2 {@code isWarDim} gate and DDA algorithms (neither is 1.7) and the mid-explosion
  * NBT save of in-flight state (a blast interrupted by a save restarts).
  */
@@ -97,6 +100,13 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
     /** Inclusive column bounds for this level, used for both the y range test and the bit packing. */
     private final int minY;
     private final int maxY;
+    /** Reads and writes through {@code Level} on the server thread instead of chunk sections. */
+    private final boolean viaLevel;
+
+    /** The spiral recurrence's state: next point's angles and its 1-based number. */
+    private double gspX = Math.PI;
+    private double gspY = 0.0;
+    private int gspNum = 1;
 
     private final int gspNumMax;
 
@@ -172,8 +182,10 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
         this.posZ = z;
         this.strength = strength;
         this.radius = radius;
-        this.minY = world.getMinBuildHeight();
-        this.maxY = world.getMaxBuildHeight();
+        this.viaLevel = !BlockStorage.inSections(world, x, z);
+        // No ray reaches past the radius, so a level path's bitsets need only that band of its much taller range.
+        this.minY = viaLevel ? Math.max(BlockStorage.minY(world, x, z), y - radius - 1) : world.getMinBuildHeight();
+        this.maxY = viaLevel ? Math.min(BlockStorage.maxY(world, x, z), y + radius + 1) : world.getMaxBuildHeight();
 
         // Total number of points on the spiral sphere.
         this.gspNumMax = (int) (2.5 * Math.PI * Math.pow(this.strength, 2));
@@ -198,6 +210,11 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
 
         if (isAusf3Complete) {
             destructionTick(processTimeMs);
+            return;
+        }
+
+        if (viaLevel) {
+            levelRayTick(processTimeMs);
             return;
         }
 
@@ -281,9 +298,8 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
      * {@code getChunkNow} harvests completed chunks on later server ticks; a synchronous
      * {@code world.getChunk} would stall one tick for tens of seconds on a large blast.
      */
-    /** Ticks with claimed chunks pending and none arriving before the server thread loads them itself. */
+    /** Ticks with claimed chunks pending and none arriving before the server thread runs chunk work itself. */
     private static final int STALL_TICKS = 40;
-    private static final int STALL_LOADS_PER_TICK = 8;
     private int awaitingStallTicks;
 
     private boolean resolveMissesTick(int processTimeMs) {
@@ -294,20 +310,18 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
         // First harvest requests that completed since the previous tick.
         var awaiting = awaitingChunks.iterator();
         int harvested = 0;
-        // Safety valve: a loading-only claim that has produced nothing for STALL_TICKS is loaded on the
-        // server thread instead, a few per tick. 26.1 never gets here (claims resolve within a tick or
-        // two); the 1.20.1 GameTest server left 200+ claims unanswered for minutes.
-        boolean stalled = awaitingStallTicks >= STALL_TICKS;
-        int forced = 0;
+        // A server with no idle time between ticks (1.20.1 GameTests) never runs the chunk system's own work, so
+        // claims stall; run it within this tick's budget rather than waiting on a chunk, which can be endless.
+        if (awaitingStallTicks >= STALL_TICKS) {
+            if (awaitingStallTicks == STALL_TICKS) {
+                Constants.LOG.warn("[NUKE] {} claimed chunks unanswered for {} ticks; running chunk work each tick",
+                        awaitingChunks.size(), awaitingStallTicks);
+            }
+            Chunks.runPending(server, deadline);
+        }
         while (awaiting.hasNext()) {
             long key = awaiting.nextLong();
             LevelChunk chunk = server.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key));
-            if (chunk == null && stalled && forced < STALL_LOADS_PER_TICK) {
-                chunk = Chunks.loadNow(server, ChunkPos.getX(key), ChunkPos.getZ(key));
-                forced++;
-                if (forced == 1) Constants.LOG.warn("[NUKE] {} claimed chunks unanswered for {} ticks; loading synchronously",
-                        awaitingChunks.size(), awaitingStallTicks);
-            }
             if (chunk == null) continue;
             cacheChunk(key, chunk);
             awaiting.remove();
@@ -356,7 +370,8 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
             awaitingStallTicks = 0;
             return true;
         }
-        awaitingStallTicks = harvested > 0 ? 0 : awaitingStallTicks + 1;
+        // Once tripped, keep running chunk work until every claim has arrived.
+        awaitingStallTicks = harvested > 0 && awaitingStallTicks < STALL_TICKS ? 0 : awaitingStallTicks + 1;
         if (chunkWaitStartedAt == 0) chunkWaitStartedAt = System.currentTimeMillis();
         chunkWaitTicks++;
         return false;
@@ -425,36 +440,10 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
         int maxPending = pool.getParallelism() * 2 + 1;
         ArrayDeque<ForkJoinTask<BatchResult>> pending = new ArrayDeque<>();
         try {
-            double gspX = Math.PI;
-            double gspY = 0.0;
-            int gspNum = 1;
-
             while (gspNum <= gspNumMax && !cancelled && !failed) {
                 int count = Math.min(RAY_BATCH, gspNumMax - gspNum + 1);
                 double[] dirs = new double[count * 3];
-                for (int i = 0; i < count; i++) {
-                    // 1.7 getSpherical2cartesian: dx = sin X cos Y, dy = cos X, dz = sin X sin Y (the spiral's
-                    // pole is vertical; 1.12.2 put it on Z)
-                    // The spiral's last point has gspY = NaN (1 / sqrt(1 - hk^2) at hk = 1) and sin X = 0; 1.7
-                    // multiplied 0 * NaN = NaN and floored it to 0, so its last ray marched up the world's
-                    // x = 0, z = 0 column, however far away the bomb was. Here that ray stays vertical over the blast.
-                    double sinX = Math.sin(gspX);
-                    dirs[i * 3] = sinX == 0.0D ? 0.0D : sinX * Math.cos(gspY);
-                    dirs[i * 3 + 1] = Math.cos(gspX);
-                    dirs[i * 3 + 2] = sinX == 0.0D ? 0.0D : sinX * Math.sin(gspY);
-
-                    // Advance the recurrence (old generateGspUp).
-                    if (gspNum < gspNumMax) {
-                        int k = gspNum + 1;
-                        double hk = -1.0 + 2.0 * (k - 1.0) / (gspNumMax - 1.0);
-                        gspX = Math.acos(hk);
-                        gspY = (gspY + 3.6 / Math.sqrt(gspNumMax) / Math.sqrt(1.0 - hk * hk)) % (Math.PI * 2);
-                    } else {
-                        gspX = 0.0;
-                        gspY = 0.0;
-                    }
-                    gspNum++;
-                }
+                nextDirections(dirs, count);
 
                 double[] batch = dirs;
                 int batchCount = count;
@@ -479,6 +468,53 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
             }
             throw error;
         }
+    }
+
+    /** Fills {@code dirs} with the spiral's next {@code count} directions as (x, y, z) triples. */
+    private void nextDirections(double[] dirs, int count) {
+        for (int i = 0; i < count; i++) {
+            // 1.7 getSpherical2cartesian: dx = sin X cos Y, dy = cos X, dz = sin X sin Y (the spiral's
+            // pole is vertical; 1.12.2 put it on Z)
+            // The spiral's last point has gspY = NaN (1 / sqrt(1 - hk^2) at hk = 1) and sin X = 0; 1.7
+            // multiplied 0 * NaN = NaN and floored it to 0, so its last ray marched up the world's
+            // x = 0, z = 0 column, however far away the bomb was. Here that ray stays vertical over the blast.
+            double sinX = Math.sin(gspX);
+            dirs[i * 3] = sinX == 0.0D ? 0.0D : sinX * Math.cos(gspY);
+            dirs[i * 3 + 1] = Math.cos(gspX);
+            dirs[i * 3 + 2] = sinX == 0.0D ? 0.0D : sinX * Math.sin(gspY);
+
+            // Advance the recurrence (old generateGspUp).
+            if (gspNum < gspNumMax) {
+                int k = gspNum + 1;
+                double hk = -1.0 + 2.0 * (k - 1.0) / (gspNumMax - 1.0);
+                gspX = Math.acos(hk);
+                gspY = (gspY + 3.6 / Math.sqrt(gspNumMax) / Math.sqrt(1.0 - hk * hk)) % (Math.PI * 2);
+            } else {
+                gspX = 0.0;
+                gspY = 0.0;
+            }
+            gspNum++;
+        }
+    }
+
+    /** The level path's ray phase: as many rays as fit in the tick budget, on the server thread. */
+    private void levelRayTick(int processTimeMs) {
+        long start = System.currentTimeMillis();
+        if (rayStartedAt == 0) rayStartedAt = start;
+        Long2ObjectOpenHashMap<BitSet> hits = new Long2ObjectOpenHashMap<>();
+        Long2ObjectOpenHashMap<DoubleArrayList> waiters = new Long2ObjectOpenHashMap<>();
+        MutableBlockPos pos = new MutableBlockPos();
+        int[] maxPass = {1};
+        double[] dir = new double[3];
+        while (gspNum <= gspNumMax && !cancelled && System.currentTimeMillis() < start + processTimeMs) {
+            for (int i = 0; i < 64 && gspNum <= gspNumMax; i++) {
+                nextDirections(dir, 1);
+                marchOne(dir[0], dir[1], dir[2], strength, 0, 1, hits, waiters, maxPass, pos);
+            }
+        }
+        mergeResult(new BatchResult(hits, waiters, maxPass[0]));
+        rayWallMs += System.currentTimeMillis() - start;
+        if (gspNum > gspNumMax) finishRayPhase();
     }
 
     /** One batch's findings: blocks to destroy and rays grouped by the chunk they need next. */
@@ -507,7 +543,7 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
     private synchronized void finishRayPhase() {
         if (isAusf3Complete) return;
         long t0 = System.currentTimeMillis();
-        if (world instanceof ServerLevel server) {
+        if (!viaLevel && world instanceof ServerLevel server) {
             // A chunk that was resident during ray tracing can otherwise unload before destruction.
             // Retain every hit chunk so the destruction phase also remains strictly non-blocking.
             for (long key : perChunk.keySet()) claimChunk(server, key);
@@ -691,40 +727,50 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
                 int iX = (int) Math.floor(posX + (vx * r));
                 int iZ = (int) Math.floor(posZ + (vz * r));
 
-                long chunkKey = ChunkPos.asLong(iX >> 4, iZ >> 4);
-                LevelChunk chunk;
-                if (chunkKey == lastKey) {
-                    chunk = lastChunk;
-                } else {
-                    chunk = cachedChunk(chunkKey);
-                    lastKey = chunkKey;
-                    lastChunk = chunk;
-                }
-                if (chunk == null) {
-                    if (chunkCacheIndex(chunkKey) < 0) {
-                        if (markFailed()) {
-                            Constants.LOG.error("[NUKE] ray at [{}, {}, {}] requested out-of-cache chunk [{}, {}] "
-                                            + "from origin [{}, {}, {}], r={}, pass={}",
-                                    iX, iY, iZ, iX >> 4, iZ >> 4, posX, posY, posZ, r, rayPass);
-                        }
+                BlockState blockState;
+                if (viaLevel) {
+                    pos.set(iX, iY, iZ);
+                    if (!world.isLoaded(pos)) {
+                        isContained = false;
                         break;
                     }
-                    // Nobody has this chunk in memory. Park the ray rather than treat unloaded terrain as
-                    // vacuum (which is what the old code did, letting a blast punch through un-generated
-                    // ground); the server thread loads it and resumes only this chunk's waiters.
-                    int nextPass = rayPass + 1;
-                    DoubleArrayList parked = waiters.computeIfAbsent(
-                            chunkKey, ignored -> new DoubleArrayList());
-                    parked.add(vx);
-                    parked.add(vy);
-                    parked.add(vz);
-                    parked.add(rayStrength);
-                    parked.add(r);
-                    parked.add(nextPass);
-                    if (nextPass > maxPass[0]) maxPass[0] = nextPass;
-                    break;
+                    blockState = world.getBlockState(pos);
+                } else {
+                    long chunkKey = ChunkPos.asLong(iX >> 4, iZ >> 4);
+                    LevelChunk chunk;
+                    if (chunkKey == lastKey) {
+                        chunk = lastChunk;
+                    } else {
+                        chunk = cachedChunk(chunkKey);
+                        lastKey = chunkKey;
+                        lastChunk = chunk;
+                    }
+                    if (chunk == null) {
+                        if (chunkCacheIndex(chunkKey) < 0) {
+                            if (markFailed()) {
+                                Constants.LOG.error("[NUKE] ray at [{}, {}, {}] requested out-of-cache chunk [{}, {}] "
+                                                + "from origin [{}, {}, {}], r={}, pass={}",
+                                        iX, iY, iZ, iX >> 4, iZ >> 4, posX, posY, posZ, r, rayPass);
+                            }
+                            break;
+                        }
+                        // Nobody has this chunk in memory. Park the ray rather than treat unloaded terrain as
+                        // vacuum (which is what the old code did, letting a blast punch through un-generated
+                        // ground); the server thread loads it and resumes only this chunk's waiters.
+                        int nextPass = rayPass + 1;
+                        DoubleArrayList parked = waiters.computeIfAbsent(
+                                chunkKey, ignored -> new DoubleArrayList());
+                        parked.add(vx);
+                        parked.add(vy);
+                        parked.add(vz);
+                        parked.add(rayStrength);
+                        parked.add(r);
+                        parked.add(nextPass);
+                        if (nextPass > maxPass[0]) maxPass[0] = nextPass;
+                        break;
+                    }
+                    blockState = chunk.getBlockState(pos.set(iX, iY, iZ));
                 }
-                BlockState blockState = chunk.getBlockState(pos.set(iX, iY, iZ));
 
                 boolean air = blockState.isAir();
                 if (!air) {
@@ -988,13 +1034,13 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
     private boolean processChunkBlocks(long start, int time) {
         if (this.perChunk.isEmpty() || orderedIndex >= orderedChunks.length) return false;
 
-        if (BombConfig.craterSectionCarve && world instanceof ServerLevel server) {
+        if (BombConfig.craterSectionCarve && !viaLevel && world instanceof ServerLevel server) {
             return carveChunk(server, start, time);
         }
 
         if (needsNewHitArray) {
             destChunk = orderedChunks[orderedIndex];
-            if (world instanceof ServerLevel server
+            if (!viaLevel && world instanceof ServerLevel server
                     && server.getChunkSource().getChunkNow(ChunkPos.getX(destChunk), ChunkPos.getZ(destChunk)) == null) {
                 return false;
             }
