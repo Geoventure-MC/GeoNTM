@@ -162,8 +162,9 @@ public class NBTStructure {
 
     // Register a new named structure (1.7 also keyed it by dimension for world generation, which is not ported)
     public static void registerStructure(SpawnCondition spawn) {
-        if (namedMap.containsKey(spawn.name) && namedMap.get(spawn.name) != spawn)
-            throw new IllegalStateException("A severe error has occurred in NBTStructure! A SpawnCondition has been registered with the same name as another: " + spawn.name);
+        if (namedMap.containsKey(spawn.name) && namedMap.get(spawn.name) != spawn) {
+            Constants.LOG.debug("NBTStructure SpawnCondition overridden by addon: {}", spawn.name);
+        }
         namedMap.put(spawn.name, spawn);
     }
 

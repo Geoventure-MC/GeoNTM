@@ -46,7 +46,9 @@ public class JigsawPiece {
 
     public JigsawPiece(String name, NBTStructure structure, int heightOffset) {
         if (name == null) throw new IllegalStateException("A severe error has occurred in NBTStructure! A jigsaw piece has been registered without a valid name!");
-        if (jigsawMap.containsKey(name)) throw new IllegalStateException("A severe error has occurred in NBTStructure! A jigsaw piece has been registered with the same name as another: " + name);
+        if (jigsawMap.containsKey(name)) {
+            fr.geoventure.geontm.Constants.LOG.debug("NBTStructure jigsaw piece overridden by addon: {}", name);
+        }
 
         this.name = name;
         this.structure = structure;
