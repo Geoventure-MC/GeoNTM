@@ -100,8 +100,11 @@ public final class LegacyStructureTiles {
 
     /** Registers an addon's transformation of bundled structure data before fluid and inventory relinking. */
     public static void registerDataMigration(String id, UnaryOperator<CompoundTag> migration) {
-        if (KEY_COMPATIBLE.contains(id) || DATA_MIGRATIONS.putIfAbsent(id, migration) != null) {
+        if (KEY_COMPATIBLE.contains(id)) {
             throw new IllegalStateException("Structure tile migration already registered: " + id);
+        }
+        if (DATA_MIGRATIONS.putIfAbsent(id, migration) != null) {
+            Constants.LOG.debug("Structure tile migration already registered (kept existing): {}", id);
         }
     }
 
