@@ -35,6 +35,11 @@ public class NeoForgeInit {
         // HBM's common start-up (GeoCore fills every mod's registers from its own RegisterEvent listener).
         fr.geoventure.geocore.platform.ModEntries.start(new fr.geoventure.geontm.GeoNtmEntry());
 
+        //? if >=26.3 {
+        // 26.3 has no neoforge:furnace_fuels data map: the burn times become each item's cooking_fuel component.
+        fr.geoventure.geocore.registry.Fuels.register(fr.geoventure.geontm.items.ModFuelItems.BURN_TIMES);
+        //?}
+
         // Populate our creative tabs from the common contents map.
         eventBus.addListener(this::onBuildTabContents);
 

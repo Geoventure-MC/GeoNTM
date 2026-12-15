@@ -69,6 +69,6 @@ public final class FeatureCodecs {
 
     /** The configuration a configured feature gets from {@code "config": {}}. */
     public static <C> C defaults(Codec<C> codec) {
-        return codec.parse(JsonOps.INSTANCE, new JsonObject()).result().orElseThrow();
+        return codec.parse(JsonOps.INSTANCE, new JsonObject()).getOrThrow(IllegalStateException::new);
     }
 }

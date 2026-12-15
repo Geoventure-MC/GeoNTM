@@ -70,10 +70,27 @@ final class RecipeModeFixture {
                 if (requires.isJsonArray()) for (var flag : requires.getAsJsonArray()) flags.add(flag.getAsString());
                 else flags.add(requires.getAsString());
             }
-            if (RecipeTables.holds(flags, file.getKey())) {
+            if (RecipeTables.holds(flags, file.getKey()) && modsLoaded(json)) {
                 rows.add(new RecipeTables.Entry<>(file.getKey(), table.fromJson(json, registries)));
             }
         }
         table.replace(rows);
+    }
+
+    /** The loader's own mod_loaded conditions (26.3's data adds them to rows naming an absent mod): as the recipe manager reads them. */
+    private static boolean modsLoaded(com.google.gson.JsonObject json) {
+        for (String key : new String[] {"neoforge:conditions", "forge:conditions", "conditions"}) {
+            var list = json.get(key);
+            if (list == null || !list.isJsonArray()) continue;
+            for (var condition : list.getAsJsonArray()) {
+                if (!condition.isJsonObject()) continue;
+                var c = condition.getAsJsonObject();
+                var type = c.get("type");
+                var mod = c.get("modid");
+                if (type != null && mod != null && type.getAsString().endsWith(":mod_loaded")
+                        && !fr.geoventure.geocore.platform.Platform.isModLoaded(mod.getAsString())) return false;
+            }
+        }
+        return true;
     }
 }

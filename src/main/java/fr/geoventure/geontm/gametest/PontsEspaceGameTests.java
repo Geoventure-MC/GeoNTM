@@ -50,8 +50,10 @@ public final class PontsEspaceGameTests {
             helper.assertTrue(f.poids() > 0 && f.min() >= 1 && f.max() >= f.min(), "groupe invalide : " + f);
             helper.assertTrue(ressources.getResource(Ids.of("geontm", "tags/worldgen/biome/space/" + f.astre() + ".json")).isPresent(),
                     "étiquette de biome absente : space/" + f.astre());
-            helper.assertTrue(ressources.getResource(Ids.of("geontm", "forge/biome_modifier/" + "peuplement_" + f.astre() + "_"
-                            + f.entite().substring(f.entite().indexOf(':') + 1) + ".json")).isPresent(),
+            String modificateur = "/biome_modifier/peuplement_" + f.astre() + "_" + f.entite().substring(f.entite().indexOf(':') + 1) + ".json";
+            // le dossier suit le chargeur du nœud : forge/ en 1.20.1, neoforge/ en 26.x
+            helper.assertTrue(ressources.getResource(Ids.of("geontm", "forge" + modificateur)).isPresent()
+                            || ressources.getResource(Ids.of("geontm", "neoforge" + modificateur)).isPresent(),
                     "modificateur de biome non généré : " + f);
         }
         helper.succeed();
@@ -80,7 +82,11 @@ public final class PontsEspaceGameTests {
         var ressources = helper.getLevel().getServer().getResourceManager();
         List<String> fuites = new ArrayList<>();
         int[] espace = {0};
-        ressources.listResources("worldgen/configured_feature", id -> id.getPath().endsWith(".json")).forEach((id, resource) -> {
+        // configured_feature jusqu'à 26.2, feature depuis 26.3 (la feature configurée y est devenue la feature elle-même)
+        java.util.Map<Identifier, net.minecraft.server.packs.resources.Resource> fichiers = new java.util.HashMap<>();
+        fichiers.putAll(ressources.listResources("worldgen/configured_feature", id -> id.getPath().endsWith(".json")));
+        fichiers.putAll(ressources.listResources("worldgen/feature", id -> id.getPath().endsWith(".json")));
+        fichiers.forEach((id, resource) -> {
             try (var in = resource.open()) {
                 String texte = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
                 boolean rare = texte.contains("geontm:ore_glacio_starmetal") || texte.contains("geontm:ore_schrabidium");

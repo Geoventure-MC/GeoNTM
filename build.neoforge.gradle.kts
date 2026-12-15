@@ -515,6 +515,8 @@ extra["loader"] = "neoforge"
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/kubejs-order.gradle.kts"))
 // Neutral "golem:conditions" in data JSON, rewritten to this loader's spelling; see the script.
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/recipe-conditions.gradle.kts"))
+// 26.1-shaped data rewritten for 26.3 (advancements, loot tag entries, recipes naming absent mods); see the script.
+apply(from = rootProject.file("$geoCoreDir/gradle/mod/data-26.3.gradle.kts"))
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/legacy-biomes.gradle.kts"))
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/legacy-assets.gradle.kts"))
 // HBM's own item-model resource checks; after legacy-assets, whose parentModelOf export they read.
