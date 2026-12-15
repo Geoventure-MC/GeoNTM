@@ -53,25 +53,25 @@ public final class ItemBlueprintFolder extends CompatItem implements LegacyMeta 
             if (pool.startsWith(prefix) && PontProgression.rechercheAcquise(player, pool)) pools.add(pool);
         }
         if (pools.isEmpty()) {
-            player.displayClientMessage(Component.literal("Votre pays n'a encore débloqué aucun schéma de ce type."), true);
+            player.sendOverlayMessage(Component.literal("Votre pays n'a encore débloqué aucun schéma de ce type."));
             return InteractionResult.FAIL;
         }
 
         // Geoventure : un schéma déjà en poche n'est pas redonné tant qu'il en reste d'autres.
         List<String> nouveaux = new ArrayList<>(pools);
-        for (ItemStack stack : player.getInventory().items) nouveaux.remove(ItemBlueprints.grabPool(stack));
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) nouveaux.remove(ItemBlueprints.grabPool(stack));
         if (!nouveaux.isEmpty()) pools = nouveaux;
 
         String selected = pools.get(player.getRandom().nextInt(pools.size()));
         ItemStack blueprint = ItemBlueprints.make(selected);
         if (player.isCreative()) {
-            player.drop(blueprint, false);
+            player.drop(blueprint, false, net.minecraft.util.Prediction.SERVER_ONLY);
         } else {
             held.shrink(1);
             if (held.isEmpty()) player.setItemInHand(hand, blueprint);
-            else if (!player.getInventory().add(blueprint)) player.drop(blueprint, false);
+            else if (!player.getInventory().add(blueprint)) player.drop(blueprint, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return InteractionResult.SUCCESS;
     }
 

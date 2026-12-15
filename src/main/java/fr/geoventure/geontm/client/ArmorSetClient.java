@@ -147,7 +147,7 @@ public final class ArmorSetClient {
     /** 1.7 {@code RenderScreenOverlay.renderDashBar}, drawn after the hotbar while dashes are available. */
     public static void renderDashBar(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui) return;
+        if (mc.player == null || mc.gui.hud.isHidden()) return;
         ArmorDashHandler.State props = ArmorDashHandler.state(mc.player);
         if (props.totalDashCount <= 0) return;
 

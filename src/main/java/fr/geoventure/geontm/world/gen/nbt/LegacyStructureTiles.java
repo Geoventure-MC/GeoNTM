@@ -145,18 +145,21 @@ public final class LegacyStructureTiles {
 
         if (id.equals("Sign")) {
             if (!(be instanceof SignBlockEntity sign)) return false;
-            var text = sign.getFrontText();
+            var text = sign.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+            // 26.3 : SignText n'a plus de setMessage ; le texte se reconstruit d'un bloc
+            java.util.List<net.minecraft.network.chat.Component> lines = new java.util.ArrayList<>();
             for (var line = 0; line < 4; line++) {
-                text = text.setMessage(line, Component.literal(Tags.getStringOr(nbt, "Text" + (line + 1), "")));
+                lines.add(Component.literal(Tags.getStringOr(nbt, "Text" + (line + 1), "")));
             }
+            text = new SignText(lines, lines, text.getColor(), text.hasGlowingText());
             if (sign.getLevel() == null) {
                 // A converter's detached sign has no world to notify; load its actual encoded text directly.
                 var data = BlockEntities.saveWithoutMetadata(sign, registries);
-                data.put("front_text", SignText.DIRECT_CODEC.encodeStart(NbtOps.INSTANCE, text).result()
+                data.put("front_text", SignText.CODEC.encodeStart(NbtOps.INSTANCE, text).result()
                         .orElseThrow(() -> new IllegalStateException("Could not encode legacy sign text")));
                 BlockEntities.loadWithComponents(sign, data, registries);
             } else {
-                sign.setText(text, true);
+                sign.setText(text, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
             }
             return true;
         }

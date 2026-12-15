@@ -24,7 +24,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * The client half of HBM's keybinds: registers the mappings, watches them, and reports every change to
@@ -106,7 +105,7 @@ public final class GeoNtmKeybindsClient {
         }
 
         // 1.7 reads the raw O key, not a mapping: there is no Controls entry for it.
-        if (!ducked && mc.gui.screen() == null && KeyMappings.isKeyDown(GLFW.GLFW_KEY_O)) {
+        if (!ducked && mc.gui.screen() == null && KeyMappings.isKeyDown(InputConstants.KEY_O)) {
             ducked = true;
             GeoCoreNetwork.sendToServer(DuckPayload.CODEC, new DuckPayload());
         }

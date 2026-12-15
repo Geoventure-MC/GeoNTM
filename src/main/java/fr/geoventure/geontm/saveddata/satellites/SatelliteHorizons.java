@@ -13,7 +13,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -95,7 +95,7 @@ public class SatelliteHorizons extends Satellite {
         }
     }
 
-    private static final ResourceLocation ID_ARME = Ids.of("geontm", "sat_gerald");
+    private static final Identifier ID_ARME = Ids.of("geontm", "sat_gerald");
 
     @Override
     public void onCoordAction(ServerLevel level, Player player, int x, int y, int z) {

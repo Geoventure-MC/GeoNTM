@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.blocks.ModFalloutBlocks;
@@ -97,7 +99,7 @@ public final class LegacyGapGameTests {
 
     private static void nukeExemptsBullets(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         Vec3 at = pig.position();
         EntityBulletBaseMK4 bullet = new EntityBulletBaseMK4(ModEntities.BULLET_MK4.get(), level);
         bullet.setPos(at.x, at.y, at.z + 1);

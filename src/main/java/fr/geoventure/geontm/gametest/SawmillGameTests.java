@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.machine.MachineSawmill;
 import fr.geoventure.geontm.blocks.machine.ModMachineBlocks;
 import fr.geoventure.geontm.blocks.multiblock.MultiblockSurface;
@@ -128,7 +130,7 @@ public final class SawmillGameTests {
     public static void bladeCollision(GameTestHelper helper) {
         BlockPos pos = new BlockPos(2, 1, 2);
         TileEntitySawmill sawmill = place(helper, pos);
-        LivingEntity victim = helper.spawn(EntityType.PIG, pos);
+        LivingEntity victim = helper.spawn(EntityTypes.PIG, pos);
         victim.setPos(helper.absolutePos(pos).getX() + 0.5D, helper.absolutePos(pos).getY() + 1.5D,
                 helper.absolutePos(pos).getZ() - 0.45D);
         sawmill.heat = 101;

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.config.GeneralConfig;
 import fr.geoventure.geontm.items.ModArmorSetItems;
@@ -46,7 +48,7 @@ public final class Gh225GameTests {
     }
 
     private static LivingEntity suited(GameTestHelper helper, BlockPos pos) {
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, pos);
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, pos);
         pig.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModArmorSetItems.trenchmaster_helmet.get()));
         pig.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModArmorSetItems.trenchmaster_plate.get()));
         pig.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModArmorSetItems.trenchmaster_legs.get()));

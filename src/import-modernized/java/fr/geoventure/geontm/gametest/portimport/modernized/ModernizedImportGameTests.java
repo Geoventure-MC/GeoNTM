@@ -52,7 +52,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
@@ -154,7 +154,7 @@ public final class ModernizedImportGameTests {
         // a target names a vanilla fluid (fluid ticks) and, unless empty or flowing, an GEONTM fluid (tanks, stacks); none parks
         for (String[] row : Tsv.read("/geontm_portimport/modernized/fluids.tsv", 4)) {
             if (row[3].isEmpty()) continue;
-            ResourceLocation to = ResourceLocation.tryParse(row[3]);
+            Identifier to = Identifier.tryParse(row[3]);
             boolean still = !row[3].equals("minecraft:empty") && !to.getPath().startsWith("flowing_");
             if (!BuiltInRegistries.FLUID.containsKey(to) || still && Fluids.byRegistryName(row[3]) == Fluids.NONE)
                 missing.add("fluid " + row[2] + " -> " + row[3]);
@@ -168,10 +168,10 @@ public final class ModernizedImportGameTests {
         return target.startsWith("ntmspace:") && !Platform.isModLoaded("ntmspace");
     }
 
-    private static void check(IdTable table, Predicate<ResourceLocation> exists, String kind, List<String> missing) {
+    private static void check(IdTable table, Predicate<Identifier> exists, String kind, List<String> missing) {
         table.rows().forEach((port, to) -> {
             if (to.equals(IdTable.PARK)) return;
-            ResourceLocation id = ResourceLocation.tryParse(to);
+            Identifier id = Identifier.tryParse(to);
             if (id == null || !exists.test(id)) missing.add(kind + " " + port + " -> " + to);
         });
     }
@@ -726,7 +726,7 @@ public final class ModernizedImportGameTests {
         List<Path> worlds = new ArrayList<>();
         try {
             // the converted crate as the live phase finds it in the level
-            helper.getLevel().setBlockAndUpdate(at, BuiltInRegistries.BLOCK.get(new ResourceLocation("geontm:crate_iron")).defaultBlockState());
+            helper.getLevel().setBlockAndUpdate(at, BuiltInRegistries.BLOCK.get(new Identifier("geontm:crate_iron")).defaultBlockState());
             int[] counts = new int[2];
             for (int run = 0; run < 2; run++) {
                 ModernizedFixtures f = new ModernizedFixtures("0.2.1-alpha");

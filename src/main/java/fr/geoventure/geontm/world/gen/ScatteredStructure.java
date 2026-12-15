@@ -27,8 +27,9 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -116,9 +117,10 @@ public class ScatteredStructure extends Structure {
         return terrain.block(x, y - 1, z) == Blocks.stone;
     }
 
-    private static ConfiguredFeature<?, ?> configured(RegistryAccess registries, String feature) {
-        ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, Ids.of(Constants.MOD_ID, feature));
-        return RegistryLookups.holder(registries, Registries.CONFIGURED_FEATURE, key).value();
+    /** 26.3 : le registre {@code worldgen/feature} porte directement la feature configurée (ici un {@link LegacyFeature.Configured}). */
+    private static LegacyFeature.Configured<?> configured(RegistryAccess registries, String feature) {
+        ResourceKey<Feature> key = ResourceKey.create(Registries.FEATURE, Ids.of(Constants.MOD_ID, feature));
+        return (LegacyFeature.Configured<?>) RegistryLookups.holder(registries, Registries.FEATURE, key).value();
     }
 
     /** A chunk's column and whether the feature can stand on it. */
@@ -158,9 +160,9 @@ public class ScatteredStructure extends Structure {
         @Override
         public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, RandomSource random,
                                 BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
-            ConfiguredFeature<?, ?> configured = configured(level.registryAccess(), feature);
+            LegacyFeature.Configured<?> configured = configured(level.registryAccess(), feature);
             RandomSource rand = RandomSource.create(seed);
-            if (configured.feature() instanceof DungeonBlockFeature.BlueprintChest chest) {
+            if (configured.type() instanceof DungeonBlockFeature.BlueprintChest chest) {
                 // the placement and the site already passed 1.7's grid test and roll
                 chest.build((DungeonBlockFeature.BlueprintChest.Config) configured.config(), level, rand, x, z);
             } else {

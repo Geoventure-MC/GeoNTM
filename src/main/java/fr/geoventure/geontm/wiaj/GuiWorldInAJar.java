@@ -29,7 +29,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +74,7 @@ public class GuiWorldInAJar extends CompatScreen {
 
     /** Opens {@code cannery}'s presentation, as the tooltip hotkey and the see-also icons do. */
     public static void open(CanneryBase cannery) {
-        Minecraft.getInstance().setScreen(new GuiWorldInAJar(cannery.createScript(), cannery.getName(), cannery.getIcon(), cannery.seeAlso()));
+        Minecraft.getInstance().gui.setScreen(new GuiWorldInAJar(cannery.createScript(), cannery.getName(), cannery.getIcon(), cannery.seeAlso()));
     }
 
     @Override
@@ -166,7 +166,7 @@ public class GuiWorldInAJar extends CompatScreen {
             actor.getValue().drawForegroundComponent(graphics, this.width, this.height, this.jarScript.ticksElapsed, this.jarScript.interp);
         }
 
-        if(KeyMappings.isKeyDown(GLFW.GLFW_KEY_LEFT_ALT)) {
+        if(KeyMappings.isKeyDown(InputConstants.KEY_LALT)) {
             List<Object[]> list = new ArrayList<>();
             list.add(new Object[] { (mouseX - width / 2) + " / " + (mouseY - height / 2) });
             new ActorBasicPanel(mouseX - width / 2, mouseY - height / 2, list.toArray(new Object[0][]))

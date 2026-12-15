@@ -27,7 +27,7 @@ public final class EntityDamageUtil {
      */
     public static void attackEntityFromIgnoreIFrame(Entity victim, DamageSource source, float amount) {
         if (!(victim.level() instanceof ServerLevel level)) return;
-        victim.invulnerableTime = 0;
+        victim.setInvulnerableTime(0);
         Compat.hurt(victim, level, source, amount);
     }
 
@@ -43,7 +43,7 @@ public final class EntityDamageUtil {
                                              float amount, boolean ignoreIFrame, boolean allowSpecialCancel,
                                              double knockbackMultiplier, float pierceDT, float pierce) {
         if (!(living.level() instanceof ServerLevel level)) return false;
-        if (ignoreIFrame) living.invulnerableTime = 0;
+        if (ignoreIFrame) living.setInvulnerableTime(0);
         if (!ServerConfig.DAMAGE_COMPATIBILITY_MODE.get()) {
             return DamageResistanceHandler.hurt(level, living, source, amount, pierceDT, pierce);
         }
@@ -70,7 +70,7 @@ public final class EntityDamageUtil {
     /** 1.7 {@code EntityDamageUtil.knockBack}: vanilla's 1.7 knockback with the strength scaled by {@code multiplier}. */
     public static void knockBack(LivingEntity living, double motionX, double motionZ, double multiplier) {
         if (living.getRandom().nextDouble() >= living.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) {
-            living.hurtMarked = true; // 1.7 isAirBorne: send the new velocity
+            living.syncVelocity = true; // 1.7 isAirBorne: send the new velocity
             double horizontal = Math.sqrt(motionX * motionX + motionZ * motionZ);
             double magnitude = 0.4D * multiplier;
             Vec3 m = living.getDeltaMovement();

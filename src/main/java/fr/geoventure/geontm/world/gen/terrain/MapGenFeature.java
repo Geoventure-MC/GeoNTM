@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.gen.terrain;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
@@ -12,8 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 import java.util.Random;
 
@@ -37,7 +39,7 @@ import java.util.Random;
  * skipped, and it writes its share into every loaded chunk in range. That is how a single crater or bubble can be put
  * down for inspection; world generation never takes that path.
  */
-public abstract class MapGenFeature<C extends FeatureConfiguration> extends Feature<C> {
+public abstract class MapGenFeature<C extends FeatureConfiguration> extends LegacyFeature<C> {
 
     protected MapGenFeature(Codec<C> codec) {
         super(codec);
@@ -103,8 +105,8 @@ public abstract class MapGenFeature<C extends FeatureConfiguration> extends Feat
      */
     protected static Holder<Biome> originBiome(WorldGenLevel level, ChunkGenerator generator, int originX, int originZ, int seaLevel) {
         RandomState random = level.getLevel().getChunkSource().randomState();
-        return generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(originX << 4), QuartPos.fromBlock(seaLevel),
-                QuartPos.fromBlock(originZ << 4), random.sampler());
+        return generator.getBiomeSource().createResolver(random.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED)).getNoiseBiome(QuartPos.fromBlock(originX << 4), QuartPos.fromBlock(seaLevel),
+                QuartPos.fromBlock(originZ << 4));
     }
 
     /**

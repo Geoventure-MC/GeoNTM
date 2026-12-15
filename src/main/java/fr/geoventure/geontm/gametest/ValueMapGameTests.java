@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import com.google.gson.JsonElement;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.data.ArmorDataMaps;
@@ -475,10 +477,10 @@ public final class ValueMapGameTests {
             double rad = HazmatRegistry.getResistance(stack);
             List<ArmorRegistry.HazardClass> classes = ArmorRegistry.getProtectionFromItem(stack);
             boolean faraday = ArmorUtil.isFaradayArmor(stack);
-            ArmorStand stand = new ArmorStand(EntityType.ARMOR_STAND, level);
+            ArmorStand stand = new ArmorStand(EntityTypes.ARMOR_STAND, level);
             stand.setItemSlot(EquipmentSlot.HEAD, stack.copy());
             String dt = dtdr(stand, level);
-            boolean plain = dt.equals(dtdr(new ArmorStand(EntityType.ARMOR_STAND, level), level));
+            boolean plain = dt.equals(dtdr(new ArmorStand(EntityTypes.ARMOR_STAND, level), level));
             if (rad == 0D && classes.isEmpty() && !faraday && plain) continue;
             out.append(BuiltInRegistries.ITEM.getKey(item)).append(": rad=").append(rad).append(" classes=").append(classes)
                     .append(" faraday=").append(faraday).append(" dtdr=").append(dt).append('\n');
@@ -487,7 +489,7 @@ public final class ValueMapGameTests {
         for (Item chest : items()) {
             ItemStack[] set = setPieces(chest);
             if (set == null) continue;
-            ArmorStand stand = new ArmorStand(EntityType.ARMOR_STAND, level);
+            ArmorStand stand = new ArmorStand(EntityTypes.ARMOR_STAND, level);
             stand.setItemSlot(EquipmentSlot.HEAD, set[0]);
             stand.setItemSlot(EquipmentSlot.CHEST, set[1]);
             stand.setItemSlot(EquipmentSlot.LEGS, set[2]);
@@ -496,7 +498,7 @@ public final class ValueMapGameTests {
                     .append(" haz2=").append(ArmorUtil.checkForHaz2(stand)).append(" digamma=").append(ArmorUtil.checkForDigamma(stand))
                     .append(" asbestos=").append(ArmorUtil.checkForAsbestos(stand)).append(" dtdr=").append(dtdr(stand, level)).append('\n');
         }
-        Creeper creeper = new Creeper(EntityType.CREEPER, level);
+        Creeper creeper = new Creeper(EntityTypes.CREEPER, level);
         out.append("creeper: dtdr=").append(dtdr(creeper, level)).append('\n');
         return out.toString();
     }

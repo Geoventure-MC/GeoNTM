@@ -124,8 +124,8 @@ public final class VisualHarnessQueries {
     private static JsonObject swing(Minecraft mc, JsonObject params) {
         JsonObject json = new JsonObject();
         if (mc.player == null) return json;
-        json.addProperty("swinging", mc.player.swinging);
-        json.addProperty("swing_time", mc.player.swingTime);
+        json.addProperty("swinging", mc.player.isSwinging());
+        json.addProperty("swing_time", (mc.player.isSwinging() ? 1 : 0));
         return json;
     }
 

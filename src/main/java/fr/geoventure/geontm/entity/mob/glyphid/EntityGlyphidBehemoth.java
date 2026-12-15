@@ -89,7 +89,7 @@ public class EntityGlyphidBehemoth extends EntityGlyphid {
             timer = 120;
             breathTime = 0;
         } else if (breathTime > 0) {
-            if (!swinging) swing(InteractionHand.MAIN_HAND);
+            if (!isSwinging()) swing(InteractionHand.MAIN_HAND, glyphidSwing(), false);
             acidAttack();
             breathTime--;
         } else if (--timer <= 0) {

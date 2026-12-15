@@ -7,7 +7,7 @@ import fr.geoventure.geontm.saveddata.satellites.SatelliteHorizons;
 import java.nio.file.Path;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -42,14 +42,14 @@ final class ModernizedLive {
     private static void loot(TableCtx ctx, ServerLevel level, CompoundTag record) {
         BlockPos pos = BlockPos.of(record.getLong("pos"));
         if (!(level.getBlockEntity(pos) instanceof Container container)) {
-            ctx.park("loot_table", level.dimension().location() + " " + pos.toShortString(), record.getString("table"), record);
+            ctx.park("loot_table", level.dimension().identifier() + " " + pos.toShortString(), record.getString("table"), record);
             return;
         }
         if (!container.isEmpty()) {
             ctx.report.count("crates already filled from their loot table");
             return;
         }
-        LootTable table = level.getServer().getLootData().getLootTable(new ResourceLocation(record.getString("table")));
+        LootTable table = level.getServer().getLootData().getLootTable(new Identifier(record.getString("table")));
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos)).create(LootContextParamSets.CHEST);
         table.fill(container, params, record.getLong("seed"));
         ctx.report.count("crates filled from their loot table");

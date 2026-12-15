@@ -32,7 +32,7 @@ public final class ModTurretBlocks {
             "turret_pad", BlockTurretPad::new,
             p -> BlockMultiblockCell.rigid(p).strength(5.0F, 100.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
                     .isSuffocating((state, world, pos) -> false)
-                    .isViewBlocking((state, world, pos) -> false))
+                    .isViewBlocking((state, world, pos, viewBox) -> false))
             .transform(Presets.rendered(Variants.simple()))
             .loot(Loot.nothing())
             .tag(BlockTag.PICKAXE)
@@ -155,7 +155,7 @@ public final class ModTurretBlocks {
             BlockBehaviour.Properties p, float resistance) {
         return p.strength(5.0F, resistance).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
                 .isSuffocating((state, world, pos) -> false)
-                .isViewBlocking((state, world, pos) -> false);
+                .isViewBlocking((state, world, pos, viewBox) -> false);
     }
 
     public static void init() {}

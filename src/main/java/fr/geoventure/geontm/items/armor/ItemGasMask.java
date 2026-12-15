@@ -86,7 +86,7 @@ public class ItemGasMask extends CompatArmorItem implements IGasMask {
         if (player.isShiftKeyDown()) {
             ItemStack filter = removeFilter(mask);
             if (!filter.isEmpty()) {
-                if (!player.getInventory().add(filter)) player.drop(filter, false);
+                if (!player.getInventory().add(filter)) player.drop(filter, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
             return InteractionResult.SUCCESS;
         }
@@ -97,7 +97,7 @@ public class ItemGasMask extends CompatArmorItem implements IGasMask {
         ItemStack previous = getFilter(mask);
         installFilter(mask, offered);
         if (!player.isCreative()) offered.shrink(1);
-        if (!previous.isEmpty() && !player.getInventory().add(previous)) player.drop(previous, false);
+        if (!previous.isEmpty() && !player.getInventory().add(previous)) player.drop(previous, false, net.minecraft.util.Prediction.SERVER_ONLY);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.GASMASK_SCREW.get(),
                 SoundSource.PLAYERS, 1.0F, 1.0F);
         return InteractionResult.SUCCESS;

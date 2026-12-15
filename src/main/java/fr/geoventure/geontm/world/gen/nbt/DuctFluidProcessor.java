@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /** Converts a template duct's exact-fluid marker to the native block-entity payload before vanilla placement. */
-public final class DuctFluidProcessor extends StructureProcessor {
+public final class DuctFluidProcessor implements StructureProcessor {
     public static final String KEY = "geontm_duct_fluid";
     public static final DuctFluidProcessor INSTANCE = new DuctFluidProcessor();
     public static final MapCodec<DuctFluidProcessor> MAP_CODEC =
@@ -27,7 +27,7 @@ public final class DuctFluidProcessor extends StructureProcessor {
 
     private DuctFluidProcessor() {}
 
-    @Override protected StructureProcessorType<?> getType() { return NTMWorldGenerator.DUCT_FLUID.get(); }
+    @Override public MapCodec<? extends StructureProcessor> codec() { return NTMWorldGenerator.DUCT_FLUID.get(); }
 
     @Override
     public List<StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos position, BlockPos referencePos,

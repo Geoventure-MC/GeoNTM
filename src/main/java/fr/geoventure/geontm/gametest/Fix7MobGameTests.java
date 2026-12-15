@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.entity.ModNtmEntities;
 import fr.geoventure.geontm.entity.mob.EntityParasiteMaggot;
@@ -15,7 +17,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.level.block.Blocks;
 import fr.geoventure.geontm.space.mob.SpaceMobs;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import java.util.List;
 
@@ -54,9 +56,9 @@ public final class Fix7MobGameTests {
                 SpaceMobs.SCUTTERFISH.get(), SpaceMobs.SIFTER_EEL.get(), SpaceMobs.SCUTTLECRAB.get(), SpaceMobs.SCRAPFISH.get(),
                 SpaceMobs.DEPTH_SQUID.get(), SpaceMobs.BF_ANGEL.get(), SpaceMobs.SIEGE_UFO.get());
         for (String tag : List.of("lives_without_oxygen", "can_survive_extreme_cold", "can_survive_extreme_heat")) {
-            TagKey<EntityType<?>> key = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("ad_astra", tag));
+            TagKey<EntityType<?>> key = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("ad_astra", tag));
             for (EntityType<?> type : mobs) {
-                helper.assertTrue(type.is(key), EntityType.getKey(type) + " absent de ad_astra:" + tag);
+                helper.assertTrue(type.builtInRegistryHolder().is(key), EntityType.getKey(type) + " absent de ad_astra:" + tag);
             }
         }
         helper.succeed();
@@ -71,8 +73,8 @@ public final class Fix7MobGameTests {
         }
         Creeper creeper =
                 helper.spawnWithNoFreeWill(ModNtmEntities.CREEPER_NUCLEAR.get(), new BlockPos(20, 1, 20));
-        LivingEntity geocore = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(22, 1, 20));
-        LivingEntity villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(18, 1, 20));
+        LivingEntity geocore = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(22, 1, 20));
+        LivingEntity villager = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, new BlockPos(18, 1, 20));
         creeper.ignite();
         helper.succeedWhen(() -> {
             helper.assertTrue(creeper.isRemoved(), "the nuclear creeper has not exploded yet");

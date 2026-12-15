@@ -6,7 +6,7 @@ import fr.geoventure.geontm.portimport.PortImportCommands;
 import fr.geoventure.geontm.portimport.Source;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -41,7 +41,7 @@ public final class PortImportNeoForge {
         if (target == null) return;
         for (Source<?> source : PortImport.sources())
             for (Source.Alias alias : source.aliases())
-                if (alias.registry().equals(registry)) target.addAlias(ResourceLocation.parse(alias.from()), ResourceLocation.parse(alias.to()));
+                if (alias.registry().equals(registry)) target.addAlias(Identifier.parse(alias.from()), Identifier.parse(alias.to()));
     }
 
     @SubscribeEvent

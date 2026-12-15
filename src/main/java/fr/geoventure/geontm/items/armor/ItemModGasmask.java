@@ -110,7 +110,7 @@ public class ItemModGasmask extends ItemArmorMod implements IGasMask {
             ItemStack filter = getFilter(mask);
             if (!filter.isEmpty()) {
                 ModDataComponents.removeGasMaskFilter(mask);
-                if (!player.getInventory().add(filter)) player.drop(filter, true);
+                if (!player.getInventory().add(filter)) player.drop(filter, true, net.minecraft.util.Prediction.SERVER_ONLY);
             }
             return InteractionResult.SUCCESS;
         }
@@ -120,7 +120,7 @@ public class ItemModGasmask extends ItemArmorMod implements IGasMask {
         ItemStack previous = getFilter(mask);
         installFilter(mask, offered);
         if (!player.isCreative()) offered.shrink(1);
-        if (!previous.isEmpty() && !player.getInventory().add(previous)) player.drop(previous, false);
+        if (!previous.isEmpty() && !player.getInventory().add(previous)) player.drop(previous, false, net.minecraft.util.Prediction.SERVER_ONLY);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.GASMASK_SCREW.get(),
                 SoundSource.PLAYERS, 1.0F, 1.0F);
         return InteractionResult.SUCCESS;

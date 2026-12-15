@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -153,7 +155,7 @@ public final class DamageTypeGameTests {
         helper.assertTrue(totem.getHealth() > 0 && totem.getMainHandItem().isEmpty(),
                 "radiation does not bypass invulnerability, so the totem is used");
 
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         Effects.add(pig, Effects.resistance(), 50 * 20, 9);
         GeoNtmLivingProps.setRadiation(pig, 1000);
         EntityEffectHandler.onUpdate(pig);
@@ -173,11 +175,11 @@ public final class DamageTypeGameTests {
 
     /** 1.7 knocked back only when an entity dealt the damage, so radiation and asbestos leave the victim standing. */
     public static void sourcelessDamageDoesNotKnockBack(GameTestHelper helper) {
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         for (DamageSource source : List.of(ModDamageSources.radiation(helper.getLevel()),
                 ModDamageSources.asbestos(helper.getLevel()), ModDamageSources.digamma(helper.getLevel()))) {
             pig.setHealth(pig.getMaxHealth());
-            pig.invulnerableTime = 0;
+            pig.setInvulnerableTime(0);
             pig.setDeltaMovement(Vec3.ZERO);
             Compat.hurt(pig, helper.getLevel(), source, 1F);
             helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), source.getMsgId() + " did no damage");
@@ -205,13 +207,13 @@ public final class DamageTypeGameTests {
         } catch (IOException failure) {
             throw new IllegalStateException("en_us.json", failure);
         }
-        LivingEntity victim = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
-        Mob armed = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 1));
+        LivingEntity victim = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
+        Mob armed = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(3, 2, 1));
         ItemStack sword = new ItemStack(Items.IRON_SWORD);
         ItemStacks.setCustomName(sword, Component.literal("Named"));
         armed.setItemInHand(InteractionHand.MAIN_HAND, sword);
         armed.setCustomName(Component.literal("Armed"));
-        Mob bare = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 3));
+        Mob bare = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
         bare.setCustomName(Component.literal("Bare"));
         List<String> problems = new ArrayList<>();
         for (Map.Entry<String, ResourceKey<DamageType>> entry : keysInUse().entrySet()) {

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.itempool.ItemPool;
 import fr.geoventure.geontm.itempool.PoolLoot;
@@ -219,7 +221,7 @@ public final class LootTableGameTests {
         Rolls burning = roll(helper, "entity_fucc_a_ducc", none, null, true);
         burning.expect(failures, "burning duck", "minecraft:cooked_chicken", 1, 1, 1);
         burning.expect(failures, "burning duck", "minecraft:chicken", 0, 0, 0);
-        LivingEntity skeleton = (LivingEntity) Entities.createDetached(EntityType.SKELETON, level);
+        LivingEntity skeleton = (LivingEntity) Entities.createDetached(EntityTypes.SKELETON, level);
         Rolls shot = roll(helper, "entity_mob_volatile_creeper", level.damageSources().mobAttack(skeleton), null, false);
         shot.expect(failures, "volatile creeper", "geontm:sulfur", 3, 2, 4);
         shot.expect(failures, "volatile creeper", "geontm:stick_tnt", 1.5, 1, 2);

@@ -55,8 +55,8 @@ public final class NTMComponentStructureGameTests {
                 GenerationStep.Decoration.SURFACE_STRUCTURES,
                 TerrainAdjustment.NONE), spawn);
         var generator = level.getChunkSource().getGenerator();
-        var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
-                level.getChunkSource().randomState(), level.getStructureManager(), level.getSeed(), chunk, level, biome -> true);
+        var context = new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(), level.getChunkSource().randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED),
+                level.getChunkSource().randomState(), level.getStructureTemplateManager(), level.getSeed(), chunk, level, biome -> true);
         return structure.findValidGenerationPoint(context).map(stub -> stub.getPiecesBuilder().build().pieces()).orElse(List.of());
     }
 

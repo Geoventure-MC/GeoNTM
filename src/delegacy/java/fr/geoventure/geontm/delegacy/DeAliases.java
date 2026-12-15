@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
  */
 @EventBusSubscriber(modid = Constants.MOD_ID)
 public final class DeAliases {
-    private record Alias(String registry, ResourceLocation from, ResourceLocation to) {}
+    private record Alias(String registry, Identifier from, Identifier to) {}
 
     private static final List<Alias> ALIASES = load(DeAliases.class.getResourceAsStream("/geontm_delegacy/aliases.tsv"));
     private static @Nullable List<Alias> withAddons;
@@ -53,7 +53,7 @@ public final class DeAliases {
             for (String line; (line = reader.readLine()) != null; ) {
                 if (line.isEmpty() || line.startsWith("#")) continue;
                 String[] cols = line.split("\t");
-                out.add(new Alias(cols[0], ResourceLocation.parse(cols[1]), ResourceLocation.parse(cols[2])));
+                out.add(new Alias(cols[0], Identifier.parse(cols[1]), Identifier.parse(cols[2])));
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);

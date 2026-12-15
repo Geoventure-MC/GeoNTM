@@ -79,7 +79,7 @@ public final class LegacyDungeonHarnessQueries {
                         TerrainAdjustment.NONE), kind);
                 var generator = level.getChunkSource().getGenerator();
                 var context = new Structure.GenerationContext(level.registryAccess(), generator,
-                        generator.getBiomeSource(), level.getChunkSource().randomState(), level.getStructureManager(), level.getSeed(),
+                        generator.getBiomeSource(), level.getChunkSource().randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), level.getChunkSource().randomState(), level.getStructureTemplateManager(), level.getSeed(),
                         chunk, level, biome -> true);
                 var stub = structure.findValidGenerationPoint(context);
                 stub.ifPresent(s -> describe(level, s.getPiecesBuilder().build().pieces(), starts, true));

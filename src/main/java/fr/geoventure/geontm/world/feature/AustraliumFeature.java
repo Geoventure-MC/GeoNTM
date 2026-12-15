@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.lib.GeoNtmBlockTags;
 import com.mojang.serialization.Codec;
@@ -7,8 +9,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
@@ -18,7 +20,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
  * random position ({@code y = min_y + rand(y_range)}) that gets a vein only inside the fixed square
  * {@code min_x..max_x}, {@code min_z..max_z}. A fixed world location is not a chance, so it stays in the feature.
  */
-public class AustraliumFeature extends Feature<AustraliumFeature.Config> {
+public class AustraliumFeature extends LegacyFeature<AustraliumFeature.Config> {
 
     public record Config(BlockState ore, RuleTest host, int size, int attempts, int minY, int yRange,
                          int minX, int maxX, int minZ, int maxZ) implements FeatureConfiguration {
@@ -52,7 +54,7 @@ public class AustraliumFeature extends Feature<AustraliumFeature.Config> {
             int y = rand.nextInt(c.yRange()) + c.minY();
             int z = j + rand.nextInt(16);
             if (x <= c.maxX() && x >= c.minX() && z <= c.maxZ() && z >= c.minZ()) {
-                OreVeinPlacer.placeVein(context.level(), rand, x, y, z, c.size(), state -> c.host().test(state, rand) ? c.ore() : null);
+                OreVeinPlacer.placeVein(context.level(), rand, x, y, z, c.size(), state -> c.host().test(state, net.minecraft.core.BlockPos.ZERO, rand) ? c.ore() : null);
                 placed = true;
             }
         }

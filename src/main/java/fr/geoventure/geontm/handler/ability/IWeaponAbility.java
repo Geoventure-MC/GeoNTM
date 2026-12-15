@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.handler.ability;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.api.registry.NamedRegistry;
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geontm.blocks.generic.BlockBobble;
@@ -92,10 +94,10 @@ public interface IWeaponAbility extends IBaseAbility {
                 // The sword hit's cooldown is kept as setHealth left it.
                 LivingHurtAccess access = (LivingHurtAccess) living;
                 float lastHurt = access.geocore$lastHurt();
-                int invulnerable = living.invulnerableTime;
+                int invulnerable = living.getInvulnerableTime();
                 boolean hurt = Compat.hurt(living, world, ModDamageSources.source(world, ModDamageSources.VAMPIRE), amount);
                 access.geocore$setLastHurt(lastHurt);
-                living.invulnerableTime = invulnerable;
+                living.setInvulnerableTime(invulnerable);
                 if (hurt) player.heal(amount);
             }
         }
@@ -201,20 +203,20 @@ public interface IWeaponAbility extends IBaseAbility {
                 // 1.7 EntitySkeleton covered both skeleton types (0 normal, 1 wither); strays are the
                 // modern normal-skeleton variant. EntityZombie covered zombie villagers and pigmen, which
                 // the modern Zombie class still does.
-                if (type == EntityType.SKELETON || type == EntityType.STRAY) {
+                if (type == EntityTypes.SKELETON || type == EntityTypes.STRAY) {
                     drop(living, new ItemStack(Items.SKELETON_SKULL));
-                } else if (type == EntityType.WITHER_SKELETON) {
+                } else if (type == EntityTypes.WITHER_SKELETON) {
                     if (world.getRandom().nextInt(20) == 0)
                         drop(living, new ItemStack(Items.WITHER_SKELETON_SKULL));
                     else
                         drop(living, new ItemStack(Items.COAL, 3));
                 } else if (living instanceof Zombie) {
                     drop(living, new ItemStack(Items.ZOMBIE_HEAD));
-                } else if (type == EntityType.CREEPER) {
+                } else if (type == EntityTypes.CREEPER) {
                     drop(living, new ItemStack(Items.CREEPER_HEAD));
-                } else if (type == EntityType.MAGMA_CUBE) {
+                } else if (type == EntityTypes.MAGMA_CUBE) {
                     drop(living, new ItemStack(Items.MAGMA_CREAM, 3));
-                } else if (type == EntityType.SLIME) {
+                } else if (type == EntityTypes.SLIME) {
                     drop(living, new ItemStack(Items.SLIME_BALL, 3));
                 } else if (living instanceof Player victimPlayer) {
                     drop(living, ItemStacks.playerHead(victimPlayer));

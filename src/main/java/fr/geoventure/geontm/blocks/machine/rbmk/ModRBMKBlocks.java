@@ -187,7 +187,7 @@ public final class ModRBMKBlocks {
     /** 1.7: Material.iron, hardness 50, resistance 60; a folded nine-tall column drawn by its renderer. */
     public static final RegistryObject<RBMKAutoloader> rbmk_autoloader = REG.block("rbmk_autoloader", RBMKAutoloader::new,
             p -> p.strength(50F, 36F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
-                    .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false))
+                    .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false))
             .transform(Presets.rendered(Variants.product(Variants.uniform("facing", "north", "east", "south", "west"),
                     Variants.uniform("cell", "false", "true"))))
             .loot(Loot.self())

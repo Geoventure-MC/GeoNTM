@@ -15,7 +15,7 @@ public class EntityItemWaste extends CompatItemEntity {
     public EntityItemWaste(EntityType<? extends EntityItemWaste> type, Level level) {
         super(type, level);
         // 1.7: hurtServer final; invulnerability via vanilla flag
-        setInvulnerable(true);
+        setPermanentlyInvulnerable(true);
         // 1.7: never expires; age=-32768 freezes ageing
         setUnlimitedLifetime();
     }

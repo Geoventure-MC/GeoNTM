@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.entity.IRadarDetectableNT;
 import fr.geoventure.geontm.api.entity.IRadarDetectableNT.RadarScanParams;
@@ -186,7 +188,7 @@ public final class TurretGameTests {
         BlockPos tauonCore = place(helper, new BlockPos(8, 1, 2), ModTurretBlocks.turret_tauon.get());
         TileEntityTurretTauon tauon = (TileEntityTurretTauon) helper.getLevel().getBlockEntity(tauonCore);
         tauon.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST, new ItemStack(ModAmmoItems.tau_uranium.get(), 8));
-        var geocore = helper.spawn(EntityType.IRON_GOLEM, new BlockPos(14, 2, 2));
+        var geocore = helper.spawn(EntityTypes.IRON_GOLEM, new BlockPos(14, 2, 2));
         geocore.setNoAi(true);
         float before = geocore.getHealth();
         tauon.target = geocore;
@@ -202,13 +204,13 @@ public final class TurretGameTests {
         TileEntityTurretChekhov turret = (TileEntityTurretChekhov) helper.getLevel().getBlockEntity(core);
         turret.targetMobs = false;
         turret.targetAnimals = true;
-        for (EntityType<?> type : new EntityType<?>[] {EntityType.COW, EntityType.BAT, EntityType.SQUID,
-                EntityType.IRON_GOLEM, EntityType.SNOW_GOLEM, EntityType.VILLAGER}) {
+        for (EntityType<?> type : new EntityType<?>[] {EntityTypes.COW, EntityTypes.BAT, EntityTypes.SQUID,
+                EntityTypes.IRON_GOLEM, EntityTypes.SNOW_GOLEM, EntityTypes.VILLAGER}) {
             var entity = helper.spawn(type, new BlockPos(10, 2, 2));
             helper.assertTrue(turret.entityAcceptableTarget(entity), "The animal filter must accept " + type);
             entity.discard();
         }
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(10, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(10, 2, 2));
         helper.assertTrue(!turret.entityAcceptableTarget(zombie), "The animal filter must refuse a zombie");
         helper.succeed();
     }
@@ -239,7 +241,7 @@ public final class TurretGameTests {
         helper.assertTrue(howard.getDetectorRange() == 16D, "The damaged CIWS must use its 16-block range");
         helper.assertTrue(new ItemStack(ModItems.ammo_dgk.get()).getMaxStackSize() == 4, "CIWS belts stack to 4");
 
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(22, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(22, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         double distance = howard.getTurretPos().distanceTo(howard.getEntityPos(zombie));
@@ -526,13 +528,13 @@ public final class TurretGameTests {
         turret.setPower(turret.getMaxPower() + 1L);
         helper.assertTrue(turret.getPower() == turret.getMaxPower(), "Turret power must clamp at its maximum");
 
-        var cow = helper.spawn(EntityType.COW, new BlockPos(10, 2, 4));
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(10, 2, 2));
+        var cow = helper.spawn(EntityTypes.COW, new BlockPos(10, 2, 4));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(10, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
 
         try (GameTestHelpers.MockServerPlayer fixture = GameTestHelpers.mockServerPlayer(helper)) {
-            fixture.player().setPos(core.getCenter());
+            fixture.player().setPos(net.minecraft.world.phys.Vec3.atCenterOf(core));
             sendToggle(fixture, turret, 2);
             sendToggle(fixture, turret, 3);
             helper.assertTrue(turret.targetAnimals && !turret.targetMobs,
@@ -627,7 +629,7 @@ public final class TurretGameTests {
 
     private static void sendToggle(GameTestHelper helper, TileEntityTurretBaseNT turret, int button) {
         try (GameTestHelpers.MockServerPlayer fixture = GameTestHelpers.mockServerPlayer(helper)) {
-            fixture.player().setPos(turret.getBlockPos().getCenter());
+            fixture.player().setPos(net.minecraft.world.phys.Vec3.atCenterOf(turret.getBlockPos()));
             sendToggle(fixture, turret, button);
         }
     }
@@ -711,7 +713,7 @@ public final class TurretGameTests {
         helper.assertTrue(damaged != null && damaged.isOn() && damaged.hasPower(),
                 "The wrecked sentry is always live: it needs neither switch nor power");
 
-        var cow = helper.spawn(EntityType.COW, new BlockPos(6, 2, 8));
+        var cow = helper.spawn(EntityTypes.COW, new BlockPos(6, 2, 8));
         helper.assertTrue(damaged.entityAcceptableTarget(cow),
                 "The wrecked sentry shoots anything alive, cows included");
         helper.assertTrue(!sentry.entityAcceptableTarget(cow),
@@ -747,7 +749,7 @@ public final class TurretGameTests {
         helper.assertTrue(howard.getItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST).getCount() == 1,
                 "Loading a belt must consume exactly one round");
 
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(14, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(14, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         float before = zombie.getHealth();
@@ -787,7 +789,7 @@ public final class TurretGameTests {
             howard.setPower(howard.getMaxPower());
             TileEntityTurretHoward.serverTick(helper.getLevel(), core, state, howard);
 
-            var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(10, 2, 2));
+            var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(10, 2, 2));
             howard.target = zombie;
             howard.tPos = howard.getEntityPos(zombie);
             float normalBefore = zombie.getHealth();
@@ -821,7 +823,7 @@ public final class TurretGameTests {
         helper.assertTrue(tauon.getFirstConfigLoaded() == XFactoryAccelerator.tau_uranium,
                 "The Tauon did not resolve its uranium slug");
 
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(14, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(14, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         float before = zombie.getHealth();
@@ -860,7 +862,7 @@ public final class TurretGameTests {
         helper.assertTrue(maxwell.getConsumption() < baseDraw,
                 "A POWER upgrade must lower the MASER's draw");
 
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(14, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(14, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         float before = zombie.getHealth();
@@ -896,7 +898,7 @@ public final class TurretGameTests {
         helper.assertTrue(jeremy.getAmmoTypesForDisplay().size() == 5,
                 "All five 240 mm loads must show in the ammo panel");
 
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(22, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(22, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         int rounds = jeremy.getItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST).getCount();
@@ -926,7 +928,7 @@ public final class TurretGameTests {
         helper.assertTrue(richard.getFirstConfigLoaded() == XFactoryRocket.rocket_ml[1],
                 "The launcher did not resolve its HEAT rocket");
 
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(20, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(20, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
 
@@ -973,13 +975,13 @@ public final class TurretGameTests {
         helper.assertTrue(fritz.getItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST).getCount() == 3,
                 "Emptying a canister must consume exactly one");
 
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(14, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(14, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         // The zombie only has to be there to be sprayed at. Neighbouring turret plots stay armed for the
         // rest of the batch and the sun sets it alight, and once it is dead the Fritz drops the lock
         // before it has burned any fuel, so the target is made invulnerable.
-        zombie.setInvulnerable(true);
+        zombie.setPermanentlyInvulnerable(true);
 
         fritz.tank.setFill(fritz.tank.getMaxFill());
         int fuel = fritz.tank.getFill();
@@ -1018,7 +1020,7 @@ public final class TurretGameTests {
                 forcedByTest[dx + 1][dz + 1] = level.setChunkForced(targetChunkX + dx, targetChunkZ + dz, true);
             }
         }
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
 
@@ -1052,13 +1054,13 @@ public final class TurretGameTests {
         var fire = new EntityFireLingering(helper.getLevel())
                 .setArea(2, 1).setDuration(3)
                 .setFireType(EntityFireLingering.TYPE_DIESEL);
-        fire.setPos(helper.absolutePos(new BlockPos(2, 2, 2)).getCenter());
+        fire.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(2, 2, 2))));
 
         var mist = new EntityMist(helper.getLevel());
         mist.setType(Fluids.CHLORINE);
         mist.setArea(2F, 1F);
         mist.setDuration(3);
-        mist.setPos(helper.absolutePos(new BlockPos(5, 2, 2)).getCenter());
+        mist.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(5, 2, 2))));
 
         for (int i = 0; i < 3; i++) {
             fire.tick();
@@ -1353,7 +1355,7 @@ public final class TurretGameTests {
                 forcedByTest[dx + 1][dz + 1] = level.setChunkForced(targetChunkX + dx, targetChunkZ + dz, true);
             }
         }
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         float before = zombie.getHealth();

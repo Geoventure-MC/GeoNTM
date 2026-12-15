@@ -196,7 +196,7 @@ public final class Bombs2GameTests {
 
         try (GameTestHelpers.MockServerPlayer fixture = GameTestHelpers.mockServerPlayer(helper)) {
             ServerPlayer player = fixture.player();
-            player.setPos(helper.absolutePos(pos).getCenter());
+            player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(pos)));
             openByClick(helper, pos, player);
             helper.assertTrue(player.containerMenu instanceof ContainerNukeFstbmb, "right-click must open the balefire bomb menu");
             GameTestHelpers.MenuOpening opening = GameTestHelpers.menuOpening(helper, fixture.outboundPackets());
@@ -299,7 +299,7 @@ public final class Bombs2GameTests {
                                         Class<? extends AbstractContainerMenu> menuClass) {
         try (GameTestHelpers.MockServerPlayer fixture = GameTestHelpers.mockServerPlayer(helper)) {
             ServerPlayer player = fixture.player();
-            player.setPos(helper.absolutePos(pos).getCenter());
+            player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(pos)));
             openByClick(helper, pos, player);
             helper.assertTrue(menuClass.isInstance(player.containerMenu),
                     "right-click did not open " + menuClass.getSimpleName());

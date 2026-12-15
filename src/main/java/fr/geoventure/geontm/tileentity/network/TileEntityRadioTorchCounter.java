@@ -125,7 +125,7 @@ public class TileEntityRadioTorchCounter extends TileEntityInventoryBase impleme
     }
 
     public boolean hasPermission(Player player) {
-        return player.distanceToSqr(worldPosition.getCenter()) <= 128D;
+        return player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(worldPosition)) <= 128D;
     }
 
     @Override

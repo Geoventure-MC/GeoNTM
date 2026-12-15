@@ -15,7 +15,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -173,7 +173,7 @@ public class TableChunks<C extends TableCtx> implements RegionsStep.Chunks<C> {
 
     /** A Continuum fluid id that is a registered fluid, else null. */
     private static @Nullable String fluid(@Nullable String id) {
-        ResourceLocation rl = id == null ? null : ResourceLocation.tryParse(id);
+        Identifier rl = id == null ? null : Identifier.tryParse(id);
         return rl != null && BuiltInRegistries.FLUID.containsKey(rl) ? id : null;
     }
 

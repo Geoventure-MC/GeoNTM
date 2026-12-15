@@ -59,7 +59,7 @@ public class GUIScreenFluid extends CompatScreen {
     @Override
     public void tick() {
         super.tick();
-        if (!holding()) Minecraft.getInstance().setScreen(null);
+        if (!holding()) Minecraft.getInstance().gui.setScreen(null);
     }
 
     @Override
@@ -176,7 +176,7 @@ public class GUIScreenFluid extends CompatScreen {
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
         if (event.key() == 256) {
-            Minecraft.getInstance().setScreen(null);
+            Minecraft.getInstance().gui.setScreen(null);
             return true;
         }
         return false;

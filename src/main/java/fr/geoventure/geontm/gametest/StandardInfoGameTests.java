@@ -200,13 +200,13 @@ public final class StandardInfoGameTests {
     }
 
     private static boolean is(Style style, ChatFormatting colour) {
-        return style.getColor() != null && style.getColor().getValue() == colour.getColor() && style.isItalic();
+        return style.getColor() != null && style.getColor().getValue() == net.minecraft.network.chat.TextColor.fromLegacyFormat(colour).getValue() && style.isItalic();
     }
 
     private static boolean yellow(List<Component> lines) {
         for (Component line : lines) {
             if (line.getStyle().getColor() == null
-                    || line.getStyle().getColor().getValue() != ChatFormatting.YELLOW.getColor()) return false;
+                    || line.getStyle().getColor().getValue() != net.minecraft.network.chat.TextColor.fromLegacyFormat(ChatFormatting.YELLOW).getValue()) return false;
         }
         return true;
     }

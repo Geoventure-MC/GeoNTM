@@ -102,7 +102,7 @@ public final class MapGenNTMFeatures {
     /** The biome where 1.7 read it: the chunk's centre column, at the surface (an ocean at its water, not a cave below). */
     static Holder<Biome> biomeAt(Structure.GenerationContext context, int x, int z) {
         int y = context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
-        return context.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z), context.randomState().sampler());
+        return context.biomeSource().createResolver(context.randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED)).getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z));
     }
 
     /** The 1.7 counterpart's {@code heightVariation}; a modded biome's read off the start chunk's terrain. */

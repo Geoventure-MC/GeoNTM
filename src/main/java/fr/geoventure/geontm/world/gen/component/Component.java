@@ -241,7 +241,7 @@ public abstract class Component extends StructurePiece {
         int min = world.getMinY();
         for (int y = world.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z) - 1; y >= min; y--) {
             BlockState state = world.getBlockState(pos.set(x, y, z));
-            if (state.blocksMotion() && !state.is(BlockTags.LEAVES)) return y + 1;
+            if (state.isSolid() && !state.is(BlockTags.LEAVES)) return y + 1;
         }
         return -1;
     }

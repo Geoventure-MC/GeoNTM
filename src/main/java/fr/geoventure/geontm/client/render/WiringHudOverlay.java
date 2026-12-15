@@ -21,7 +21,7 @@ public final class WiringHudOverlay {
 
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.options.hideGui) return;
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.gui.hud.isHidden()) return;
 
         ItemStack stack = mc.player.getItemInHand(InteractionHand.MAIN_HAND);
         if (!(stack.getItem() instanceof ItemWiring)) stack = mc.player.getItemInHand(InteractionHand.OFF_HAND);

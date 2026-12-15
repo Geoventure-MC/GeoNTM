@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.entity.item;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.entity.ModNtmEntities;
 import fr.geoventure.geocore.data.Tags;
 import fr.geoventure.geocore.registry.BlockEntities;

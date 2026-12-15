@@ -21,10 +21,10 @@ public final class StructureWandClientRegistrations {
     private StructureWandClientRegistrations() {}
 
     public static void registerRenderers(GeoNtmBlockEntityRenderers.Sink sink) {
-        BlockWandJigsaw.OPEN_SCREEN = tile -> Minecraft.getInstance().setScreen(new GUIWandJigsaw(tile));
-        BlockWandTandem.OPEN_SCREEN = tile -> Minecraft.getInstance().setScreen(new GUIWandTandem(tile));
-        BlockWandStructure.OPEN_SAVE = tile -> Minecraft.getInstance().setScreen(new GUIStructureSave(tile));
-        BlockWandStructure.OPEN_LOAD = tile -> Minecraft.getInstance().setScreen(new GUIStructureLoad(tile));
+        BlockWandJigsaw.OPEN_SCREEN = tile -> Minecraft.getInstance().gui.setScreen(new GUIWandJigsaw(tile));
+        BlockWandTandem.OPEN_SCREEN = tile -> Minecraft.getInstance().gui.setScreen(new GUIWandTandem(tile));
+        BlockWandStructure.OPEN_SAVE = tile -> Minecraft.getInstance().gui.setScreen(new GUIStructureSave(tile));
+        BlockWandStructure.OPEN_LOAD = tile -> Minecraft.getInstance().gui.setScreen(new GUIStructureLoad(tile));
 
         sink.register(ModStructureWandBlocks.WAND_STRUCTURE_ENTITY.get(), ctx -> new RenderWandStructure());
     }

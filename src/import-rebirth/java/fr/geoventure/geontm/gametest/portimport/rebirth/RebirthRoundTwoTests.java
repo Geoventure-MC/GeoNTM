@@ -17,7 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -44,7 +44,7 @@ final class RebirthRoundTwoTests {
                     + "{key:1b,item:\"geontm_ntm_rebirth:ingot_steel\",meta:0s,amount:[B;64b]}]}]}"));
             SOURCE.live().slice(ctx, level.getServer(), Long.MAX_VALUE);
             BigInteger steel = AnnihilatorSavedData.getData(level).grabPool("rebirthimport_once").items
-                    .get(BuiltInRegistries.ITEM.get(new ResourceLocation("geontm", "ingot_steel")));
+                    .get(BuiltInRegistries.ITEM.get(new Identifier("geontm", "ingot_steel")));
             helper.assertTrue(BigInteger.valueOf(64).equals(steel), "64 annihilated ingots count 64: " + steel);
         } catch (IOException e) {
             throw new UncheckedIOException(e);

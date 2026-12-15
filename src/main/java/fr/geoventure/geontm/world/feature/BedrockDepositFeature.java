@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModOreBlocks;
 import fr.geoventure.geontm.items.ModFuelItems;
 import fr.geoventure.geontm.world.gen.ConfigInt;
@@ -12,8 +14,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import java.util.List;
@@ -37,7 +39,7 @@ public final class BedrockDepositFeature {
     }
 
     /** The overworld deposit: its resource, tier and acid come from the world's ore field; {@code color} tints it. */
-    public static class Overworld extends Feature<Overworld.Config> {
+    public static class Overworld extends LegacyFeature<Overworld.Config> {
 
         public record Config(Block depthRock, RuleTest host, int color) implements FeatureConfiguration {
             public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -61,7 +63,7 @@ public final class BedrockDepositFeature {
     }
 
     /** The nether deposit: one weighted entry per chunk, picked from the seed and chunk position. */
-    public static class Nether extends Feature<Nether.Config> {
+    public static class Nether extends LegacyFeature<Nether.Config> {
 
         /** {@code weight} may name an {@code geontm.cfg} key; 1.7's three read {@code 2.BN0x_bedrock*Weight}. */
         public record Entry(Item item, int count, int color, int tier, ConfigInt weight) {

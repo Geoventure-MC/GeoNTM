@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.handler.BobmazonOfferFactory;
 import fr.geoventure.geontm.inventory.recipes.MagicRecipes;
@@ -108,7 +110,7 @@ public final class MeleeKitGameTests {
     /** 1.7 diamond gavel: the hit takes a third of max health on top of the attack. */
     public static void gavel(GameTestHelper helper) {
         ServerPlayer player = GameTestHelpers.mockServerPlayerInLevel(helper);
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         float before = pig.getHealth();
         ItemStack gavel = new ItemStack(ModMeleeKitItems.diamond_gavel.get());
         gavel.getItem().hurtEnemy(gavel, pig, player);

@@ -23,7 +23,7 @@ public final class SatelliteClientRegistrations {
         sink.register(ModSatelliteMenus.SAT_DOCK.get(), GUISatDock::new);
         // 1.7 ItemSatInterface.provideGUI: a client-only screen with no container
         ItemSatInterface.OPEN_SCREEN = player -> Minecraft.getInstance()
-                .setScreen(new GUIScreenSatCoord(player));
+                .gui.setScreen(new GUIScreenSatCoord(player));
     }
 
     public static void registerRenderers(GeoNtmBlockEntityRenderers.Sink sink) {

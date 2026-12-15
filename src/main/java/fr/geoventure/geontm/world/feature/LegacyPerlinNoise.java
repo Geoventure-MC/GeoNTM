@@ -33,7 +33,7 @@ public final class LegacyPerlinNoise {
         double value = 0.0D;
         double factor = 1.0D;
         for (SimplexNoise level : this.noiseLevels) {
-            value += level.getValue(x * factor, y * factor) / factor;
+            value += level.get(x * factor, y * factor) / factor; // 26.3 : get() rend un float
             factor /= 2.0D;
         }
         return value;

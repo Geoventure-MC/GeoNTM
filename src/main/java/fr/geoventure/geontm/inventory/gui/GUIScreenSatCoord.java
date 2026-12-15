@@ -118,7 +118,7 @@ public class GUIScreenSatCoord extends CompatScreen {
                 if (isNumber(yField.getValue())) data.putInt("y", (int) Double.parseDouble(yField.getValue()));
                 GeoCoreNetwork.sendToServer(ItemControlPayload.CODEC, new ItemControlPayload(data));
 
-                Minecraft.getInstance().setScreen(null);
+                Minecraft.getInstance().gui.setScreen(null);
                 return true;
             }
         }

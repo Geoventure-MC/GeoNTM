@@ -11,7 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Stores the smoothed chunk dose and exposes the old exponential redstone ladders. */
@@ -72,8 +72,8 @@ public class TileEntityRadSensor extends TileEntityLoadedBase {
         int worldPower = level.getSignal(source, side);
         if (worldPower >= 15) return worldPower;
         BlockState sourceState = level.getBlockState(source);
-        if (sourceState.getBlock() instanceof RedStoneWireBlock) {
-            return Math.max(worldPower, sourceState.getValue(RedStoneWireBlock.POWER));
+        if (sourceState.getBlock() instanceof RedstoneWireBlock) {
+            return Math.max(worldPower, sourceState.getValue(RedstoneWireBlock.POWER));
         }
         return worldPower;
     }

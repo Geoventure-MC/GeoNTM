@@ -106,7 +106,7 @@ public final class ParticleSpentCasing {
         List<VoxelShape> collisions = new ArrayList<>();
         level.getBlockCollisions(null, bounds.expandTowards(initial.x, initial.y, initial.z))
                 .forEach(collisions::add);
-        Vec3 collided = Entity.collideBoundingBox(null, initial, bounds, level, collisions);
+        Vec3 collided = Entity.collideBoundingBox((net.minecraft.world.entity.Entity) null, initial, bounds, level, collisions);
         x += collided.x;
         y += collided.y;
         z += collided.z;

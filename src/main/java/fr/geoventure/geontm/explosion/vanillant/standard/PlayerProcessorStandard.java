@@ -24,7 +24,7 @@ public class PlayerProcessorStandard implements IPlayerProcessor {
         for (Entry<Player, Vec3> entry : affectedPlayers.entrySet()) {
             Player player = entry.getKey();
             player.setDeltaMovement(player.getDeltaMovement().add(entry.getValue()));
-            player.hurtMarked = true;
+            player.syncVelocity = true;
         }
     }
 }

@@ -338,7 +338,7 @@ final class TreatmentLegacy {
                 Effects.ignite(player, 5 * 20);
                 Vec3 motion = player.getDeltaMovement();
                 player.setDeltaMovement(motion.x, 2, motion.z);
-                player.hurtMarked = true;
+                player.syncVelocity = true;
             }
             case "tem_flakes", "tem_flakes_normal", "tem_flakes_expensive" -> player.heal(2F);
             default -> throw new IllegalArgumentException(id);
@@ -403,6 +403,6 @@ final class TreatmentLegacy {
     }
 
     private static void giveOrDrop(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
+        if (!player.getInventory().add(stack)) player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 }

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.entity.ModNtmEntities;
 import fr.geoventure.geontm.entity.mob.glyphid.EntityGlyphid;
@@ -101,7 +103,7 @@ public final class Fix7GlyphidGameTests {
 
     /** MeleeAttackGoal swings before doHurtTarget; the 1.7 swing guard must still let that hit land. */
     public static void melee(GameTestHelper helper) {
-        Mob pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 3));
+        Mob pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 3));
         EntityGlyphid bug = helper.spawn(ModNtmEntities.GLYPHID.get(), new BlockPos(1, 2, 1));
         bug.setTarget(pig);
         helper.succeedWhen(() -> helper.assertTrue(pig.getLastHurtByMob() == bug,

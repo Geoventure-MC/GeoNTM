@@ -55,7 +55,7 @@ public final class ModIcfBlocks {
     /** Renderer-drawn: the block model is empty, so nothing may cull or suffocate against it. */
     private static UnaryOperator<BlockBehaviour.Properties> rendered(float hardness, float resistance) {
         return p -> iron(hardness, resistance).apply(p).noOcclusion()
-                .isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false);
+                .isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false);
     }
 
     // 1.7: struct_icf_core, setLightLevel(1F), 5.0/10.0, isOpaqueCube false

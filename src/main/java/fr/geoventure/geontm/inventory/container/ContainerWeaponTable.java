@@ -194,12 +194,12 @@ public final class ContainerWeaponTable extends CompatContainerMenu {
         if (!(player.level() instanceof ServerLevel level)) return;
         for (int i = 0; i < MOD_SLOTS; i++) {
             ItemStack mod = mods.removeItemNoUpdate(i);
-            if (!mod.isEmpty()) player.drop(mod, false);
+            if (!mod.isEmpty()) player.drop(mod, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         ItemStack stack = gun.removeItemNoUpdate(0);
         if (!stack.isEmpty()) {
             XWeaponModManager.uninstall(level, stack, config);
-            player.drop(stack, false);
+            player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
     }
 }

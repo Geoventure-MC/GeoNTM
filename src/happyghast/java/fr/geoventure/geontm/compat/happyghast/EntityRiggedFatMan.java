@@ -86,7 +86,6 @@ public class EntityRiggedFatMan extends Entity implements Leashable {
     private static final float TIP_PER_TICK = 2F;
     private static final float TIP_MAX = 75F;
 
-    private final InterpolationHandler interpolation = new InterpolationHandler(this, 3);
     private Leashable.@Nullable LeashData leashData;
     private final NonNullList<ItemStack> parts = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private @Nullable UUID placer;
@@ -214,7 +213,7 @@ public class EntityRiggedFatMan extends Entity implements Leashable {
     @Override
     public void tick() {
         super.tick(); // baseTick runs the vanilla leash: restore, snap, elastic pull, rope torque
-        interpolation.interpolate();
+        // 26.3 : Entity.baseTick interpole déjà côté client (createInterpolationHandler)
         if (level().isClientSide()) return;
 
         if (isFalling()) {
@@ -230,8 +229,8 @@ public class EntityRiggedFatMan extends Entity implements Leashable {
     }
 
     @Override
-    public InterpolationHandler getInterpolation() {
-        return interpolation;
+    protected InterpolationHandler createInterpolationHandler() {
+        return net.minecraft.world.entity.LinearInterpolationHandler.create(this, 3);
     }
 
     // Leash

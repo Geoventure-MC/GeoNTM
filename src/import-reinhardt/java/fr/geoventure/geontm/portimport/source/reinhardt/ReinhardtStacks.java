@@ -37,7 +37,7 @@ import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
@@ -334,7 +334,7 @@ final class ReinhardtStacks {
 
     /** Sets a component by id from its saved value; false when there is no such component or the value does not decode. */
     static boolean set(ItemStack stack, String id, Tag value, DynamicOps<Tag> ops) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         DataComponentType<?> type = rl == null ? null : BuiltInRegistries.DATA_COMPONENT_TYPE.get(rl);
         return type != null && type.codec() != null && setTyped(stack, type, value, ops);
     }

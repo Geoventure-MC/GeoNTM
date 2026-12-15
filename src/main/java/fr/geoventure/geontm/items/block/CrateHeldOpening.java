@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.items.block;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geontm.config.ServerConfig;
 import fr.geoventure.geontm.inventory.container.ContainerCrateTungsten;
@@ -154,7 +156,7 @@ public final class CrateHeldOpening {
         if (!ItemStacks.carriedBoolean(crate, "spiders") || !(level instanceof ServerLevel server)) return;
         Random random = new Random();
         for (int i = 0; i < 3; i++) {
-            var spider = Entities.createTriggered(EntityType.CAVE_SPIDER, server);
+            var spider = Entities.createTriggered(EntityTypes.CAVE_SPIDER, server);
             if (spider == null) continue;
             spider.snapTo(player.getX() + random.nextGaussian() * 2, player.getY() + 1, player.getZ() + random.nextGaussian() * 2,
                     random.nextFloat(), 0);

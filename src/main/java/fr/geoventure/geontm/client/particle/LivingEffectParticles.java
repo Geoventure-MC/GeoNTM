@@ -94,7 +94,7 @@ public final class LivingEffectParticles {
 
         for (int i = 0; i < count; i++) {
             if ("normal".equals(mode)) {
-                Block clay = rand.nextBoolean() ? Blocks.LIME_TERRACOTTA : Blocks.GREEN_TERRACOTTA;
+                Block clay = rand.nextBoolean() ? Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.LIME) : Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.GREEN);
                 blockDust(new BlockParticleOption(ParticleTypes.BLOCK, clay.defaultBlockState()), ix, iy, iz,
                         (vec.x + rand.nextGaussian() * 0.2) * 0.2, (vec.y + rand.nextGaussian() * 0.2) * 0.2,
                         (vec.z + rand.nextGaussian() * 0.2) * 0.2, 150 + rand.nextInt(50));

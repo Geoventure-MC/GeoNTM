@@ -148,7 +148,7 @@ public final class FoldedGeometryGameTests {
         for (Block block : BuiltInRegistries.BLOCK) {
             if (!(block instanceof BlockMultiblockCore) && !(block instanceof BlockMultiblockCell)) continue;
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-                if (state.hasBlockEntity() || state.getPistonPushReaction() == PushReaction.BLOCK) continue;
+                if (state.hasBlockEntity() || state.getPistonPushReaction() == PushReaction.IMMOVEABLE) continue;
                 shearable.add(String.valueOf(BuiltInRegistries.BLOCK.getKey(block)));
                 break;
             }

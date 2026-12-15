@@ -28,7 +28,7 @@ public final class GunCrosshairOverlay {
     public static boolean render(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null
-                || (minecraft.options.hideGui && minecraft.gui.screen() == null)) return false;
+                || (minecraft.gui.hud.isHidden() && minecraft.gui.screen() == null)) return false;
 
         ItemStack stack = minecraft.player.getMainHandItem();
         if (!(stack.getItem() instanceof ItemGunBaseNT gun)) return false;

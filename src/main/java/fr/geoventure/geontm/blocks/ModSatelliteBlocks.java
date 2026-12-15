@@ -42,7 +42,7 @@ public final class ModSatelliteBlocks {
     public static final RegistryObject<MachineSatDock> sat_dock =
             REG.block("sat_dock", MachineSatDock::new,
                     p -> p.strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
-                            .isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false))
+                            .isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false))
                     .transform(Presets.rendered(Variants.product(Variants.uniform("facing", "north", "east", "south", "west"),
                             Variants.uniform("cell", "false", "true"))))
                     .loot(Loot.self())

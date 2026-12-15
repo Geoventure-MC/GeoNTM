@@ -48,8 +48,8 @@ public class GeoNtmKeybindsServer {
         if (keybind == EnumKeybind.ABILITY_CYCLE_REBOUND) ItemToolAbility.setCycleRebound(player, state);
         if (keybind == EnumKeybind.CYCLE_JETPACK && state) JetpackModular.onCycleKeybind(player);
 
-        // swingTime is -1 when this tick's swing packet came first; 1.7 only refuses a swing already under way.
-        if (keybind == EnumKeybind.GUN_PRIMARY && state && player.swingTime <= 0 && !player.isBlocking()
+        // 26.3 : un coup lancé ce tick est encore à 0 ; 1.7 ne refuse qu un coup déjà en cours.
+        if (keybind == EnumKeybind.GUN_PRIMARY && state && player.getSwingAnimation(1.0F) <= 0.0F && !player.isBlocking()
                 && ItemStacks.hasAttackDamageModifier(player.getMainHandItem())
                 && Effects.hasRegistered(player, ModEffects.ESTRADIOL.get())) {
             swordBeam(player);

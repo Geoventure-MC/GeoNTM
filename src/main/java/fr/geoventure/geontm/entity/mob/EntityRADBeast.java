@@ -311,7 +311,7 @@ public class EntityRADBeast extends CompatMonster implements IRadiationImmune {
                 // 1.7 ChunkRadiationManager.incrementRad(x, y, z, 100): an unbounded add, so no cap here
                 RadiationSystemNT.incrementRad(server, this.beast.blockPosition(), 100, Double.MAX_VALUE);
                 Compat.hurt(target, server, ModDamageSources.source(server, ModDamageSources.RADIATION), 16.0F);
-                this.beast.swing(InteractionHand.MAIN_HAND);
+                this.beast.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
                 this.beast.playAmbientSound();
                 this.beast.attackDelay = 20;
             }

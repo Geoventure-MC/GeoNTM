@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.event.GeoNtmEvents;
 import fr.geoventure.geontm.api.script.GeoNtmScriptApi;
@@ -146,13 +148,13 @@ public final class ScriptHookGameTests {
     /** A radiation dose that gets through reports the dose after resistance; a blocked one reports nothing. */
     public static void irradiated(GameTestHelper helper) {
         register();
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(1, 2, 1));
         WATCHED_ENTITIES.add(pig.getUUID());
         boolean applied = ContaminationUtil.contaminate(pig, ContaminationUtil.HazardType.RADIATION,
                 ContaminationUtil.ContaminationType.RAD_BYPASS, 10D);
         GeoNtmEvents.EntityIrradiated seen = IRRADIATED_ENTITY.remove(pig.getUUID());
         // a zombie is radiation-immune (1.7 immuneEntities): no dose, no moment
-        LivingEntity zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(3, 2, 3));
+        LivingEntity zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
         WATCHED_ENTITIES.add(zombie.getUUID());
         ContaminationUtil.contaminate(zombie, ContaminationUtil.HazardType.RADIATION, ContaminationUtil.ContaminationType.NONE, 10D);
         GeoNtmEvents.EntityIrradiated immune = IRRADIATED_ENTITY.remove(zombie.getUUID());

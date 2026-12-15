@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 
@@ -43,7 +43,7 @@ public final class CanneryClient {
 
     /** Whether Left Shift is physically held; the QMAW key then belongs to the presentation. */
     public static boolean shiftHeld() {
-        return KeyMappings.isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT);
+        return KeyMappings.isKeyDown(InputConstants.KEY_LSHIFT);
     }
 
     private static void addTooltip(ItemStack stack, List<Component> lines) {

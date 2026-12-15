@@ -80,7 +80,7 @@ public class GunFactory {
         ItemStack stack = new ItemStack(id == 0 ? ModGunItems.gun_henry_counter.get()
                 : id == 2 ? ModGunItems.gun_minigun_hell.get() : ModGunItems.gun_missile_launcher_laser.get());
         ItemGunBaseNT.setCorruptedUnlocked(stack);
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
+        if (!player.getInventory().add(stack)) player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     /** The source debug gun has two independently fired receivers on one stack. */

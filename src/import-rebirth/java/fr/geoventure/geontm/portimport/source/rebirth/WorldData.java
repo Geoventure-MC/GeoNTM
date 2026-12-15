@@ -222,7 +222,7 @@ final class WorldData {
         if (record.contains("index")) {
             int index = record.getInt("index");
             if (index < 0 || index >= level.getSectionsCount()) {
-                ctx.park("radiation", level.dimension().location() + " chunk " + cx + "," + cz, "section index " + index + " outside the world", record);
+                ctx.park("radiation", level.dimension().identifier() + " chunk " + cx + "," + cz, "section index " + index + " outside the world", record);
                 return;
             }
             ChunkRadiation.section(level, cx, level.getMinSection() + index, cz, value, true);

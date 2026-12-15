@@ -23,10 +23,10 @@ public final class RBMKClientScreens {
         sink.register(ModRBMKMenus.RBMK_CONSOLE.get(), ScreenRBMKConsole::new);
         sink.register(ModRBMKMenus.RBMK_AUTOLOADER.get(), ScreenRBMKAutoloader::new);
         // The ROR panels are screwdriver-opened client screens, not menus.
-        RBMKKeyPad.OPEN_SCREEN = panel -> Minecraft.getInstance().setScreen(new ScreenRBMKKeyPad(panel));
-        RBMKLever.OPEN_SCREEN = panel -> Minecraft.getInstance().setScreen(new ScreenRBMKLever(panel));
-        RBMKNumitron.OPEN_SCREEN = panel -> Minecraft.getInstance().setScreen(new ScreenRBMKNumitron(panel));
-        RBMKGraph.OPEN_SCREEN = panel -> Minecraft.getInstance().setScreen(new ScreenRBMKGraph(panel));
-        RBMKIndicator.OPEN_SCREEN = panel -> Minecraft.getInstance().setScreen(new ScreenRBMKIndicator(panel));
+        RBMKKeyPad.OPEN_SCREEN = panel -> Minecraft.getInstance().gui.setScreen(new ScreenRBMKKeyPad(panel));
+        RBMKLever.OPEN_SCREEN = panel -> Minecraft.getInstance().gui.setScreen(new ScreenRBMKLever(panel));
+        RBMKNumitron.OPEN_SCREEN = panel -> Minecraft.getInstance().gui.setScreen(new ScreenRBMKNumitron(panel));
+        RBMKGraph.OPEN_SCREEN = panel -> Minecraft.getInstance().gui.setScreen(new ScreenRBMKGraph(panel));
+        RBMKIndicator.OPEN_SCREEN = panel -> Minecraft.getInstance().gui.setScreen(new ScreenRBMKIndicator(panel));
     }
 }

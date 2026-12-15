@@ -712,7 +712,7 @@ public abstract class BlockMultiblockCore extends CompatBlock implements Ticking
         BlockPos core = placement.core();
         if (!prepareFootprint(level, core, facing, stack) || !canPlace(level, placement, stack)) {
             ItemStack refund = ItemStacks.copyWithCount(stack, 1);
-            if (!player.getAbilities().instabuild && !player.getInventory().add(refund)) player.drop(refund, false);
+            if (!player.getAbilities().instabuild && !player.getInventory().add(refund)) player.drop(refund, false, net.minecraft.util.Prediction.SERVER_ONLY);
             return;
         }
         if (level.isClientSide()) {

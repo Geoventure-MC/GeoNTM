@@ -29,7 +29,7 @@ public final class B92GameTests {
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
         // The mock player starts at the world origin, which a filtered run never loads: the beams would spawn
         // into an unloaded chunk and be dropped. Stand the player inside the test structure, which is loaded.
-        player.setPos(helper.absolutePos(new BlockPos(1, 2, 1)).getCenter());
+        player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
         ItemStack gun = new ItemStack(ModGunItems.gun_b92.get());
         GunB92.setPower(gun, 2);
         player.setItemSlot(EquipmentSlot.MAINHAND, gun);

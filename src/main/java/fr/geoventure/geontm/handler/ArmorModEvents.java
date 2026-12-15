@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.handler;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geocore.hook.Hook;
 import java.util.function.BiConsumer;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
@@ -315,8 +317,8 @@ public final class ArmorModEvents {
 
         // 1.7's cave spider extended its spider, so both roll the milk. Compared by entity type because
         // 26.1 moved both spider classes into a subpackage.
-        boolean caveSpider = entity.getType() == EntityType.CAVE_SPIDER;
-        if ((entity.getType() == EntityType.SPIDER || caveSpider) && rng.nextInt(500) == 0)
+        boolean caveSpider = entity.getType() == EntityTypes.CAVE_SPIDER;
+        if ((entity.getType() == EntityTypes.SPIDER || caveSpider) && rng.nextInt(500) == 0)
             drop(entity, level, ModArmorModItems.spider_milk.get());
         if (caveSpider && rng.nextInt(100) == 0) drop(entity, level, ModArmorModItems.serum.get());
         if (entity instanceof Animal && rng.nextInt(500) == 0) drop(entity, level, ModArmorModItems.bandaid.get());

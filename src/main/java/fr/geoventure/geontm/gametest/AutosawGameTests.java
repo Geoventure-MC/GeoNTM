@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.block.IToolable.ToolType;
 import fr.geoventure.geontm.blocks.machine.MachineAutosaw;
@@ -144,7 +146,7 @@ public final class AutosawGameTests {
     public static void blade(GameTestHelper helper) {
         BlockPos machinePos = helper.absolutePos(new BlockPos(8, 1, 8));
         TileEntityMachineAutosaw saw = place(helper, machinePos);
-        LivingEntity victim = helper.spawn(EntityType.PIG, machinePos);
+        LivingEntity victim = helper.spawn(EntityTypes.PIG, machinePos);
         victim.setPos(machinePos.getX() + 0.5D, machinePos.getY() + 1.5D,
                 machinePos.getZ() - 2.9D);
         saw.rotationYaw = 0F;

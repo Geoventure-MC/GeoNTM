@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.config.ServerConfig;
 import fr.geoventure.geontm.items.weapon.sedna.factory.XFactory762mm;
 import fr.geoventure.geontm.items.weapon.sedna.factory.XFactoryDrill;
@@ -237,7 +239,7 @@ public final class GunGameTests {
     }
 
     private static void gunMobHeldKeybindsNow(GameTestHelper helper) {
-        Mob skeleton = helper.spawn(EntityType.SKELETON, new BlockPos(1, 2, 1));
+        Mob skeleton = helper.spawn(EntityTypes.SKELETON, new BlockPos(1, 2, 1));
         skeleton.setXRot(-90F);
         ServerLevel level = helper.getLevel();
         EnumKeybind[] keys = {EnumKeybind.RELOAD, EnumKeybind.GUN_PRIMARY, EnumKeybind.GUN_SECONDARY,
@@ -455,7 +457,7 @@ public final class GunGameTests {
      */
     public static void bulletDamagesMob(GameTestHelper helper) {
         Player player = player(helper);
-        var target = helper.spawn(EntityType.COW, new BlockPos(1, 2, 3));
+        var target = helper.spawn(EntityTypes.COW, new BlockPos(1, 2, 3));
         float before = target.getHealth();
 
         EntityBulletBaseMK4 bullet = aimedAt(helper, player, target, XFactory357.m357_sp, 10F);
@@ -483,7 +485,7 @@ public final class GunGameTests {
     /** Fires one round of {@code config} at an armoured zombie and reports the health it removed. */
     private static float damageThroughArmor(GameTestHelper helper, Player player, BlockPos where,
             BulletConfig config) {
-        var target = helper.spawn(EntityType.ZOMBIE, where);
+        var target = helper.spawn(EntityTypes.ZOMBIE, where);
         target.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
         target.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.DIAMOND_LEGGINGS));
         float before = target.getHealth();

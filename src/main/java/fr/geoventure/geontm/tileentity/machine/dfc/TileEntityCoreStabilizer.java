@@ -184,7 +184,7 @@ public class TileEntityCoreStabilizer extends TileEntityMachineBase
 
     @Override
     public boolean hasPermission(Player player) {
-        return player.distanceToSqr(getBlockPos().getCenter()) <= 64D;
+        return player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(getBlockPos())) <= 64D;
     }
 
     @Override

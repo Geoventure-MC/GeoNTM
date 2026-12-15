@@ -34,9 +34,9 @@ public final class DecoCrateClientRegistrations {
         sink.register(ModDecoCrateMenus.SAFE.get(), GUISafe::new);
         sink.register(ModDecoCrateMenus.FILE_CABINET.get(), GUIFileCabinet::new);
         // 1.7 opened these three client-side, with no container
-        BlockBobble.OPEN_SCREEN = bobble -> Minecraft.getInstance().setScreen(new GUIScreenBobble(bobble));
-        BlockSnowglobe.OPEN_SCREEN = globe -> Minecraft.getInstance().setScreen(new GUIScreenSnowglobe(globe));
-        RadioRec.OPEN_SCREEN = radio -> Minecraft.getInstance().setScreen(new GUIRadioRec(radio));
+        BlockBobble.OPEN_SCREEN = bobble -> Minecraft.getInstance().gui.setScreen(new GUIScreenBobble(bobble));
+        BlockSnowglobe.OPEN_SCREEN = globe -> Minecraft.getInstance().gui.setScreen(new GUIScreenSnowglobe(globe));
+        RadioRec.OPEN_SCREEN = radio -> Minecraft.getInstance().gui.setScreen(new GUIRadioRec(radio));
     }
 
     public static void registerRenderers(GeoNtmBlockEntityRenderers.Sink sink) {

@@ -36,7 +36,7 @@ public final class RadioControllerMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return controller != null && !controller.isRemoved()
-                && player.distanceToSqr(controller.getBlockPos().getCenter()) < 256D;
+                && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(controller.getBlockPos())) < 256D;
     }
 
     @Override

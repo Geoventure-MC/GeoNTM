@@ -336,7 +336,7 @@ public final class GuiQMAW extends CompatScreen {
         GuiQMAW screen = new GuiQMAW(page);
         screen.backHistory.addAll(backHistory);
         screen.backHistory.add(qmawId);
-        Minecraft.getInstance().setScreen(screen);
+        Minecraft.getInstance().gui.setScreen(screen);
     }
 
     private void back() {
@@ -349,7 +349,7 @@ public final class GuiQMAW extends CompatScreen {
         screen.backHistory.addAll(backHistory.subList(0, backHistory.size() - 1));
         screen.forwardHistory.addAll(forwardHistory);
         screen.forwardHistory.add(qmawId);
-        Minecraft.getInstance().setScreen(screen);
+        Minecraft.getInstance().gui.setScreen(screen);
     }
 
     private void forward() {
@@ -362,7 +362,7 @@ public final class GuiQMAW extends CompatScreen {
         screen.backHistory.addAll(backHistory);
         screen.backHistory.add(qmawId);
         screen.forwardHistory.addAll(forwardHistory.subList(0, forwardHistory.size() - 1));
-        Minecraft.getInstance().setScreen(screen);
+        Minecraft.getInstance().gui.setScreen(screen);
     }
 
     private static void clickSound() {

@@ -92,7 +92,7 @@ public class EntityCog extends EntityThrowableInterp {
     @Override
     protected InteractionResult onInteract(Player player, InteractionHand hand) {
         if (!level().isClientSide()) {
-            player.getInventory().placeItemBackInInventory(ModGearItems.gear_large.get().of(getMeta()));
+            player.getInventory().placeItemBackInInventory(ModGearItems.gear_large.get().of(getMeta()), net.minecraft.util.Prediction.SERVER_ONLY);
             discard();
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;

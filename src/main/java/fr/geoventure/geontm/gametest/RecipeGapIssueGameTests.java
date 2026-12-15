@@ -150,14 +150,26 @@ public final class RecipeGapIssueGameTests {
      * Fireclay is the only source of firebrick (foundry, molds): the perimeter must keep it and its recipes (player
      * report 23/11: fireclay had no recipe, so firebrick and everything built from it were out of reach in survival).
      */
+    /** 26.3 : plus de {@code getResultItem} ; le résultat se lit dans les affichages de la recette. */
+    private static java.util.List<net.minecraft.world.item.ItemStack> resultats(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.world.item.crafting.Recipe<?> recipe) {
+        var ctx = net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level);
+        java.util.List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
+        for (var d : recipe.display()) out.add(d.result().resolveForFirstStack(ctx));
+        return out;
+    }
+
     private static void firebrickChain(GameTestHelper helper) {
         helper.assertFalse(Perimetre.retire("ball_fireclay"), "ball_fireclay is retired from the perimeter");
         boolean clayCrafted = false;
         boolean brickSmelted = false;
-        for (Recipe<?> recipe : helper.getLevel().getRecipeManager().getRecipes()) {
-            Item result = recipe.getResultItem(helper.getLevel().registryAccess()).getItem();
+        for (var holder : helper.getLevel().recipeAccess().getRecipes()) {
+            Recipe<?> recipe = holder.value();
+            for (var stack : resultats(helper.getLevel(), recipe)) {
+            Item result = stack.getItem();
             if (result == item("geontm:ball_fireclay") && recipe.getType() == RecipeType.CRAFTING) clayCrafted = true;
             if (result == item("geontm:ingot_firebrick") && recipe.getType() == RecipeType.SMELTING) brickSmelted = true;
+            }
         }
         helper.assertTrue(clayCrafted, "no crafting recipe makes geontm:ball_fireclay");
         helper.assertTrue(brickSmelted, "no furnace recipe makes geontm:ingot_firebrick");

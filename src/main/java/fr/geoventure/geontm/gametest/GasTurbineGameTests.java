@@ -211,7 +211,7 @@ public final class GasTurbineGameTests {
                         && tooltip.get(1).getString().equals("500/1000mB")
                         && tooltip.get(2).getString().equals("Pressure: 7 PU")
                         && tooltip.get(2).getStyle().getColor() != null
-                        && tooltip.get(2).getStyle().getColor().getValue() == ChatFormatting.RED.getColor()
+                        && tooltip.get(2).getStyle().getColor().getValue() == net.minecraft.network.chat.TextColor.fromLegacyFormat(ChatFormatting.RED).getValue()
                         && tooltip.get(3).getString().equals("Pressurized, use compressor!"),
                 "Gas turbine tank tooltip header or pressure line regressed");
         for (int i = 0; i < expectedFluidInfo.size(); i++) {

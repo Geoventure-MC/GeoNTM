@@ -169,17 +169,17 @@ public final class ModBiomeModifiers {
      * fusionnée dans l'ostrum : le minerai {@code ore_mars_saturnite} reste enregistré mais ne se génère plus.
      */
     private static void espace() {
+        // Les étiquettes geontm:space/* listent les biomes d'Ad Astra en « required: false » : sans Ad Astra (26.3,
+        // GeoSpace), le modificateur reste chargé et ne vise rien au lieu de casser le chargement du registre.
         espace("espace_starmetal", "geontm:ore_glacio_starmetal", "ad_astra:glacio_stone_replaceables", 3, 5,
-                "ad_astra:glacio_snowy_barrens", "ad_astra:glacio_ice_peaks");
+                "#" + NS + ":space/glacio");
         espace("espace_schrabidium", "geontm:ore_schrabidium", "ad_astra:mercury_stone_replaceables", 2, 4,
-                "ad_astra:mercury_deltas");
+                "#" + NS + ":space/mercury");
     }
 
-    private static void espace(String nom, String minerai, String roche, int filons, int taille, String... biomes) {
+    private static void espace(String nom, String minerai, String roche, int filons, int taille, String biomes) {
         String feature = vein(nom, minerai, List.of(), count(filons), taille, 0, 64, Features.tagMatch(roche));
-        for (String biome : biomes) {
-            addFeatures(NS, nom + "_" + biome.substring(biome.indexOf(':') + 1), biome, List.of(feature), UNDERGROUND_ORES);
-        }
+        addFeatures(NS, nom, biomes, List.of(feature), UNDERGROUND_ORES);
     }
 
     // Ores

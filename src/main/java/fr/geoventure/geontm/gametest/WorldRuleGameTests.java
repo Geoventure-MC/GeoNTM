@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geocore.gametest.GameTestHelpers;
 import fr.geoventure.geocore.gametest.GameTests;
@@ -118,7 +120,7 @@ public final class WorldRuleGameTests {
         SLEEP.watch(helper, head);
         inTurn(helper, List.of(new Phase(NOON, () -> {
             SLEEP.answers.remove(head);
-            var refused = survival.startSleepInBed(head);
+            var refused = dormir(survival, head);
             wake(survival);
             Boolean base = SLEEP.seen.get(head);
             helper.assertTrue(base != null, "a bed attempt must ask BED_SLEEP at the bed");
@@ -127,18 +129,18 @@ public final class WorldRuleGameTests {
                     "with no rule a survival player must be refused by day, got " + refused);
 
             SLEEP.answers.put(head, true);
-            var slept = survival.startSleepInBed(head);
+            var slept = dormir(survival, head);
             helper.assertTrue(slept.right().isPresent() && survival.isSleeping(),
                     "a BED_SLEEP rule allowing the bed must let a survival player sleep by day, got " + slept);
             wake(survival);
 
-            Zombie zombie = helper.spawn(EntityType.ZOMBIE, foot.offset(2, 0, -3));
+            Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, foot.offset(2, 0, -3));
             zombie.setNoAi(true);
             try {
-                var unsafe = survival.startSleepInBed(head);
+                var unsafe = dormir(survival, head);
                 helper.assertTrue(unsafe.left().filter(Player.BedSleepingProblem.NOT_SAFE::equals).isPresent(),
                         "an allowed day sleep must still be NOT_SAFE with a monster by the bed, got " + unsafe);
-                var bold = creative.startSleepInBed(head);
+                var bold = dormir(creative, head);
                 helper.assertTrue(bold.right().isPresent() && creative.isSleeping(),
                         "a creative player must sleep despite the monster, got " + bold);
                 wake(creative);
@@ -160,7 +162,7 @@ public final class WorldRuleGameTests {
             FALLBACK_WATCH.add(id);
             try {
                 stand(listener.player, helper.absolutePos(foot.east()));
-                listener.player.startSleepInBed(head);
+                dormir(listener.player, head);
                 wake(listener.player);
                 var point = new Respawns.Point(helper.getLevel().dimension(), head);
                 helper.assertTrue(point.equals(Respawns.stored(listener.player)),
@@ -246,7 +248,7 @@ public final class WorldRuleGameTests {
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -3; dz <= 2; dz++) helper.setBlock(foot.offset(dx, -1, dz), Blocks.STONE.defaultBlockState());
         }
-        BlockState bed = Blocks.RED_BED.defaultBlockState();
+        BlockState bed = Blocks.BED.pick(net.minecraft.world.item.DyeColor.RED).defaultBlockState();
         helper.setBlock(foot, bed);
         helper.setBlock(foot.north(), bed.setValue(BedBlock.PART, BedPart.HEAD));
         return helper.absolutePos(foot.north());
@@ -290,7 +292,7 @@ public final class WorldRuleGameTests {
 
     /** Whether a still zombie standing at {@code pos} catches fire from the sun; the zombie is gone afterwards. */
     private static boolean burns(GameTestHelper helper, BlockPos pos) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, pos);
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, pos);
         zombie.setNoAi(true);
         try {
             for (int step = 0; step < BURN_STEPS && zombie.getRemainingFireTicks() <= 0; step++) zombie.aiStep();
@@ -341,5 +343,13 @@ public final class WorldRuleGameTests {
                         + " tries: the clock moved, or the fixture was unlit or roofed");
             }
         });
+    }
+
+    /** 26.3 : {@code startSleepInBed} veut le lit, son état et sa règle, comme le clic sur le lit les donne. */
+    private static com.mojang.datafixers.util.Either<net.minecraft.world.entity.player.Player.BedSleepingProblem, net.minecraft.util.Unit>
+            dormir(net.minecraft.server.level.ServerPlayer player, BlockPos head) {
+        var state = player.level().getBlockState(head);
+        var bed = (net.minecraft.world.level.block.AbstractBedBlock) state.getBlock();
+        return player.startSleepInBed(bed, state, bed.getBedRule(player.level(), head), head);
     }
 }

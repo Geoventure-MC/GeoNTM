@@ -174,7 +174,7 @@ public class EntityPigeon extends CompatPathfinderMob implements IFlyingCreature
 
             if (isFat() && getRandom().nextInt(50) == 0) {
                 // 1.7 "sweat" with wool (meta 0, white): three 150..199-tick dust particles over the box, 50 blocks
-                LivingEffects.sweat(this, 3, Blocks.WHITE_WOOL, 50D);
+                LivingEffects.sweat(this, 3, Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.WHITE), 50D);
 
                 // 1.7 walks 25 blocks down for the first fertilizable block and stops there
                 BlockPos below = blockPosition();

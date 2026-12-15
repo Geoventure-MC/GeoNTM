@@ -22,7 +22,7 @@ import net.minecraft.nbt.ByteArrayTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
@@ -282,9 +282,9 @@ final class ReinhardtValueTests {
             helper.assertTrue(SatelliteSavedData.get(level).getSatFromFreq(horizons) instanceof SatelliteHorizons h && h.used, "a fired Horizons stays spent");
             helper.assertTrue(SatelliteSavedData.get(level).getSatFromFreq(laser) instanceof SatelliteDeathRay r && r.lastShot == 777L, "the laser keeps its cooldown");
             Map<Object, BigInteger> counts = AnnihilatorSavedData.getData(level).grabPool("reinhardt_variants").items;
-            helper.assertTrue(BigInteger.valueOf(200).equals(counts.get(BuiltInRegistries.ITEM.get(ResourceLocation.parse("geontm:ammo_standard_bmg50_fmj")))),
+            helper.assertTrue(BigInteger.valueOf(200).equals(counts.get(BuiltInRegistries.ITEM.get(Identifier.parse("geontm:ammo_standard_bmg50_fmj")))),
                     "the FMJ counter holds its own 200: " + counts);
-            helper.assertTrue(!counts.containsKey(BuiltInRegistries.ITEM.get(ResourceLocation.parse("geontm:ammo_standard_bmg50_sp"))),
+            helper.assertTrue(!counts.containsKey(BuiltInRegistries.ITEM.get(Identifier.parse("geontm:ammo_standard_bmg50_sp"))),
                     "the all-variants key lends nothing to the default variant: " + counts);
             helper.assertTrue(parked(leftovers(world), "annihilator", "item:" + NS + "ammo_standard"), "the all-variants key is parked: " + summary(world));
             // Horizons' firing time has no place in Continuum's Horizons (1.7 saves only the flag)

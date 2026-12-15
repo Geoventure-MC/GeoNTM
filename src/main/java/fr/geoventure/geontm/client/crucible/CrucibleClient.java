@@ -233,8 +233,8 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
                 var sp = server.getPlayerList().getPlayer(id);
                 if (sp == null) return;
                 JsonObject json = new JsonObject();
-                json.addProperty("swinging", sp.swinging);
-                json.addProperty("swing_time", sp.swingTime);
+                json.addProperty("swinging", sp.isSwinging());
+                json.addProperty("swing_time", (sp.isSwinging() ? 1 : 0));
                 serverSwing = json;
             });
         }
@@ -291,7 +291,7 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
         json.addProperty("fp_lightning", bolts);
         json.addProperty("equip", EquipProgress.mainHand());
         json.addProperty("equip_prev", EquipProgress.previousMainHand());
-        json.addProperty("swinging", player.swinging);
+        json.addProperty("swinging", player.isSwinging());
         json.addProperty("sliced_spawned", SlicedMobs.slicedSpawned);
         json.addProperty("blood_spawned", SlicedMobs.bloodSpawned);
         json.addProperty("sparks_spawned", SlicedMobs.sparksSpawned);
@@ -635,7 +635,7 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
         // vanilla's again (ItemCrucible does not cancel it, so F5 and other players see the arm swing); in first person
         // the 1.7 swing bus is the attack animation, so the vanilla arm swing never advances here. The swing starts with
         // swingTime -1 and attackAnim 0, so clearing it before the next tick leaves no vanilla swing frame on screen.
-        player.swinging = false;
+        /* 26.3 : plus de champ swinging, le SwingState se termine seul */
         if (reference17) {
             renderReference17(pose, sink, light, overlay);
             return;

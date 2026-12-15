@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -8,8 +10,8 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
@@ -20,7 +22,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
  * 1.7 ran it 30 times per chunk with {@code ore_nether_smoldering} and once with {@code geysir_nether}; the column is the
  * placed feature's {@code in_square}, {@code d = 16 + rand.nextInt(96)} its uniform {@code height_range}.
  */
-public class CrustColumnFeature extends Feature<CrustColumnFeature.Config> {
+public class CrustColumnFeature extends LegacyFeature<CrustColumnFeature.Config> {
 
     public record Config(BlockState state, RuleTest host, int depth) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -51,7 +53,7 @@ public class CrustColumnFeature extends Feature<CrustColumnFeature.Config> {
         for (int y = top.getY() - depth; y <= top.getY(); y++) {
             if (y < level.getMinY() || y >= level.getMaxY()) continue;
             pos.set(top.getX(), y, top.getZ());
-            if (!host.test(level.getBlockState(pos), rand)) continue;
+            if (!host.test(level.getBlockState(pos), net.minecraft.core.BlockPos.ZERO, rand)) continue;
             if (!level.getBlockState(pos.above()).isAir()) continue;
             level.setBlock(pos, state, 2 | 16);
             placed++;

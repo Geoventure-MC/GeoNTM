@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModExplosivesBlocks;
 import fr.geoventure.geontm.blocks.ModPneumaticBlocks;
@@ -164,7 +166,7 @@ public final class AbilityToolGameTests {
         ItemChainsaw saw = ModAbilityToolItems.chainsaw.get();
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         ItemStack before = stack.copy();
-        LivingEntity geocore = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(1, 2, 1));
+        LivingEntity geocore = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(1, 2, 1));
         player.attack(geocore);
         ItemStack after = player.getMainHandItem();
         helper.assertTrue(saw.getFill(after) == 4999, "one hit must burn 1 mB of fuel, fill " + saw.getFill(after));
@@ -181,7 +183,7 @@ public final class AbilityToolGameTests {
     /** STUN level 0: slowness and weakness V for 2 seconds. */
     public static void weapon(GameTestHelper helper) {
         ServerPlayer player = GameTestHelpers.mockServerPlayerInLevel(helper);
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         IWeaponAbility.STUN.onHit(0, helper.getLevel(), player, pig, ModAbilityToolItems.steel_sword.get());
         MobEffectInstance slow = pig.getEffect(MobEffects.SLOWNESS);
         helper.assertTrue(slow != null && slow.getAmplifier() == 4 && slow.getDuration() == 40,
@@ -193,18 +195,18 @@ public final class AbilityToolGameTests {
     /** VAMPIRE level 0 takes 2 health past armor and the sword's hit cooldown, and nothing from an invulnerable mob. */
     public static void vampire(GameTestHelper helper) {
         ServerPlayer player = GameTestHelpers.mockServerPlayerInLevel(helper);
-        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
         zombie.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
-        zombie.invulnerableTime = 20;
+        zombie.setInvulnerableTime(20);
         float health = zombie.getHealth();
         player.setHealth(10F);
         IWeaponAbility.VAMPIRE.onHit(0, helper.getLevel(), player, zombie, ModAbilityToolItems.steel_sword.get());
         helper.assertTrue(zombie.getHealth() == health - 2F, "vampire must take 2 health through armor and the cooldown, left " + zombie.getHealth());
-        helper.assertTrue(zombie.invulnerableTime == 20, "vampire must keep the sword hit's cooldown");
+        helper.assertTrue(zombie.getInvulnerableTime() == 20, "vampire must keep the sword hit's cooldown");
         helper.assertTrue(player.getHealth() == 12F, "vampire must heal the player by 2");
 
-        LivingEntity guarded = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 1));
-        guarded.setInvulnerable(true);
+        LivingEntity guarded = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(3, 2, 1));
+        guarded.setPermanentlyInvulnerable(true);
         float guardedHealth = guarded.getHealth();
         IWeaponAbility.VAMPIRE.onHit(0, helper.getLevel(), player, guarded, ModAbilityToolItems.steel_sword.get());
         helper.assertTrue(guarded.getHealth() == guardedHealth && player.getHealth() == 12F,
@@ -247,7 +249,7 @@ public final class AbilityToolGameTests {
         ServerPlayer player = survivor(helper);
         ItemStack stack = new ItemStack(ModToolItems.defuser.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        Creeper creeper = helper.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(1, 2, 1));
+        Creeper creeper = helper.spawnWithNoFreeWill(EntityTypes.CREEPER, new BlockPos(1, 2, 1));
         stack.interactLivingEntity(player, creeper, InteractionHand.MAIN_HAND);
         BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
         helper.assertTrue(dropped(helper, at, ModItems.safety_fuse.get()) == 1, "the defuser must make the creeper drop a safety fuse");

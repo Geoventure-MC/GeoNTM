@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.items.weapon.sedna.factory;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.lib.ModDamageSources.DamageClass;
 import fr.geoventure.geontm.particle.helper.ParticleEffects;
 import fr.geoventure.geontm.sound.ModGunSounds;
@@ -72,17 +74,17 @@ public final class ConfettiUtil {
     public static void gib(LivingEntity entity) {
         if (!allowed(entity, Kind.GIB)) return;
         // This is the source's explicit ocelot exception, not a generic animal rule.
-        if (entity.getType() == EntityType.OCELOT) return;
+        if (entity.getType() == EntityTypes.OCELOT) return;
 
         EntityType<?> entityType = entity.getType();
-        int type = entityType == EntityType.SLIME || entityType == EntityType.MAGMA_CUBE
-                || entityType == EntityType.CREEPER ? 1
-                : entityType == EntityType.IRON_GOLEM || entityType == EntityType.SNOW_GOLEM
-                || entityType == EntityType.BLAZE ? 2 : 0;
+        int type = entityType == EntityTypes.SLIME || entityType == EntityTypes.MAGMA_CUBE
+                || entityType == EntityTypes.CREEPER ? 1
+                : entityType == EntityTypes.IRON_GOLEM || entityType == EntityTypes.SNOW_GOLEM
+                || entityType == EntityTypes.BLAZE ? 2 : 0;
 
         ParticleEffects.skeletonGib(entity.level(), entity, 0.25F);
         // The original skeleton receives only the skeleton-piece effect, not a second giblet cloud.
-        if (entity.getType() == EntityType.SKELETON) return;
+        if (entity.getType() == EntityTypes.SKELETON) return;
 
         ParticleEffects.giblets(entity.level(), entity, type);
         Level level = entity.level();

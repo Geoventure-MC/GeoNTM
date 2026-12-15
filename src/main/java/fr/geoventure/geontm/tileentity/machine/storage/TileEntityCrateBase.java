@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.tileentity.machine.storage;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.inventory.NTMItemHandler;
 import fr.geoventure.geontm.items.block.CrateHeldOpening;
 import fr.geoventure.geontm.items.block.ItemBlockLockableCrate;
@@ -180,7 +182,7 @@ public abstract class TileEntityCrateBase extends TileEntityLockableBase impleme
         if (!crate.hasSpiders || !(level instanceof ServerLevel server)) return;
         Random random = new Random();
         for (int i = 0; i < 3; i++) {
-            var spider = Entities.createTriggered(EntityType.CAVE_SPIDER, server);
+            var spider = Entities.createTriggered(EntityTypes.CAVE_SPIDER, server);
             if (spider == null) continue;
             BlockPos p = crate.getBlockPos();
             spider.snapTo(p.getX() + random.nextGaussian() * 2, p.getY() + 1, p.getZ() + random.nextGaussian() * 2,

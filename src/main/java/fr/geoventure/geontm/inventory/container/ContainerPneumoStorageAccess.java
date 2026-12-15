@@ -237,7 +237,7 @@ public class ContainerPneumoStorageAccess extends PneumaticMenuBase<TileEntityPn
             if (entry == null) return;
             ItemStack stack = entry.display.copy();
             int taken = (int) cache.consumeItemsAndReturnQuantity(stack, inventorySpace(stack));
-            if (taken > 0) player.getInventory().placeItemBackInInventory(stack.copyWithCount(taken));
+            if (taken > 0) player.getInventory().placeItemBackInInventory(stack.copyWithCount(taken), net.minecraft.util.Prediction.SERVER_ONLY);
             broadcastChanges();
             return;
         }

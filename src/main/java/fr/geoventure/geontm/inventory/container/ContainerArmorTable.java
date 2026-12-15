@@ -92,13 +92,13 @@ public final class ContainerArmorTable extends AbstractContainerMenu {
             ItemStack[] modules = ArmorModHandler.pryMods(target);
             ArmorModHandler.clearMods(target);
             armor.setItem(0, ItemStack.EMPTY);
-            player.drop(target, false);
-            for (ItemStack module : modules) if (!module.isEmpty()) player.drop(module, false);
+            player.drop(target, false, net.minecraft.util.Prediction.SERVER_ONLY);
+            for (ItemStack module : modules) if (!module.isEmpty()) player.drop(module, false, net.minecraft.util.Prediction.SERVER_ONLY);
             upgrades.clearContent();
         } else {
             for (int i = 0; i < MODULE_SLOTS; i++) {
                 ItemStack module = upgrades.getItem(i);
-                if (!module.isEmpty()) player.drop(module.copy(), false);
+                if (!module.isEmpty()) player.drop(module.copy(), false, net.minecraft.util.Prediction.SERVER_ONLY);
                 upgrades.setItem(i, ItemStack.EMPTY);
             }
         }

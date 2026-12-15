@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.entity.EntityHbmProps;
 import fr.geoventure.geontm.entity.EntityHbmProps.ContaminationEffect;
@@ -33,14 +35,14 @@ public final class EntityDataGameTests {
 
     /** A mob: set every field, save the entity, load it into a new one, compare. */
     public static void mobRoundTrip(GameTestHelper helper) {
-        LivingEntity pig = Entities.createDetached(EntityType.PIG, helper.getLevel());
+        LivingEntity pig = Entities.createDetached(EntityTypes.PIG, helper.getLevel());
         fill(GeoNtmLivingProps.getData(pig));
 
         CompoundTag saved = Entities.saveToTag(pig);
         helper.assertTrue(!saved.contains(LEGACY), "the old GeoNtmLivingProps child tag must no longer be written");
         helper.assertTrue(saved.toString().contains(ATTACHMENT), "the entity save must carry " + ATTACHMENT + ": " + saved);
 
-        LivingEntity copy = Entities.createDetached(EntityType.PIG, helper.getLevel());
+        LivingEntity copy = Entities.createDetached(EntityTypes.PIG, helper.getLevel());
         helper.assertTrue(!GeoNtmLivingProps.DATA.has(copy), "a fresh entity must not have GEONTM data before it loads");
         Entities.loadFromTag(copy, saved);
         helper.assertTrue(GeoNtmLivingProps.DATA.has(copy), "loading the save must restore the GEONTM data");
@@ -83,12 +85,12 @@ public final class EntityDataGameTests {
      * the attachment and not the old child.
      */
     public static void legacyMigration(GameTestHelper helper) {
-        LivingEntity blank = Entities.createDetached(EntityType.PIG, helper.getLevel());
+        LivingEntity blank = Entities.createDetached(EntityTypes.PIG, helper.getLevel());
         CompoundTag old = Entities.saveToTag(blank);
         helper.assertTrue(!old.toString().contains(ATTACHMENT), "an untouched entity must save no GEONTM data: " + old);
         old.put(LEGACY, legacyV1Tag());
 
-        LivingEntity migrated = Entities.createDetached(EntityType.PIG, helper.getLevel());
+        LivingEntity migrated = Entities.createDetached(EntityTypes.PIG, helper.getLevel());
         Entities.loadFromTag(migrated, old);
         helper.assertTrue(GeoNtmLivingProps.DATA.has(migrated), "the legacy tag must create the GEONTM data on load");
         assertFilled(helper, GeoNtmLivingProps.getData(migrated), "migrated");
@@ -97,7 +99,7 @@ public final class EntityDataGameTests {
         helper.assertTrue(!resaved.contains(LEGACY), "the old child tag must be dropped on the next save");
         helper.assertTrue(resaved.toString().contains(ATTACHMENT), "the next save must carry " + ATTACHMENT);
 
-        LivingEntity again = Entities.createDetached(EntityType.PIG, helper.getLevel());
+        LivingEntity again = Entities.createDetached(EntityTypes.PIG, helper.getLevel());
         Entities.loadFromTag(again, resaved);
         assertFilled(helper, GeoNtmLivingProps.getData(again), "migrated and re-saved");
         helper.succeed();
@@ -105,7 +107,7 @@ public final class EntityDataGameTests {
 
     /** Stored attachment data wins over a stale legacy tag: the migration only fills an entity that has none. */
     public static void legacyDoesNotOverride(GameTestHelper helper) {
-        LivingEntity pig = Entities.createDetached(EntityType.PIG, helper.getLevel());
+        LivingEntity pig = Entities.createDetached(EntityTypes.PIG, helper.getLevel());
         fill(GeoNtmLivingProps.getData(pig));
         CompoundTag saved = Entities.saveToTag(pig);
         CompoundTag stale = legacyV1Tag();
@@ -113,7 +115,7 @@ public final class EntityDataGameTests {
         stale.putInt("reputation", 3);
         saved.put(LEGACY, stale);
 
-        LivingEntity copy = Entities.createDetached(EntityType.PIG, helper.getLevel());
+        LivingEntity copy = Entities.createDetached(EntityTypes.PIG, helper.getLevel());
         Entities.loadFromTag(copy, saved);
         assertFilled(helper, GeoNtmLivingProps.getData(copy), "attachment over legacy");
         helper.succeed();

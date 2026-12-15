@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import com.google.gson.JsonArray;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModCustomMachineBlocks;
@@ -75,7 +77,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -361,7 +363,7 @@ public final class FinalGapsAGameTests {
         helper.assertTrue(ItemCrucible.getCharges(crucible) == 15, "one charge spent: " + ItemCrucible.getCharges(crucible));
         AABB around = new AABB(near.blockPosition()).inflate(2);
         List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class, around);
-        helper.assertTrue(drops.stream().anyMatch(e -> e.getItem().is(Items.WHITE_WOOL)),
+        helper.assertTrue(drops.stream().anyMatch(e -> e.getItem().is(Items.WOOL.pick(net.minecraft.world.item.DyeColor.WHITE))),
                 "the sheep's loot dropped (white wool): " + drops.size() + " item(s)");
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(ExperienceOrb.class, around).isEmpty(),
                 "no experience: nothing hit it as a player");
@@ -431,7 +433,7 @@ public final class FinalGapsAGameTests {
         Vec3 rel = new Vec3(2.5, 2, 2.5);
         Vec3 at = helper.absoluteVec(rel);
         Slime slime =
-                helper.spawnWithNoFreeWill(EntityType.SLIME, rel);
+                helper.spawnWithNoFreeWill(EntityTypes.SLIME, rel);
         slime.setSize(4, true);
         helper.assertTrue(slime.getSize() == 4, "a size-4 slime: " + slime.getSize());
         AABB around = new AABB(at, at).inflate(8);
@@ -445,7 +447,7 @@ public final class FinalGapsAGameTests {
                 "no child slimes (1.12 removed it before zeroing its health): " + before + " -> " + after);
 
         EnderDragon dragon = helper.spawnWithNoFreeWill(
-                EntityType.ENDER_DRAGON, rel.add(0, 1, 0));
+                EntityTypes.ENDER_DRAGON, rel.add(0, 1, 0));
         MobSlicer.kill(dragon, source);
         helper.assertTrue(dragon.isRemoved()
                         && dragon.getRemovalReason() == Entity.RemovalReason.KILLED,
@@ -500,7 +502,7 @@ public final class FinalGapsAGameTests {
     /** A sheep with no AI at {@code at} (absolute), spawned through the helper's relative coordinates. */
     private static LivingEntity spawnSheep(GameTestHelper helper, Vec3 at) {
         Vec3 origin = helper.absoluteVec(Vec3.ZERO);
-        return helper.spawnWithNoFreeWill(EntityType.SHEEP, at.subtract(origin));
+        return helper.spawnWithNoFreeWill(EntityTypes.SHEEP, at.subtract(origin));
     }
 
     /**

@@ -159,14 +159,14 @@ public final class BulletImpact {
         Entity victim = entityHit.getEntity();
         if (victim instanceof LivingEntity living && living.getHealth() <= 0F) return;
         DamageSource source = ModDamageSources.bullet(level, beam.config.dmgClass.type(), beam, beam.getThrower());
-        victim.invulnerableTime = 0;
+        victim.setInvulnerableTime(0);
         if (victim instanceof LivingEntity living) {
             Vec3 before = living.getDeltaMovement();
             DamageResistanceHandler.hurt(level, living, source, beam.damage,
                     beam.config.armorThresholdNegation, beam.config.armorPiercingPercent);
             Vec3 knockback = living.getDeltaMovement().subtract(before);
             living.setDeltaMovement(before.add(knockback.scale(beam.config.knockbackMult)));
-            living.hurtMarked = true;
+            living.syncVelocity = true;
             if (!living.isAlive()) ConfettiUtil.decideConfetti(living, source);
             return;
         }
@@ -185,7 +185,7 @@ public final class BulletImpact {
         Vec3 before = victim.getDeltaMovement();
 
         // Upstream's attackEntityFromNT path always ignored i-frames so every pellet and burst round lands.
-        victim.invulnerableTime = 0;
+        victim.setInvulnerableTime(0);
         DamageResistanceHandler.hurt(level, victim, source, amount,
                 config.armorThresholdNegation, config.armorPiercingPercent);
 
@@ -193,7 +193,7 @@ public final class BulletImpact {
         // resistance, shields and enchantments in play, which reimplementing it would quietly discard.
         Vec3 knockback = victim.getDeltaMovement().subtract(before);
         victim.setDeltaMovement(before.add(knockback.scale(config.knockbackMult)));
-        victim.hurtMarked = true;
+        victim.syncVelocity = true;
     }
 
     /**
@@ -201,7 +201,7 @@ public final class BulletImpact {
      * tick and every one of them has to count, which is upstream's {@code ignoreIFrame} behaviour.
      */
     private static void hurt(ServerLevel level, Entity victim, DamageSource source, float amount) {
-        victim.invulnerableTime = 0;
+        victim.setInvulnerableTime(0);
         Compat.hurt(victim, level, source, amount);
     }
 

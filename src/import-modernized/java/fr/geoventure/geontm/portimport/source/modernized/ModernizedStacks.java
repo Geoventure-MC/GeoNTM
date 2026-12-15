@@ -228,7 +228,7 @@ final class ModernizedStacks implements Tables.StackHook {
 
     /** Continuum items that keep a fluid type: ducts and containers. */
     private static boolean takesFluid(ItemStack out) {
-        String id = out.getItem().builtInRegistryHolder().key().location().getPath();
+        String id = out.getItem().builtInRegistryHolder().key().identifier().getPath();
         return id.startsWith("fluid_duct") || id.startsWith("fluid_tank") || id.startsWith("fluid_barrel") && !id.endsWith("infinite");
     }
 

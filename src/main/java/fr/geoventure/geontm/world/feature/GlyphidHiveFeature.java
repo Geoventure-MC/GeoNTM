@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.entity.mob.glyphid.EntityGlyphid;
 import fr.geoventure.geontm.config.MobConfig;
 import fr.geoventure.geontm.itempool.ItemPools;
@@ -12,8 +14,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
 
@@ -26,7 +28,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
  *
  * <p>1.7 also skipped the hive when structures ("map features") were switched off for the world; kept.
  */
-public class GlyphidHiveFeature extends Feature<GlyphidHiveFeature.Config> {
+public class GlyphidHiveFeature extends LegacyFeature<GlyphidHiveFeature.Config> {
 
     public record Config(int infestedChance, int spawnerChance, int scanUp, int scanDown, String lootPool,
                          String bonesPool) implements FeatureConfiguration {

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModDecoContent;
 import fr.geoventure.geontm.blocks.ModFalloutBlocks;
@@ -37,7 +39,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.phys.Vec3;
 
@@ -126,7 +128,7 @@ public final class WorldgenImpactGameTests {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = minY; y <= maxY; y++)
             level.setBlock(pos.set(base.getX() + x, y, base.getZ() + z), stone, 2 | 16);
-        new OreLayer3DFeature(OreLayer3DFeature.Config.CODEC).place(new FeaturePlaceContext<>(Optional.empty(), level,
+        new OreLayer3DFeature(OreLayer3DFeature.Config.CODEC).place(new FeaturePlaceContext<>(level,
                 level.getChunkSource().getGenerator(), RandomSource.create(0L), new BlockPos(cx, minY, cz), config));
         int hits = 0, misses = 0;
         for (int x = 0; x < 16; x++) {
@@ -204,8 +206,8 @@ public final class WorldgenImpactGameTests {
         ServerLevel level = helper.getLevel();
         TomSaveData data = TomSaveData.get(level);
         boolean before = data.impact;
-        Mob cow = Entities.createDetached(EntityType.COW, level);
-        Mob chicken = Entities.createDetached(EntityType.CHICKEN, level);
+        Mob cow = Entities.createDetached(EntityTypes.COW, level);
+        Mob chicken = Entities.createDetached(EntityTypes.CHICKEN, level);
         try {
             data.impact = false;
             helper.assertTrue(!ModEventHandlerImpact.denySpawn(cow, level, Spawns.Reason.NATURAL), "no impact, no veto");
@@ -238,18 +240,18 @@ public final class WorldgenImpactGameTests {
         List<Entity> spawned = new ArrayList<>();
         try {
             data.impact = true;
-            helper.assertTrue(!added(level, spawned, EntityType.PILLAGER.spawn(level, at, EntitySpawnReason.PATROL)),
+            helper.assertTrue(!added(level, spawned, EntityTypes.PILLAGER.spawn(level, at, EntitySpawnReason.PATROL)),
                     "a patrol pillager must be refused after the impact");
-            helper.assertTrue(!added(level, spawned, EntityType.WANDERING_TRADER.spawn(level, at, EntitySpawnReason.EVENT)),
+            helper.assertTrue(!added(level, spawned, EntityTypes.WANDERING_TRADER.spawn(level, at, EntitySpawnReason.EVENT)),
                     "a wandering trader must be refused after the impact");
-            helper.assertTrue(!added(level, spawned, EntityType.TRADER_LLAMA.spawn(level, at, EntitySpawnReason.EVENT)),
+            helper.assertTrue(!added(level, spawned, EntityTypes.TRADER_LLAMA.spawn(level, at, EntitySpawnReason.EVENT)),
                     "a trader llama must be refused after the impact");
-            helper.assertTrue(!added(level, spawned, EntityType.PHANTOM.spawn(level, at, EntitySpawnReason.NATURAL)),
+            helper.assertTrue(!added(level, spawned, EntityTypes.PHANTOM.spawn(level, at, EntitySpawnReason.NATURAL)),
                     "a phantom (0.9 wide) must be refused after the impact");
-            helper.assertTrue(added(level, spawned, EntityType.PILLAGER.spawn(level, at, EntitySpawnReason.EVENT)),
+            helper.assertTrue(added(level, spawned, EntityTypes.PILLAGER.spawn(level, at, EntitySpawnReason.EVENT)),
                     "a raid pillager (EVENT) is not a world spawner and must spawn");
             data.impact = false;
-            helper.assertTrue(added(level, spawned, EntityType.PILLAGER.spawn(level, at, EntitySpawnReason.PATROL)),
+            helper.assertTrue(added(level, spawned, EntityTypes.PILLAGER.spawn(level, at, EntitySpawnReason.PATROL)),
                     "without the impact a patrol pillager must spawn");
         } finally {
             data.impact = before;

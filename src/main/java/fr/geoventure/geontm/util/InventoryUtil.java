@@ -107,7 +107,7 @@ public final class InventoryUtil {
             if (out.chance >= 1.0F || player.getRandom().nextFloat() < out.chance) {
                 ItemStack copy = out.stack.copy();
                 if (!player.getInventory().add(copy)) {
-                    player.drop(copy, false);
+                    player.drop(copy, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             }
         }

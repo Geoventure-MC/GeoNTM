@@ -313,7 +313,7 @@ public final class RadioGameTests {
                 helper, floor, TileEntityRadioTorchSender.class);
 
         try (GameTestHelpers.MockServerPlayer fixture = GameTestHelpers.mockServerPlayer(helper)) {
-            fixture.player().setPos(helper.absolutePos(floor).getCenter());
+            fixture.player().setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(floor)));
             CompoundTag accepted = new CompoundTag();
             accepted.putString("channel", "persist");
             accepted.putBoolean("isPolling", true);
@@ -393,7 +393,7 @@ public final class RadioGameTests {
                 "Logic UI configuration did not persist through its save/load hooks");
 
         var player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
-        player.setPos(absolute.getCenter());
+        player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(absolute));
         helper.assertTrue(reader.hasPermission(player) && logic.hasPermission(player),
                 "Nearby player was denied reader/logic screen edits");
         player.setPos(absolute.getX() + 20.5D, absolute.getY() + 0.5D, absolute.getZ() + 0.5D);

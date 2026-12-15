@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModFluidNetBlocks;
 import fr.geoventure.geontm.blocks.ModHazardBlocks;
@@ -300,8 +302,8 @@ public final class SingularityGameTests {
 
     public static void rubbleNearestImpact(GameTestHelper helper) {
         BlockPos origin = helper.absolutePos(new BlockPos(1, 10, 1));
-        var near = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 10, 1));
-        var far = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 10, 1));
+        var near = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 10, 1));
+        var far = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 10, 1));
         near.setPos(origin.getX() + 1.5D, origin.getY() + 0.5D, origin.getZ() + 0.5D);
         far.setPos(origin.getX() + 3.5D, origin.getY() + 0.5D, origin.getZ() + 0.5D);
         List<Entity> hits = Raycasts.sweepEntities(

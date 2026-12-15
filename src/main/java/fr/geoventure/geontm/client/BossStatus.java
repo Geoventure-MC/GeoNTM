@@ -75,13 +75,13 @@ public final class BossStatus {
             --statusBarTime;
             if (shownName == null || !bossName.equals(shownName) || healthScale != shownHealth || color != shownColor) {
                 Bar bar = new Bar(bossName, healthScale, color);
-                mc.gui.getBossOverlay().update(ClientboundBossEventPacket.createAddPacket(bar));
+                mc.gui.hud.getBossOverlay().update(ClientboundBossEventPacket.createAddPacket(bar));
                 shownName = bossName;
                 shownHealth = healthScale;
                 shownColor = color;
             }
         } else if (shownName != null) {
-            mc.gui.getBossOverlay().update(ClientboundBossEventPacket.createRemovePacket(BAR));
+            mc.gui.hud.getBossOverlay().update(ClientboundBossEventPacket.createRemovePacket(BAR));
             shownName = null;
         }
     }

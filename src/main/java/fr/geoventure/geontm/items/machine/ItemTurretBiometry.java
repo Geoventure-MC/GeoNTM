@@ -54,7 +54,7 @@ public class ItemTurretBiometry extends CompatItem {
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BLEEP.get(),
                 SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return InteractionResult.SUCCESS;
     }
 

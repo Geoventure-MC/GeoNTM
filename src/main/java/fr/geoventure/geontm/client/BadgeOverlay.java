@@ -19,7 +19,7 @@ public final class BadgeOverlay {
 
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (!ClientConfig.BADGES_HUD || mc.player == null || mc.options.hideGui) return;
+        if (!ClientConfig.BADGES_HUD || mc.player == null || mc.gui.hud.isHidden()) return;
 
         boolean true528 = GeneralConfig.true528();
         boolean trueExp = GeneralConfig.trueExp();

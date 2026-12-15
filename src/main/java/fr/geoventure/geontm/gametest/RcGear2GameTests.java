@@ -171,7 +171,7 @@ public final class RcGear2GameTests {
         ArmorModHandler.applyMod(era, new ItemStack(ModArmorModules.insert_era.get()));
         player.setItemSlot(EquipmentSlot.CHEST, era);
         GeoNtmLivingProps.setRadiation(player, 0D);
-        player.invulnerableTime = 0;
+        player.setInvulnerableTime(0);
         Compat.hurt(player, helper.getLevel(), ModDamageSources.source(helper.getLevel(), ModDamageSources.LEAD), 1F);
         ItemStack left = ArmorModHandler.pryMod(player.getItemBySlot(EquipmentSlot.CHEST), ArmorModHandler.kevlar);
         helper.assertTrue(left.getDamageValue() == 1, "a hit wears the ERA insert by one, got " + left.getDamageValue());
@@ -186,7 +186,7 @@ public final class RcGear2GameTests {
         ItemStack helmet = new ItemStack(ModArmorItems.steel_helmet.get());
         ArmorModHandler.applyMod(helmet, new ItemStack(ModArmorModItems.meteor_charm.get()));
         player.setItemSlot(EquipmentSlot.HEAD, helmet);
-        player.invulnerableTime = 0;
+        player.setInvulnerableTime(0);
         float before = player.getHealth();
         Compat.hurt(player, level, ModDamageSources.source(level, ModDamageSources.BROADCAST), 10F);
         helper.assertTrue(player.getHealth() == before, "the meteor charm negates broadcaster damage, health " + player.getHealth());
@@ -194,7 +194,7 @@ public final class RcGear2GameTests {
         ItemStack protection = new ItemStack(ModArmorItems.steel_helmet.get());
         ArmorModHandler.applyMod(protection, new ItemStack(ModArmorModItems.protection_charm.get()));
         player.setItemSlot(EquipmentSlot.HEAD, protection);
-        player.invulnerableTime = 0;
+        player.setInvulnerableTime(0);
         Compat.hurt(player, level, ModDamageSources.source(level, ModDamageSources.BROADCAST), 10F);
         helper.assertTrue(Math.abs(player.getHealth() - (before - 5F)) < 1.0E-4F,
                 "the protection charm halves broadcaster damage, health " + player.getHealth());

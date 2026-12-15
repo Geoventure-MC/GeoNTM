@@ -25,7 +25,7 @@ public final class EnergyNetClientRegistrations {
     private EnergyNetClientRegistrations() {}
 
     public static void registerScreens(GeoNtmClientRegistrations.ScreenSink sink) {
-        BlockNetworkSeparator.OPEN_SCREEN = separator -> Minecraft.getInstance().setScreen(new GUIDiode(separator));
+        BlockNetworkSeparator.OPEN_SCREEN = separator -> Minecraft.getInstance().gui.setScreen(new GUIDiode(separator));
     }
 
     public static void registerRenderers(GeoNtmBlockEntityRenderers.Sink sink) {

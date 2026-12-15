@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.compat.happyghast;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.bomb.ModBombBlocks;
 import fr.geoventure.geontm.blocks.bomb.NukeMan;
@@ -87,7 +89,7 @@ final class HappyGhastGameTests {
     }
 
     private static HappyGhast ghast(GameTestHelper helper, Vec3 rel) {
-        HappyGhast ghast = EntityType.HAPPY_GHAST.create(helper.getLevel(), EntitySpawnReason.MOB_SUMMONED);
+        HappyGhast ghast = EntityTypes.HAPPY_GHAST.create(helper.getLevel(), EntitySpawnReason.MOB_SUMMONED);
         Vec3 abs = helper.absoluteVec(rel);
         ghast.snapTo(abs.x, abs.y, abs.z, 0F, 0F);
         ghast.setNoAi(true);

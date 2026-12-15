@@ -7,7 +7,7 @@ import fr.geoventure.geocore.gametest.GameTests;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** The NeoForge registry aliases behind the sources' renames: every port id resolves to its Continuum entry. */
 public final class PortImportAliasTestsNeoForge {
@@ -23,7 +23,7 @@ public final class PortImportAliasTestsNeoForge {
         int checked = 0;
         for (Source<?> source : PortImport.sources()) {
             for (Source.Alias alias : source.aliases()) {
-                Registry<?> registry = BuiltInRegistries.REGISTRY.get(ResourceLocation.withDefaultNamespace(alias.registry()));
+                Registry<?> registry = BuiltInRegistries.REGISTRY.get(Identifier.withDefaultNamespace(alias.registry()));
                 helper.assertTrue(registry != null, "the alias's registry " + alias.registry() + " is found");
                 check(helper, registry, alias);
                 checked++;
@@ -34,7 +34,7 @@ public final class PortImportAliasTestsNeoForge {
     }
 
     private static <T> void check(GameTestHelper helper, Registry<T> registry, Source.Alias alias) {
-        T found = registry.get(ResourceLocation.parse(alias.from()));
+        T found = registry.get(Identifier.parse(alias.from()));
         helper.assertTrue(found != null && alias.to().equals(String.valueOf(registry.getKey(found))),
                 alias.registry() + " " + alias.from() + " is an alias of " + alias.to() + ", found " + (found == null ? null : registry.getKey(found)));
     }

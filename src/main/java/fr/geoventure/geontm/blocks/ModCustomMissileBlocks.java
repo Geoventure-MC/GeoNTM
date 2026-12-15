@@ -45,7 +45,7 @@ public final class ModCustomMissileBlocks {
             p -> p.strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops();
     /** Renderer-drawn machines: the block model is empty, so nothing may cull or suffocate against it. */
     private static final UnaryOperator<BlockBehaviour.Properties> RENDERED =
-            p -> IRON.apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false);
+            p -> IRON.apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false);
 
     /** The launchers and pads: folded multiblocks drawn by their renderers, an empty placeholder blockstate. */
     private static final Preset FOLDED = Presets.rendered(Variants.product(

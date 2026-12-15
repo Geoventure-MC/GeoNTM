@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.saveddata.TomSaveData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -8,8 +10,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
 
@@ -23,7 +25,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
  * <p>A feature of its own rather than vanilla's patch because 26.1 dissolved {@code random_patch} into placement
  * modifiers. 1.7 generated none of these after a Tom impact ({@code TomSaveData.impact}); neither does this.
  */
-public class LegacyFlowerFeature extends Feature<LegacyFlowerFeature.Config> {
+public class LegacyFlowerFeature extends LegacyFeature<LegacyFlowerFeature.Config> {
 
     public record Config(BlockState state, int tries, int xzSpread, int ySpread) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(

@@ -20,7 +20,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /**
  * 1.7.10 {@code GUIMachineArcFurnaceLarge} ({@code processing/gui_arc_furnace.png}, 176x256), with solid/liquid
@@ -87,7 +87,7 @@ public class GUIMachineArcFurnaceLarge extends CompatContainerScreen<ContainerMa
         TileEntityMachineArcFurnaceLarge furnace = menu.getFurnace();
         if (furnace == null) return;
         if (GuiUtil.hover(mouseX, mouseY, leftPos + 152, topPos + 36, 16, 70)) {
-            boolean shift = KeyMappings.isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT);
+            boolean shift = KeyMappings.isKeyDown(InputConstants.KEY_LSHIFT);
             List<Component> lines = new ArrayList<>();
             if (furnace.liquids.isEmpty()) lines.add(Component.literal(ChatFormatting.RED + "Empty"));
             for (Mats.MaterialStack material : furnace.liquids) lines.add(material.material.getLocalizedName().copy()

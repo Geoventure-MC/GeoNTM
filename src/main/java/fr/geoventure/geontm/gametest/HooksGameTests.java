@@ -185,12 +185,12 @@ public final class HooksGameTests {
                 Blocks.SPRUCE_STAIRS.defaultBlockState(), Blocks.OAK_FENCE.defaultBlockState(), Blocks.CRAFTING_TABLE.defaultBlockState(),
                 Blocks.GLASS_PANE.defaultBlockState(), Blocks.GLASS.defaultBlockState(), Blocks.LADDER.defaultBlockState(),
                 Blocks.WHEAT.defaultBlockState(), Blocks.CHEST.defaultBlockState(), Blocks.IRON_DOOR.defaultBlockState(),
-                Blocks.WHITE_WOOL.defaultBlockState(), Blocks.WATER.defaultBlockState(), Blocks.RED_BED.defaultBlockState(),
+                Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.WHITE).defaultBlockState(), Blocks.WATER.defaultBlockState(), Blocks.BED.pick(net.minecraft.world.item.DyeColor.RED).defaultBlockState(),
                 Blocks.COBBLESTONE_SLAB.defaultBlockState())) {
             helper.assertTrue(air.equals(ImpactAftermathFeature.villageBlock(wood, rand)), wood + " -> air");
         }
         for (BlockState kept : List.of(Blocks.STONE.defaultBlockState(), Blocks.ICE.defaultBlockState(), Blocks.DIRT.defaultBlockState(),
-                Blocks.WHITE_CARPET.defaultBlockState(), Blocks.TORCH.defaultBlockState(),
+                Blocks.CARPET.pick(net.minecraft.world.item.DyeColor.WHITE).defaultBlockState(), Blocks.TORCH.defaultBlockState(),
                 Blocks.COBBLESTONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE))) {
             helper.assertTrue(ImpactAftermathFeature.villageBlock(kept, rand) == null, kept + " kept");
         }
@@ -445,7 +445,7 @@ public final class HooksGameTests {
     private static void structures(GameTestHelper helper) {
         long seed = 4815162342L;
         ConfigSpreadPlacement ntm = new ConfigSpreadPlacement(Vec3i.ZERO,
-                StructurePlacement.FrequencyReductionMethod.DEFAULT, 1F,
+                net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1F,
                 NTMStructureDeclarations.SALT, Optional.empty(), "ntm");
         RandomSpreadStructurePlacement vanilla = new RandomSpreadStructurePlacement(16, 4, RandomSpreadType.LINEAR, NTMStructureDeclarations.SALT);
         int min = StructureConfig.structureMinChunks, max = StructureConfig.structureMaxChunks;
@@ -463,7 +463,7 @@ public final class HooksGameTests {
             helper.assertTrue(Math.floorMod(c.getMinBlockX() >> 4, 24) < 16, "spread below max - min");
 
             ConfigSpreadPlacement dungeon = new ConfigSpreadPlacement(Vec3i.ZERO,
-                    StructurePlacement.FrequencyReductionMethod.DEFAULT, 1F,
+                    net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1F,
                     1_700_001, Optional.empty(), "dungeon:antenna");
             helper.assertTrue(dungeon.spacing() == 15 && Math.abs(dungeon.keepChance() - 0.9F) < 1e-6, "4.01 250: spacing 15, keep 0.9");
             int sites = 0;

@@ -677,7 +677,7 @@ public final class GluonParticles {
         /** 1.12 {@code move} with its own bounce: each blocked axis reverses, scaled; z takes the y speed. */
         private void move(double x, double y, double z) {
             double origX = x, origY = y, origZ = z;
-            Vec3 allowed = Entity.collideBoundingBox(null, new Vec3(x, y, z), box, level, List.of());
+            Vec3 allowed = Entity.collideBoundingBox((net.minecraft.world.entity.Entity) null, new Vec3(x, y, z), box, level, List.of());
             box = box.move(allowed);
             posX = (box.minX + box.maxX) / 2.0;
             posY = box.minY;

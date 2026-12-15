@@ -49,13 +49,13 @@ public class ItemCounterfeitKeys extends CompatItem {
                     player.getInventory().setItem(Compat.selectedSlot(player), st.copy());
 
                     if (!player.getInventory().add(st.copy())) {
-                        player.drop(st.copy(), false);
+                        player.drop(st.copy(), false, net.minecraft.util.Prediction.SERVER_ONLY);
                     }
 
                     player.inventoryMenu.broadcastChanges();
                 }
 
-                player.swing(context.getHand());
+                player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 
                 return InteractionResult.SUCCESS;
             } else if (!locked.cheesable) {

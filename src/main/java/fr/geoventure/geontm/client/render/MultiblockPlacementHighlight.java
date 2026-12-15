@@ -122,7 +122,7 @@ public final class MultiblockPlacementHighlight {
         Player player = mc.player;
         if (player == null || mc.level == null) return;
         // DrawBlockHighlightEvent's own gates: something under the crosshair, GUI shown, a player's view.
-        if (mc.options.hideGui || !(mc.getCameraEntity() instanceof Player)) return;
+        if (mc.gui.hud.isHidden() || !(mc.getCameraEntity() instanceof Player)) return;
         if (mc.hitResult == null || mc.hitResult.getType() == HitResult.Type.MISS) return;
         BlockMultiblockCore block = heldMultiblock(player);
         if (block == null) return;

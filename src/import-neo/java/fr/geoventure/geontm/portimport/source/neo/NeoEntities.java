@@ -13,7 +13,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -157,7 +157,7 @@ final class NeoEntities {
         CompoundTag entry = new CompoundTag();
         entry.putString("Name", id);
         if (ctx.tables.isSource(id)) entry = ctx.tables.blocks.convert(entry).state();
-        ResourceLocation rl = ResourceLocation.tryParse(entry.getString("Name"));
+        Identifier rl = Identifier.tryParse(entry.getString("Name"));
         if (rl == null || !BuiltInRegistries.BLOCK.containsKey(rl)) return null;
         return NbtUtils.writeBlockState(Continuum.state(entry));
     }

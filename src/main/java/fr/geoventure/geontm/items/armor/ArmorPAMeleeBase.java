@@ -72,13 +72,13 @@ public abstract class ArmorPAMeleeBase implements IPAMelee {
         if (hit instanceof LivingEntity living) {
             if (living.getMaxHealth() >= 100F) damage *= largeMult();
             Vec3 before = living.getDeltaMovement();
-            living.invulnerableTime = 0;
+            living.setInvulnerableTime(0);
             DamageResistanceHandler.hurt((ServerLevel) player.level(), living,
                     player.damageSources().playerAttack(player), damage, threshold, piercing);
             if (!light) {
                 Vec3 delta = living.getDeltaMovement().subtract(before);
                 living.setDeltaMovement(before.add(delta.scale(1.5D)));
-                living.hurtMarked = true;
+                living.syncVelocity = true;
             }
         } else if (player.level() instanceof ServerLevel server) {
             Compat.hurt(hit, server, player.damageSources().playerAttack(player), damage);

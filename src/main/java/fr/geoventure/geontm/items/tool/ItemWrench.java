@@ -79,7 +79,7 @@ public class ItemWrench extends CompatSwordItem {
             ModEnergyNetContent.WIRE_START.remove(stack);
         }
 
-        player.swing(context.getHand());
+        player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return InteractionResult.SUCCESS;
     }
 

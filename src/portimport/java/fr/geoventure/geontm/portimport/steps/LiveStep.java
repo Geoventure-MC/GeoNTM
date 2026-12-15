@@ -19,7 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Nullable;
@@ -47,7 +47,7 @@ public final class LiveStep<C extends Ctx> implements Step<C> {
 
         /** The level a record's dimension names, also under a name it had before. */
         default @Nullable ServerLevel level(MinecraftServer server, String dim) {
-            ResourceLocation id = ResourceLocation.tryParse(dim);
+            Identifier id = Identifier.tryParse(dim);
             return id == null ? null : server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
         }
     }

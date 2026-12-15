@@ -247,7 +247,7 @@ public final class GasCentrifugeGameTests {
                                       ChatFormatting headingStyle, int bodyLines) {
         helper.assertTrue(lines.size() == bodyLines + 1, "gas centrifuge tooltip has the wrong line count");
         helper.assertTrue(lines.get(0).getStyle().getColor() != null
-                        && lines.get(0).getStyle().getColor().getValue() == headingStyle.getColor(),
+                        && lines.get(0).getStyle().getColor().getValue() == net.minecraft.network.chat.TextColor.fromLegacyFormat(headingStyle).getValue(),
                 "gas centrifuge tooltip heading has the wrong style");
         for (int i = 0; i < lines.size(); i++) {
             helper.assertFalse(lines.get(i).getString().indexOf('\u00a7') >= 0,

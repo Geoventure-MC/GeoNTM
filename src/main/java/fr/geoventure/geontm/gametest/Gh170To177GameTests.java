@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModConveyorBlocks;
 import fr.geoventure.geontm.blocks.ModPneumaticBlocks;
@@ -99,9 +101,9 @@ public final class Gh170To177GameTests {
         }
         TileEntityCargoElevator lift = GameTestHelpers.blockEntity(helper, new BlockPos(4, 1, 4), TileEntityCargoElevator.class);
         helper.runAfterDelay(10, () -> {
-            ArmorStand stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(3, 2, 4));
+            ArmorStand stand = helper.spawn(EntityTypes.ARMOR_STAND, new BlockPos(3, 2, 4));
             stand.setNoGravity(true);
-            Mob pig = helper.spawn(EntityType.PIG, new BlockPos(5, 2, 4));
+            Mob pig = helper.spawn(EntityTypes.PIG, new BlockPos(5, 2, 4));
             pig.setNoAi(true);
             double standY = stand.getY();
             double pigY = pig.getY();

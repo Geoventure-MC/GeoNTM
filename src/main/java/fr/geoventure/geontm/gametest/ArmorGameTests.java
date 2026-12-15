@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.handler.EntityEffectHandler;
 import fr.geoventure.geontm.handler.HazmatRegistry;
 import fr.geoventure.geontm.items.ModArmorItems;
@@ -198,7 +200,7 @@ public final class ArmorGameTests {
                 "the test player cannot fly, so it does not exercise the creative fall branch");
 
         LivingEntity victim =
-                helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1));
+                helper.spawn(EntityTypes.PIG, new BlockPos(1, 1, 1));
         victim.setPos(player.getX() + 1.0D, player.getY(), player.getZ());
         victim.setDeltaMovement(Vec3.ZERO);
 
@@ -230,7 +232,7 @@ public final class ArmorGameTests {
         suitUp(player);
 
         LivingEntity victim =
-                helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1));
+                helper.spawn(EntityTypes.PIG, new BlockPos(1, 1, 1));
         victim.setPos(player.getX() + 1.0D, player.getY(), player.getZ());
         float health = victim.getHealth();
 

@@ -85,7 +85,7 @@ public final class GunProjectileEntityGameTests {
 
     public static void beamPayloadAppliesClientState(GameTestHelper helper) {
         EntityBulletBeamBase beam = new EntityBulletBeamBase(helper.getLevel(), XFactory357.m357_sp, 10F);
-        beam.setPos(helper.absolutePos(new BlockPos(2, 2, 2)).getCenter());
+        beam.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(2, 2, 2))));
         beam.headingX = 12D;
         beam.headingY = 0D;
         beam.headingZ = 0D;

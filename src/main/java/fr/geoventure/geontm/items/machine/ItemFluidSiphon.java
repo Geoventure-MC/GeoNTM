@@ -81,7 +81,7 @@ public class ItemFluidSiphon extends CompatItem {
                     inventoryStack.shrink(1);
                     if (inventoryStack.isEmpty()) player.getInventory().setItem(j, ItemStack.EMPTY);
                     tank.setFill(remainder);
-                    if (!player.getInventory().add(filled)) player.drop(filled, false);
+                    if (!player.getInventory().add(filled)) player.drop(filled, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             }
             // If the remainder of the tank can only fit into a pipette, fill a pipette with the remainder.

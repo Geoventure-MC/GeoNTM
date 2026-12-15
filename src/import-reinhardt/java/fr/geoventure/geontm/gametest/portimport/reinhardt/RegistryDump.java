@@ -20,7 +20,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -42,7 +42,7 @@ public final class RegistryDump {
     public static void write(MinecraftServer server, Path file) throws IOException {
         List<String> lines = new ArrayList<>();
         for (Map.Entry<ResourceKey<Block>, Block> e : BuiltInRegistries.BLOCK.entrySet()) {
-            ResourceLocation id = e.getKey().location();
+            Identifier id = e.getKey().location();
             String block = id.toString();
             StringBuilder props = new StringBuilder();
             Continuum.properties(block).forEach((name, values) -> props.append(props.isEmpty() ? "" : ",").append(name).append('=').append(String.join("|", values)));
@@ -100,6 +100,6 @@ public final class RegistryDump {
     }
 
     private static <T> void ids(List<String> lines, String kind, Registry<T> registry) {
-        for (ResourceLocation id : registry.keySet()) lines.add(kind + "\t" + id);
+        for (Identifier id : registry.keySet()) lines.add(kind + "\t" + id);
     }
 }

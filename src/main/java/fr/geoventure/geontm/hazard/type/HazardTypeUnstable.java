@@ -64,20 +64,17 @@ public class HazardTypeUnstable implements IHazardType {
     }
 
     private static int readTimer(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getInt(TAG_TIMER) : 0;
+        return stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getIntOr(TAG_TIMER, 0);
     }
 
     private static int incrementTimer(ItemStack stack) {
-        CompoundTag tag = stack.getOrCreateTag();
-        int next = tag.getInt(TAG_TIMER) + 1;
-        tag.putInt(TAG_TIMER, next);
+        int next = readTimer(stack) + 1;
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(TAG_TIMER, next));
         return next;
     }
 
     private static void resetTimer(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        if (tag != null) tag.putInt(TAG_TIMER, 0);
+        if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(TAG_TIMER, 0));
     }
 
     private static void detonate(Level level, Entity source, double x, double y, double z) {

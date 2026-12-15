@@ -107,7 +107,7 @@ public class TileEntityRadioTorchReader extends TileEntityLoadedBase
 
     private static String limit(String value, int max) { return value.length() <= max ? value : value.substring(0, max); }
 
-    @Override public boolean hasPermission(Player player) { return player.distanceToSqr(worldPosition.getCenter()) < 256D; }
+    @Override public boolean hasPermission(Player player) { return player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(worldPosition)) < 256D; }
     @Override public void serialize(RegistryFriendlyByteBuf buffer) {
         super.serialize(buffer); buffer.writeBoolean(polling);
         for (String value : channels) buffer.writeUtf(value);

@@ -31,9 +31,9 @@ public final class BobmazonSignHandler {
 
     public static boolean onSignUsed(Level level, BlockPos pos, Player player) {
         if (level.isClientSide() || !(level.getBlockEntity(pos) instanceof SignBlockEntity sign)) return false;
-        var text = sign.getFrontText();
-        var digest = ShadyUtil.smoosh(text.getMessage(0, false).getString(), text.getMessage(1, false).getString(),
-                text.getMessage(2, false).getString(), text.getMessage(3, false).getString());
+        var text = sign.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+        var digest = ShadyUtil.smoosh(text.getMessages(false).get(0).getString(), text.getMessages(false).get(1).getString(),
+                text.getMessages(false).get(2).getString(), text.getMessages(false).get(3).getString());
         if (!ShadyUtil.HASHES.contains(digest)) return false;
         if (!level.destroyBlock(pos, false)) return false;
         var drop = new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(),

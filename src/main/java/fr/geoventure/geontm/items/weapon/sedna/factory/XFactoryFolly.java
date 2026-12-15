@@ -91,7 +91,7 @@ public final class XFactoryFolly {
                         AABB aabb = new AABB(ix - 1, iy - 1, iz - 1, ix + 2, iy + 2, iz + 2);
                         for (Entity victim : entities) {
                             if (victim == beam.getThrower() || !victim.getBoundingBox().intersects(aabb)) continue;
-                            victim.invulnerableTime = 0;
+                            victim.setInvulnerableTime(0);
                             var source = ModDamageSources.bullet(server, beam.config.dmgClass.type(), beam,
                                     beam.getThrower());
                             if (victim instanceof LivingEntity living) {

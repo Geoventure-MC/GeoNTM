@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.creativetabs.ModTabs;
 import fr.geoventure.geocore.data.Tags;
@@ -546,7 +548,7 @@ public final class ReleaseSweepGameTests {
     }
 
     private static Entity pig(ServerLevel level, BlockPos origin) {
-        Entity pig = Entities.createDetached(EntityType.PIG, level);
+        Entity pig = Entities.createDetached(EntityTypes.PIG, level);
         pig.setPos(Vec3.atBottomCenterOf(origin.east(2)));
         if (pig instanceof Mob mob) mob.setNoAi(true);
         level.addFreshEntity(pig);

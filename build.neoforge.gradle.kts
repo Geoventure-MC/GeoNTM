@@ -572,7 +572,7 @@ tasks.matching { it.name == "runGameTestServer" }.configureEach {
 // server. Every node's processResources depends on the run and packs its output (../Golem-Core/gradle/mod/generated-data
 // .gradle.kts), so nothing is ever run by hand; Gradle reruns it only when its classpath (src/recipes, HBM, GeoCore) or
 // resources changed. src/recipes is not shipped.
-if (project.name == "26.1-neoforge") {
+if (project.name == "26.3-neoforge") {
     val main = sourceSets["main"]
     val generatedDataRoot = rootProject.layout.buildDirectory.dir("generated/data")
     val recipes = sourceSets.create("recipes") {

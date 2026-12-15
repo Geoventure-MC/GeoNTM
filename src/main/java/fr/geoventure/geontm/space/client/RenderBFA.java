@@ -63,10 +63,10 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int x = Mth.floor(entity.getX());
         int z = Mth.floor(entity.getZ());
-        for (int y = (int) Math.ceil(entity.getY()); y >= entity.level().getMinBuildHeight(); y--) {
+        for (int y = (int) Math.ceil(entity.getY()); y >= entity.level().getMinY(); y--) {
             if (!entity.level().getBlockState(pos.set(x, y, z)).isAir()) return y;
         }
-        return entity.level().getMinBuildHeight();
+        return entity.level().getMinY();
     }
 
     @Override

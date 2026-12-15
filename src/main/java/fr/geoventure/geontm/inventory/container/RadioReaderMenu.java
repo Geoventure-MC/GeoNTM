@@ -22,7 +22,7 @@ public final class RadioReaderMenu extends AbstractContainerMenu {
     }
     public @Nullable TileEntityRadioTorchReader reader() { return reader; }
     @Override public boolean stillValid(Player player) {
-        return reader != null && !reader.isRemoved() && player.distanceToSqr(reader.getBlockPos().getCenter()) <= 64D;
+        return reader != null && !reader.isRemoved() && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(reader.getBlockPos())) <= 64D;
     }
     @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
 }

@@ -283,6 +283,13 @@ public final class ConfigGameTests {
     }
 
     /** {@code geontm:config} reads the current value, and the shipped placed features use it. */
+    /** 26.3 : un modificateur de placement pousse ses positions dans un consommateur au lieu de rendre un flux. */
+    private static long positions(net.minecraft.world.level.levelgen.placement.PlacementModifier modifier, net.minecraft.util.RandomSource random) {
+        long[] n = {0};
+        modifier.modify(null, random, BlockPos.ZERO, pos -> n[0]++);
+        return n[0];
+    }
+
     private static void placement(GameTestHelper helper) {
         int uranium = WorldConfig.uraniumSpawn;
         boolean overworld = WorldConfig.overworldOre;
@@ -290,25 +297,25 @@ public final class ConfigGameTests {
         try {
             ConfigPlacement gneissUranium = new ConfigPlacement(WorldgenKeys.URANIUM, ConfigPlacement.Mode.COUNT, 3);
             RandomSource random = RandomSource.create(1L);
-            helper.assertTrue(gneissUranium.getPositions(null, random, BlockPos.ZERO).count() == 21, "7 * 3 gneiss uranium veins");
+            helper.assertTrue(positions(gneissUranium, random) == 21, "7 * 3 gneiss uranium veins");
             WorldConfig.uraniumSpawn = 0;
-            helper.assertTrue(gneissUranium.getPositions(null, random, BlockPos.ZERO).count() == 0, "0 places nothing");
+            helper.assertTrue(positions(gneissUranium, random) == 0, "0 places nothing");
             WorldConfig.uraniumSpawn = 2;
-            helper.assertTrue(gneissUranium.getPositions(null, random, BlockPos.ZERO).count() == 6, "2 * 3");
+            helper.assertTrue(positions(gneissUranium, random) == 6, "2 * 3");
 
             ConfigPlacement ores = new ConfigPlacement(WorldgenKeys.OVERWORLD_ORES, ConfigPlacement.Mode.SWITCH, 1);
-            helper.assertTrue(ores.getPositions(null, random, BlockPos.ZERO).count() == 1, "2.D00_overworldOres on");
+            helper.assertTrue(positions(ores, random) == 1, "2.D00_overworldOres on");
             WorldConfig.overworldOre = false;
-            helper.assertTrue(ores.getPositions(null, random, BlockPos.ZERO).count() == 0, "2.D00_overworldOres off");
+            helper.assertTrue(positions(ores, random) == 0, "2.D00_overworldOres off");
 
             ConfigPlacement fallen = new ConfigPlacement(WorldgenKeys.METEORITE, ConfigPlacement.Mode.CHANCE, 1);
             WorldConfig.meteoriteSpawn = 1;
-            helper.assertTrue(fallen.getPositions(null, random, BlockPos.ZERO).count() == 1, "chance 1 always keeps");
+            helper.assertTrue(positions(fallen, random) == 1, "chance 1 always keeps");
             WorldConfig.meteoriteSpawn = 0;
-            helper.assertTrue(fallen.getPositions(null, random, BlockPos.ZERO).count() == 0, "chance 0 = off (1.7 > 0 guard)");
+            helper.assertTrue(positions(fallen, random) == 0, "chance 0 = off (1.7 > 0 guard)");
             WorldConfig.meteoriteSpawn = 200;
             int kept = 0;
-            for (int i = 0; i < 20000; i++) kept += (int) fallen.getPositions(null, random, BlockPos.ZERO).count();
+            for (int i = 0; i < 20000; i++) kept += (int) positions(fallen, random);
             helper.assertTrue(kept > 60 && kept < 140, "1 in 200 over 20000 draws ~ 100, got " + kept);
 
             // every key a placed feature names is bound

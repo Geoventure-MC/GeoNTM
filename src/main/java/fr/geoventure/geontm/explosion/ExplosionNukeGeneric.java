@@ -324,7 +324,7 @@ public final class ExplosionNukeGeneric {
 
     /** 1.7 {@code Blocks.log || Blocks.log2}: the overworld logs (not nether stems, not this mod's logs). */
     private static boolean isLegacyLog(BlockState state) {
-        return state.is(BlockTags.LOGS_THAT_BURN) && state.getBlock() != ModFalloutBlocks.waste_log.get();
+        return state.is(net.minecraft.tags.BlockItemTags.LOGS_THAT_BURN.block()) && state.getBlock() != ModFalloutBlocks.waste_log.get();
     }
 
     /** 1.7 VersatileConfig.getSchrabOreChance: geontm.cfg LBSM_schrabOreRate (20) in LBSM mode, else 250. */

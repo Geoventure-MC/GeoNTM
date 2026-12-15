@@ -22,7 +22,7 @@ public final class JetpackHudOverlay {
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
-        if (player == null || mc.level == null || mc.options.hideGui) return;
+        if (player == null || mc.level == null || mc.gui.hud.isHidden()) return;
         String kind = JetpackClientVisuals.kind(player);
         if (!JetpackClientVisuals.GLIDER.equals(kind)) return;
         JetpackClientBridge.State state = JetpackClientBridge.state(player);

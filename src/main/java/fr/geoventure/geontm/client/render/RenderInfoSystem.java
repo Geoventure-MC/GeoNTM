@@ -46,7 +46,7 @@ public final class RenderInfoSystem {
         if (messages.isEmpty()) return;
 
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
+        if (mc.gui.hud.isHidden()) return;
 
         List<InfoEntry> entries = new ArrayList<>(messages.values());
         Collections.sort(entries);

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.entity.ModNtmEntities;
@@ -114,14 +116,14 @@ public final class Fix7GameTests {
         BlockPos pos = new BlockPos(1, 2, 1);
         AABB box = new AABB(helper.absolutePos(pos)).inflate(4);
 
-        LivingEntity villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, pos);
+        LivingEntity villager = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, pos);
         GeoNtmLivingProps.setRadiation(villager, 500);
         EntityEffectHandler.onUpdate(villager);
         helper.assertTrue(villager.isRemoved(), "villager at 500 RAD must convert");
         helper.assertTrue(!helper.getLevel().getEntitiesOfClass(LivingEntity.class, box,
-                e -> e.getType() == EntityType.ZOMBIE).isEmpty(), "villager -> plain zombie (1.7 EntityZombie)");
+                e -> e.getType() == EntityTypes.ZOMBIE).isEmpty(), "villager -> plain zombie (1.7 EntityZombie)");
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(LivingEntity.class, box,
-                e -> e.getType() == EntityType.ZOMBIE_VILLAGER).isEmpty(), "no zombie villager");
+                e -> e.getType() == EntityTypes.ZOMBIE_VILLAGER).isEmpty(), "no zombie villager");
 
         LivingEntity duck = helper.spawnWithNoFreeWill(ModNtmEntities.DUCK.get(), pos);
         GeoNtmLivingProps.setRadiation(duck, 199);
@@ -144,7 +146,7 @@ public final class Fix7GameTests {
         int killed = 0;
         int trials = 45;
         for (int i = 0; i < trials; i++) {
-            LivingEntity creeper = helper.spawnWithNoFreeWill(EntityType.CREEPER, pos);
+            LivingEntity creeper = helper.spawnWithNoFreeWill(EntityTypes.CREEPER, pos);
             GeoNtmLivingProps.setRadiation(creeper, 200);
             EntityEffectHandler.onUpdate(creeper);
             // 100 radiation damage kills a 20 HP creeper; a converted one is removed while still "alive"
@@ -164,9 +166,9 @@ public final class Fix7GameTests {
     /** 1.7 onEntityDeath: key_red_cracked and launch_code_piece 1/250 from hostile mobs, three zombie ingots 1/200. */
     private static void drops(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 2, 1);
-        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, pos);
-        LivingEntity skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, pos);
-        LivingEntity cow = helper.spawnWithNoFreeWill(EntityType.COW, pos);
+        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, pos);
+        LivingEntity skeleton = helper.spawnWithNoFreeWill(EntityTypes.SKELETON, pos);
+        LivingEntity cow = helper.spawnWithNoFreeWill(EntityTypes.COW, pos);
         RandomSource rng = RandomSource.create(7177L);
         int n = 250_000;
         Map<Item, int[]> zombieCounts = new HashMap<>();

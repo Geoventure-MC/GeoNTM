@@ -10,7 +10,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.ModMismatchEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -57,7 +57,7 @@ public final class PortImportForge {
     /** The sources' one-to-one renames, so the ports' ids still load in storage no step reaches. */
     @SubscribeEvent
     public static void missing(MissingMappingsEvent event) {
-        renames().forEach((registry, renames) -> remap(event, BuiltInRegistries.REGISTRY.get(new ResourceLocation(registry)), renames));
+        renames().forEach((registry, renames) -> remap(event, BuiltInRegistries.REGISTRY.get(new Identifier(registry)), renames));
     }
 
     /** Every source's renames, by registry name. */
@@ -70,7 +70,7 @@ public final class PortImportForge {
 
     private static <T> void remap(MissingMappingsEvent event, Registry<T> registry, Map<String, String> renames) {
         if (registry == null) return;
-        Map<ResourceLocation, T> targets = targets(registry, renames);
+        Map<Identifier, T> targets = targets(registry, renames);
         for (MissingMappingsEvent.Mapping<T> mapping : event.getAllMappings(registry.key())) {
             T target = targets.get(mapping.getKey());
             if (target != null) mapping.remap(target);
@@ -78,10 +78,10 @@ public final class PortImportForge {
     }
 
     /** Each port id's target in {@code registry}; a rename whose target is not registered has none, never the default. */
-    public static <T> Map<ResourceLocation, T> targets(Registry<T> registry, Map<String, String> renames) {
-        Map<ResourceLocation, T> out = new HashMap<>();
+    public static <T> Map<Identifier, T> targets(Registry<T> registry, Map<String, String> renames) {
+        Map<Identifier, T> out = new HashMap<>();
         // a defaulted registry answers an absent id with its default (air): only a registered id is a target
-        renames.forEach((from, to) -> registry.getOptional(new ResourceLocation(to)).ifPresent(target -> out.put(new ResourceLocation(from), target)));
+        renames.forEach((from, to) -> registry.getOptional(new Identifier(to)).ifPresent(target -> out.put(new Identifier(from), target)));
         return out;
     }
 

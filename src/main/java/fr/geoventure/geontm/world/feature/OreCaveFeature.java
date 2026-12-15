@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geocore.data.Codecs;
 import fr.geoventure.geontm.blocks.ModFluidNetBlocks;
 import fr.geoventure.geontm.blocks.ModOreBlocks;
@@ -16,8 +18,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.material.Fluids;
 
@@ -37,7 +39,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.lazy;
  *
  * <p>Deviation: 1.7 salted the seed with a numeric block id; each cave carries an explicit stable {@code seed_offset}.
  */
-public class OreCaveFeature extends Feature<OreCaveFeature.Config> {
+public class OreCaveFeature extends LegacyFeature<OreCaveFeature.Config> {
 
     public record Cave(BlockState ore, Optional<BlockState> stalactite, Optional<BlockState> stalagmite,
                        Optional<BlockState> fluid, RuleTest host, double threshold, int rangeMult, int maxRange,
@@ -150,7 +152,7 @@ public class OreCaveFeature extends Feature<OreCaveFeature.Config> {
                     if (!level.hasChunk(x >> 4, z >> 4)) continue;
 
                     BlockState state = level.getBlockState(pos);
-                    boolean solidRock = Compat.isSolidRender(state) && cave.host().test(state, rand);
+                    boolean solidRock = Compat.isSolidRender(state) && cave.host().test(state, net.minecraft.core.BlockPos.ZERO, rand);
 
                     if (solidRock) {
                         // 1.7 OreCave.onDecorate, in its direction order

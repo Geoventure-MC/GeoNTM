@@ -160,7 +160,7 @@ public final class Gh191To197GameTests {
         TileEntityHeaterOilburner burner = GameTestHelpers.blockEntity(helper, new BlockPos(6, 1, 2), TileEntityHeaterOilburner.class);
         TileEntityMachineTurbineGas turbine = GameTestHelpers.blockEntity(helper, new BlockPos(2, 1, 7), TileEntityMachineTurbineGas.class);
         ServerPlayer player = GameTestHelpers.survivalServerPlayerInLevel(helper);
-        player.setPos(helper.absolutePos(new BlockPos(4, 1, 4)).getCenter());
+        player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(4, 1, 4))));
 
         GeoNtmPackets.handleControl(player, engine.getBlockPos(), tag("setting", 30));
         helper.assertTrue(engine.setting == 0, "a control packet without the engine's menu changed the throttle");

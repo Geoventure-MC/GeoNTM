@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geontm.world.gen.ConfigPlacement;
 import fr.geoventure.geontm.world.gen.WorldgenKeys;
@@ -11,8 +13,8 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockStateMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
@@ -22,7 +24,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
  * becomes {@code state}. It must see the trees, so it is added after vanilla's vegetation (see
  * {@code ModBiomeModifiers}).
  */
-public class PinkTreeFeature extends Feature<PinkTreeFeature.Config> {
+public class PinkTreeFeature extends LegacyFeature<PinkTreeFeature.Config> {
 
     public record Config(RuleTest target, BlockState state) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -47,7 +49,7 @@ public class PinkTreeFeature extends Feature<PinkTreeFeature.Config> {
         boolean done = false;
         for (int y = level.getMinY(); y < level.getMaxY(); y++) {
             pos.set(origin.getX(), y, origin.getZ());
-            if (c.target().test(level.getBlockState(pos), rand)) {
+            if (c.target().test(level.getBlockState(pos), net.minecraft.core.BlockPos.ZERO, rand)) {
                 level.setBlock(pos, c.state(), 2);
                 done = true;
             }

@@ -179,8 +179,8 @@ public final class BodyStructures {
     public static @Nullable Biome biomeAt(Body body, net.minecraft.world.level.levelgen.structure.Structure.GenerationContext context,
                                           int chunkX, int chunkZ) {
         int x = chunkX * 16 + 8, z = chunkZ * 16 + 8;
-        var holder = context.biomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(x),
-                net.minecraft.core.QuartPos.fromBlock(64), net.minecraft.core.QuartPos.fromBlock(z), context.randomState().sampler());
-        return holder.unwrapKey().map(k -> body.biomeOf(k.location().getPath())).orElse(null);
+        var holder = context.biomeSource().createResolver(context.randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED)).getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(x),
+                net.minecraft.core.QuartPos.fromBlock(64), net.minecraft.core.QuartPos.fromBlock(z));
+        return holder.unwrapKey().map(k -> body.biomeOf(k.identifier().getPath())).orElse(null);
     }
 }

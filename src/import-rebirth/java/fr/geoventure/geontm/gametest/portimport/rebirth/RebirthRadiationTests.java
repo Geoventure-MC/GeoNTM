@@ -62,8 +62,8 @@ final class RebirthRadiationTests {
         int x = FAR + 3, z = FAR;
         BlockPos datWins = new BlockPos(x * 16 + 8, 72, z * 16 + 8);
         BlockPos chunkOnly = new BlockPos((x + 1) * 16 + 8, 72, z * 16 + 8);
-        BlockPos prismSection = new BlockPos((x + 2) * 16 + 8, level.getMinBuildHeight() + 4 * 16 + 8, z * 16 + 8);
-        BlockPos prismStale = new BlockPos((x + 2) * 16 + 8, level.getMinBuildHeight() + 5 * 16 + 8, z * 16 + 8);
+        BlockPos prismSection = new BlockPos((x + 2) * 16 + 8, level.getMinY() + 4 * 16 + 8, z * 16 + 8);
+        BlockPos prismStale = new BlockPos((x + 2) * 16 + 8, level.getMinY() + 5 * 16 + 8, z * 16 + 8);
         List<BlockPos> touched = List.of(datWins, chunkOnly, prismSection, prismStale);
         Path world = null;
         Path backup = null;
@@ -91,7 +91,7 @@ final class RebirthRadiationTests {
             throw new UncheckedIOException(e);
         } finally {
             for (BlockPos pos : touched)
-                for (int y = level.getMinBuildHeight() + 8; y < level.getMaxBuildHeight(); y += 16) RadiationSystemNT.setRadForCoord(level, pos.atY(y), 0);
+                for (int y = level.getMinY() + 8; y < level.getMaxBuildHeight(); y += 16) RadiationSystemNT.setRadForCoord(level, pos.atY(y), 0);
             delete(world);
             delete(backup);
         }

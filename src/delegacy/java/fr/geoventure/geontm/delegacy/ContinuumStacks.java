@@ -19,7 +19,7 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,12 +29,12 @@ public final class ContinuumStacks {
 
     /** A component Continuum reads; DE's raw holders do not count. */
     public static boolean hasComponent(String id) {
-        return BuiltInRegistries.DATA_COMPONENT_TYPE.containsKey(ResourceLocation.parse(id)) && !DeLegacy.isRaw(id);
+        return BuiltInRegistries.DATA_COMPONENT_TYPE.containsKey(Identifier.parse(id)) && !DeLegacy.isRaw(id);
     }
 
     /** The components Continuum's own fluid item writes when filled (fluid, amount and its tint), or null. */
     public static @Nullable CompoundTag filledComponents(@Nullable HolderLookup.Provider registries, String item, String fluid, int amount) {
-        if (registries == null || !(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)) instanceof ItemFluidTank tank)) return null;
+        if (registries == null || !(BuiltInRegistries.ITEM.get(Identifier.parse(item)) instanceof ItemFluidTank tank)) return null;
         FluidType type = Fluids.byRegistryName(fluid);
         if (type == null || type == Fluids.NONE) return null;
         ItemStack stack = new ItemStack(tank);
@@ -45,7 +45,7 @@ public final class ContinuumStacks {
     /** See {@code StackContext.undecodable}; checked with Continuum's own item codec, nothing logged. */
     public static @Nullable List<String> undecodable(@Nullable HolderLookup.Provider registries, CompoundTag stack) {
         if (registries == null) return List.of();
-        ResourceLocation id = ResourceLocation.tryParse(stack.getString("id"));
+        Identifier id = Identifier.tryParse(stack.getString("id"));
         if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) return null;
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
         // probed at a count the codec takes: a storage mod's oversized stack is not a bad component

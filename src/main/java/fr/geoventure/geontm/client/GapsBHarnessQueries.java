@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.client;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import fr.geoventure.geontm.api.fluidmk2.FluidGraph;
@@ -330,7 +332,7 @@ public final class GapsBHarnessQueries {
             case "damage" -> {
                 Mob zombie = null;
                 for (var z : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16))) {
-                    if (z.getType() == EntityType.ZOMBIE) zombie = z;
+                    if (z.getType() == EntityTypes.ZOMBIE) zombie = z;
                 }
                 if (zombie == null) break;
                 zombie.setDeltaMovement(0, 0, 0);

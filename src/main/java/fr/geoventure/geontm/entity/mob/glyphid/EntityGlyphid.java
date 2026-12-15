@@ -115,7 +115,6 @@ public class EntityGlyphid extends CompatMonster implements IResistanceProvider 
     public int homeZ;
     protected int currentTask = TASK_IDLE;
     // 1.7 isSwingInProgress as the AI saw it, before MeleeAttackGoal swings ahead of doHurtTarget
-    private boolean swingBusy;
 
     protected int previousTask;
     protected @Nullable EntityWaypoint previousWaypoint;
@@ -264,7 +263,7 @@ public class EntityGlyphid extends CompatMonster implements IResistanceProvider 
                 setCurrentTask(TASK_IDLE, null);
             }
         } else if (getCurrentTask() == TASK_DIG && tickCount % 20 == 0 && isAtDestination()) {
-            swing(InteractionHand.MAIN_HAND);
+            swing(InteractionHand.MAIN_HAND, glyphidSwing(), false);
 
             ExplosionVNT vnt = new ExplosionVNT(level, taskX, taskY + 2, taskZ, blastSize, this);
             vnt.setBlockAllocator(new BlockAllocatorGlyphidDig(blastResToDig, EntityGlyphid::isSpawnerBlock));
@@ -279,7 +278,7 @@ public class EntityGlyphid extends CompatMonster implements IResistanceProvider 
         setBesideClimbableBlock(horizontalCollision);
 
         if (tickCount % 100 == 0) {
-            swing(InteractionHand.MAIN_HAND);
+            swing(InteractionHand.MAIN_HAND, glyphidSwing(), false);
         }
 
         // 1.7 updateEntityActionState: with extended targeting and a target the bug paths to the target (here
@@ -387,7 +386,7 @@ public class EntityGlyphid extends CompatMonster implements IResistanceProvider 
                             // reads yBodyRot, so the turn-to-smash never showed
                             setYRot(360F / 16 * i);
                             yBodyRot = getYRot();
-                            swing(InteractionHand.MAIN_HAND);
+                            swing(InteractionHand.MAIN_HAND, glyphidSwing(), false);
                             level().destroyBlock(pos, false, this);
                         }
                     }
@@ -437,7 +436,7 @@ public class EntityGlyphid extends CompatMonster implements IResistanceProvider 
                 EntityParasiteMaggot maggot = new EntityParasiteMaggot(EntityParasiteMaggot.TYPE.get(), serverLevel);
                 maggot.snapTo(getX() + f, getY() + 0.5D, getZ() + f1, random.nextFloat() * 360.0F, 0F);
                 maggot.setDeltaMovement(f, 0D, f1);
-                maggot.hurtMarked = true;
+                maggot.syncVelocity = true;
                 serverLevel.addFreshEntity(maggot);
             }
         }
@@ -504,23 +503,9 @@ public class EntityGlyphid extends CompatMonster implements IResistanceProvider 
         entityData.set(DW_SUBTYPE, subtype);
     }
 
-    @Override
-    protected void updateSwingTime() {
-        int duration = swingDuration();
-
-        if (swinging) {
-            swingTime++;
-
-            if (swingTime >= duration) {
-                swingTime = 0;
-                swinging = false;
-            }
-        } else {
-            swingTime = 0;
-        }
-
-        attackAnim = (float) swingTime / (float) duration;
-        swingBusy = swinging;
+    /** 26.3 : la durée du coup passe par l'animation ({@code SwingState} de vanilla), 1.7 : {@link #swingDuration()}. */
+    protected net.minecraft.world.item.component.SwingAnimation glyphidSwing() {
+        return new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, swingDuration());
     }
 
     public int swingDuration() {
@@ -547,9 +532,8 @@ public class EntityGlyphid extends CompatMonster implements IResistanceProvider 
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         // 1.7:461 - the swing animation is the attack-rate governor; swingDuration() is 100 on the behemoth
-        if (swingBusy) return false;
-        swingBusy = true;
-        swing(InteractionHand.MAIN_HAND);
+        if (isSwinging()) return false;
+        swing(InteractionHand.MAIN_HAND, glyphidSwing(), false);
 
         if (subtype() == TYPE_INFECTED && target instanceof LivingEntity livingTarget) {
             livingTarget.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 2));

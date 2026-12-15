@@ -27,7 +27,7 @@ public class ArmorBJ extends ArmorFSBPowered {
 
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         if (helmet.isEmpty()) return;
-        if (!player.getInventory().add(helmet)) player.drop(helmet, false);
+        if (!player.getInventory().add(helmet)) player.drop(helmet, false, net.minecraft.util.Prediction.SERVER_ONLY);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         Compat.hurt(player, server, ModDamageSources.lunar(server), 1000F);
     }

@@ -50,7 +50,7 @@ final class GasMaskFilters {
         if (filter.isEmpty()) return null;
         if (!level.isClientSide()) {
             ModDataComponents.removeGasMaskFilter(mask);
-            if (!player.getInventory().add(filter)) player.drop(filter, true);
+            if (!player.getInventory().add(filter)) player.drop(filter, true, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

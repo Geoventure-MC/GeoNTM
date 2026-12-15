@@ -35,11 +35,22 @@ public final class CustomMissileGameTests {
 
     private CustomMissileGameTests() {}
 
+    /** 26.3 : plus de {@code getResultItem} ; le résultat se lit dans les affichages de la recette. */
+    private static java.util.List<net.minecraft.world.item.ItemStack> resultats(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.world.item.crafting.Recipe<?> recipe) {
+        var ctx = net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level);
+        java.util.List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
+        for (var d : recipe.display()) out.add(d.result().resolveForFirstStack(ctx));
+        return out;
+    }
+
+
     /** The launch pad structure blocks stay craftable in survival: the server's recipe manager must hold a recipe for each. */
     public static void launcherStructureRecipes(GameTestHelper helper) {
         Set<String> crafted = new HashSet<>();
-        for (Recipe<?> recipe : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
-            crafted.add(BuiltInRegistries.ITEM.getKey(recipe.getResultItem(helper.getLevel().registryAccess()).getItem()).toString());
+        for (var holder : helper.getLevel().getServer().getRecipeManager().getRecipes()) {
+            for (var stack : resultats(helper.getLevel(), holder.value()))
+                crafted.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
         }
         for (String id : List.of("struct_launcher", "struct_scaffold", "struct_launcher_core", "struct_launcher_core_large",
                 "struct_soyuz_core")) {

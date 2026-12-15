@@ -45,7 +45,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -112,12 +112,12 @@ public final class NeoImportGameTests {
         });
         t.biomes.rows().forEach((id, to) -> {
             if (!to.equals(IdTable.PARK) && helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
-                    .getOptional(ResourceLocation.parse(to)).isEmpty()) missing.add("biome " + id + " -> " + to);
+                    .getOptional(Identifier.parse(to)).isEmpty()) missing.add("biome " + id + " -> " + to);
         });
         for (String[] row : Tsv.read("/geontm_portimport/neo/effects.tsv", 3))
-            if (!row[1].isEmpty() && !BuiltInRegistries.MOB_EFFECT.containsKey(ResourceLocation.parse(row[1]))) missing.add("effect " + row[0] + " -> " + row[1]);
+            if (!row[1].isEmpty() && !BuiltInRegistries.MOB_EFFECT.containsKey(Identifier.parse(row[1]))) missing.add("effect " + row[0] + " -> " + row[1]);
         for (String[] row : Tsv.read("/geontm_portimport/neo/world_fluids.tsv", 3))
-            if (!row[1].isEmpty() && BuiltInRegistries.FLUID.getOptional(ResourceLocation.parse(row[1])).isEmpty()) missing.add("world fluid " + row[0] + " -> " + row[1]);
+            if (!row[1].isEmpty() && BuiltInRegistries.FLUID.getOptional(Identifier.parse(row[1])).isEmpty()) missing.add("world fluid " + row[0] + " -> " + row[1]);
         for (String[] row : Tsv.read("/geontm_portimport/neo/fluids.tsv", 5))
             if (!row[3].isEmpty() && !row[3].equals("minecraft:empty") && Fluids.byRegistryNameExact(row[3]) == Fluids.NONE)
                 missing.add("fluid " + row[0] + " " + row[1] + " " + row[2] + " -> " + row[3]);

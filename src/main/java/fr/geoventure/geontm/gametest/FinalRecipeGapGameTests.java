@@ -111,7 +111,7 @@ public final class FinalRecipeGapGameTests {
         helper.assertTrue(craft(helper, milk).isEmpty(), "a half-full tank does not match getDict(1000)");
 
         // BDCL: water bucket as the water container
-        List<ItemStack> bdcl = grid(new ItemStack(Items.WATER_BUCKET), new ItemStack(Items.WHITE_DYE),
+        List<ItemStack> bdcl = grid(new ItemStack(Items.WATER_BUCKET), new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.WHITE)),
                 tagged(helper, "c:tars"));
         helper.assertTrue(craft(helper, bdcl).is(item("geontm:bdcl")), "bdcl crafts with a water bucket");
         helper.assertTrue(remainders(helper, bdcl).get(0).is(Items.BUCKET), "the water bucket leaves a bucket");
@@ -130,7 +130,7 @@ public final class FinalRecipeGapGameTests {
         // mucho mango: only the water bottle, consumed whole (1.7's potion had no container item)
         ItemStack water = Ingredients.potionStack("minecraft:potion", "minecraft:water");
         List<ItemStack> mango = grid(water, new ItemStack(Items.SUGAR), new ItemStack(Items.SUGAR),
-                new ItemStack(Items.ORANGE_DYE));
+                new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.ORANGE)));
         helper.assertTrue(craft(helper, mango).is(item("geontm:mucho_mango")), "mucho mango crafts from a water bottle");
         helper.assertTrue(remainders(helper, mango).get(0).isEmpty(), "the water bottle is consumed whole");
         mango.set(0, Ingredients.potionStack("minecraft:potion", "minecraft:awkward"));

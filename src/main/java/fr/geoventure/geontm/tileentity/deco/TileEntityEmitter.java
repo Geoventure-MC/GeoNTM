@@ -47,7 +47,7 @@ public class TileEntityEmitter extends TileEntityLoadedBase {
                 BlockPos p = worldPosition.relative(dir, i);
                 BlockState b = level.getBlockState(p);
                 // 1.7 Block.isBlockSolid: the material is solid
-                if (!b.isAir() && b.blocksMotion()) break;
+                if (!b.isAir() && b.isSolid()) break;
             }
         }
 

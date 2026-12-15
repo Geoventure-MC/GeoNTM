@@ -58,7 +58,7 @@ public class GUIBookLore extends CompatScreen {
     @Override
     protected void init() {
         super.init();
-        if (key == null || key.isEmpty()) Minecraft.getInstance().setScreen(null);
+        if (key == null || key.isEmpty()) Minecraft.getInstance().gui.setScreen(null);
         this.guiLeft = (this.width - sizeX) / 2;
         this.guiTop = (this.height - sizeY) / 2;
     }

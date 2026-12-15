@@ -466,7 +466,7 @@ public final class LegacyStructurePalette {
         if (geontm.equals("ore_coal_oil")) return Resolved.of(Blocks.COAL_ORE.defaultBlockState());
         // port: GEONTM copper ore and storage block fold onto vanilla copper
         if (geontm.equals("ore_copper")) return Resolved.of(Blocks.COPPER_ORE.defaultBlockState());
-        if (geontm.equals("block_copper")) return Resolved.of(Blocks.COPPER_BLOCK.defaultBlockState());
+        if (geontm.equals("block_copper")) return Resolved.of(Blocks.COPPER_BLOCK.weathering().unaffected().defaultBlockState());
         // geontm-space re-registers the aluminium ladder under its own namespace and its structures keep
         // referring to it by the 1.7 name; prefer it when present, HBM's stays for HBM's content.
         if (geontm.equals("ladder_aluminium")) {

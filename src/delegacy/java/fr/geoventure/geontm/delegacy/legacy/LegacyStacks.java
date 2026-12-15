@@ -18,7 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -211,7 +211,7 @@ public final class LegacyStacks {
 
         @Override
         public boolean hasEntity(String id) {
-            return BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.parse(id));
+            return BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(id));
         }
 
         @Override

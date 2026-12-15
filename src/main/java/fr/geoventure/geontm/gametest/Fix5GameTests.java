@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.entity.ModNtmEntities;
@@ -225,7 +227,7 @@ public final class Fix5GameTests {
         supply.onUpdate.accept(flare);
         helper.assertTrue(near(level, ModNtmEntities.C130.get(), hit, 300, 300).isEmpty(),
                 "no C-130 before the flare's 40th tick");
-        LivingEntity mob = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity mob = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         EntityBulletBeamBase beam = new EntityBulletBeamBase(level, XFactory35800.p35800_bl, 0F);
         XFactory35800.LAMBDA_BLACK_IMPACT.accept(beam, new EntityHitResult(mob));
         helper.assertTrue(GeoNtmLivingProps.getBlackFire(mob) == 200,

@@ -23,7 +23,7 @@ public final class GunScopeOverlay {
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null
-                || (minecraft.options.hideGui && minecraft.gui.screen() == null)) return;
+                || (minecraft.gui.hud.isHidden() && minecraft.gui.screen() == null)) return;
 
         ItemStack stack = minecraft.player.getMainHandItem();
         if (!(stack.getItem() instanceof ItemGunBaseNT gun)) return;

@@ -40,7 +40,7 @@ public final class ModGlassBlocks {
     public static final RegistryObject<BlockNTMGlass> glass_quartz = REG.block("glass_quartz",
             p -> new BlockNTMGlass(p, false),
             p -> p.strength(1.0F, 24.0F).sound(SoundType.GLASS).noOcclusion().isSuffocating((s, l, pos) -> false)
-                    .isViewBlocking((s, l, pos) -> false))
+                    .isViewBlocking((s, l, pos, viewBox) -> false))
             .model(d -> d.models(Models.renderType("minecraft:translucent", Models.cubeAll("geontm:blocks/glass_quartz"))).states(Variants.simple()).blockItem())
             .loot(Loot.self())
             .tag(BlockTag.PICKAXE);
@@ -118,7 +118,7 @@ public final class ModGlassBlocks {
                     }
                 },
                 p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion()
-                        .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false));
+                        .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false));
     }
 
     private static Reg.Handle<BlockNTMGlass> glass(String id, boolean drops, boolean radResistant,
@@ -126,7 +126,7 @@ public final class ModGlassBlocks {
                                                         GeoNtmTab tab) {
         Reg.Handle<BlockNTMGlass> block = REG.block(id, p -> new BlockNTMGlass(p, radResistant),
                 p -> p.strength(hardness, resistance).sound(sound.get()).lightLevel(s -> light).noOcclusion()
-                        .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false));
+                        .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false));
         blockItem(id, block, tab);
         return block;
     }

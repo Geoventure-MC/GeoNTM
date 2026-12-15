@@ -27,7 +27,7 @@ public final class ModArmorSetBBlocks {
     /** Renderer-drawn, facing states; 1.7 {@code func_147480_a(x, y, z, true)}: the red key pops it out as itself. */
     public static final RegistryObject<DecoBlockAlt> statue_elb_f = REG.block("statue_elb_f",
                     DecoBlockAlt::new, p -> p.strength(-1.0F, 3_600_000.0F).lightLevel(s -> 15).sound(SoundType.STONE)
-                            .noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false))
+                            .noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false))
             .transform(Presets.rendered(Variants.uniform("facing", "north", "east", "south", "west")))
             .loot(Loot.self());
 

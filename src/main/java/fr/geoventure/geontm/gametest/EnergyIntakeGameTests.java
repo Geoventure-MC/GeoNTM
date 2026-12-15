@@ -283,8 +283,8 @@ public final class EnergyIntakeGameTests {
                             && tile.canConnect(ForgeDirection.getOrientation(side));
                     level.setBlock(outside, ModMachineBlocks.red_cable.get().defaultBlockState(), 3);
                     // the shape update a neighbouring block change sends to the cable, which sets its arm
-                    boolean arm = level.getBlockState(outside).updateShape(side.getOpposite(), level.getBlockState(cell), level,
-                            outside, cell).getValue(BlockCable.PROPERTY_BY_DIRECTION.get(side.getOpposite()));
+                    boolean arm = level.getBlockState(outside).updateShape(level, level, outside, side.getOpposite(),
+                            cell, level.getBlockState(cell), level.getRandom()).getValue(BlockCable.PROPERTY_BY_DIRECTION.get(side.getOpposite()));
                     level.setBlock(outside, Blocks.AIR.defaultBlockState(), 2 | 16);
                     helper.assertTrue(arm == port, "a red cable at " + helper.relativePos(outside) + " draws its arm=" + arm
                             + " towards the plant, power port=" + port);

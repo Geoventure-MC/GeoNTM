@@ -74,7 +74,7 @@ public class BlockVolcanicLava extends FluidBlock {
         if (b.is(BlockTags.LOGS)) return ModFalloutBlocks.waste_log.get().defaultBlockState();
         if (b.is(BlockTags.PLANKS)) return ModBlocks.waste_planks.get().defaultBlockState();
         if (b.is(BlockTags.LEAVES)) return Blocks.FIRE.defaultBlockState();
-        if (b.is(BlockTags.DIAMOND_ORES)) return ModTerrainBlocks.ore_basalt(BlockOreBasalt.Type.GEM).defaultBlockState();
+        if (b.is(net.minecraft.tags.BlockItemTags.DIAMOND_ORES.block())) return ModTerrainBlocks.ore_basalt(BlockOreBasalt.Type.GEM).defaultBlockState();
         return null;
     }
 

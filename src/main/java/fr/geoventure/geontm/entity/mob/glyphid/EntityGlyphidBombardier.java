@@ -129,7 +129,7 @@ public class EntityGlyphidBombardier extends EntityGlyphid {
                         }
                     }
 
-                    swing(InteractionHand.MAIN_HAND);
+                    swing(InteractionHand.MAIN_HAND, glyphidSwing(), false);
                 }
             }
         }

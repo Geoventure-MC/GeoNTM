@@ -51,7 +51,7 @@ public class ItemReactorSensor extends CompatItem {
             TARGET.set(stack, pos.asLong());
             if (player != null) {
                 level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-                player.swing(context.getHand());
+                player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             }
             return InteractionResult.SUCCESS;
         }

@@ -34,7 +34,7 @@ public final class NukeScreenEffects {
     public static void render(GuiGraphicsExtractor graphics) {
         if (!ClientConfig.NUKE_HUD_FLASH) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
+        if (mc.gui.hud.isHidden()) return;
 
         long remaining = flashTimestamp + FLASH_DURATION - System.currentTimeMillis();
         if (remaining <= 0) return;

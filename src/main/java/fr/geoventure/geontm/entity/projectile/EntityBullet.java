@@ -48,7 +48,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.animal.cow.MushroomCow;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
@@ -424,7 +424,7 @@ public class EntityBullet extends CompatEntity implements Protection.Owned {
                             damagesource = this.causeDisplacementDamage(this.shootingEntity == null ? this : this.shootingEntity);
                         }
 
-                        if (this.fire || this.isOnFire() && !(hit instanceof EnderMan)) {
+                        if (this.fire || this.isOnFire() && !(hit instanceof Enderman)) {
                             Effects.ignite(hit, 5F); // 1.7 setFire(5)
                         }
 
@@ -490,7 +490,7 @@ public class EntityBullet extends CompatEntity implements Protection.Owned {
                                 }
                             }
 
-                            if (!(hit instanceof EnderMan)) {
+                            if (!(hit instanceof Enderman)) {
                                 if (!level().isClientSide()) {
                                     if (!this.instakill || hit instanceof Player) {
                                         // movingobjectposition.entityHit.attackEntityFrom(DamageSource.generic, dmgMin + rand.nextInt(dmgMax - dmgMin));

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.lib.GeoNtmBlockTags;
 import com.mojang.serialization.Codec;
@@ -10,8 +12,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
@@ -28,7 +30,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
  * It must run before the gneiss veins, which target {@code stone_gneiss} exactly. The noise is 1.7's
  * {@code NoiseGeneratorPerlin(new Random(worldSeed + seed_offset), octaves)}, in world coordinates (no +8 offset).
  */
-public class SchistStratumFeature extends Feature<SchistStratumFeature.Config> {
+public class SchistStratumFeature extends LegacyFeature<SchistStratumFeature.Config> {
 
     public record Config(BlockState state, RuleTest host, double scale, double threshold, int rangeMult, int maxRange,
                          int yLevel, int octaves, long seedOffset) implements FeatureConfiguration {
@@ -88,7 +90,7 @@ public class SchistStratumFeature extends Feature<SchistStratumFeature.Config> {
                     pos.set(x, y, z);
                     BlockState target = level.getBlockState(pos);
                     // 1.7: target.isNormalCube() && material == ROCK
-                    if (Compat.isSolidRender(target) && c.host().test(target, rand)) {
+                    if (Compat.isSolidRender(target) && c.host().test(target, net.minecraft.core.BlockPos.ZERO, rand)) {
                         level.setBlock(pos, c.state(), 2 | 16);
                     }
                 }

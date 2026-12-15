@@ -165,10 +165,10 @@ public final class ExplosionThermo {
 
     /** 1.7 stained hardened clay, metadata 0..15 in dye order. */
     private static final Block[] TERRACOTTA = {
-            Blocks.WHITE_TERRACOTTA, Blocks.ORANGE_TERRACOTTA, Blocks.MAGENTA_TERRACOTTA, Blocks.LIGHT_BLUE_TERRACOTTA,
-            Blocks.YELLOW_TERRACOTTA, Blocks.LIME_TERRACOTTA, Blocks.PINK_TERRACOTTA, Blocks.GRAY_TERRACOTTA,
-            Blocks.LIGHT_GRAY_TERRACOTTA, Blocks.CYAN_TERRACOTTA, Blocks.PURPLE_TERRACOTTA, Blocks.BLUE_TERRACOTTA,
-            Blocks.BROWN_TERRACOTTA, Blocks.GREEN_TERRACOTTA, Blocks.RED_TERRACOTTA, Blocks.BLACK_TERRACOTTA
+            Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.WHITE), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.ORANGE), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.MAGENTA), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.LIGHT_BLUE),
+            Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.YELLOW), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.LIME), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.PINK), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.GRAY),
+            Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.LIGHT_GRAY), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.CYAN), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.PURPLE), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.BLUE),
+            Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.BROWN), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.GREEN), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.RED), Blocks.DYED_TERRACOTTA.pick(net.minecraft.world.item.DyeColor.BLACK)
     };
 
     /**

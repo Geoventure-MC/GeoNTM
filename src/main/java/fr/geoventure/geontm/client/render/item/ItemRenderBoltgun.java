@@ -52,7 +52,7 @@ final class ItemRenderBoltgun implements CustomItemRenderer {
                 pose.translate(0D, 0D, -anim[0]);
                 if (anim[0] != 0) {
                     LocalPlayer player = Minecraft.getInstance().player;
-                    if (player != null) player.swinging = false;
+                    // 26.3 : plus de champ swinging à remettre à zéro, le SwingState se termine seul
                 }
                 part(pose, sink, boltgun, culled(TEXTURE), "Barrel", light, overlay);
                 pose.popPose();

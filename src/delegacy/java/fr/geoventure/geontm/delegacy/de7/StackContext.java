@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 /** What converting a DE stack or entity needs: where leftovers go, counters, and a few answers from Continuum. */
@@ -44,13 +44,13 @@ public interface StackContext {
 
     /** The heat a hot item of this id holds when fully hot here, or 0 for one that does not heat. */
     default int maxHeat(String item) {
-        ResourceLocation key = ResourceLocation.tryParse(item);
+        Identifier key = Identifier.tryParse(item);
         return key != null && BuiltInRegistries.ITEM.get(key) instanceof ItemHot hot ? hot.maxHeat : 0;
     }
 
     /** True for an id registered as an item here. */
     default boolean isItem(String id) {
-        ResourceLocation key = ResourceLocation.tryParse(id);
+        Identifier key = Identifier.tryParse(id);
         return key != null && BuiltInRegistries.ITEM.containsKey(key);
     }
 

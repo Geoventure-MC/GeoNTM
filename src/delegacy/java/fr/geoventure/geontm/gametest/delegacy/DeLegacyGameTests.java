@@ -14,7 +14,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -48,10 +48,10 @@ public final class DeLegacyGameTests {
         ItemStack stack = ItemStack.parse(helper.getLevel().registryAccess(), tag).orElse(ItemStack.EMPTY);
         helper.assertTrue(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("geontm:wire_fine_red_copper")
                 && stack.getCount() == 3, "a DE stack loads as its Continuum item: " + stack);
-        helper.assertTrue(BuiltInRegistries.BLOCK.get(ResourceLocation.parse("geontm:reactor_zirnox"))
-                == BuiltInRegistries.BLOCK.get(ResourceLocation.parse("geontm:machine_zirnox")), "block alias");
-        helper.assertTrue(BuiltInRegistries.ITEM.get(ResourceLocation.parse("geontm:capacitor_copper"))
-                != BuiltInRegistries.ITEM.get(ResourceLocation.parse("geontm:machine_capacitor_copper")),
+        helper.assertTrue(BuiltInRegistries.BLOCK.get(Identifier.parse("geontm:reactor_zirnox"))
+                == BuiltInRegistries.BLOCK.get(Identifier.parse("geontm:machine_zirnox")), "block alias");
+        helper.assertTrue(BuiltInRegistries.ITEM.get(Identifier.parse("geontm:capacitor_copper"))
+                != BuiltInRegistries.ITEM.get(Identifier.parse("geontm:machine_capacitor_copper")),
                 "a Continuum id is never aliased away");
         for (String id : new String[]{"geontm:ingot_metal_key", "geontm:bismuth_tool", "geontm:memory"}) {
             CompoundTag de = new CompoundTag();

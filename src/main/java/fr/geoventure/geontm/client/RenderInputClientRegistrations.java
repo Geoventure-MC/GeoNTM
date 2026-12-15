@@ -94,7 +94,7 @@ public final class RenderInputClientRegistrations {
     public static void renderShieldBar(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
+        if (player == null || mc.gui.hud.isHidden() || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
         float max = ArmorModEvents.effectiveMaxShield(player);
         if (max <= 0) return;
         float shield = GeoNtmPlayerProps.getData(player).shield;

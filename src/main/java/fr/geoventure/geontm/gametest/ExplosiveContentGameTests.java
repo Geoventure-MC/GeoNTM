@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.api.block.IToolable.ToolType;
 import fr.geoventure.geontm.blocks.bomb.BlockTNTBase;
 import fr.geoventure.geontm.blocks.ModBombs2Blocks;
@@ -234,7 +236,7 @@ public final class ExplosiveContentGameTests {
                 } else {
                     Projectile projectile =
                             Entities.createTriggered(
-                                    EntityType.SNOWBALL, helper.getLevel());
+                                    EntityTypes.SNOWBALL, helper.getLevel());
                     projectile.setOwner(fixture.player());
                     source = projectile;
                 }

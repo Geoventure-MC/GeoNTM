@@ -240,7 +240,7 @@ public final class RenderOverhead {
      * (32 while it sneaks), red for its health; seen through walls when the set also has thermal sight.
      */
     private static void renderHealthTags(Minecraft mc, LocalPlayer player, CameraInfo camera, boolean throughWalls) {
-        if (mc.options.hideGui) return;
+        if (mc.gui.hud.isHidden()) return;
         Entity viewer = mc.getCameraEntity() == null ? player : mc.getCameraEntity();
         float partial = Frames.partialTick();
         float viewY = player.getViewYRot(partial);

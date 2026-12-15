@@ -55,7 +55,7 @@ public class GUIScreenRecipeSelector extends CompatScreen {
 
     public static void openSelector(GenericRecipes recipeSet, BlockPos tilePos, String selection, int index,
                                     String installedPool, Screen previousScreen) {
-        Minecraft.getInstance().setScreen(new GUIScreenRecipeSelector(recipeSet, tilePos, selection, index, installedPool, previousScreen));
+        Minecraft.getInstance().gui.setScreen(new GUIScreenRecipeSelector(recipeSet, tilePos, selection, index, installedPool, previousScreen));
     }
 
     public GUIScreenRecipeSelector(GenericRecipes recipeSet, BlockPos tilePos, String selection, int index,

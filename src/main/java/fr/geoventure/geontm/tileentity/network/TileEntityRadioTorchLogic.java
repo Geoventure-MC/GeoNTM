@@ -111,7 +111,7 @@ public class TileEntityRadioTorchLogic extends TileEntityLoadedBase
         dataChanged(); setChanged();
     }
     private static String limit(String value, int max) { return value.length() <= max ? value : value.substring(0, max); }
-    @Override public boolean hasPermission(Player player) { return player.distanceToSqr(worldPosition.getCenter()) < 16D; }
+    @Override public boolean hasPermission(Player player) { return player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(worldPosition)) < 16D; }
     @Override public void serialize(RegistryFriendlyByteBuf buffer) {
         super.serialize(buffer); buffer.writeBoolean(polling); buffer.writeUtf(channel); buffer.writeBoolean(descending);
         buffer.writeByte(lastState); for (String value : mapping) buffer.writeUtf(value); for (int value : conditions) buffer.writeInt(value);

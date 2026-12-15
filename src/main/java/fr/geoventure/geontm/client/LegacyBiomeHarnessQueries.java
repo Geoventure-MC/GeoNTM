@@ -194,7 +194,7 @@ public final class LegacyBiomeHarnessQueries {
                     int m = left.get(k);
                     TagKey<Biome> tag = tags.get(m);
                     Structure.GenerationContext context = new Structure.GenerationContext(level.registryAccess(), generator,
-                            source, random, level.getStructureManager(), level.getSeed(), chunk, level, h -> h.is(tag));
+                            source, random.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), random, level.getStructureTemplateManager(), level.getSeed(), chunk, level, h -> h.is(tag));
                     if (probes.get(m).probe(context).isPresent() && biome.is(tag)) {
                         pick = members.get(m).id();
                         starts++;
@@ -266,7 +266,7 @@ public final class LegacyBiomeHarnessQueries {
                 if (spawn.isBlank()) continue;
                 TagKey<Biome> tag = hasStructure(spawn.toLowerCase(Locale.ROOT));
                 Structure.GenerationContext context = new Structure.GenerationContext(level.registryAccess(), generator,
-                        new FixedBiomeSource(biome), random, level.getStructureManager(), level.getSeed(), chunk, level, h -> h.is(tag));
+                        new FixedBiomeSource(biome), random.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), random, level.getStructureTemplateManager(), level.getSeed(), chunk, level, h -> h.is(tag));
                 JsonObject s = new JsonObject();
                 s.addProperty("inTag", biome.is(tag));
                 s.addProperty("predicate", LegacyBiomes.accepts(spawn, biome, context));
@@ -295,7 +295,7 @@ public final class LegacyBiomeHarnessQueries {
                 d.addProperty("inTag", biome.is(tag));
                 d.addProperty("rule", LegacyBiomes.acceptsDungeon(kind, biome));
                 Structure.GenerationContext context = new Structure.GenerationContext(level.registryAccess(), generator,
-                        new FixedBiomeSource(biome), random, level.getStructureManager(), level.getSeed(), chunk, level,
+                        new FixedBiomeSource(biome), random.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED), random, level.getStructureTemplateManager(), level.getSeed(), chunk, level,
                         h -> h.is(tag));
                 d.addProperty("start", new ProbeDungeon(kind).probe(context).isPresent());
                 dungeons.add(kind.id, d);

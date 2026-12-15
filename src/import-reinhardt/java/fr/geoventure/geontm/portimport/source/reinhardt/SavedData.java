@@ -31,7 +31,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -247,7 +247,7 @@ final class SavedData {
         AnnihilatorSavedData data = AnnihilatorSavedData.getData(level);
         String key = record.getString("key");
         Object at = switch (key.substring(0, 2)) {
-            case "i:" -> (Object) BuiltInRegistries.ITEM.get(ResourceLocation.parse(key.substring(2)));
+            case "i:" -> (Object) BuiltInRegistries.ITEM.get(Identifier.parse(key.substring(2)));
             case "f:" -> (Object) Fluids.byRegistryName(key.substring(2));
             default -> (Object) key.substring(2);
         };

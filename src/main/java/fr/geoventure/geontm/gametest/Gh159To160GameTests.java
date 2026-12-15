@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.turret.ModTurretBlocks;
 import fr.geoventure.geontm.entity.ModEntities;
@@ -85,7 +87,7 @@ public final class Gh159To160GameTests {
         BlockPos core = TurretGameTests.place(helper, new BlockPos(1, 1, 2), ModTurretBlocks.turret_jeremy.get());
         TileEntityTurretJeremy jeremy = (TileEntityTurretJeremy) helper.getLevel().getBlockEntity(core);
         jeremy.setItem(TileEntityTurretBaseNT.SLOT_AMMO_FIRST, new ItemStack(ModAmmoItems.shell_explosive.get(), 8));
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(22, 2, 2));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(22, 2, 2));
         zombie.setNoGravity(true);
         zombie.setNoAi(true);
         BlockState state = helper.getLevel().getBlockState(core);

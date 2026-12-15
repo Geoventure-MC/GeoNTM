@@ -29,7 +29,7 @@ import net.minecraft.nbt.ShortTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -166,7 +166,7 @@ final class Spec {
     @Nullable CompoundTag map(ModernizedCtx ctx, CompoundTag saved, String type, BlockState state, BlockPos pos, String where) {
         CompoundTag portBe = saved.copy();
         for (Consumer<CompoundTag> step : reshape) step.accept(portBe);
-        BlockEntityType<?> beType = BuiltInRegistries.BLOCK_ENTITY_TYPE.get(ResourceLocation.tryParse(type));
+        BlockEntityType<?> beType = BuiltInRegistries.BLOCK_ENTITY_TYPE.get(Identifier.tryParse(type));
         if (beType == null) return null;
         BlockEntity fresh = beType.create(pos, state);
         if (fresh == null) return null;

@@ -7,7 +7,7 @@ import fr.geoventure.geontm.entity.missile.EntityMissileBaseNT;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -37,7 +37,7 @@ public final class PontGuerre {
     static Object frappeEnCours() { return FRAPPE.get(); }
 
     /** Demande et paie le tir d'un missile. Faux : le missile ne part pas. */
-    public static boolean autoriser(EntityMissileBaseNT missile, Level level, BlockPos origine, ResourceLocation objet,
+    public static boolean autoriser(EntityMissileBaseNT missile, Level level, BlockPos origine, Identifier objet,
                                     UUID tireur) {
         try {
             Class<?> api = Class.forName(API);
@@ -45,7 +45,7 @@ public final class PontGuerre {
             BlockPos cible = new BlockPos(missile.targetX, y, missile.targetZ);
             UUID lancement = UUID.randomUUID();
             Method m = api.getMethod("authorizeMissileLaunch", UUID.class, UUID.class, String.class, String.class,
-                    ResourceLocation.class, Level.class, BlockPos.class, Level.class, BlockPos.class);
+                    Identifier.class, Level.class, BlockPos.class, Level.class, BlockPos.class);
             Object d = m.invoke(null, lancement, tireur, null, null, objet, level, origine, level, cible);
             if (!(boolean) lire(d, "allowed")) {
                 Constants.LOG.info("[GeoNTM] Tir refusé : {}", lire(d, "message"));
@@ -71,13 +71,13 @@ public final class PontGuerre {
      * Retourne {@code null} si le tir est refusé (le satellite ne doit pas consommer son tir/recharge).
      */
     public static @Nullable FrappeOrbitale autoriserFrappeOrbitale(ServerLevel level, BlockPos origine, BlockPos cible,
-                                                                   ResourceLocation objet, @Nullable Player tireur) {
+                                                                   Identifier objet, @Nullable Player tireur) {
         try {
             Class<?> api = Class.forName(API);
             UUID lancement = UUID.randomUUID();
             UUID uuidTireur = tireur != null ? tireur.getUUID() : null;
             Method m = api.getMethod("authorizeMissileLaunch", UUID.class, UUID.class, String.class, String.class,
-                    ResourceLocation.class, Level.class, BlockPos.class, Level.class, BlockPos.class);
+                    Identifier.class, Level.class, BlockPos.class, Level.class, BlockPos.class);
             Object d = m.invoke(null, lancement, uuidTireur, null, "ORBITAL", objet, level, origine, level, cible);
             if (!(boolean) lire(d, "allowed")) {
                 String msg = String.valueOf(lire(d, "message"));

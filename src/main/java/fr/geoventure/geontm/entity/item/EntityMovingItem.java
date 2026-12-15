@@ -68,7 +68,7 @@ public class EntityMovingItem extends EntityMovingConveyorObject implements ICon
     protected InteractionResult onInteract(Player player, InteractionHand hand) {
         if (level().isClientSide() || isRemoved()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
-        player.getInventory().placeItemBackInInventory(getItemStack().copy());
+        player.getInventory().placeItemBackInInventory(getItemStack().copy(), net.minecraft.util.Prediction.SERVER_ONLY);
         discard();
         return InteractionResult.SUCCESS;
     }

@@ -6,7 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.storage.RegionFile;
@@ -26,7 +26,7 @@ public final class ForgeEra implements Era {
 
     @Override
     public @Nullable List<String> advancementCriteria(MinecraftServer server, String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         Advancement advancement = rl == null ? null : server.getAdvancements().getAdvancement(rl);
         return advancement == null ? null : List.copyOf(advancement.getCriteria().keySet());
     }

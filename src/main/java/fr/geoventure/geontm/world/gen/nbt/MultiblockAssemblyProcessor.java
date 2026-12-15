@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /** Rebuilds folded footprints around the core-only records stored in a vanilla structure template. */
-public final class MultiblockAssemblyProcessor extends StructureProcessor {
+public final class MultiblockAssemblyProcessor implements StructureProcessor {
     public static final MultiblockAssemblyProcessor INSTANCE = new MultiblockAssemblyProcessor();
     public static final MapCodec<MultiblockAssemblyProcessor> MAP_CODEC =
             MapCodec.unit(() -> INSTANCE);
@@ -33,7 +33,7 @@ public final class MultiblockAssemblyProcessor extends StructureProcessor {
 
     private MultiblockAssemblyProcessor() {}
 
-    @Override protected StructureProcessorType<?> getType() { return NTMWorldGenerator.MULTIBLOCK_ASSEMBLY.get(); }
+    @Override public MapCodec<? extends StructureProcessor> codec() { return NTMWorldGenerator.MULTIBLOCK_ASSEMBLY.get(); }
 
     @Override
     public List<StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos position, BlockPos referencePos,

@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -34,17 +34,17 @@ public final class Continuum {
     private Continuum() {}
 
     public static boolean hasBlock(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         return rl != null && BuiltInRegistries.BLOCK.containsKey(rl);
     }
 
     public static boolean hasItem(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         return rl != null && BuiltInRegistries.ITEM.containsKey(rl);
     }
 
     public static boolean hasEntity(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         return rl != null && BuiltInRegistries.ENTITY_TYPE.containsKey(rl);
     }
 
@@ -120,13 +120,13 @@ public final class Continuum {
 
     /** The stack size an item of this id keeps here, or 0 when it is no item here. */
     public static int maxStackSize(String item) {
-        ResourceLocation id = ResourceLocation.tryParse(item);
+        Identifier id = Identifier.tryParse(item);
         return id == null || !BuiltInRegistries.ITEM.containsKey(id) ? 0 : new ItemStack(BuiltInRegistries.ITEM.get(id)).getMaxStackSize();
     }
 
     /** A block a refund chest may be written over: air or a replaceable block of a mod that is here. */
     public static boolean canHoldRefund(CompoundTag state) {
-        ResourceLocation id = ResourceLocation.tryParse(state.getString("Name"));
+        Identifier id = Identifier.tryParse(state.getString("Name"));
         // a block of a missing mod reads as air, and must not be written over
         if (id == null || !BuiltInRegistries.BLOCK.containsKey(id)) return false;
         BlockState block = state(state);

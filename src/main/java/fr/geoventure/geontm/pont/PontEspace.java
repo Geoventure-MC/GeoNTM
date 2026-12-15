@@ -8,7 +8,7 @@ import fr.geoventure.geontm.tileentity.TileEntityLoadedBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -74,7 +74,7 @@ public final class PontEspace {
     }
 
     private static @Nullable ServerLevel mondeSurfacePourOrbite(ServerLevel level) {
-        ResourceLocation surface = surfacePourOrbite(level.dimension().location());
+        Identifier surface = surfacePourOrbite(level.dimension().identifier());
         return surface == null ? null : level.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, surface));
     }
 
@@ -82,19 +82,19 @@ public final class PontEspace {
      * Dimension de surface d'une dimension d'orbite Ad Astra ({@code ad_astra:glacio_orbit} -> {@code ad_astra:glacio}),
      * ou nul si ce n'est pas une orbite. La Terre ({@code earth_orbit}, {@code overworld_orbit}) revient au monde principal.
      */
-    public static @Nullable ResourceLocation surfacePourOrbite(ResourceLocation dimension) {
+    public static @Nullable Identifier surfacePourOrbite(Identifier dimension) {
         String path = dimension.getPath().toLowerCase(Locale.ROOT);
         if (!path.endsWith("_orbit")) return null;
         String body = path.substring(0, path.length() - "_orbit".length());
-        if ("earth".equals(body) || "overworld".equals(body)) return new ResourceLocation("minecraft", "overworld");
-        return new ResourceLocation(dimension.getNamespace(), body);
+        if ("earth".equals(body) || "overworld".equals(body)) return Identifier.fromNamespaceAndPath("minecraft", "overworld");
+        return Identifier.fromNamespaceAndPath(dimension.getNamespace(), body);
     }
 
     /**
      * Déduit l'astre d'orbite ({@code earth}, {@code moon}, {@code mars}, {@code venus}, {@code mercury}, {@code glacio})
-     * à partir de l'identifiant de dimension ({@code Level.dimension().location()}).
+     * à partir de l'identifiant de dimension ({@code Level.dimension().identifier()}).
      */
-    public static String astreDOrbite(@Nullable ResourceLocation dimension) {
+    public static String astreDOrbite(@Nullable Identifier dimension) {
         if (dimension == null) return "earth";
         String full = dimension.toString().toLowerCase(Locale.ROOT);
         String path = dimension.getPath().toLowerCase(Locale.ROOT);
@@ -108,7 +108,13 @@ public final class PontEspace {
 
     /** Appelé par les pas de tir juste avant de confier le satellite à la fusée. */
     public static void marquerLanceur(ItemStack satellite, @Nullable UUID lanceur) {
-        if (lanceur != null && !satellite.isEmpty()) satellite.getOrCreateTag().putUUID(CLE_LANCEUR, lanceur);
+        if (lanceur != null && !satellite.isEmpty())
+            net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, satellite, tag -> tag.store(CLE_LANCEUR, net.minecraft.core.UUIDUtil.CODEC, lanceur));
+    }
+
+    /** Le lanceur inscrit par {@link #marquerLanceur}, ou {@code null}. */
+    public static @Nullable UUID lanceur(ItemStack satellite) {
+        return satellite.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag().read(CLE_LANCEUR, net.minecraft.core.UUIDUtil.CODEC).orElse(null);
     }
 
     /** Le dernier opérateur d'un pas de tir ne compte que s'il a agi dans les 10 dernières minutes de jeu. */
@@ -145,7 +151,7 @@ public final class PontEspace {
     private static void redescendu(int frequence, Satellite satellite) {
         if (retirer == null) return;
         String astre = satellite.extra != null && satellite.extra.contains(CLE_ORBITE)
-                ? satellite.extra.getString(CLE_ORBITE) : null;
+                ? satellite.extra.getStringOr(CLE_ORBITE, null) : null;
         try {
             retirer.invoke(null, frequence, (astre == null || astre.isBlank()) ? null : astre);
         } catch (ReflectiveOperationException | RuntimeException e) {
@@ -154,9 +160,8 @@ public final class PontEspace {
     }
 
     private static void enOrbite(ServerLevel level, ItemStack stack, int frequence, Satellite satellite) {
-        var tag = stack.getTag();
-        UUID lanceur = tag != null && tag.hasUUID(CLE_LANCEUR) ? tag.getUUID(CLE_LANCEUR) : null;
-        String astre = astreDOrbite(level.dimension().location());
+        UUID lanceur = lanceur(stack);
+        String astre = astreDOrbite(level.dimension().identifier());
         if (satellite.extra != null) {
             satellite.extra.putString(CLE_ORBITE, astre);
         }
@@ -164,7 +169,7 @@ public final class PontEspace {
         String orbitDim = astre + "_orbit";
         String payload = "{\"frequence\":" + frequence
                 + ",\"body\":\"" + astre + "\""
-                + ",\"dimension\":\"" + level.dimension().location() + "\""
+                + ",\"dimension\":\"" + level.dimension().identifier() + "\""
                 + ",\"satId\":\"" + satellite.type().name() + "\"}";
         try {
             Object resultat = inscrire.invoke(null, lanceur, null, satellite.getType(), orbitDim, payload);

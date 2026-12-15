@@ -174,7 +174,7 @@ public class ItemSurveyScanner extends CompatItem {
             if (!survey.bedrockOre().isEmpty()) player.sendSystemMessage(Component.translatable(
                     "chat.surveyScanner.foundBedrockOreFor", survey.bedrockOre().getHoverName()).withStyle(ChatFormatting.RED));
         }
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return InteractionResult.SUCCESS;
     }
 

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.gen.util;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.blocks.ModDungeonBlocks;
 import fr.geoventure.geontm.blocks.ModExplosivesBlocks;
@@ -175,7 +177,7 @@ public class LogicBlockActions {
         if (tile.phase == 1) {
             double vx = 5, vz = 0;
             for (int i = 0; i < 10; i++) {
-                Zombie mob = Entities.createTriggered(EntityType.ZOMBIE, world);
+                Zombie mob = Entities.createTriggered(EntityTypes.ZOMBIE, world);
                 if (mob != null) {
                     mob.snapTo(x + 0.5 + vx, heightValue(world, x, z), z + 0.5 + vz, i * 36F, 0);
                     MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolAdv, world.getRandom());
@@ -216,29 +218,29 @@ public class LogicBlockActions {
         return gunTask;
     }
 
-    public static Consumer<TileEntityLogicBlock> SKELETONS_GUN_TIER_1 = (tile) -> mobs(tile, EntityType.SKELETON, mob -> {
+    public static Consumer<TileEntityLogicBlock> SKELETONS_GUN_TIER_1 = (tile) -> mobs(tile, EntityTypes.SKELETON, mob -> {
         RandomSource rand = mob.getRandom();
         MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolGunsTier1, rand);
         MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolMasks, rand);
         MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolRanged, rand);
     });
 
-    public static Consumer<TileEntityLogicBlock> SKELETONS_GUN_TIER_2 = (tile) -> mobs(tile, EntityType.SKELETON, mob -> {
+    public static Consumer<TileEntityLogicBlock> SKELETONS_GUN_TIER_2 = (tile) -> mobs(tile, EntityTypes.SKELETON, mob -> {
         MobUtil.addFireTask(mob, gunTask(mob, 50, 5F));
         MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolGunsTier2, mob.getRandom());
         MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolRanged, mob.getRandom());
     });
 
-    public static Consumer<TileEntityLogicBlock> SKELETONS_GUN_TIER_3 = (tile) -> mobs(tile, EntityType.SKELETON, mob -> {
+    public static Consumer<TileEntityLogicBlock> SKELETONS_GUN_TIER_3 = (tile) -> mobs(tile, EntityTypes.SKELETON, mob -> {
         MobUtil.addFireTask(mob, gunTask(mob, 100, 1F));
         MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolGunsTier3, mob.getRandom());
         MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolAdvRanged, mob.getRandom());
     });
 
-    public static Consumer<TileEntityLogicBlock> ZOMBIES_TIER_1 = (tile) -> mobs(tile, EntityType.ZOMBIE,
+    public static Consumer<TileEntityLogicBlock> ZOMBIES_TIER_1 = (tile) -> mobs(tile, EntityTypes.ZOMBIE,
             mob -> MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolCommon, mob.getRandom()));
 
-    public static Consumer<TileEntityLogicBlock> ZOMBIES_TIER_2 = (tile) -> mobs(tile, EntityType.ZOMBIE,
+    public static Consumer<TileEntityLogicBlock> ZOMBIES_TIER_2 = (tile) -> mobs(tile, EntityTypes.ZOMBIE,
             mob -> MobUtil.assignItemsToEntity(mob, MobUtil.slotPoolAdv, mob.getRandom()));
 
     public static Consumer<TileEntityLogicBlock> PUZZLE_TEST = (tile) -> {
@@ -248,7 +250,7 @@ public class LogicBlockActions {
         if (tile.phase == 2) {
             world.setBlockAndUpdate(pos, ModStorageBlocks.crate_steel.get().defaultBlockState());
 
-            LightningBolt blitz = Entities.createTriggered(EntityType.LIGHTNING_BOLT, world);
+            LightningBolt blitz = Entities.createTriggered(EntityTypes.LIGHTNING_BOLT, world);
             if (blitz != null) {
                 blitz.snapTo(pos.getX(), heightValue(world, pos.getX(), pos.getZ()) + 2, pos.getZ(), 0, 0);
                 world.addFreshEntity(blitz);

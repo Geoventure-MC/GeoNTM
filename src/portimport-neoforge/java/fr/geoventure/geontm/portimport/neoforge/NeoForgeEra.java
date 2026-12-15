@@ -6,7 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -33,7 +33,7 @@ public final class NeoForgeEra implements Era {
 
     @Override
     public @Nullable List<String> advancementCriteria(MinecraftServer server, String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         AdvancementHolder holder = rl == null ? null : server.getAdvancements().get(rl);
         return holder == null ? null : List.copyOf(holder.value().criteria().keySet());
     }

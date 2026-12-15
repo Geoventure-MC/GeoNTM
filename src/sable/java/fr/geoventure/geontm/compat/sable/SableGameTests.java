@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.compat.sable;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.config.GeneralConfig;
@@ -31,7 +33,7 @@ import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.ticket.SubLevelLoadingTicketType;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 import fr.geoventure.geontm.api.energymk2.PowerGraph;
@@ -454,7 +456,7 @@ final class SableGameTests {
             turret.setPower(turret.getMaxPower());
 
             Vec3 pivot = turret.getTurretPos();
-            Zombie zombie = EntityType.ZOMBIE.create(level);
+            Zombie zombie = EntityTypes.ZOMBIE.create(level);
             zombie.setNoAi(true);
             zombie.setNoGravity(true);
             zombie.setPos(pivot.x + 8D, pivot.y - 1D, pivot.z);

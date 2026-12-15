@@ -99,7 +99,7 @@ public final class Gh255GameTests {
         level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
         level.setBlockAndUpdate(pos, ModDecoContent.spinny_light.get().defaultBlockState());
         ServerPlayer player = GameTestHelpers.mockServerPlayerInLevel(helper);
-        ItemStack held = new ItemStack(Items.ORANGE_DYE, 2);
+        ItemStack held = new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.ORANGE), 2);
         player.setItemInHand(InteractionHand.MAIN_HAND, held);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
         player.gameMode.useItemOn(player, level, held, InteractionHand.MAIN_HAND, hit);

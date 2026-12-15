@@ -35,7 +35,7 @@ public final class RadioTorchMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return radio != null && !radio.isRemoved()
-                && player.distanceToSqr(radio.getBlockPos().getCenter()) <= 64D;
+                && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(radio.getBlockPos())) <= 64D;
     }
 
     @Override

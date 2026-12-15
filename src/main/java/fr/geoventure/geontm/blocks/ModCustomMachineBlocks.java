@@ -90,7 +90,7 @@ public final class ModCustomMachineBlocks {
     public static final List<RegistryObject<BlockCM>> cm_sheet = family("cm_sheet", MATERIALS, BlockCM::new, CUBE);
     public static final List<RegistryObject<BlockCM>> cm_engine = family("cm_engine", ENGINES, BlockCM::new, CUBE);
     public static final List<RegistryObject<BlockCMGlass>> cm_tank = family("cm_tank", MATERIALS,
-            BlockCMGlass::new, p -> p.noOcclusion().isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false),
+            BlockCMGlass::new, p -> p.noOcclusion().isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false),
             GLASS);
     public static final List<RegistryObject<BlockCM>> cm_circuit = family("cm_circuit", CIRCUITS, BlockCM::new, CUBE);
     public static final List<RegistryObject<BlockCMPort>> cm_port = family("cm_port", MATERIALS, BlockCMPort::new, CUBE);

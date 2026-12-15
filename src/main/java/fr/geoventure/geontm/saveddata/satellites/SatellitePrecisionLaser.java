@@ -9,7 +9,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -110,7 +110,7 @@ public class SatellitePrecisionLaser extends Satellite {
         }
     }
 
-    private static final ResourceLocation ID_ARME = Ids.of("geontm", "sat_precision_laser");
+    private static final Identifier ID_ARME = Ids.of("geontm", "sat_precision_laser");
 
     @Override
     public void onCoordAction(ServerLevel level, Player player, int x, int y, int z) {

@@ -42,7 +42,7 @@ public final class ModBatteryBlocks {
             "machine_battery_redd", MachineBatteryREDD::new,
             p -> p.strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
                     .isSuffocating((state, world, pos) -> false)
-                    .isViewBlocking((state, world, pos) -> false))
+                    .isViewBlocking((state, world, pos, viewBox) -> false))
             .transform(FOLDED)
             .loot(Loot.self())
             .tag(BlockTag.PICKAXE);

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.tileentity.deco;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.blocks.ModDecoContent;
 import fr.geoventure.geontm.blocks.generic.TrappedBrick;
@@ -72,7 +74,7 @@ public class TileEntityTrappedBrick extends CompatBlockEntity {
                 }
             }
             case ARROW, FLAMING_ARROW -> {
-                Arrow arrow = new Arrow(EntityType.ARROW, level);
+                Arrow arrow = new Arrow(EntityTypes.ARROW, level);
                 int ox = dir == null ? 0 : dir.getStepX();
                 int oz = dir == null ? 0 : dir.getStepZ();
                 arrow.setPos(x + 0.5 + ox, y + 0.5, z + 0.5 + oz);
@@ -88,7 +90,7 @@ public class TileEntityTrappedBrick extends CompatBlockEntity {
                 // 1.7: "TBI" - never implemented, the trap only clicks
             }
             case ZOMBIE -> {
-                Zombie zombie = Entities.createTriggered(EntityType.ZOMBIE, level);
+                Zombie zombie = Entities.createTriggered(EntityTypes.ZOMBIE, level);
                 if (zombie != null) {
                     zombie.setPos(x + 0.5, y + 1, z + 0.5);
                     ItemStack held = switch (level.getRandom().nextInt(3)) {
@@ -103,7 +105,7 @@ public class TileEntityTrappedBrick extends CompatBlockEntity {
             }
             case SPIDERS -> {
                 for (int i = 0; i < 3; i++) {
-                    Mob spider = Entities.createTriggered(EntityType.CAVE_SPIDER, level);
+                    Mob spider = Entities.createTriggered(EntityTypes.CAVE_SPIDER, level);
                     if (spider == null) continue;
                     spider.setPos(x + 0.5, y - 1, z + 0.5);
                     level.addFreshEntity(spider);

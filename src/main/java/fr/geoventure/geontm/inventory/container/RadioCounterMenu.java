@@ -74,7 +74,7 @@ public final class RadioCounterMenu extends CompatContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return counter != null && !counter.isRemoved()
-                && player.distanceToSqr(counter.getBlockPos().getCenter()) <= 128D;
+                && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(counter.getBlockPos())) <= 128D;
     }
 
     @Override

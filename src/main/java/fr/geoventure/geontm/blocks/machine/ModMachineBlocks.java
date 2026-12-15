@@ -305,7 +305,7 @@ public final class ModMachineBlocks {
             "machine_storage_drum", MachineStorageDrum::new,
             p -> p.requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion()
                     .isSuffocating((state, level, pos) -> false)
-                    .isViewBlocking((state, level, pos) -> false))
+                    .isViewBlocking((state, level, pos, viewBox) -> false))
             .transform(RENDERED_SIMPLE)
             .loot(Loot.self())
             .tag(BlockTag.PICKAXE);
@@ -1524,7 +1524,7 @@ public final class ModMachineBlocks {
      */
     private static BlockBehaviour.Properties dummyable(
             BlockBehaviour.Properties p) {
-        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false);
+        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false);
     }
 
     // Soyuz launch complex

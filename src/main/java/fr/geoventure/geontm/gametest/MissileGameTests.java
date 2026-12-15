@@ -1017,7 +1017,7 @@ public final class MissileGameTests {
         helper.assertTrue(recipe.inputItem.length == 7, "stealth missile recipe needs seven ingredients");
         for (Item needed : new Item[]{
                 ModItems.ball_tnt.get(), ModItems.ingot_pvc.get(),
-                Items.BLACK_DYE}) {
+                Items.DYE.pick(net.minecraft.world.item.DyeColor.BLACK)}) {
             boolean used = false;
             for (var input : recipe.inputItem) used |= input.matchesRecipe(new ItemStack(needed, 64), true);
             helper.assertTrue(used, "stealth missile recipe does not accept " + needed);

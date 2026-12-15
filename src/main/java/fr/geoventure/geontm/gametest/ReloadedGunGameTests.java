@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.entity.projectile.EntityBulletBaseMK4;
 import fr.geoventure.geontm.handler.GeoNtmKeybinds.EnumKeybind;
@@ -54,7 +56,7 @@ public final class ReloadedGunGameTests {
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         player.getInventory().add(new ItemStack(ModAmmoItems.tau_uranium.get(), 64));
 
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 1, 4));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 1, 4));
         zombie.setNoAi(true);
         zombie.setPos(origin.getX() + 0.5D, origin.getY(), origin.getZ() + 3.5D);
         float startHealth = zombie.getHealth();

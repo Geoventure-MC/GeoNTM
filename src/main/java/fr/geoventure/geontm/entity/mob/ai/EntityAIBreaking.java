@@ -108,7 +108,7 @@ public class EntityAIBreaking extends Goal {
             // 1.7 played stepSound.getStepResourcePath(), the step sound and not the dig one
             level.playSound(null, digger.getX(), digger.getY(), digger.getZ(), sound.getStepSound(),
                     digger.getSoundSource(), sound.getVolume() + 1F, sound.getPitch());
-            digger.swing(InteractionHand.MAIN_HAND);
+            digger.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             level.destroyBlockProgress(digger.getId(), marked, (int) (progress * 10F));
         }
     }

@@ -31,7 +31,7 @@ final class RadioControllerEntityProcessor extends EntityProcessorCross {
         if (!(entity.level() instanceof ServerLevel level)) return;
         if (source.exploder == entity) amount *= 0.5F;
 
-        entity.invulnerableTime = 0;
+        entity.setInvulnerableTime(0);
         var damage = ModDamageSources.source(level, ModDamageSources.DamageClass.EXPLOSIVE.type());
         if (entity instanceof LivingEntity) {
             DamageResistanceHandler.hurt(level, entity, damage, amount,

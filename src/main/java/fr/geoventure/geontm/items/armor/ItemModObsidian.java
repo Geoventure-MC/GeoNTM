@@ -43,7 +43,7 @@ public class ItemModObsidian extends ItemArmorMod {
         if (!Armors.isArmor(stack) || !ArmorModHandler.hasMods(stack)) return;
 
         if (ArmorModHandler.pryMod(stack, ArmorModHandler.cladding).getItem() instanceof ItemModObsidian) {
-            entity.setInvulnerable(true);
+            entity.setPermanentlyInvulnerable(true);
         }
     }
 }

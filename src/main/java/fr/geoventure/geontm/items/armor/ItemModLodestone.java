@@ -59,7 +59,7 @@ public class ItemModLodestone extends ItemArmorMod {
             Vec3 motion = item.getDeltaMovement().add(vec.x * 0.75, vec.y * 0.75, vec.z * 0.75);
             if (vec.y > 0 && motion.y < 0.04) motion = motion.add(0, 0.2, 0);
             item.setDeltaMovement(motion);
-            item.hurtMarked = true;
+            item.syncVelocity = true;
         }
     }
 }

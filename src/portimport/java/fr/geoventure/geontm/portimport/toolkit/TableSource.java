@@ -25,7 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Nullable;
@@ -170,7 +170,7 @@ public abstract class TableSource implements Source<TableCtx> {
 
     /** The level live work recorded under {@code dim} goes to, also under a name the dimension had in the port. */
     protected @Nullable ServerLevel liveLevel(MinecraftServer server, String dim) {
-        ResourceLocation id = ResourceLocation.tryParse(dim);
+        Identifier id = Identifier.tryParse(dim);
         return id == null ? null : server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
     }
 

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geontm.api.fluidmk2.FluidGraph;
@@ -334,7 +336,7 @@ public final class FinalGapsBGameTests {
             ServerConfig.ITEM_HAZARD_DROP_TICKRATE.set(tickrate);
 
             // ENABLE_MKU off: nobody is infected
-            var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+            var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
             GeoNtmLivingProps.getData(zombie).setContagion(1000);
             ServerConfig.ENABLE_MKU.set(false);
             helper.assertTrue(GeoNtmLivingProps.getContagion(zombie) == 0, "no MKU without ENABLE_MKU");
@@ -345,7 +347,7 @@ public final class FinalGapsBGameTests {
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
                 helper.setBlock(new BlockPos(4 + dx, 1, 4 + dz), Blocks.STONE.defaultBlockState());
             }
-            var cow = helper.spawn(EntityType.COW, new BlockPos(4, 2, 4));
+            var cow = helper.spawn(EntityTypes.COW, new BlockPos(4, 2, 4));
             ServerConfig.ENTITY_TAINT_TRAILS.set(true);
             Effects.addRegistered(cow, ModEffects.TAINT.get(), 40, 0);
             // the batch's explosion tests run beside this one and fling the cow off its stone: hold it in place, and

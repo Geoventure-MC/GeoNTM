@@ -106,7 +106,7 @@ public class ItemToolBox extends CompatItem implements ModelState {
 
             if (!slot.isEmpty() && slot.getItem() instanceof ItemToolBox && i != current) {
                 extraToolboxes++;
-                player.drop(slot, true);
+                player.drop(slot, true, net.minecraft.util.Prediction.SERVER_ONLY);
                 inv.setItem(i, ItemStack.EMPTY);
             } else if (i == current) {
                 hasToolbox = true;

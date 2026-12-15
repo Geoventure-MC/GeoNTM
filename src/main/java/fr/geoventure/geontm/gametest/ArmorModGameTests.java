@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.handler.ArmorModEvents;
 import fr.geoventure.geontm.handler.ArmorModHandler;
@@ -54,7 +56,7 @@ public final class ArmorModGameTests {
 
     /** A heart container's health survives a save and load, and a saved modifier leaves with the armor. */
     public static void healthSurvivesReload(GameTestHelper helper) {
-        LivingEntity zombie = Entities.createDetached(EntityType.ZOMBIE, helper.getLevel());
+        LivingEntity zombie = Entities.createDetached(EntityTypes.ZOMBIE, helper.getLevel());
         ItemStack chest = new ItemStack(ModArmorItems.steel_plate.get());
         ArmorModHandler.applyMod(chest, new ItemStack(ModArmorModItems.heart_container.get()));
         zombie.setItemSlot(EquipmentSlot.CHEST, chest);
@@ -62,7 +64,7 @@ public final class ArmorModGameTests {
         zombie.setHealth(40F);
         CompoundTag saved = Entities.saveToTag(zombie);
 
-        LivingEntity copy = Entities.createDetached(EntityType.ZOMBIE, helper.getLevel());
+        LivingEntity copy = Entities.createDetached(EntityTypes.ZOMBIE, helper.getLevel());
         Entities.loadFromTag(copy, saved);
         helper.assertTrue(copy.getHealth() == 40F, "health after load " + copy.getHealth());
         ArmorModEvents.onLivingUpdate(copy);
@@ -102,7 +104,7 @@ public final class ArmorModGameTests {
         ServerLevel level = (ServerLevel) player.level();
         for (int i = 0; i < 3; i++) {
             Effects.clear(player);
-            player.invulnerableTime = 0;
+            player.setInvulnerableTime(0);
             Compat.hurt(player, level, player.damageSources().generic(), 1000F);
             helper.assertTrue(player.isAlive() && player.getHealth() == player.getMaxHealth(),
                     "revive " + (i + 1) + " failed, health " + player.getHealth());

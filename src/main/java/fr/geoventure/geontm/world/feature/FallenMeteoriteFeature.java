@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.world.gen.ConfigPlacement;
 import fr.geoventure.geontm.world.gen.WorldgenKeys;
 import com.mojang.serialization.Codec;
@@ -9,8 +11,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
 
@@ -21,7 +23,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
  * point is air or liquid. 1.7 read that block at {@code y - 2} but asked {@code isAir} at {@code y}: the block type
  * decides, which is what is checked here.
  */
-public class FallenMeteoriteFeature extends Feature<FallenMeteoriteFeature.Config> {
+public class FallenMeteoriteFeature extends LegacyFeature<FallenMeteoriteFeature.Config> {
 
     /** {@code safe}, {@code specials} and {@code damage} are 1.7 {@code Meteorite.generate}'s three flags. */
     public record Config(int maxSink, boolean safe, boolean specials, boolean damage) implements FeatureConfiguration {

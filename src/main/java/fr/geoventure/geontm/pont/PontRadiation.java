@@ -12,10 +12,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.server.ServerLifecycleHooks;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.lang.reflect.Method;
 import java.util.Map;
@@ -70,10 +69,8 @@ public final class PontRadiation {
             api.getMethod("setExternalPlayerDose", boolean.class).invoke(null, true);
             actif = true;
             // Pas EntityTicks : sous Mohist, ce crochet n'a pas été appelé pour les joueurs lors des essais.
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.PlayerTickEvent.class,
-                    PontRadiation::tick);
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.ServerTickEvent.class,
-                    PontRadiation::tickServeur);
+            NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, PontRadiation::tick);
+            NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, PontRadiation::tickServeur);
             ContaminationUtil.GEIGER_LINES.register(PontRadiation::ligneGeiger);
             Constants.LOG.info("[GeoNTM] Radioactivité reliée à GeoMods (synchro continue + combinaisons spatiales)");
         } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
@@ -83,10 +80,10 @@ public final class PontRadiation {
     }
 
     /** Synchronise en continu tous les chunks irradiés de chaque monde vers la carte GeoMods (même sans joueur sur place). */
-    private static void tickServeur(TickEvent.ServerTickEvent event) {
-        if (!actif || event.phase != TickEvent.Phase.END) return;
+    private static void tickServeur(ServerTickEvent.Post event) {
+        if (!actif) return;
         if (++ticksServeur % PERIODE != 0) return;
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        MinecraftServer server = event.getServer();
         if (server == null) return;
         preparerArmures();
         for (ServerLevel level : server.getAllLevels()) {
@@ -102,9 +99,9 @@ public final class PontRadiation {
         }
     }
 
-    private static void tick(TickEvent.PlayerTickEvent event) {
-        if (!actif || event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer joueur)) return;
-        ServerLevel level = joueur.serverLevel();
+    private static void tick(PlayerTickEvent.Post event) {
+        if (!actif || !(event.getEntity() instanceof ServerPlayer joueur)) return;
+        ServerLevel level = joueur.level();
         if ((level.getGameTime() + joueur.getId()) % PERIODE != 0) return;
         try {
             preparerArmures();
@@ -144,7 +141,7 @@ public final class PontRadiation {
                                     java.util.function.Consumer<Component> sortie) {
         if (!actif || !(joueur instanceof ServerPlayer serveur)) return;
         try {
-            int valeur = (int) niveau.invoke(null, serveur.serverLevel(), serveur.chunkPosition());
+            int valeur = (int) niveau.invoke(null, serveur.level(), serveur.chunkPosition());
             if (valeur > 0) sortie.accept(Component.literal("Retombées : " + valeur / ECHELLE + " RAD/s"));
         } catch (ReflectiveOperationException | RuntimeException e) {
             Constants.LOG.warn("[GeoNTM] Retombées illisibles : {}", e.toString());

@@ -19,7 +19,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 import java.util.List;
 import java.util.Optional;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /** The two 1.7.10 electrolyser screens ({@code GUIElectrolyserMetal} / {@code GUIElectrolyserFluid}) share this renderer and select their background by menu mode. */
 public final class GUIMachineElectrolyser extends CompatContainerScreen<ContainerMachineElectrolyser>
@@ -131,7 +131,7 @@ public final class GUIMachineElectrolyser extends CompatContainerScreen<Containe
                 : List.of(stack.material.getLocalizedName().copy().append(": "
                         // 1.7: Keyboard.isKeyDown(KEY_LSHIFT): the physical left shift key, not the sneak state.
                         + Mats.formatAmount(stack.amount, KeyMappings.isKeyDown(
-                        GLFW.GLFW_KEY_LEFT_SHIFT))).withStyle(ChatFormatting.YELLOW)),
+                        InputConstants.KEY_LSHIFT))).withStyle(ChatFormatting.YELLOW)),
                 Optional.empty(), x, y);
     }
 

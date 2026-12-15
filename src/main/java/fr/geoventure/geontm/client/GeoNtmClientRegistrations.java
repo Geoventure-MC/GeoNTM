@@ -234,10 +234,10 @@ public final class GeoNtmClientRegistrations {
 
     public static void registerScreens(ScreenSink sink) {
         ItemDesignatorManual.setClientScreenOpener(stack ->
-                Minecraft.getInstance().setScreen(
+                Minecraft.getInstance().gui.setScreen(
                         new GUIScreenDesignator(stack)));
         ItemTurretMobFilter.setClientScreenOpener(turret ->
-                Minecraft.getInstance().setScreen(
+                Minecraft.getInstance().gui.setScreen(
                         new GUITurretMobFilter(turret)));
         AssemblyFactorySoundHandler.setAssemblerCut(ModSounds.ASSEMBLER_CUT.get());
         sink.register(ModMenus.MACHINE_BATTERY.get(), GUIMachineBattery::new);
@@ -379,9 +379,9 @@ public final class GeoNtmClientRegistrations {
         sink.register(ModMenus.MASS_STORAGE.get(), GUIMassStorage::new);
         sink.register(ModMenus.CRATE_TEMPLATE.get(), GUICrateTemplate::new);
         RBMKClientScreens.register(sink);
-        RBMKGauge.OPEN_SCREEN = gauge -> Minecraft.getInstance().setScreen(new ScreenRBMKGauge(gauge));
+        RBMKGauge.OPEN_SCREEN = gauge -> Minecraft.getInstance().gui.setScreen(new ScreenRBMKGauge(gauge));
         RBMKTerminal.OPEN_SCREEN = terminal ->
-                Minecraft.getInstance().setScreen(
+                Minecraft.getInstance().gui.setScreen(
                         new ScreenRBMKTerminal(terminal));
     }
 

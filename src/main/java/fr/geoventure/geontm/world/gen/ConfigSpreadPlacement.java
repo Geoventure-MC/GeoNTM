@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -47,12 +47,12 @@ public class ConfigSpreadPlacement extends RandomSpreadStructurePlacement {
             .apply(i, ConfigSpreadPlacement::new));
 
     /** The registered type, set by {@link NTMWorldGenerator} (registration happens after this class loads). */
-    public static Supplier<StructurePlacementType<ConfigSpreadPlacement>> TYPE;
+    public static Supplier<MapCodec<ConfigSpreadPlacement>> TYPE;
 
     private final String key;
 
-    public ConfigSpreadPlacement(Vec3i locateOffset, StructurePlacement.FrequencyReductionMethod method,
-                                 float frequency, int salt, Optional<StructurePlacement.ExclusionZone> exclusionZone, String key) {
+    public ConfigSpreadPlacement(Vec3i locateOffset, AbstractSpreadingStructurePlacement.FrequencyReductionMethod method,
+                                 float frequency, int salt, Optional<AbstractSpreadingStructurePlacement.ExclusionZone> exclusionZone, String key) {
         super(locateOffset, method, frequency, salt, exclusionZone, 2, 1, RandomSpreadType.LINEAR);
         this.key = key;
     }
@@ -149,7 +149,7 @@ public class ConfigSpreadPlacement extends RandomSpreadStructurePlacement {
 
     private boolean keeps(long seed, int sourceX, int sourceZ) {
         float keep = keepChance();
-        return !(keep < 1.0F) || StructurePlacement.FrequencyReductionMethod.DEFAULT.shouldGenerate(seed, salt(), sourceX, sourceZ, keep);
+        return !(keep < 1.0F) || AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT.shouldGenerate(seed, salt(), sourceX, sourceZ, keep);
     }
 
     @Override
@@ -165,8 +165,10 @@ public class ConfigSpreadPlacement extends RandomSpreadStructurePlacement {
         return keeps(levelSeed, sourceX, sourceZ);
     }
 
+    /** 26.3 : la classe mère fige le type de retour ; même objet, vu par effacement. */
     @Override
-    public StructurePlacementType<?> type() {
-        return TYPE.get();
+    @SuppressWarnings("unchecked")
+    public MapCodec<RandomSpreadStructurePlacement> codec() {
+        return (MapCodec<RandomSpreadStructurePlacement>) (MapCodec<?>) TYPE.get();
     }
 }

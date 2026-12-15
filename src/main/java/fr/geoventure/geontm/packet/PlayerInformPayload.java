@@ -65,7 +65,7 @@ public record PlayerInformPayload(int infoId, int millis, String color, List<Str
             // 1.7 ChatBuilder's .color() after .next(): that one part carries its own colour.
             String partColor = "";
             if (part instanceof Colored c) {
-                partColor = c.color().getName();
+                partColor = nom(c.color());
                 part = c.part();
             }
             partColors.add(partColor);
@@ -77,7 +77,17 @@ public record PlayerInformPayload(int infoId, int millis, String color, List<Str
                 translated.add(false);
             }
         }
-        return new PlayerInformPayload(infoId, millis, color.getName(), text, translated, partColors);
+        return new PlayerInformPayload(infoId, millis, nom(color), text, translated, partColors);
+    }
+
+    /** 26.3 : {@code ChatFormatting} n'a plus de nom ; même chaîne qu'en 1.20.1 ({@code "red"}). */
+    private static String nom(ChatFormatting format) {
+        return format.name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    private static ChatFormatting format(String name) {
+        for (ChatFormatting f : ChatFormatting.values()) if (nom(f).equals(name)) return f;
+        return null;
     }
 
     /** A part of {@link #of} in its own colour; the part may be a {@link Translated}. */
@@ -91,10 +101,10 @@ public record PlayerInformPayload(int infoId, int millis, String color, List<Str
         MutableComponent out = Component.empty();
         for (int i = 0; i < parts.size(); i++) {
             MutableComponent part = translated.get(i) ? Component.translatable(parts.get(i)) : Component.literal(parts.get(i));
-            ChatFormatting partFormat = partColors.get(i).isEmpty() ? null : ChatFormatting.getByName(partColors.get(i));
+            ChatFormatting partFormat = partColors.get(i).isEmpty() ? null : format(partColors.get(i));
             out.append(partFormat != null ? part.withStyle(partFormat) : part);
         }
-        ChatFormatting format = ChatFormatting.getByName(color);
+        ChatFormatting format = format(color);
         return format != null ? out.withStyle(format) : out;
     }
 

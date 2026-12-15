@@ -1,11 +1,13 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.OreConfiguration;
 
 /**
  * {@code geontm:legacy_ore}: one 1.7 {@code WorldGenMinable} vein at the placed position, through
@@ -23,7 +25,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguratio
  * {@code ore} feature is not used because its ellipsoid differs from 1.7's (no {@code +8}, a different radius
  * formula), which would move and reshape every vein.
  */
-public class LegacyOreFeature extends Feature<OreConfiguration> {
+public class LegacyOreFeature extends LegacyFeature<OreConfiguration> {
 
     public LegacyOreFeature(Codec<OreConfiguration> codec) {
         super(codec);
@@ -38,7 +40,7 @@ public class LegacyOreFeature extends Feature<OreConfiguration> {
         OreVeinPlacer.placeVein(context.level(), random, origin.getX(), origin.getY(), origin.getZ(), config.size,
                 state -> {
                     for (OreConfiguration.TargetBlockState target : config.targetStates) {
-                        if (target.target.test(state, random)) return target.state;
+                        if (target.target.test(state, net.minecraft.core.BlockPos.ZERO, random)) return target.state;
                     }
                     return null;
                 });

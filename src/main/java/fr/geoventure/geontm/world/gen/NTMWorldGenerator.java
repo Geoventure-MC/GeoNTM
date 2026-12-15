@@ -1,5 +1,11 @@
 package fr.geoventure.geontm.world.gen;
 
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+
+import com.mojang.serialization.MapCodec;
+
 import fr.geoventure.geontm.world.gen.nbt.DuctFluidProcessor;
 import fr.geoventure.geontm.world.gen.nbt.LegacyBlockTableProcessor;
 import fr.geoventure.geontm.world.gen.nbt.MultiblockAssemblyProcessor;
@@ -17,7 +23,6 @@ import fr.geoventure.geocore.world.Structures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
 /**
  * 1.7 {@code NTMWorldGenerator}: the NBT structures that generate in the overworld.
@@ -43,24 +48,24 @@ public final class NTMWorldGenerator {
             DeferredRegister.create(Registries.STRUCTURE_TYPE, Constants.MOD_ID);
     public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES =
             DeferredRegister.create(Registries.STRUCTURE_PIECE, Constants.MOD_ID);
-    public static final DeferredRegister<StructureProcessorType<?>> STRUCTURE_PROCESSORS =
+    public static final DeferredRegister<MapCodec<? extends StructureProcessor>> STRUCTURE_PROCESSORS =
             DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, Constants.MOD_ID);
     private static final Reg REG = Reg.of(STRUCTURE_TYPES, STRUCTURE_PIECES, STRUCTURE_PROCESSORS);
 
-    public static final RegistryObject<StructureProcessorType<MultiblockAssemblyProcessor>> MULTIBLOCK_ASSEMBLY =
+    public static final RegistryObject<MapCodec<MultiblockAssemblyProcessor>> MULTIBLOCK_ASSEMBLY =
             REG.register(Registries.STRUCTURE_PROCESSOR, "multiblock_assembly",
                     () -> Structures.processorType(MultiblockAssemblyProcessor.MAP_CODEC));
 
-    public static final RegistryObject<StructureProcessorType<DuctFluidProcessor>> DUCT_FLUID =
+    public static final RegistryObject<MapCodec<DuctFluidProcessor>> DUCT_FLUID =
             REG.register(Registries.STRUCTURE_PROCESSOR, "duct_fluid",
                     () -> Structures.processorType(DuctFluidProcessor.MAP_CODEC));
 
-    public static final RegistryObject<StructureProcessorType<LegacyBlockTableProcessor>> LEGACY_BLOCK_TABLE =
+    public static final RegistryObject<MapCodec<LegacyBlockTableProcessor>> LEGACY_BLOCK_TABLE =
             REG.register(Registries.STRUCTURE_PROCESSOR, "legacy_block_table",
                     () -> Structures.processorType(LegacyBlockTableProcessor.MAP_CODEC));
 
     /** Stocks placed pedestals (Ike's divine shard); the item rides the processor list entry. */
-    public static final RegistryObject<StructureProcessorType<PedestalStockProcessor>> PEDESTAL_STOCK =
+    public static final RegistryObject<MapCodec<PedestalStockProcessor>> PEDESTAL_STOCK =
             REG.register(Registries.STRUCTURE_PROCESSOR, "pedestal_stock",
                     () -> Structures.processorType(PedestalStockProcessor.MAP_CODEC));
 
@@ -68,11 +73,11 @@ public final class NTMWorldGenerator {
     public static final RegistryObject<StructureType<NBTStructure.GenStructure>> NBT_STRUCTURE =
             REG.register(Registries.STRUCTURE_TYPE, "nbt", () -> Structures.type(NBTStructure.GenStructure.CODEC));
 
-    public static final DeferredRegister<StructurePlacementType<?>> STRUCTURE_PLACEMENTS =
+    public static final DeferredRegister<MapCodec<? extends StructurePlacement>> STRUCTURE_PLACEMENTS =
             DeferredRegister.create(Registries.STRUCTURE_PLACEMENT, Constants.MOD_ID);
 
     /** {@code geontm:config_spread}: random_spread spacing read from geontm.cfg (1.7 5.01/5.02 and the 4.xx dungeon chances). */
-    public static final RegistryObject<StructurePlacementType<ConfigSpreadPlacement>> CONFIG_SPREAD =
+    public static final RegistryObject<MapCodec<ConfigSpreadPlacement>> CONFIG_SPREAD =
             Reg.of(STRUCTURE_PLACEMENTS).register(Registries.STRUCTURE_PLACEMENT, "config_spread",
                     () -> Structures.placementType(ConfigSpreadPlacement.CODEC));
 

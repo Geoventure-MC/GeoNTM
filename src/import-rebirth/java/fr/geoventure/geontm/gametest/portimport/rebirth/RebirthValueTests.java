@@ -20,7 +20,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -85,7 +85,7 @@ final class RebirthValueTests {
             ItemPipette item = (ItemPipette) pipette.getItem();
             helper.assertTrue(item.getType(pipette) == Fluids.DIESEL && item.getFill(pipette) == 400, "the pipette holds 400 mB of diesel: " + pipette.getTag());
             // a foreign fluid registered after 1.7's numbers, as a corium tank earlier in an import makes one
-            Fluids.fromVanillaExact(BuiltInRegistries.FLUID.get(new ResourceLocation("geontm", "corium_fluid")));
+            Fluids.fromVanillaExact(BuiltInRegistries.FLUID.get(new Identifier("geontm", "corium_fluid")));
             ItemStack custom = read(ctx.stack(parse("{Count:1b,id:\"geontm_ntm_rebirth:pipette\",tag:{capacity:1000s,fill:400s,type:157s}}"), "test custom"));
             helper.assertTrue(item.getFill(custom) == 0 && parked(ctx, "stack_data", "test custom") > 0,
                     "a Rebirth custom fluid number is parked, not read as another fluid: " + custom.getTag());
@@ -102,7 +102,7 @@ final class RebirthValueTests {
         Path world = null;
         ServerLevel level = helper.getLevel();
         int cx = RebirthWorldTests.FAR + 1, cz = RebirthWorldTests.FAR + 1;
-        BlockPos floorFour = new BlockPos(cx * 16 + 8, level.getMinBuildHeight() + 4 * 16 + 8, cz * 16 + 8);
+        BlockPos floorFour = new BlockPos(cx * 16 + 8, level.getMinY() + 4 * 16 + 8, cz * 16 + 8);
         BlockPos sectionFour = new BlockPos(cx * 16 + 8, 4 * 16 + 8, cz * 16 + 8);
         try {
             world = Files.createTempDirectory("geontm-rebirthimport");
@@ -163,7 +163,7 @@ final class RebirthValueTests {
                     + "{key:0b,item:\"geontm_ntm_rebirth:ore_byproduct_b_silicon\",amount:[B;1b,45b]}]}]}"));
             SOURCE.live().slice(ctx, level.getServer(), Long.MAX_VALUE);
             BigInteger nuggets = AnnihilatorSavedData.getData(level).grabPool("rebirthimport_ratio").items
-                    .get(BuiltInRegistries.ITEM.get(new ResourceLocation("geontm", "nugget_silicon")));
+                    .get(BuiltInRegistries.ITEM.get(new Identifier("geontm", "nugget_silicon")));
             helper.assertTrue(BigInteger.valueOf(100).equals(nuggets) && parked(ctx, "annihilator", "rebirthimport_ratio") == 1,
                     "three byproducts are one nugget, the rest parked: " + nuggets);
         } catch (IOException e) {

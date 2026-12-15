@@ -231,7 +231,7 @@ public final class JadeShotgunClient {
             prevPosZ = posZ;
             boolean expired = age++ >= maxAge;
             Vec3 wanted = new Vec3(motionX, motionY, motionZ);
-            Vec3 allowed = Entity.collideBoundingBox(null, wanted, box, level, List.of());
+            Vec3 allowed = Entity.collideBoundingBox((net.minecraft.world.entity.Entity) null, wanted, box, level, List.of());
             box = box.move(allowed);
             posX = (box.minX + box.maxX) / 2.0;
             posY = box.minY;

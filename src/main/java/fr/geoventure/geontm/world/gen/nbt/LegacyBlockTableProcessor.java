@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /** Applies a registered native piece's actual block table when placing its exported vanilla template. */
-public final class LegacyBlockTableProcessor extends StructureProcessor {
+public final class LegacyBlockTableProcessor implements StructureProcessor {
     private static final MapCodec<LegacyBlockTableProcessor> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.STRING.fieldOf("spawn").forGetter(processor -> processor.spawnName),
             Codec.STRING.fieldOf("piece").forGetter(processor -> processor.pieceName)
@@ -31,7 +31,7 @@ public final class LegacyBlockTableProcessor extends StructureProcessor {
         this.pieceName = pieceName;
     }
 
-    @Override protected StructureProcessorType<?> getType() { return NTMWorldGenerator.LEGACY_BLOCK_TABLE.get(); }
+    @Override public MapCodec<? extends StructureProcessor> codec() { return NTMWorldGenerator.LEGACY_BLOCK_TABLE.get(); }
 
     @Override
     public List<StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos position, BlockPos referencePos,

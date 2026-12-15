@@ -278,9 +278,9 @@ public final class RecipeGapGameTests {
 
         ItemStack str = new ItemStack(Items.STRING), circ = new ItemStack(item("circuit_advanced"));
         ItemStack star = new ItemStack(item("ingot_starmetal"));
-        ItemStack bj = craft(helper, 3, 3, List.of(str, new ItemStack(Items.BLACK_WOOL), str, e, circ, e, e, star, e));
+        ItemStack bj = craft(helper, 3, 3, List.of(str, new ItemStack(Items.WOOL.pick(net.minecraft.world.item.DyeColor.BLACK)), str, e, circ, e, e, star, e));
         helper.assertTrue(bj.is(item("bj_helmet")), "BJ helmet crafts with black wool");
-        ItemStack white = craft(helper, 3, 3, List.of(str, new ItemStack(Items.WHITE_WOOL), str, e, circ, e, e, star, e));
+        ItemStack white = craft(helper, 3, 3, List.of(str, new ItemStack(Items.WOOL.pick(net.minecraft.world.item.DyeColor.WHITE)), str, e, circ, e, e, star, e));
         helper.assertTrue(white.isEmpty(), "1.7 BJ helmet needs black wool (Blocks.wool meta 15), not any wool");
         helper.succeed();
     }

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.tileentity.turret;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.energymk2.IEnergyReceiverMK2;
 import fr.geoventure.geontm.api.entity.IRadarDetectableNT;
@@ -438,7 +440,7 @@ public abstract class TileEntityTurretBaseNT extends TileEntityMachineBase
             if (e instanceof Animal || e instanceof AmbientCreature) return true;
             if (e instanceof Npc) return true;
             // 1.7 IAnimals also covers squid and geocores
-            if (e.getType() == EntityType.IRON_GOLEM || e.getType() == EntityType.SNOW_GOLEM) return true;
+            if (e.getType() == EntityTypes.IRON_GOLEM || e.getType() == EntityTypes.SNOW_GOLEM) return true;
             MobCategory category = e.getType().getCategory();
             if (category == MobCategory.WATER_CREATURE || category == MobCategory.WATER_AMBIENT
                     || category == MobCategory.UNDERGROUND_WATER_CREATURE) return true;

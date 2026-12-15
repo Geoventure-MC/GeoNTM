@@ -439,7 +439,7 @@ public class ArmorFSB extends CompatArmorItem implements IArmorDisableModel, IFi
                         vec.x * intensity * -2,
                         0.1D * intensity,
                         vec.z * intensity * -2));
-                e.hurtMarked = true;
+                e.syncVelocity = true;
 
                 Compat.hurt(e, level, source, (float) (intensity * 10));
             }

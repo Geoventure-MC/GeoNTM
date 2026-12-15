@@ -33,6 +33,9 @@ public final class NeoForgeClientInit {
     private NeoForgeClientInit() {}
 
     public static void init(IEventBus modBus) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.client.event.ScreenEvent.Render.Background.class,
+                fr.geoventure.geontm.pont.BandeauInterfaces::dessiner);
         GeoNtmPackets.registerClientHandlers();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) ->

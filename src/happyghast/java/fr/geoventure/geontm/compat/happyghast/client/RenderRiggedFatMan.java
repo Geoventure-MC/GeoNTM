@@ -50,7 +50,7 @@ public class RenderRiggedFatMan extends EntityRenderer<EntityRiggedFatMan, Rende
 
     /** The model reaches 2 blocks past the centre (the fins); the hitbox stops at 0.8. */
     @Override
-    protected AABB getBoundingBoxForCulling(EntityRiggedFatMan entity) {
+    protected AABB getBoundingBoxForCulling(EntityRiggedFatMan entity, float partialTicks) {
         return entity.getBoundingBox().inflate(1.4, 0.2, 1.4);
     }
 

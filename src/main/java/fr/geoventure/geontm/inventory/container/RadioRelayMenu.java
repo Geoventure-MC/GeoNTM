@@ -30,7 +30,7 @@ public final class RadioRelayMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return relay != null && !relay.isRemoved() && player.distanceToSqr(relay.getBlockPos().getCenter()) <= 64D;
+        return relay != null && !relay.isRemoved() && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(relay.getBlockPos())) <= 64D;
     }
 
     @Override

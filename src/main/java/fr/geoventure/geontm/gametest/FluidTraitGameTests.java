@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.entity.ModNtmEntities;
 import fr.geoventure.geontm.entity.effect.EntityMist;
@@ -75,7 +77,7 @@ public final class FluidTraitGameTests {
         ServerLevel level = helper.getLevel();
         FT_VentRadiation vent = Fluids.UF6.getTrait(FT_VentRadiation.class);
         helper.assertTrue(vent != null && vent.getRadPerMB() == 0.2F, "UF6 must carry FT_VentRadiation(0.2F)");
-        LivingEntity pig = floating(helper, EntityType.PIG, new BlockPos(1, 3, 1));
+        LivingEntity pig = floating(helper, EntityTypes.PIG, new BlockPos(1, 3, 1));
         EntityMist mist = mist(helper, Fluids.UF6, pig);
 
         helper.runAfterDelay(1, () -> {
@@ -114,8 +116,8 @@ public final class FluidTraitGameTests {
         helper.assertTrue(schrabidic != null && schrabidic.isWithering() && schrabidic.getLevel() == 2,
                 "schrabidic acid must carry FT_Poison(true, 2)");
 
-        LivingEntity poisoned = floating(helper, EntityType.PIG, new BlockPos(1, 3, 1));
-        LivingEntity withered = floating(helper, EntityType.PIG, new BlockPos(5, 3, 5));
+        LivingEntity poisoned = floating(helper, EntityTypes.PIG, new BlockPos(1, 3, 1));
+        LivingEntity withered = floating(helper, EntityTypes.PIG, new BlockPos(5, 3, 5));
         EntityMist mercuryMist = mist(helper, Fluids.MERCURY, poisoned);
         EntityMist schrabidicMist = mist(helper, Fluids.SCHRABIDIC, withered);
 
@@ -147,7 +149,7 @@ public final class FluidTraitGameTests {
                 "PHEROMONE must be FT_Pheromone(1) and PHEROMONE_M FT_Pheromone(2)");
 
         LivingEntity glyphid = floating(helper, ModNtmEntities.GLYPHID.get(), new BlockPos(1, 3, 1));
-        LivingEntity pig = floating(helper, EntityType.PIG, new BlockPos(1, 3, 2));
+        LivingEntity pig = floating(helper, EntityTypes.PIG, new BlockPos(1, 3, 2));
         EntityMist cloud = mist(helper, Fluids.PHEROMONE, glyphid);
 
         helper.runAfterDelay(1, () -> {

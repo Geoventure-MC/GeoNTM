@@ -32,7 +32,7 @@ public final class GeoNtmLookOverlay {
 
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui.screen() != null || mc.options.hideGui) return;
+        if (mc.gui.screen() != null || mc.gui.hud.isHidden()) return;
         ILookOverlay.Data data = current(mc);
         if (data != null) render(graphics, data);
     }

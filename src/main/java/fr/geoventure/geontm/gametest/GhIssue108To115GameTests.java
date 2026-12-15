@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import fr.geoventure.geontm.Constants;
@@ -217,8 +219,8 @@ public final class GhIssue108To115GameTests {
     /** 1.7 {@code headingForceMult} 1: looking along z, sideways scatter has the standard deviation of the spread. */
     public static void bulletSpread(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        ArmorStand shooter = Entities.create(EntityType.ARMOR_STAND, level, EntitySpawnReason.MOB_SUMMONED);
-        shooter.setPos(helper.absolutePos(new BlockPos(1, 2, 1)).getCenter());
+        ArmorStand shooter = Entities.create(EntityTypes.ARMOR_STAND, level, EntitySpawnReason.MOB_SUMMONED);
+        shooter.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
         shooter.setYRot(0F);
         shooter.setXRot(0F);
         float spread = XFactoryCatapult.nuke_tots.spread;
@@ -247,7 +249,7 @@ public final class GhIssue108To115GameTests {
     /** 1.7 spends suits through vanilla armor wear: a player's damage / 4 (at least 1) times consumption, per piece. */
     private static void suitDrain(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
         Player player = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
         ItemStack suit = new ItemStack(ModArmorItems.t51_plate.get());
         ArmorFSBPowered powered = (ArmorFSBPowered) suit.getItem();
@@ -261,11 +263,11 @@ public final class GhIssue108To115GameTests {
         player.setItemSlot(EquipmentSlot.CHEST, steam);
         int fill = fueled.getFill(steam);
         player.setHealth(player.getMaxHealth());
-        player.invulnerableTime = 0;
+        player.setInvulnerableTime(0);
         Compat.hurt(player, level, player.damageSources().mobAttack(zombie), 8F);
         helper.assertTrue(fill - fueled.getFill(steam) == 2 * fueled.consumption, "fuel suits burn the same way, lost " + (fill - fueled.getFill(steam)));
 
-        LivingEntity wearer = helper.spawn(EntityType.ZOMBIE, new BlockPos(3, 2, 1));
+        LivingEntity wearer = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 1));
         ItemStack worn = new ItemStack(ModArmorItems.t51_plate.get());
         wearer.setItemSlot(EquipmentSlot.CHEST, worn);
         long full = powered.getCharge(worn);
@@ -279,7 +281,7 @@ public final class GhIssue108To115GameTests {
     private static long chargeLost(Player player, ServerLevel level, DamageSource source, float amount, ArmorFSBPowered suit, ItemStack stack) {
         long before = suit.getCharge(stack);
         player.setHealth(player.getMaxHealth());
-        player.invulnerableTime = 0;
+        player.setInvulnerableTime(0);
         Compat.hurt(player, level, source, amount);
         return before - suit.getCharge(stack);
     }

@@ -374,7 +374,7 @@ public class EntityChemical extends EntityThrowableNT {
         if (level.isLoaded(pos)) {
             boolean ground = false;
             while (!ground && pos.getY() > level.getMinY()) {
-                if (level.getBlockState(pos.below()).blocksMotion()) {
+                if (level.getBlockState(pos.below()).isSolid()) {
                     ground = true;
                 } else {
                     y--;

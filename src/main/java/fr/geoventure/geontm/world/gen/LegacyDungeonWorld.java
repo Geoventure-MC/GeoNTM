@@ -440,7 +440,7 @@ public final class LegacyDungeonWorld {
             }
             if (tile.lootTable != null) PoolLoot.assignTable(level, be, tile.lootTable, tile.lootSeed);
             if (tile.spawner != null && be instanceof SpawnerBlockEntity spawner) {
-                EntityType.byString(tile.spawner).ifPresent(type -> spawner.setEntityId(type, level.getRandom()));
+                java.util.Optional.ofNullable(net.minecraft.resources.Identifier.tryParse(tile.spawner)).flatMap(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE::getOptional).ifPresent(type -> spawner.setEntityId(type, level.getRandom()));
             }
             for (Consumer<BlockEntity> action : tile.actions) action.accept(be);
             be.setChanged();

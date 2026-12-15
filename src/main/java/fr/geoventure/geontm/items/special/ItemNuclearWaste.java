@@ -20,7 +20,7 @@ public class ItemNuclearWaste extends ItemCustomLore {
     public static void preserveDroppedEntity(Entity entity) {
         if (entity instanceof ItemEntity dropped && dropped.getItem().getItem() instanceof ItemNuclearWaste waste
                 && waste.protectDropped) {
-            dropped.setInvulnerable(true);
+            dropped.setPermanentlyInvulnerable(true);
             dropped.setUnlimitedLifetime();
         }
     }

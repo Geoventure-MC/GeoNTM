@@ -73,7 +73,7 @@ final class ItemRenderChainsaw implements CustomItemRenderer {
         switch (type) {
             case EQUIPPED_FIRST_PERSON -> {
                 LocalPlayer player = Minecraft.getInstance().player;
-                if (player != null) player.swinging = false;
+                // 26.3 : plus de champ swinging à remettre à zéro, le SwingState se termine seul
 
                 float s0 = 0.35F;
                 pose.translate(0.5D, 0.25D, -0.25D);

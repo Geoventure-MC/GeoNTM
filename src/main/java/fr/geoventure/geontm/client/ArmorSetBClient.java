@@ -56,7 +56,7 @@ public final class ArmorSetBClient {
      */
     public static void renderHelmetOverlay(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || !mc.options.getCameraType().isFirstPerson()) return;
+        if (mc.player == null || mc.gui.hud.isHidden() || !mc.options.getCameraType().isFirstPerson()) return;
         ItemStack helmet = mc.player.getItemBySlot(EquipmentSlot.HEAD);
         Identifier overlay = overlay(helmet);
         if (overlay != null) GuiDraw.blitUvFullscreen(graphics, overlay, 0F, 0F, 1F, 1F);

@@ -64,7 +64,7 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -157,11 +157,11 @@ public final class ReinhardtImportGameTests {
         helper.succeed();
     }
 
-    private static void check(List<String> missing, String kind, IdTable table, Predicate<ResourceLocation> has) {
+    private static void check(List<String> missing, String kind, IdTable table, Predicate<Identifier> has) {
         for (Map.Entry<String, String> row : table.rows().entrySet()) {
             String to = row.getValue();
             if (to.equals(IdTable.PARK) || to.equals(IdTable.DERIVED)) continue;
-            ResourceLocation id = ResourceLocation.tryParse(to);
+            Identifier id = Identifier.tryParse(to);
             if (id == null || !has.test(id)) missing.add(kind + " " + row.getKey() + " -> " + to);
         }
     }
@@ -300,7 +300,7 @@ public final class ReinhardtImportGameTests {
             Map<BlockPos, CompoundTag> bes = world.blockEntities();
             BlockEntity converted = load(helper, world, centrifuge, bes);
             Container container = (Container) converted;
-            helper.assertTrue(container.getItem(0).getItem() == BuiltInRegistries.ITEM.get(ResourceLocation.parse("minecraft:iron_ore")) && container.getItem(0).getCount() == 5,
+            helper.assertTrue(container.getItem(0).getItem() == BuiltInRegistries.ITEM.get(Identifier.parse("minecraft:iron_ore")) && container.getItem(0).getCount() == 5,
                     "slot 0 keeps its stack: " + container.getItem(0));
             ItemStack battery = container.getItem(1);
             helper.assertTrue(battery.getItem() instanceof IBatteryItem b && b.getCharge(battery) == 4000L, "slot 1 keeps the battery and its charge: " + battery + " " + summary(world));
@@ -717,7 +717,7 @@ public final class ReinhardtImportGameTests {
             helper.assertTrue(RadiationSystemNT.getRadForCoord(level, at) > 0D, "the chunk's radiation is set");
             helper.assertTrue(PollutionHandler.getPollution(level, at, PollutionType.SOOT) >= 40F, "the region's soot is set");
             helper.assertTrue(SatelliteSavedData.get(level).getSatFromFreq(freq) != null, "the satellite is in orbit");
-            BigInteger count = AnnihilatorSavedData.getData(level).grabPool("reinhardt_test").items.get(BuiltInRegistries.ITEM.get(ResourceLocation.parse("geontm:ingot_steel")));
+            BigInteger count = AnnihilatorSavedData.getData(level).grabPool("reinhardt_test").items.get(BuiltInRegistries.ITEM.get(Identifier.parse("geontm:ingot_steel")));
             helper.assertTrue(BigInteger.valueOf(123_456_789L).equals(count), "the annihilator counter is kept: " + count);
             helper.assertTrue(parked(leftovers(world), "saved_data", "reinhardtsgeontm_mk5_nuke_tasks"), "a job file is parked whole");
             // the same records again, as a live phase redone after a crash does them: the counter does not grow
@@ -725,7 +725,7 @@ public final class ReinhardtImportGameTests {
             again.block(0, 0, NS + "block_steel", Map.of());
             again.data("", "reinhardtsgeontm_annihilator").put("pools", pools.copy());
             importAll(helper, again);
-            count = AnnihilatorSavedData.getData(level).grabPool("reinhardt_test").items.get(BuiltInRegistries.ITEM.get(ResourceLocation.parse("geontm:ingot_steel")));
+            count = AnnihilatorSavedData.getData(level).grabPool("reinhardt_test").items.get(BuiltInRegistries.ITEM.get(Identifier.parse("geontm:ingot_steel")));
             helper.assertTrue(BigInteger.valueOf(123_456_789L).equals(count), "a redone annihilator record sets the same counter: " + count);
             helper.succeed();
         } catch (IOException e) {
@@ -985,9 +985,9 @@ public final class ReinhardtImportGameTests {
             CompoundTag late = AtomicNbt.readCompressed(playerFile);
             helper.assertTrue("ntmspace:mun".equals(late.getString("Dimension")) && "ntmspace:mun".equals(late.getCompound("LastDeathLocation").getString("dimension")),
                     "a player converted before NTM: Space follows the body too: " + late);
-            ServerLevel munLevel = server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("ntmspace:mun")));
+            ServerLevel munLevel = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse("ntmspace:mun")));
             helper.assertTrue(munLevel != null, "NTM: Space's Mun is a level");
-            BlockPos onMun = helper.absolutePos(new BlockPos(1, 1, 1)).atY(munLevel.getMinBuildHeight() + 8);
+            BlockPos onMun = helper.absolutePos(new BlockPos(1, 1, 1)).atY(munLevel.getMinY() + 8);
             helper.assertTrue(RadiationSystemNT.getRadForCoord(munLevel, onMun) > 0D, "the body's own radiation is set in NTM: Space's level");
             RadiationSystemNT.setRadForCoord(munLevel, onMun, 0D);
             helper.assertTrue(Arrays.equals(original, Files.readAllBytes(link)), "the player file is replaced whole, never rewritten in place");

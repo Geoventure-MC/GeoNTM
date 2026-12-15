@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.item.IGasMask;
 import fr.geoventure.geontm.entity.effect.EntityMist;
@@ -55,7 +57,7 @@ public final class ToxinGameTests {
         // Floating in open air with gravity off: nothing but the cloud may hurt it. Health and invulnerability
         // frames are reset before every hand tick, so each measured delta is that one cloud tick alone (a stray
         // earlier hit would otherwise shave the cloud's hit down to hit - lastHurt).
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 3, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 3, 1));
         pig.setNoGravity(true);
         pig.setDeltaMovement(Vec3.ZERO);
         EntityMist mist = new EntityMist(helper.getLevel());
@@ -73,7 +75,7 @@ public final class ToxinGameTests {
                 pig.setPos(mist.getX(), mist.getY(), mist.getZ());
                 pig.setDeltaMovement(Vec3.ZERO);
                 pig.setHealth(pig.getMaxHealth());
-                pig.invulnerableTime = 0;
+                pig.setInvulnerableTime(0);
                 long time = helper.getLevel().getGameTime();
                 mist.tickCount = 29;
                 mist.tick();

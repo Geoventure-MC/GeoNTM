@@ -76,7 +76,7 @@ import net.minecraft.nbt.ShortTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -280,7 +280,7 @@ public final class DeImportGameTests {
     }
 
     private static void multiblockRebuild(GameTestHelper helper) {
-        Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("geontm:machine_chemical_plant"));
+        Block block = BuiltInRegistries.BLOCK.get(Identifier.parse("geontm:machine_chemical_plant"));
         helper.assertTrue(block instanceof BlockMultiblockCore, "chemical plant is a multiblock");
         BlockMultiblockCore machine = (BlockMultiblockCore) block;
         BlockPos core = helper.absolutePos(new BlockPos(3, 2, 3));
@@ -536,7 +536,7 @@ public final class DeImportGameTests {
                     "the converted cable is listed for the live step: " + ctx.conductors);
 
             BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
-            helper.getLevel().setBlock(pos, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("geontm:red_cable")).defaultBlockState(),
+            helper.getLevel().setBlock(pos, BuiltInRegistries.BLOCK.get(Identifier.parse("geontm:red_cable")).defaultBlockState(),
                     Block.UPDATE_CLIENTS);
             PowerGraph.get(helper.getLevel()).removeNode(pos.asLong());
             helper.assertTrue(!PowerGraph.get(helper.getLevel()).containsCell(pos.asLong()), "a cable written without its hook");
@@ -1562,7 +1562,7 @@ public final class DeImportGameTests {
                     && state.getCompound("Properties").getString("color").equals("black"), "a falling block's state converts: " + state);
 
             for (String table : List.of("geontm_de:chests/ammo_10_15", "geontm_de:chests/component/antenna_5_5")) {
-                LootTable loot = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(table)));
+                LootTable loot = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(table)));
                 SimpleContainer container = new SimpleContainer(27);
                 loot.fill(container, new LootParams.Builder(helper.getLevel()).withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
                         .create(LootContextParamSets.CHEST), 7L);
@@ -1616,7 +1616,7 @@ public final class DeImportGameTests {
     /** A live loot record for a chest at {@code pos}, rolling a vanilla table with a fixed seed. */
     static CompoundTag loot(ServerLevel level, BlockPos pos) {
         CompoundTag loot = new CompoundTag();
-        loot.putString("dim", level.dimension().location().toString());
+        loot.putString("dim", level.dimension().identifier().toString());
         loot.putLong("pos", pos.asLong());
         loot.putString("table", "minecraft:chests/simple_dungeon");
         loot.putLong("seed", 7L);

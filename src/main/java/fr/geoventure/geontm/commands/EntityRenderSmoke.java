@@ -195,7 +195,7 @@ public final class EntityRenderSmoke {
             entity.setYRot(180F);
             entity.yRotO = 180F;
             entity.setNoGravity(true);
-            entity.setInvulnerable(true);
+            entity.setPermanentlyInvulnerable(true);
             if (entity instanceof Mob mob) {
                 if (!hostile()) mob.setNoAi(true);
                 mob.setPersistenceRequired();

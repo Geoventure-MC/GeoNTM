@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.machine.MachineTurbofan;
 import fr.geoventure.geontm.blocks.machine.ModMachineBlocks;
 import fr.geoventure.geontm.inventory.container.ContainerMachineTurbofan;
@@ -88,7 +90,7 @@ public final class TurbofanGameTests {
         fan.tank.setTankType(Fluids.KEROSENE);
         fan.tank.setFill(24_000);
         ForgeDirection dir = fan.getFacing().getRotation(ForgeDirection.UP);
-        Mob pig = helper.spawn(EntityType.PIG, new Vec3(3.5D + dir.offsetX * 3.6D, 1D, 3.5D + dir.offsetZ * 3.6D));
+        Mob pig = helper.spawn(EntityTypes.PIG, new Vec3(3.5D + dir.offsetX * 3.6D, 1D, 3.5D + dir.offsetZ * 3.6D));
         pig.setNoAi(true);
         helper.runAfterDelay(40, () -> {
             int blood = fan.blood.getFill();

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geontm.blocks.ModDungeonBlocks;
@@ -31,7 +33,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import java.util.HashMap;
@@ -177,7 +179,7 @@ public final class LegacyDungeonGameTests {
         helper.succeed();
     }
 
-    private static <C extends FeatureConfiguration> boolean place(ServerLevel level, Feature<C> feature, Codec<C> codec, BlockPos pos, long seed) {
+    private static <C extends FeatureConfiguration> boolean place(ServerLevel level, LegacyFeature<C> feature, Codec<C> codec, BlockPos pos, long seed) {
         return feature.place(FeatureCodecs.defaults(codec), level, level.getChunkSource().getGenerator(), RandomSource.create(seed), pos);
     }
 

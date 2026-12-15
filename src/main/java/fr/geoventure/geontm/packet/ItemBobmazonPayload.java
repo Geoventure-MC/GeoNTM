@@ -57,7 +57,7 @@ public record ItemBobmazonPayload(int offer) implements GeoCorePayload {
             p.sendSystemMessage(Component.literal("[BOBMAZON] Engaging fail-safe..."));
             Compat.hurt(p, world, ModDamageSources.source(world, ModDamageSources.NUCLEAR_BLAST), 1000);
             p.setDeltaMovement(p.getDeltaMovement().x, 2.0D, p.getDeltaMovement().z);
-            p.hurtMarked = true;
+            p.syncVelocity = true;
             return;
         }
 

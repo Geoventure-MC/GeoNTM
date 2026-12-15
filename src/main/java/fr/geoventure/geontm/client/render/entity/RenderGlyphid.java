@@ -43,7 +43,7 @@ public class RenderGlyphid<T extends EntityGlyphid> extends CompatEntityRenderer
         state.armor = entity.armor();
         state.subtype = entity.subtype();
         state.walkCycle = entity.walkAnimation.position(partialTicks);
-        state.swingProgress = entity.getAttackAnim(partialTicks);
+        state.swingProgress = entity.getSwingAnimation(partialTicks);
         state.light = state.lightCoords;
         state.overlay = LivingLooks.overlay(entity);
         state.deathTilt = LivingLooks.deathTilt(entity, partialTicks, 90F);

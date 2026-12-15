@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.client.particle;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.client.model.WavefrontObj;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -82,7 +84,7 @@ public final class DisintegrationParticles {
         vanish(living);
         Bone[] bones = bones(living);
         if (bones == null) return;
-        boolean vanillaSkeleton = living.getType() == EntityType.SKELETON;
+        boolean vanillaSkeleton = living.getType() == EntityTypes.SKELETON;
         for (Bone bone : bones) {
             if (gib && !vanillaSkeleton && rand.nextBoolean()) continue;
             SKELETONS.add(new SkeletonPiece(bone, brightness, gib, vanillaSkeleton, rand));
@@ -92,7 +94,7 @@ public final class DisintegrationParticles {
     public static void giblets(ClientLevel level, RandomSource rand, double x, double y, double z,
             int entityId, int gibType, int countDivisor) {
         Entity entity = level.getEntity(entityId);
-        if (!(entity instanceof LivingEntity living) || living.getType() == EntityType.OCELOT) return;
+        if (!(entity instanceof LivingEntity living) || living.getType() == EntityTypes.OCELOT) return;
         vanish(living);
         int count = (int) ((int) (living.getBbWidth() / 0.25F) * 1.5D * (int) (living.getBbHeight() / 0.25F));
         if (countDivisor > 0) count = (int) Math.ceil(count / (double) countDivisor);
@@ -198,9 +200,9 @@ public final class DisintegrationParticles {
         float[] leg = rotate(0.125F, 0F, -body);
         if (entity instanceof Player) return biped(entity, body, head, arm, leg);
         EntityType<?> type = entity.getType();
-        if (type == EntityType.ZOMBIE || type == EntityType.SKELETON || type == EntityType.ZOMBIFIED_PIGLIN)
+        if (type == EntityTypes.ZOMBIE || type == EntityTypes.SKELETON || type == EntityTypes.ZOMBIFIED_PIGLIN)
             return zombie(entity, body, head, arm, leg);
-        if (type == EntityType.VILLAGER || type == EntityType.WITCH)
+        if (type == EntityTypes.VILLAGER || type == EntityTypes.WITCH)
             return villager(entity, body, head, arm, leg);
         return null;
     }
@@ -299,7 +301,7 @@ public final class DisintegrationParticles {
             AABB box = new AABB(x - 0.125, y, z - 0.125, x + 0.125, y + 0.25, z + 0.125);
             List<VoxelShape> collisions = new ArrayList<>();
             level.getBlockCollisions(null, box.expandTowards(mx, my, mz)).forEach(collisions::add);
-            Vec3 moved = Entity.collideBoundingBox(null, new Vec3(mx, my, mz), box, level, collisions);
+            Vec3 moved = Entity.collideBoundingBox((net.minecraft.world.entity.Entity) null, new Vec3(mx, my, mz), box, level, collisions);
             x += moved.x; y += moved.y; z += moved.z;
             return my < 0D && moved.y != my;
         }
@@ -377,7 +379,7 @@ public final class DisintegrationParticles {
             AABB box = new AABB(x - 0.1, y - 0.1, z - 0.1, x + 0.1, y + 0.1, z + 0.1);
             List<VoxelShape> collisions = new ArrayList<>();
             level.getBlockCollisions(null, box.expandTowards(xd, yd, zd)).forEach(collisions::add);
-            Vec3 moved = Entity.collideBoundingBox(null, new Vec3(xd, yd, zd), box, level, collisions);
+            Vec3 moved = Entity.collideBoundingBox((net.minecraft.world.entity.Entity) null, new Vec3(xd, yd, zd), box, level, collisions);
             boolean onGround = yd < 0D && moved.y != yd;
             x += moved.x; y += moved.y; z += moved.z;
             if (moved.x != xd) xd = 0D;

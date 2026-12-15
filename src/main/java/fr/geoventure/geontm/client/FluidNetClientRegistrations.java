@@ -24,7 +24,7 @@ public final class FluidNetClientRegistrations {
 
     public static void registerScreens(GeoNtmClientRegistrations.ScreenSink sink) {
         sink.register(ModFluidNetMenus.BARREL.get(), GUIBarrel::new);
-        FlowControlPump.OPEN_SCREEN = pump -> Minecraft.getInstance().setScreen(new GUIPump(pump));
+        FlowControlPump.OPEN_SCREEN = pump -> Minecraft.getInstance().gui.setScreen(new GUIPump(pump));
     }
 
     public static void registerRenderers(GeoNtmBlockEntityRenderers.Sink sink) {

@@ -293,7 +293,7 @@ public final class ModEnergyNetBlocks {
 
     /** Folded multiblock properties: invisible full-cube cells must not suffocate or block the view. */
     private static BlockBehaviour.Properties dummyable(BlockBehaviour.Properties p) {
-        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false);
+        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false);
     }
 
     public static void init() {}

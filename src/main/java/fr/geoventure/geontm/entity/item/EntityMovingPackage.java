@@ -70,7 +70,7 @@ public class EntityMovingPackage extends EntityMovingConveyorObject implements I
         if (level().isClientSide() || isRemoved()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         for (ItemStack stack : this.contents) {
-            player.getInventory().placeItemBackInInventory(stack);
+            player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
         }
 
         discard();

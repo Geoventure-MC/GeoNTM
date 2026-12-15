@@ -57,7 +57,7 @@ public final class ItemAmmoContainer extends CompatItem implements LegacyMeta {
             ItemGunBaseNT gun = guns.get(index);
             ItemStack ammo = new ItemStack(gun.defaultAmmo.get(), gun.defaultAmmoAmount);
             if (constrained) ammo.setCount((int) Math.ceil(ammo.getCount() / 2D));
-            if (!player.getInventory().add(ammo)) player.drop(ammo, false);
+            if (!player.getInventory().add(ammo)) player.drop(ammo, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                 ModSounds.ITEM_UNPACK.get(), SoundSource.PLAYERS, 1.0F, 1.0F);

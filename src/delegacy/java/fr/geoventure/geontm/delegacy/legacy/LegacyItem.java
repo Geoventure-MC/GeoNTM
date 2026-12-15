@@ -3,7 +3,7 @@ package fr.geoventure.geontm.delegacy.legacy;
 import fr.geoventure.geontm.items.ILoadOnlyItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
@@ -12,9 +12,9 @@ import net.minecraft.world.level.Level;
 
 /** A DE item id Continuum split into several items; it shows as {@code target} and converts once a player holds it. */
 public class LegacyItem extends Item implements ILoadOnlyItem {
-    private final ResourceLocation target;
+    private final Identifier target;
 
-    public LegacyItem(ResourceLocation target, Properties properties) {
+    public LegacyItem(Identifier target, Properties properties) {
         super(properties);
         this.target = target;
     }

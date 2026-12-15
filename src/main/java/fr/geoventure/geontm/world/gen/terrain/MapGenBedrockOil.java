@@ -17,7 +17,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import java.util.Random;
@@ -77,7 +77,7 @@ public class MapGenBedrockOil extends MapGenFeature<MapGenBedrockOil.Config> {
                 for (int y = 0; y < 5; y++) {
                     pos.set((chunkX << 4) + bx, floor + y, (chunkZ << 4) + bz);
                     BlockState state = level.getBlockState(pos);
-                    if (!state.is(Blocks.BEDROCK) && !c.host().test(state, hostRand)) continue;
+                    if (!state.is(Blocks.BEDROCK) && !c.host().test(state, net.minecraft.core.BlockPos.ZERO, hostRand)) continue;
                     int x = xCoord + bx;
                     int z = zCoord + bz;
                     if (Math.abs(x) < 5 && Math.abs(z) < 5 && Math.abs(x) + Math.abs(y) + Math.abs(z) <= 6) {

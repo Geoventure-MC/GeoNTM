@@ -58,7 +58,7 @@ public class GUIScreenBobmazon extends CompatScreen {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null && player.getMainHandItem().getItem() == ModMeleeKitItems.bobmazon_hidden.get()
                 && player.getName().getString().equals("SolsticeUnlimitd")) {
-            Minecraft.getInstance().setScreen(null);
+            Minecraft.getInstance().gui.setScreen(null);
         }
     }
 
@@ -218,6 +218,6 @@ public class GUIScreenBobmazon extends CompatScreen {
     /** Opened by {@code ItemCatalog} on the client with the held catalogue's offers. */
     public static void open(ItemStack held) {
         List<Offer> offers = BobmazonOfferFactory.getOffers(held);
-        if (offers != null) Minecraft.getInstance().setScreen(new GUIScreenBobmazon(offers));
+        if (offers != null) Minecraft.getInstance().gui.setScreen(new GUIScreenBobmazon(offers));
     }
 }

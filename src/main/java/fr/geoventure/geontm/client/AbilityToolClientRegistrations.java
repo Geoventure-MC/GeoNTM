@@ -120,7 +120,7 @@ public final class AbilityToolClientRegistrations {
     /** 1.7 {@code ItemToolAbility.renderHUD}: the area ability's icon, inverted like the crosshair. */
     private static void renderAbilityHud(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.gui.screen() != null) return;
+        if (mc.player == null || mc.gui.hud.isHidden() || mc.gui.screen() != null) return;
 
         ItemStack stack = mc.player.getMainHandItem();
         if (!(stack.getItem() instanceof ItemToolAbility tool)) return;

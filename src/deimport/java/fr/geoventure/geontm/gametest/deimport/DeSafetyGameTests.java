@@ -217,7 +217,7 @@ public final class DeSafetyGameTests {
             CompoundTag ship = new CompoundTag();
             ship.put("plot", plot);
             ctx = DeImportGameTests.ctx(world, level.getServer());
-            Airships.convert(ctx, level.dimension().location().toString(), ship, "test ship");
+            Airships.convert(ctx, level.dimension().identifier().toString(), ship, "test ship");
             CompoundTag centrifuge = ctx.plotCells.stream().filter(t -> t.getLong("pos") == origin.asLong()).findFirst().orElse(null);
             helper.assertTrue(centrifuge != null && centrifuge.getLongArray("cells").length > 0, "the centrifuge's cells are listed: " + ctx.plotCells);
             Steps.live().run(ctx, level.getServer());

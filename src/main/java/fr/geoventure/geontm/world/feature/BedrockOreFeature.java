@@ -133,7 +133,7 @@ public final class BedrockOreFeature {
                     pos.set(x, origin.getY() + dy, z);
                     BlockState state = level.getBlockState(pos);
                     // 1.7 replaced stone here; at the modern world floor that stone is deepslate, or TerraFirmaCraft's rock
-                    if ((dy < 3 || state.is(Blocks.BEDROCK)) && (host.test(state, random) || state.is(Blocks.BEDROCK))) {
+                    if ((dy < 3 || state.is(Blocks.BEDROCK)) && (host.test(state, net.minecraft.core.BlockPos.ZERO, random) || state.is(Blocks.BEDROCK))) {
                         level.setBlock(pos, deposit.depthRock().defaultBlockState(), 2);
                     }
                 }

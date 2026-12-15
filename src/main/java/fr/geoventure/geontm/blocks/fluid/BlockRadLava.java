@@ -73,7 +73,7 @@ public class BlockRadLava extends BlockVolcanicLava {
         if (b.is(BlockTags.LOGS)) return ModFalloutBlocks.waste_log.get().defaultBlockState();
         if (b.is(BlockTags.PLANKS)) return ModBlocks.waste_planks.get().defaultBlockState();
         if (b.is(BlockTags.LEAVES)) return Blocks.FIRE.defaultBlockState();
-        if (b.is(BlockTags.DIAMOND_ORES)) return ModFalloutBlocks.ore_sellafield_radgem.get().defaultBlockState();
+        if (b.is(net.minecraft.tags.BlockItemTags.DIAMOND_ORES.block())) return ModFalloutBlocks.ore_sellafield_radgem.get().defaultBlockState();
         if (b.is(ModNuclearBlocks.ore_uranium.get()) || b.is(ModNuclearBlocks.ore_gneiss_uranium.get())) {
             // le schrabidium est réservé à Mercure : la lave radioactive ne le crée plus
             return ModFalloutBlocks.ore_sellafield_uranium_scorched.get().defaultBlockState();

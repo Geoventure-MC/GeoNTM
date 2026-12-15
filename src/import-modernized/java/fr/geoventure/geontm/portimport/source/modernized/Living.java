@@ -16,7 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.ItemStack;
 
@@ -151,7 +151,7 @@ final class Living {
             String id = effect.getString("forge:id");
             if (!ctx.tables.isSource(id)) continue;
             String to = ModernizedSource.EFFECTS.get(id);
-            MobEffect target = to == null || to.equals(IdTable.PARK) ? null : BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.tryParse(to));
+            MobEffect target = to == null || to.equals(IdTable.PARK) ? null : BuiltInRegistries.MOB_EFFECT.get(Identifier.tryParse(to));
             if (target == null) continue;
             effect.putString("forge:id", to);
             effect.putInt("Id", BuiltInRegistries.MOB_EFFECT.getId(target));

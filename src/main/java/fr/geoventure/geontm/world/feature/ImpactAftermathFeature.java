@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModDecoContent;
 import fr.geoventure.geontm.saveddata.TomSaveData;
 import com.mojang.serialization.Codec;
@@ -24,8 +26,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
 
@@ -55,7 +57,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.field;
  * chunk being generated only, so a tree a neighbour grew across the border loses its part inside this chunk, as it
  * did in 1.7's own post-populate wipe. The 1.7 decoration rolls were one per chunk, so is the 1-in-9 recovery roll.
  */
-public class ImpactAftermathFeature extends Feature<ImpactAftermathFeature.Config> {
+public class ImpactAftermathFeature extends LegacyFeature<ImpactAftermathFeature.Config> {
 
     /** {@code recovery_chance}: trees, huge mushrooms and cacti each come back one chunk in this many. */
     public record Config(BlockState impactDirt, int recoveryChance, float wipeDust) implements FeatureConfiguration {

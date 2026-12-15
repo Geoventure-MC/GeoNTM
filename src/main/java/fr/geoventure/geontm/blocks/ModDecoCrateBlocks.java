@@ -120,7 +120,7 @@ public final class ModDecoCrateBlocks {
 
     /** Renderer-drawn: nothing may cull or suffocate against the empty model. */
     private static UnaryOperator<BlockBehaviour.Properties> rendered(UnaryOperator<BlockBehaviour.Properties> base) {
-        return p -> base.apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false);
+        return p -> base.apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false);
     }
 
     // Crates

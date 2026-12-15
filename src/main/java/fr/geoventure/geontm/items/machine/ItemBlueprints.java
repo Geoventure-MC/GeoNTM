@@ -75,21 +75,21 @@ public class ItemBlueprints extends CompatItem implements ModelState {
         }
 
         if (!fr.geoventure.geontm.pont.PontProgression.rechercheAcquise(player, poolName)) {
-            player.displayClientMessage(Component.literal("Votre pays n'a pas la recherche pour copier ce schéma."), true);
+            player.sendOverlayMessage(Component.literal("Votre pays n'a pas la recherche pour copier ce schéma."));
             return InteractionResult.FAIL;
         }
         if (!player.isCreative() && !consumePaper(player)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         ItemStack copy = stack.copy();
         copy.setCount(1);
 
         if (player.isCreative()) {
-            player.drop(copy, false);
+            player.drop(copy, false, net.minecraft.util.Prediction.SERVER_ONLY);
         } else if (stack.getCount() < stack.getMaxStackSize()) {
             stack.grow(1);
         } else if (!player.getInventory().add(copy)) {
-            player.drop(copy, false);
+            player.drop(copy, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

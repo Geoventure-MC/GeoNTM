@@ -89,8 +89,8 @@ public final class NtmEntityRenderers {
             // 1.7 RenderQuacc pushed BossStatus from doRender, which ran only for an entity in range and in the frustum
             @Override
             public boolean shouldRender(Chicken entity,
-                                        Frustum frustum, double camX, double camY, double camZ) {
-                boolean render = super.shouldRender(entity, frustum, camX, camY, camZ);
+                                        Frustum frustum, double camX, double camY, double camZ, float partialTicks) {
+                boolean render = super.shouldRender(entity, frustum, camX, camY, camZ, partialTicks);
                 if (render) BossStatus.set(entity, BossEvent.BossBarColor.YELLOW);
                 return render;
             }

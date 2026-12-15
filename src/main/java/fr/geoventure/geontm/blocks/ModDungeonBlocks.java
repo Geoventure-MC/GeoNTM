@@ -219,7 +219,7 @@ public final class ModDungeonBlocks {
             .loot(Loot.nothing()).tag(BlockTag.PICKAXE);
     public static final RegistryObject<BlockLanternBehemoth> lantern_behemoth = block("lantern_behemoth", BlockLanternBehemoth::new,
             p -> p.strength(3.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
-                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false), null)
+                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false), null)
             .transform(Presets.rendered(DUMMY, Variants.product(Variants.uniform("facing", "north", "east", "south", "west"),
                     Variants.uniform("cell", "false", "true"))))
             .transform(Presets.sprite("geontm:blocks/block_rust"))
@@ -276,7 +276,7 @@ public final class ModDungeonBlocks {
     // Rebar (Material.iron, 15 / 20, block tab)
     public static final RegistryObject<BlockRebar> rebar = block("rebar", BlockRebar::new,
             p -> p.strength(15.0F, 12.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()
-                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false), GeoNtmTab.BLOCKS)
+                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false), GeoNtmTab.BLOCKS)
             .transform(Presets.shape(Models.renderType("minecraft:cutout", rebarModel())))
             .loot(Loot.self())
             .tag(BlockTag.PICKAXE);

@@ -29,7 +29,7 @@ public class BlockMultiblockCell extends CompatBlock {
      * The machines whose cells are their own block get it back from {@code TickingBlock} and state nothing.
      */
     public static Properties rigid(Properties properties) {
-        return properties.pushReaction(PushReaction.BLOCK);
+        return properties.pushReaction(PushReaction.IMMOVEABLE);
     }
 
     public BlockMultiblockCell(Properties properties) { super(properties); }

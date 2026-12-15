@@ -223,7 +223,7 @@ public final class ModDecoContent {
             plain("lantern", BlockLantern::new,
                     p -> p.strength(3.0F).sound(SoundType.METAL).lightLevel(s -> 15).noOcclusion()
                             .requiresCorrectToolForDrops()
-                            .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false),
+                            .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false),
                     GeoNtmTab.BLOCKS)
             .transform(Presets.rendered(Variants.product(Variants.uniform("facing", "north", "east", "south", "west"),
                     Variants.uniform("cell", "false", "true"))))
@@ -232,7 +232,7 @@ public final class ModDecoContent {
     /** DemonLamp: BlockContainer(Material.iron), metal sound, light 1.0, hardness 3. */
     public static final RegistryObject<DemonLamp> lamp_demon = plain("lamp_demon", DemonLamp::new,
             p -> p.strength(3.0F).sound(SoundType.METAL).lightLevel(s -> 15).noOcclusion().requiresCorrectToolForDrops()
-                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false), GeoNtmTab.BLOCKS)
+                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false), GeoNtmTab.BLOCKS)
             .transform(Presets.rendered(Variants.uniform("facing", "down", "up", "north", "south", "west", "east")))
             .loot(Loot.self())
             .tag(BlockTag.PICKAXE);
@@ -268,7 +268,7 @@ public final class ModDecoContent {
     /** The powered floodlight (Material.iron, 5/10; renderer-drawn facing x flip, item icon authored) and the bare light block its rays end in. */
     public static final RegistryObject<Floodlight> floodlight = plain("floodlight", Floodlight::new,
             p -> p.strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
-                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false), GeoNtmTab.BLOCKS)
+                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false), GeoNtmTab.BLOCKS)
             .transform(Presets.rendered(Variants.product(Variants.uniform("facing", "down", "up", "north", "south", "west", "east"),
                     Variants.uniform("flip", "false", "true"))))
             .loot(Loot.self())
@@ -282,7 +282,7 @@ public final class ModDecoContent {
     public static final RegistryObject<BlockSpinnyLight> spinny_light = plain("spinny_light", BlockSpinnyLight::new,
             p -> p.strength(5.0F, 3.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
                     .lightLevel(s -> s.getValue(BlockSpinnyLight.POWERED) ? 5 : 0)
-                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false), GeoNtmTab.BLOCKS,
+                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false), GeoNtmTab.BLOCKS,
             () -> Component.translatable("desc.spinnylight"))
             .transform(Presets.rendered(Variants.product(Variants.uniform("facing", "down", "up", "north", "south", "west", "east"),
                     Variants.uniform("powered", "false", "true"))))
@@ -291,7 +291,7 @@ public final class ModDecoContent {
 
     private static BlockBehaviour.Properties beamProperties(BlockBehaviour.Properties p) {
         return p.strength(-1.0F, 600_000.0F).lightLevel(s -> 15).noCollision().noOcclusion().replaceable()
-                .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false).noLootTable();
+                .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false).noLootTable();
     }
 
     // Bricks and concrete
@@ -394,7 +394,7 @@ public final class ModDecoContent {
     /** Item grate: the ten authored steel_grate heights, re-skinned with the wide top. */
     public static final RegistryObject<BlockGrateWide> steel_grate_wide = plain("steel_grate_wide", BlockGrateWide::new,
             p -> p.strength(2.0F, 3.0F).sound(Sounds.GRATE_SOUND).noOcclusion().requiresCorrectToolForDrops()
-                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false), GeoNtmTab.BLOCKS, GRATE_WIDE)
+                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false), GeoNtmTab.BLOCKS, GRATE_WIDE)
             .model(d -> d.models(grateWideModels())
                     .states(Variants.select("height", "0", "0", "1", "1", "2", "2", "3", "3", "4", "4",
                             "5", "5", "6", "6", "7", "7", "8", "8", "9", "9"))
@@ -511,7 +511,7 @@ public final class ModDecoContent {
     private static Reg.Handle<DecoModelBlock> model(String id, Function<BlockBehaviour.Properties, DecoModelBlock> factory,
                                                     float hardness, float resistance, boolean iron) {
         return plain(id, factory, p -> {
-            p = p.strength(hardness, resistance).noOcclusion().isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false);
+            p = p.strength(hardness, resistance).noOcclusion().isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false);
             return iron ? p.requiresCorrectToolForDrops() : p;
         }, GeoNtmTab.BLOCKS).transform(FURNITURE);
     }
@@ -626,7 +626,7 @@ public final class ModDecoContent {
                 : p -> new Spotlight(p, beamLength, type, on, off, onBlock);
         Reg.Handle<Spotlight> block = REG.block(id, factory,
                 p -> p.strength(0.5F).sound(SoundType.METAL).noOcclusion().noCollision().requiresCorrectToolForDrops()
-                        .lightLevel(s -> on ? 15 : 0).isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false)
+                        .lightLevel(s -> on ? 15 : 0).isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos, viewBox) -> false)
                         .dynamicShape());
         if (on) {
             REG.blockItem(block, Compat::blockDescription).tab(GeoNtmTab.BLOCKS);

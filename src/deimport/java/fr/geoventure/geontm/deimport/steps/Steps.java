@@ -32,7 +32,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -200,7 +200,7 @@ public final class Steps {
         @Override
         public @Nullable ServerLevel level(MinecraftServer server, String dim) {
             for (String name : new String[]{dim, DeAddons.rename(dim)}) {
-                ResourceLocation id = ResourceLocation.tryParse(name);
+                Identifier id = Identifier.tryParse(name);
                 ServerLevel level = id == null ? null : server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
                 if (level != null) return level;
             }
@@ -209,7 +209,7 @@ public final class Steps {
 
         private static void loot(DeCtx ctx, ServerLevel level, CompoundTag record, BlockPos pos, String id) {
             LootTable table = level.getServer().reloadableRegistries().getLootTable(
-                    ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(record.getString("table"))));
+                    ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(record.getString("table"))));
             BlockEntity be = level.getBlockEntity(pos);
             if (table == LootTable.EMPTY || !(be instanceof Container container)) {
                 ctx.parking.park("loot_table", record.getString("dim") + " " + pos.toShortString(), record.getString("table"), record);

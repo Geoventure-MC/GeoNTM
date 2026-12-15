@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.util;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.entity.mob.ai.EntityAIFireGun;
 import fr.geoventure.geontm.items.ModDataComponents;
 import fr.geoventure.geontm.items.ModGearItems;
@@ -225,6 +227,6 @@ public final class MobUtil {
 
     /** 1.7 {@code EntityLiving.canAttackClass}: anything but a creeper or a ghast, by exact class. */
     public static boolean canAttackClass(Entity entity) {
-        return entity.getType() != EntityType.CREEPER && entity.getType() != EntityType.GHAST;
+        return entity.getType() != EntityTypes.CREEPER && entity.getType() != EntityTypes.GHAST;
     }
 }

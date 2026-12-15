@@ -95,7 +95,7 @@ public final class LegacyBiomes {
 
     /** The biome of the start chunk's centre column at the surface: where 1.7 read it, and where vanilla checks the stub. */
     public static Holder<Biome> biomeAt(BiomeSource source, RandomState random, int x, int y, int z) {
-        return source.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z), random.sampler());
+        return source.createResolver(random.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED)).getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z));
     }
 
     static String id(Holder<Biome> biome) {

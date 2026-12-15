@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geontm.blocks.generic.BlockBobble;
 import fr.geoventure.geontm.blocks.generic.BobbleFigure;
@@ -129,7 +131,7 @@ public final class SpecialPlayerGameTests {
     /** Pu_238: Radiation III for 15 s on everything else within 3 blocks, and 0.4 of his own resistance. */
     public static void puRadiation(GameTestHelper helper) {
         Player pu = player(helper, ShadyUtil.Pu_238);
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(2, 1, 1));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(2, 1, 1));
         SpecialPlayers.tick(pu);
         var effect = Effects.getRegistered(pig, ModEffects.RADIATION.get());
         helper.assertTrue(effect != null && effect.getAmplifier() == 2 && effect.getDuration() == 300,
@@ -198,8 +200,8 @@ public final class SpecialPlayerGameTests {
         TileEntityMachineAssemblyMachine assembler = GameTestHelpers.blockEntity(helper, pos, TileEntityMachineAssemblyMachine.class);
         assembler.assemblerModule.recipe = recipe.name;
         ItemStack[] inputs = {ItemDrive.stack(EnumDriveType.KLAUS, 1), new ItemStack(ModItems.ingot_polymer.get(), 4),
-                ModIntermediateItems.circuit(EnumCircuitType.ADVANCED, 1), new ItemStack(Items.ORANGE_DYE, 2),
-                new ItemStack(Items.BLACK_DYE)};
+                ModIntermediateItems.circuit(EnumCircuitType.ADVANCED, 1), new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.ORANGE), 2),
+                new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.BLACK))};
         for (int i = 0; i < inputs.length; i++) {
             assembler.inventory.setStackInSlot(TileEntityMachineAssemblyMachine.SLOT_INPUT_START + i, inputs[i]);
         }

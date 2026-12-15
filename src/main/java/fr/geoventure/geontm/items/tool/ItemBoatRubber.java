@@ -63,7 +63,7 @@ public class ItemBoatRubber extends CompatItem {
         Compat.setInitialPos(boat, at.x, at.y, at.z);
         boat.setYRot(player.getYRot());
         if (level instanceof ServerLevel server) {
-            EntityType.<EntityBoatRubber>createDefaultStackConfig(server, stack, player).accept(boat);
+            EntityType.<EntityBoatRubber>createDefaultStackConfig(server, stack, player).apply(boat);
         }
 
         if (!level.noCollision(boat, boat.getBoundingBox())) return InteractionResult.FAIL;

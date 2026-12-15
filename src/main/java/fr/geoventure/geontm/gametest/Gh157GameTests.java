@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geontm.blocks.machine.ModMachineBlocks;
@@ -127,7 +129,7 @@ public final class Gh157GameTests {
      * blocks away; the distance in the tick before the first hit must be under 2 (plus one tick's walk).
      */
     private static void glyphid(GameTestHelper helper) {
-        Mob pig = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(2.5, 2, 5.5));
+        Mob pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new Vec3(2.5, 2, 5.5));
         EntityGlyphid bug = helper.spawn(ModNtmEntities.GLYPHID.get(), new Vec3(2.5, 2, 1.5));
         bug.setTarget(pig);
         double[] before = {bug.distanceTo(pig)};

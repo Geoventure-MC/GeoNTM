@@ -560,7 +560,7 @@ public record ConsumableTreatment(List<Trigger> triggers, boolean blockWhenPotio
         public void apply(Context context) {
             Vec3 motion = context.target.getDeltaMovement();
             context.target.setDeltaMovement(x.orElse(motion.x), y.orElse(motion.y), z.orElse(motion.z));
-            context.target.hurtMarked = true;
+            context.target.syncVelocity = true;
         }
     }
 
@@ -599,7 +599,7 @@ public record ConsumableTreatment(List<Trigger> triggers, boolean blockWhenPotio
 
     private static void giveOrDrop(Player player, ItemStack stack, boolean drop) {
         if (player == null) return;
-        if (!player.getInventory().add(stack) && drop) player.drop(stack, false);
+        if (!player.getInventory().add(stack) && drop) player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     private static <E extends Enum<E>> Codec<E> named(Class<E> type) {

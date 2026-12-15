@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.blocks.ModFalloutBlocks;
 import fr.geoventure.geontm.entity.ModNtmEntities;
@@ -70,7 +72,7 @@ public final class Fix1DGameTests {
      * falloff (250 * (10 - 8) / 10 = 50 on a 100-health geocore), creative players exempt.
      */
     public static void nukeDamageSource(GameTestHelper helper) {
-        LivingEntity geocore = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(2, 2, 2));
+        LivingEntity geocore = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(2, 2, 2));
         Vec3 at = geocore.position();
         Player creative = GameTestHelpers.mockPlayer(helper, GameType.CREATIVE);
         creative.setPos(at.x, at.y, at.z + 1);

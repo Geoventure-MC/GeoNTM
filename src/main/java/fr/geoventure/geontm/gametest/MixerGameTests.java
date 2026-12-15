@@ -51,7 +51,7 @@ public final class MixerGameTests {
         helper.assertTrue(MixerRecipes.getOutput(Fluids.BITUMEN)[0].solidInput != null,
                 "Bitumen must retain the any-tar ingredient");
         TagKey<Item> glassPanes = TagKey.create(Registries.ITEM, Ids.of("c", "glass_panes"));
-        helper.assertTrue(new ItemStack(Items.RED_STAINED_GLASS_PANE).is(glassPanes),
+        helper.assertTrue(new ItemStack(Items.STAINED_GLASS_PANE.pick(net.minecraft.world.item.DyeColor.RED)).is(glassPanes),
                 "Mixer construction must retain the old any-glass-pane ingredient");
         helper.succeed();
     }

@@ -20,7 +20,7 @@ import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -374,7 +374,7 @@ final class NeoBlockEntities {
     private static boolean hasAssemblyRecipe(NeoCtx ctx, String name) {
         if (ctx.server == null) return true;
         if (!name.startsWith("ass.")) return false;
-        ResourceLocation id = ResourceLocation.tryParse("geontm:assembly_machine/" + name.substring(4).toLowerCase(Locale.ROOT));
+        Identifier id = Identifier.tryParse("geontm:assembly_machine/" + name.substring(4).toLowerCase(Locale.ROOT));
         return id != null && ctx.server.getRecipeManager().byKey(id).isPresent();
     }
 

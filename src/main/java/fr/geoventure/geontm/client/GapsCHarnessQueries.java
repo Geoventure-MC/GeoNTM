@@ -64,7 +64,7 @@ public final class GapsCHarnessQueries {
         json.add("guard_rot", array(GeoNtmAnimations.getRelevantTransformation("GUARD_ROT")));
         json.add("recoil", array(GeoNtmAnimations.getRelevantTransformation("RECOIL")));
         json.addProperty("anim_running", GeoNtmAnimations.getRelevantAnim(0) != null);
-        json.addProperty("swinging", mc.player.swinging);
+        json.addProperty("swinging", mc.player.isSwinging());
         json.addProperty("equip", EquipProgress.mainHand());
         json.addProperty("equip_prev", EquipProgress.previousMainHand());
         json.addProperty("sparks", SparkParticles.active());

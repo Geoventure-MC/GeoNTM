@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModTerrainBlocks;
 import fr.geoventure.geontm.world.gen.ConfigPlacement;
 import fr.geoventure.geontm.world.gen.WorldgenKeys;
@@ -10,8 +12,8 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 /**
@@ -23,7 +25,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
  * <p>The schematic is a 5 x 6 x 5 plug reaching 6 blocks down: walls, a chamber of fluid and ore, two air layers and
  * a cap with the vent in the middle. Its corners and two cells of the second air layer are never written, as in 1.7.
  */
-public class Geyser extends Feature<Geyser.Config> {
+public class Geyser extends LegacyFeature<Geyser.Config> {
 
     public record Config(RuleTest surface, BlockState wall, BlockState fluid, BlockState ore, BlockState cap,
                          BlockState capAlt, BlockState vent) implements FeatureConfiguration {
@@ -65,7 +67,7 @@ public class Geyser extends Feature<Geyser.Config> {
         if (ConfigPlacement.value(WorldgenKeys.GEYSER_CHLORINE) <= 0) return false;
         Config c = context.config();
         BlockPos top = context.origin();
-        if (!c.surface().test(level.getBlockState(top.below()), context.random())) return false;
+        if (!c.surface().test(level.getBlockState(top.below()), net.minecraft.core.BlockPos.ZERO, context.random())) return false;
         generate(level, top.getX(), top.getY(), top.getZ(), c);
         return true;
     }

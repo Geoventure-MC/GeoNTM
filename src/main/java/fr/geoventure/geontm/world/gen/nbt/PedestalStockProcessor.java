@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /** Stocks every placed pedestal with the configured item (1.7's world-gen pedestal fills, e.g. Ike's divine shard). */
-public final class PedestalStockProcessor extends StructureProcessor {
+public final class PedestalStockProcessor implements StructureProcessor {
     private final Item item;
 
     public static final MapCodec<PedestalStockProcessor> MAP_CODEC =
@@ -31,7 +31,7 @@ public final class PedestalStockProcessor extends StructureProcessor {
         this.item = item;
     }
 
-    @Override protected StructureProcessorType<?> getType() { return NTMWorldGenerator.PEDESTAL_STOCK.get(); }
+    @Override public MapCodec<? extends StructureProcessor> codec() { return NTMWorldGenerator.PEDESTAL_STOCK.get(); }
 
     @Override
     public List<StructureBlockInfo> finalizeProcessing(ServerLevelAccessor level, BlockPos position, BlockPos referencePos,

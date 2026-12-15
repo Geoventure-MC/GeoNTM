@@ -16,7 +16,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.resources.language.LanguageManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -89,14 +89,14 @@ public final class GUIScreenCalculator extends CompatScreen {
     }
 
     private static boolean isEnter(int key) {
-        return key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER;
+        return key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER;
     }
 
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
         int key = event.key();
-        if (key == GLFW.GLFW_KEY_ESCAPE) return false;
-        if (!isEnter(key) && key != GLFW.GLFW_KEY_TAB && key != GLFW.GLFW_KEY_UP && key != GLFW.GLFW_KEY_DOWN) {
+        if (key == InputConstants.KEY_ESCAPE) return false;
+        if (!isEnter(key) && key != InputConstants.KEY_TAB && key != InputConstants.KEY_UP && key != InputConstants.KEY_DOWN) {
             event.keyPressed(inputField);
         }
         onKey(key);
@@ -112,7 +112,7 @@ public final class GUIScreenCalculator extends CompatScreen {
 
     /** 1.7 {@code keyTyped}, after the text box has taken the key. */
     private void onKey(int key) {
-        if (key == GLFW.GLFW_KEY_TAB) qmawMode = !qmawMode;
+        if (key == InputConstants.KEY_TAB) qmawMode = !qmawMode;
 
         if (qmawMode) trySearchForQMAW(key);
         else handleCalculator(key);
@@ -145,7 +145,7 @@ public final class GUIScreenCalculator extends CompatScreen {
             }
         }
 
-        if (key == GLFW.GLFW_KEY_DELETE && input.isEmpty()) deleteCalcHistoryEntry();
+        if (key == InputConstants.KEY_DELETE && input.isEmpty()) deleteCalcHistoryEntry();
 
         moveSelection(key);
 
@@ -192,7 +192,7 @@ public final class GUIScreenCalculator extends CompatScreen {
         sortQMAWResults(query, qmawResults);
 
         if (isEnter(key)) executeQMAW(history);
-        if (key == GLFW.GLFW_KEY_DELETE && history) deleteQMAWHistoryEntry();
+        if (key == InputConstants.KEY_DELETE && history) deleteQMAWHistoryEntry();
 
         moveSelection(key);
     }
@@ -210,7 +210,7 @@ public final class GUIScreenCalculator extends CompatScreen {
         selectedHist = -1;
 
         GuiUtil.playClickSound();
-        Minecraft.getInstance().setScreen(new GuiQMAW(page));
+        Minecraft.getInstance().gui.setScreen(new GuiQMAW(page));
     }
 
     private void deleteQMAWHistoryEntry() {
@@ -226,8 +226,8 @@ public final class GUIScreenCalculator extends CompatScreen {
 
     /** Up and down wrap through the shown rows; any other key clears the selection. */
     private void moveSelection(int key) {
-        if (key == GLFW.GLFW_KEY_UP) selectUp();
-        else if (key == GLFW.GLFW_KEY_DOWN) selectDown();
+        if (key == InputConstants.KEY_UP) selectUp();
+        else if (key == InputConstants.KEY_DOWN) selectDown();
         else selectedHist = -1;
     }
 
@@ -340,7 +340,7 @@ public final class GUIScreenCalculator extends CompatScreen {
             if (event.button() == MOUSE_LEFT) executeQMAW(isInputEmpty());
             else if (event.button() == MOUSE_MIDDLE && isInputEmpty()) deleteQMAWHistoryEntry();
         } else {
-            if (event.button() == MOUSE_LEFT) handleCalculator(GLFW.GLFW_KEY_ENTER);
+            if (event.button() == MOUSE_LEFT) handleCalculator(InputConstants.KEY_RETURN);
             else if (event.button() == MOUSE_MIDDLE) deleteCalcHistoryEntry();
         }
         return true;

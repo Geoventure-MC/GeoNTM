@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.entity.ModEntities;
 import fr.geoventure.geontm.entity.effect.EntityMist;
 import fr.geoventure.geontm.entity.projectile.EntityChemical;
@@ -43,7 +45,7 @@ public final class ChemicalSprayGameTests {
     }
 
     private static LivingEntity pig(GameTestHelper helper, BlockPos pos) {
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, pos);
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, pos);
         pig.setNoGravity(true);
         pig.setDeltaMovement(Vec3.ZERO);
         return pig;
@@ -53,7 +55,7 @@ public final class ChemicalSprayGameTests {
     private static float hit(EntityChemical chemical, LivingEntity target, double intensity) {
         target.setHealth(target.getMaxHealth());
         target.clearFire();
-        target.invulnerableTime = 0;
+        target.setInvulnerableTime(0);
         float before = target.getHealth();
         chemical.affect(target, intensity);
         return before - target.getHealth();
@@ -232,7 +234,7 @@ public final class ChemicalSprayGameTests {
                                     && now.y <= ty + 1.0E-6D && Math.abs((now.y - ty) - Math.rint(now.y - ty)) < 1.0E-6D,
                             (caller == 0 ? "spray" : "mist") + " seed " + seed + ": target (" + tx + ", " + ty + ", " + tz
                                     + ") but the pig is at " + now);
-                    helper.assertTrue(level.getBlockState(BlockPos.containing(now.x, now.y, now.z).below()).blocksMotion(),
+                    helper.assertTrue(level.getBlockState(BlockPos.containing(now.x, now.y, now.z).below()).isSolid(),
                             "a teleported pig must stand over a block that blocks movement, at " + now);
                     if (caller == 0) sprayMoved = true;
                     else mistMoved = true;

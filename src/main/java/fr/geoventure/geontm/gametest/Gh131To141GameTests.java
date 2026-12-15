@@ -41,7 +41,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -108,7 +108,7 @@ public final class Gh131To141GameTests {
     }
 
     private static ConfigSpreadPlacement placement(String key) {
-        return new ConfigSpreadPlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.DEFAULT, 1F, 1_700_016, Optional.empty(), key);
+        return new ConfigSpreadPlacement(Vec3i.ZERO, net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT, 1F, 1_700_016, Optional.empty(), key);
     }
 
     /** 1.7 {@code genBlueprintChest}: chunks with {@code abs(i) % 5000 < 16} on both axes. */

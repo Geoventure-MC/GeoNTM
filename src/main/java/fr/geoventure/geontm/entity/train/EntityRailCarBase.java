@@ -492,7 +492,7 @@ public abstract class EntityRailCarBase extends CompatEntity {
                     neighbor.couple(closestNeighborCoupling, this);
                     if(this.ltu != null) this.ltu.dissolveTrain();
                     if(neighbor.ltu != null) neighbor.ltu.dissolveTrain();
-                    player.swing(hand);
+                    player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 
                     player.sendSystemMessage(Component.literal(
                             "Coupled " + this.hashCode() + " (" + closestOwnCoupling.name() + ") to " + neighbor.hashCode() + " (" + closestNeighborCoupling.name() + ")"));

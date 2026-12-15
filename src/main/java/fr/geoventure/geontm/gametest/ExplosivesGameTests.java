@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.api.block.IToolable.ToolType;
 import fr.geoventure.geontm.blocks.bomb.BlockChargeBase;
 import fr.geoventure.geontm.blocks.bomb.Landmine;
@@ -47,7 +49,7 @@ public final class ExplosivesGameTests {
                 "AP mine trigger box must be the 1.7 1.5 x 1 box");
 
         // A mock player is not in the level's entity lists; a pig two blocks away is, and it is a LivingEntity.
-        LivingEntity pig = helper.spawn(EntityType.PIG, relative.east(2));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, relative.east(2));
         TileEntityLandmine.serverTick(helper.getLevel(), pos, helper.getLevel().getBlockState(pos), mine);
         helper.assertTrue(!mine.isPrimed(), "a mine must not prime while something stands in twice its trigger radius");
         helper.assertTrue(helper.getLevel().getBlockState(pos).is(block), "an unprimed mine must not detonate");

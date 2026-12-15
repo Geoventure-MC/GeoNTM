@@ -133,7 +133,7 @@ public final class TelexGameTests {
                 "TELEX channels and five-line transmit text did not persist");
 
         try (GameTestHelpers.MockServerPlayer fixture = GameTestHelpers.mockServerPlayer(helper)) {
-            fixture.player().setPos(telex.getBlockPos().getCenter());
+            fixture.player().setPos(net.minecraft.world.phys.Vec3.atCenterOf(telex.getBlockPos()));
             CompoundTag accepted = new CompoundTag();
             accepted.putString("tx1", "authorized");
             GeoNtmPackets.handleControl(fixture.player(), telex.getBlockPos(), accepted);

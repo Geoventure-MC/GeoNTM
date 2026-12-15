@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import fr.geoventure.geontm.world.feature.compat.OreConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import java.util.ArrayList;
@@ -86,7 +86,7 @@ public final class WorldFeatureGameTests {
                 .getGenerationSettings().features().get(6)) {
             String id = holder.unwrapKey().map(k -> Ids.keyId(k).toString()).orElse("");
             if (!id.equals("geontm:ore_gneiss_rare")) continue;
-            var config = holder.value().feature().value().config();
+            var config = holder.value().feature().value() instanceof fr.geoventure.geontm.world.feature.compat.LegacyFeature.Configured<?> c ? c.config() : null;
             helper.assertTrue(config instanceof OreConfiguration ore
                             && ore.targetStates.get(0).state.getBlock() == ModBlocks.ore_gneiss_rare.get(),
                     "geontm:ore_gneiss_rare places " + config);

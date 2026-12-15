@@ -20,7 +20,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -43,7 +43,7 @@ public final class DeLegacy {
     public static void register(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.DATA_COMPONENT_TYPE)) {
             for (String[] row : rows("components")) {
-                ResourceLocation id = ResourceLocation.parse(row[0]);
+                Identifier id = Identifier.parse(row[0]);
                 if (BuiltInRegistries.DATA_COMPONENT_TYPE.containsKey(id)) continue;
                 DataComponentType<Tag> type = DataComponentType.<Tag>builder().persistent(RAW)
                         .networkSynchronized(ByteBufCodecs.TAG).build();
@@ -51,13 +51,13 @@ public final class DeLegacy {
                 event.register(Registries.DATA_COMPONENT_TYPE, id, () -> type);
             }
         } else if (event.getRegistryKey().equals(Registries.LOOT_NUMBER_PROVIDER_TYPE)) {
-            event.register(Registries.LOOT_NUMBER_PROVIDER_TYPE, ResourceLocation.fromNamespaceAndPath("geontm_de", "config_scaled"),
+            event.register(Registries.LOOT_NUMBER_PROVIDER_TYPE, Identifier.fromNamespaceAndPath("geontm_de", "config_scaled"),
                     () -> ScaledRolls.TYPE);
         } else if (event.getRegistryKey().equals(Registries.ITEM)) {
             for (String[] row : rows("legacy_items")) {
-                ResourceLocation id = ResourceLocation.parse(row[0]);
+                Identifier id = Identifier.parse(row[0]);
                 if (BuiltInRegistries.ITEM.containsKey(id)) continue;
-                ResourceLocation target = ResourceLocation.parse(row[1]);
+                Identifier target = Identifier.parse(row[1]);
                 event.register(Registries.ITEM, id, () -> new LegacyItem(target, new Item.Properties()));
             }
         }
@@ -69,7 +69,7 @@ public final class DeLegacy {
     }
 
     public static boolean isRaw(String id) {
-        DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(ResourceLocation.parse(id));
+        DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(Identifier.parse(id));
         return type != null && RAW_TYPES.contains(type);
     }
 

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModOreBlocks;
 import fr.geoventure.geontm.lib.GeoNtmBlockTags;
 import fr.geoventure.geontm.world.gen.ConfigInt;
@@ -12,8 +14,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import java.util.List;
@@ -34,7 +36,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.lazy;
  * noiseZ is never read. The fields are seeded {@code seed + 101 + seed_offset} and {@code seed + 102 + seed_offset}
  * (1.7's static registration counter, pinned per layer).
  */
-public class OreLayer3DFeature extends Feature<OreLayer3DFeature.Config> {
+public class OreLayer3DFeature extends LegacyFeature<OreLayer3DFeature.Config> {
 
     public record Layer(BlockState state, double scaleH, double scaleV, double threshold, long seedOffset,
                         ConfigInt enabled) {
@@ -139,7 +141,7 @@ public class OreLayer3DFeature extends Feature<OreLayer3DFeature.Config> {
 
                     pos.set(x, y, z);
                     BlockState state = level.getBlockState(pos);
-                    if (Compat.isSolidRender(state) && c.host().test(state, rand)) {
+                    if (Compat.isSolidRender(state) && c.host().test(state, net.minecraft.core.BlockPos.ZERO, rand)) {
                         level.setBlock(pos, layer.state(), 2 | 16);
                     }
                 }

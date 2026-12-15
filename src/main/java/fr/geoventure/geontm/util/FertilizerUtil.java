@@ -36,8 +36,8 @@ public final class FertilizerUtil {
         if (!Plants.isValidBonemealTarget(growable, level, pos, state)) return false;
 
         if (level instanceof ServerLevel server) {
-            if (force || growable.isBonemealSuccess(level, level.getRandom(), pos, state)) {
-                growable.performBonemeal(server, level.getRandom(), pos, state);
+            if (force || growable.isBonemealSuccess(level, level.getRandom(), pos, state, net.minecraft.world.level.block.BonemealSource.INTERACTION)) {
+                growable.performBonemeal(server, level.getRandom(), pos, state, net.minecraft.world.level.block.BonemealSource.INTERACTION);
             }
         }
 

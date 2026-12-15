@@ -37,8 +37,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.animal.Cow;
-import net.minecraft.world.entity.animal.Squid;
+import net.minecraft.world.entity.animal.cow.Cow;
+import net.minecraft.world.entity.animal.squid.Squid;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 

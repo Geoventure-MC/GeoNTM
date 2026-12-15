@@ -21,7 +21,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import java.util.Optional;
@@ -140,7 +140,7 @@ public class MapGenBubble extends MapGenFeature<MapGenBubble.Config> {
             for (int bz = 15; bz >= 0; bz--) {
                 for (int by = yMin; by < yMax; by++) {
                     pos.set((chunkX << 4) + bx, by, (chunkZ << 4) + bz);
-                    if (!c.host().test(level.getBlockState(pos), hostRand)) continue;
+                    if (!c.host().test(level.getBlockState(pos), pos, hostRand)) continue;
                     int x = xCoord + bx;
                     int z = zCoord + bz;
                     int y = yCoord - by;

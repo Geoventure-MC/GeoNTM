@@ -39,7 +39,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -87,7 +87,7 @@ public final class ContinuumTarget implements Target {
     @Override
     public @Nullable List<String> advancementCriteria(String id) {
         if (server == null) return null;
-        AdvancementHolder holder = server.getAdvancements().get(ResourceLocation.parse(id));
+        AdvancementHolder holder = server.getAdvancements().get(Identifier.parse(id));
         return holder == null ? null : List.copyOf(holder.value().criteria().keySet());
     }
 
@@ -158,14 +158,14 @@ public final class ContinuumTarget implements Target {
      */
     @Override
     public boolean hasStructure(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Identifier rl = Identifier.tryParse(id);
         if (server == null || id.equals("INVALID")) return true;
         return rl != null && server.registryAccess().registryOrThrow(Registries.STRUCTURE).containsKey(rl);
     }
 
     @Override
     public boolean loadsPiece(CompoundTag piece) {
-        ResourceLocation rl = ResourceLocation.tryParse(piece.getString("id"));
+        Identifier rl = Identifier.tryParse(piece.getString("id"));
         if (rl == null || !BuiltInRegistries.STRUCTURE_PIECE.containsKey(rl)) return false;
         if (server == null || !(piece.get("pool_element") instanceof CompoundTag element)) return true;
         // vanilla takes a partial element too, and a template it cannot find as an empty one
@@ -267,7 +267,7 @@ public final class ContinuumTarget implements Target {
     @Override
     public int minSection(String dim) {
         if (server == null) return -4;
-        LevelStem stem = server.registryAccess().registryOrThrow(Registries.LEVEL_STEM).get(ResourceLocation.parse(dim));
+        LevelStem stem = server.registryAccess().registryOrThrow(Registries.LEVEL_STEM).get(Identifier.parse(dim));
         return stem == null ? -4 : stem.type().value().minY() >> 4;
     }
 

@@ -63,7 +63,7 @@ public final class ArmorHudOverlay {
 
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.options.hideGui) return;
+        if (mc.level == null || mc.player == null || mc.gui.hud.isHidden()) return;
 
         Player player = mc.player;
         // Creative never spends charge (ArmorFSBPowered.armorTick returns early there), so the bars

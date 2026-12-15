@@ -360,7 +360,7 @@ public final class MukeParticles {
                 ArrayList<VoxelShape> collisions = new ArrayList<>();
                 level.getBlockCollisions(null, bounds.expandTowards(initial.x, initial.y, initial.z))
                         .forEach(collisions::add);
-                collided = Entity.collideBoundingBox(null, initial, bounds, level, collisions);
+                collided = Entity.collideBoundingBox((net.minecraft.world.entity.Entity) null, initial, bounds, level, collisions);
             }
             x += collided.x;
             y += collided.y;

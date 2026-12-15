@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import fr.geoventure.geontm.blocks.ModDecoCrateBlocks;
 import fr.geoventure.geontm.blocks.ModDungeonBlocks;
 import fr.geoventure.geontm.blocks.ModExplosivesBlocks;
@@ -34,8 +36,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -52,7 +54,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.lazy;
  * Each feature also checks its own {@code geontm.cfg} keys, since mods that boost features near water place them again
  * without their placement.
  */
-public abstract class DungeonBlockFeature<C extends FeatureConfiguration> extends Feature<C> {
+public abstract class DungeonBlockFeature<C extends FeatureConfiguration> extends LegacyFeature<C> {
 
     /** The {@code WorldgenKeys} that must all be above 0 for the feature to place anything. */
     private final String[] keys;

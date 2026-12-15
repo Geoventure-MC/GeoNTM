@@ -2,9 +2,9 @@ package fr.geoventure.geontm.pont;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraftforge.client.event.ContainerScreenEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /**
  * Couche Geoventure des écrans principaux : un bandeau au-dessus de l'image d'origine, aux couleurs de la charte. Les
@@ -21,22 +21,22 @@ public final class BandeauInterfaces {
 
     private BandeauInterfaces() {}
 
-    public static void dessiner(ContainerScreenEvent.Render.Background event) {
-        AbstractContainerScreen<?> ecran = event.getContainerScreen();
+    public static void dessiner(ScreenEvent.Render.Background event) {
+        if (!(event.getScreen() instanceof AbstractContainerScreen<?> ecran)) return;
         String nom = ecran.getClass().getName();
         CategorieEcran categorie = CategorieEcran.de(nom);
         if (categorie == CategorieEcran.AUCUNE || ecran.getTitle().getString().isBlank()) return;
         boolean guerre = categorie == CategorieEcran.GUERRE;
-        int x = ecran.getGuiLeft();
-        int y = ecran.getGuiTop() - HAUTEUR;
+        int x = ecran.getLeftPos();
+        int y = ecran.getTopPos() - HAUTEUR;
         if (y < 0) return;
 
-        GuiGraphics g = event.getGuiGraphics();
-        int largeur = ecran.getXSize();
+        GuiGraphicsExtractor g = event.getGuiGraphics();
+        int largeur = ecran.getImageWidth();
         g.fill(x, y, x + largeur, y + HAUTEUR, FOND);
         g.fill(x, y, x + 3, y + HAUTEUR, guerre ? GUERRE : INDUSTRIE);
         Font police = Minecraft.getInstance().font;
         String titre = police.plainSubstrByWidth(ecran.getTitle().getString(), largeur - 12);
-        g.drawString(police, titre, x + 8, y + 3, TEXTE, false);
+        g.text(police, titre, x + 8, y + 3, TEXTE, false);
     }
 }

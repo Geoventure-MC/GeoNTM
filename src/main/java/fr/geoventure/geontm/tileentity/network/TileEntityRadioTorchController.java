@@ -134,7 +134,7 @@ public class TileEntityRadioTorchController extends TileEntityLoadedBase impleme
     }
 
     public boolean hasPermission(Player player) {
-        return player.distanceToSqr(worldPosition.getCenter()) < 256D;
+        return player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(worldPosition)) < 256D;
     }
 
     @Override

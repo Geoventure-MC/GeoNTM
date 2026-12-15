@@ -20,7 +20,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -184,7 +184,7 @@ public final class NeoCtx extends TableCtx {
         if (!tables.isSource(id)) return id;
         String to = effects.get(id);
         if (to == null || to.equals(IdTable.PARK)) return null;
-        ResourceLocation rl = ResourceLocation.tryParse(to);
+        Identifier rl = Identifier.tryParse(to);
         return rl != null && BuiltInRegistries.MOB_EFFECT.containsKey(rl) ? to : null;
     }
 

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.data.DepositDataMaps;
 import fr.geoventure.geontm.api.data.ReactorDataMaps;
@@ -607,7 +609,7 @@ public final class AddonEnumGameTests {
                     && "CARD_BOARD".equals(BlockBobble.BobbleType.PEEP.scrap),
                     "1.7's bobblehead credits");
             helper.assertTrue(ContaminationUtil.isRadImmune(
-                    new Ocelot(EntityType.OCELOT, helper.getLevel())),
+                    new Ocelot(EntityTypes.OCELOT, helper.getLevel())),
                     "1.7's ocelot is immune to radiation");
         }
         helper.assertTrue(IToolAreaAbility.RECURSION_STONE.get().test(Blocks.STONE.defaultBlockState()),

@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import fr.geoventure.geontm.Constants;
@@ -102,18 +104,18 @@ public final class RadiationDataGameTests {
         expectBlacklist(helper, ModArmorModItems.attachment_mask_mono.get(), mono);
         expectBlacklist(helper, ModArmorModItems.hazmat_paa_helmet.get(), List.of());
 
-        for (EntityType<?> type : List.of(ModNtmEntities.CREEPER_NUCLEAR.get(), ModNtmEntities.QUACKOS.get(), EntityType.MOOSHROOM,
-                EntityType.ZOMBIE, EntityType.HUSK, EntityType.DROWNED, EntityType.ZOMBIE_VILLAGER, EntityType.ZOMBIFIED_PIGLIN,
-                EntityType.SKELETON, EntityType.STRAY, EntityType.WITHER_SKELETON, EntityType.OCELOT, EntityType.CAT,
-                EntityType.ZOMBIE_HORSE, EntityType.SKELETON_HORSE, EntityType.ARMOR_STAND)) {
+        for (EntityType<?> type : List.of(ModNtmEntities.CREEPER_NUCLEAR.get(), ModNtmEntities.QUACKOS.get(), EntityTypes.MOOSHROOM,
+                EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.DROWNED, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.ZOMBIFIED_PIGLIN,
+                EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.WITHER_SKELETON, EntityTypes.OCELOT, EntityTypes.CAT,
+                EntityTypes.ZOMBIE_HORSE, EntityTypes.SKELETON_HORSE, EntityTypes.ARMOR_STAND)) {
             helper.assertTrue(type.builtInRegistryHolder().is(GeoNtmEntityTags.RADIATION_IMMUNE), EntityType.getKey(type) + " is not radiation immune");
         }
-        for (EntityType<?> type : List.of(EntityType.CREEPER, EntityType.COW, EntityType.VILLAGER, EntityType.PIG,
-                ModNtmEntities.DUCK.get(), EntityType.PLAYER)) {
+        for (EntityType<?> type : List.of(EntityTypes.CREEPER, EntityTypes.COW, EntityTypes.VILLAGER, EntityTypes.PIG,
+                ModNtmEntities.DUCK.get(), EntityTypes.PLAYER)) {
             helper.assertTrue(!type.builtInRegistryHolder().is(GeoNtmEntityTags.RADIATION_IMMUNE), EntityType.getKey(type) + " must not be radiation immune");
         }
-        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
-        LivingEntity cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(1, 2, 1));
+        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
+        LivingEntity cow = helper.spawnWithNoFreeWill(EntityTypes.COW, new BlockPos(1, 2, 1));
         helper.assertTrue(ContaminationUtil.isRadImmune(zombie) && !ContaminationUtil.isRadImmune(cow), "isRadImmune does not read the tag");
 
         helper.assertTrue(!BuiltInRegistries.BLOCK.getTagOrEmpty(GeoNtmBlockTags.RADIATION_RESISTANT).iterator().hasNext(),
@@ -138,24 +140,24 @@ public final class RadiationDataGameTests {
         withOverride(helper, RadiationDataMaps.TRANSFORMATIONS, """
                 {"values": {"minecraft:pig": {"threshold": 10, "result": "minecraft:zombified_piglin"},
                             "minecraft:sheep": {"threshold": 10, "chance": 2147483647, "result": "minecraft:zombie", "fallback_damage": 3}}}""", () -> {
-            LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, pos);
+            LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, pos);
             GeoNtmLivingProps.setRadiation(pig, 9);
             EntityEffectHandler.onUpdate(pig);
             helper.assertTrue(!pig.isRemoved(), "a pig below the threshold must stay");
             GeoNtmLivingProps.setRadiation(pig, 10);
             EntityEffectHandler.onUpdate(pig);
             helper.assertTrue(pig.isRemoved() && !helper.getLevel().getEntitiesOfClass(LivingEntity.class, box,
-                    e -> e.getType() == EntityType.ZOMBIFIED_PIGLIN).isEmpty(), "the pig did not become a zombified piglin");
+                    e -> e.getType() == EntityTypes.ZOMBIFIED_PIGLIN).isEmpty(), "the pig did not become a zombified piglin");
 
-            LivingEntity sheep = helper.spawnWithNoFreeWill(EntityType.SHEEP, pos);
+            LivingEntity sheep = helper.spawnWithNoFreeWill(EntityTypes.SHEEP, pos);
             float health = sheep.getHealth();
             GeoNtmLivingProps.setRadiation(sheep, 10);
             EntityEffectHandler.onUpdate(sheep);
             helper.assertTrue(!sheep.isRemoved() && sheep.getHealth() == health - 3F,
                     "a failed roll must deal the fallback damage, health " + sheep.getHealth() + " of " + health);
-            helper.assertTrue(RadiationDataMaps.TRANSFORMATIONS.get(EntityType.COW) != null, "the override dropped the shipped values");
+            helper.assertTrue(RadiationDataMaps.TRANSFORMATIONS.get(EntityTypes.COW) != null, "the override dropped the shipped values");
         });
-        helper.assertTrue(RadiationDataMaps.TRANSFORMATIONS.get(EntityType.PIG) == null, "the shipped values were not restored");
+        helper.assertTrue(RadiationDataMaps.TRANSFORMATIONS.get(EntityTypes.PIG) == null, "the shipped values were not restored");
         helper.succeed();
     }
 
@@ -169,7 +171,7 @@ public final class RadiationDataGameTests {
                     && EntityEffectHandler.craterBiomeRad(plains(helper), true) == 6F, "the biome entry was not read");
         });
         withOverride(helper, RadiationDataMaps.DIMENSION_RADIATION, "{\"values\": {\"" + dimension + "\": 100}}", () -> {
-            LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+            LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
             GeoNtmLivingProps.setRadiation(pig, 0);
             EntityEffectHandler.onUpdate(pig);
             double rad = GeoNtmLivingProps.getRadiation(pig);

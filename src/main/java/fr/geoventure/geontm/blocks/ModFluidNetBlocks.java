@@ -155,7 +155,7 @@ public final class ModFluidNetBlocks {
             .transform(Presets.rendered(Variants.uniform("facing", "north", "east", "south", "west")).and(SELF_PICKAXE));
     public static final RegistryObject<FlowControlPump> flow_control_pump = REG.block("flow_control_pump", FlowControlPump::new,
             p -> p.strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
-                    .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false))
+                    .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false))
             .transform(FOLDED);
 
     // --- storage barrels ---

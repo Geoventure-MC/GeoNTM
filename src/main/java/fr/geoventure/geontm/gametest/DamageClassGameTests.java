@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.entity.ModNtmEntities;
 import fr.geoventure.geontm.entity.mob.glyphid.EntityGlyphid;
 import fr.geoventure.geontm.items.ModArmorSetItems;
@@ -58,7 +60,7 @@ public final class DamageClassGameTests {
     }
 
     private static LivingEntity suited(GameTestHelper helper, BlockPos pos) {
-        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, pos);
+        LivingEntity zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, pos);
         zombie.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModArmorSetItems.hev_plate.get()));
         return zombie;
     }

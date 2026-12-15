@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.blocks.ModExplosivesBlocks;
 import fr.geoventure.geontm.blocks.ModFluidNetBlocks;
@@ -209,10 +211,10 @@ public final class RcBombGameTests {
         double cz = at.getZ() + 0.5;
         float vanilla = lostToBlast(helper, false, cx, cy, cz);
         Player shooter = GameTestHelpers.mockPlayer(helper, GameType.SURVIVAL);
-        Arrow arrow = new Arrow(EntityType.ARROW, helper.getLevel());
+        Arrow arrow = new Arrow(EntityTypes.ARROW, helper.getLevel());
         arrow.setOwner(shooter);
         arrow.setPos(cx, cy, cz);
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(11, 2, 3));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(11, 2, 3));
         if (pig instanceof Mob mob) mob.setNoAi(true);
         // The vanilla factor leaves the pig a sliver of health; only the 1.7 amount kills it.
         pig.setHealth(vanilla + 0.05F);
@@ -224,7 +226,7 @@ public final class RcBombGameTests {
     }
 
     private static float lostToBlast(GameTestHelper helper, boolean legacy, double cx, double cy, double cz) {
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(11, 2, 3));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(11, 2, 3));
         if (pig instanceof Mob mob) mob.setNoAi(true);
         float before = pig.getHealth();
         if (legacy) {

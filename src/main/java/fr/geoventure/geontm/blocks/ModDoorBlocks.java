@@ -83,7 +83,7 @@ public final class ModDoorBlocks {
             .and(handle -> handle.loot(Loot.self()).tag(BlockTag.PICKAXE));
 
     private static BlockBehaviour.Properties dummyable(BlockBehaviour.Properties p) {
-        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false);
+        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false);
     }
 
     /**
@@ -151,7 +151,7 @@ public final class ModDoorBlocks {
         }
         Models.Group doorModels = models;
         return REG.<DoorBlock>block(name, p -> BlockSets.door(Sets.MOD_DOOR_TYPE, p),
-                        p -> p.requiresCorrectToolForDrops().strength(hardness, resistance).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY))
+                        p -> p.requiresCorrectToolForDrops().strength(hardness, resistance).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.POPPED))
                 .model(d -> d.models(doorModels).states(doorStates()).item(Models.generated("geontm:items/" + name)))
                 .loot(Loot.selfWhen("half", "lower"))
                 .tag(BlockTag.PICKAXE);

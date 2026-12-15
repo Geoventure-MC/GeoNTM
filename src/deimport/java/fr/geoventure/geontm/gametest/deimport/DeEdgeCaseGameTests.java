@@ -50,7 +50,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -145,7 +145,7 @@ public final class DeEdgeCaseGameTests {
             helper.assertTrue(expected > 0 && stacks == expected, "the loot rolled once: " + stacks + " stacks, one roll gives " + expected);
             DeImportGameTests.delete(once.world);
 
-            Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("geontm:machine_chemical_plant"));
+            Block block = BuiltInRegistries.BLOCK.get(Identifier.parse("geontm:machine_chemical_plant"));
             BlockMultiblockCore machine = (BlockMultiblockCore) block;
             BlockPos core = helper.absolutePos(new BlockPos(3, 2, 5));
             BlockState state = machine.defaultBlockState().setValue(BlockMultiblockCore.FACING, Direction.NORTH);
@@ -684,7 +684,7 @@ public final class DeEdgeCaseGameTests {
     }
 
     private static String dim(ServerLevel level) {
-        return level.dimension().location().toString();
+        return level.dimension().identifier().toString();
     }
 
     private static Path regionWith(Path world, List<ChunkPos> positions) throws IOException {

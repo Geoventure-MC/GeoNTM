@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geontm.blocks.ModFallingBlocks;
 import fr.geoventure.geontm.blocks.ModFalloutBlocks;
@@ -63,7 +65,7 @@ public final class ChemicalImpactGameTests {
     }
 
     private static LivingEntity pig(GameTestHelper helper, BlockPos pos) {
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, pos);
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, pos);
         pig.setNoGravity(true);
         pig.setDeltaMovement(Vec3.ZERO);
         return pig;

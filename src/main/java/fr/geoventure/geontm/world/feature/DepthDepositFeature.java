@@ -1,12 +1,14 @@
 package fr.geoventure.geontm.world.feature;
 
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 /**
  * {@code geontm:depth_deposit}: one 1.7 {@code DepthDeposit.generate} sphere at the placed position: the ore core
@@ -16,7 +18,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
  * {@code y = yMin + rand.nextInt(3)}) is the placed feature's {@code rarity_filter} + {@code in_square} +
  * {@code height_range}.
  */
-public class DepthDepositFeature extends Feature<DepthDepositFeature.Config> {
+public class DepthDepositFeature extends LegacyFeature<DepthDepositFeature.Config> {
 
     /** {@code ore} inside {@code fill}, {@code filler} out to {@code size}, replacing {@code host} (and bedrock). */
     public record Config(BlockState ore, BlockState filler, BlockState host, int size, float fill) implements FeatureConfiguration {

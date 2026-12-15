@@ -15,7 +15,7 @@ public final class GunHudOverlay {
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null
-                || (minecraft.options.hideGui && minecraft.gui.screen() == null)) return;
+                || (minecraft.gui.hud.isHidden() && minecraft.gui.screen() == null)) return;
 
         Player player = minecraft.player;
         ItemStack stack = player.getMainHandItem();

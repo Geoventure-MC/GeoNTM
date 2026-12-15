@@ -13,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.IntSupplier;
@@ -39,7 +38,7 @@ import java.util.stream.Stream;
  * <p>The values come from {@link WorldgenKeys}; an unknown key keeps nothing and logs once, so a typo cannot silently
  * generate at a default.
  */
-public final class ConfigPlacement extends PlacementModifier {
+public final class ConfigPlacement implements PlacementModifier {
 
     public enum Mode {
         COUNT, CHANCE, SWITCH, UNSTRUCTURED;
@@ -68,7 +67,7 @@ public final class ConfigPlacement extends PlacementModifier {
     ).apply(i, ConfigPlacement::new));
 
     /** Set by {@code ModFeatures} once the type is registered. */
-    public static Supplier<PlacementModifierType<?>> TYPE;
+    public static Supplier<MapCodec<? extends PlacementModifier>> TYPE;
 
     private final String key;
     private final Mode mode;
@@ -81,29 +80,30 @@ public final class ConfigPlacement extends PlacementModifier {
     }
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
+    public void modify(PlacementContext context, RandomSource random, BlockPos pos, java.util.function.Consumer<BlockPos> output) {
         if (mode == Mode.UNSTRUCTURED) {
             MinecraftServer server = context.getLevel().getLevel().getServer();
-            return server != null && GenerationOptions.structures(server) ? Stream.empty() : Stream.of(pos);
+            if (!(server != null && GenerationOptions.structures(server))) output.accept(pos);
+            return;
         }
         int v = value(key);
         switch (mode) {
             case COUNT -> {
                 int n = v * multiplier;
-                return n <= 0 ? Stream.empty() : IntStream.range(0, n).mapToObj(k -> pos);
+                for (int k = 0; k < n; k++) output.accept(pos);
             }
             case CHANCE -> {
                 // vanilla rarity_filter's own draw, so a world generates exactly as with the static file it replaces
-                return v > 0 && random.nextFloat() < 1.0F / (float) v ? Stream.of(pos) : Stream.empty();
+                if (v > 0 && random.nextFloat() < 1.0F / (float) v) output.accept(pos);
             }
             default -> {
-                return v != 0 ? Stream.of(pos) : Stream.empty();
+                if (v != 0) output.accept(pos);
             }
         }
     }
 
     @Override
-    public PlacementModifierType<?> type() {
+    public MapCodec<? extends PlacementModifier> codec() {
         return TYPE.get();
     }
 }

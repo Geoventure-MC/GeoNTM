@@ -22,7 +22,7 @@ public final class RadioLogicMenu extends AbstractContainerMenu {
     }
     public @Nullable TileEntityRadioTorchLogic logic() { return logic; }
     @Override public boolean stillValid(Player player) {
-        return logic != null && !logic.isRemoved() && player.distanceToSqr(logic.getBlockPos().getCenter()) <= 64D;
+        return logic != null && !logic.isRemoved() && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(logic.getBlockPos())) <= 64D;
     }
     @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
 }

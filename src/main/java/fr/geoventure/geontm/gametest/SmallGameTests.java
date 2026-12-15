@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModFalloutBlocks;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
@@ -82,8 +84,8 @@ public final class SmallGameTests {
     }
 
     private static void fireNow(GameTestHelper helper) {
-        LivingEntity bare = helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1));
-        LivingEntity armored = helper.spawn(EntityType.PIG, new BlockPos(3, 1, 1));
+        LivingEntity bare = helper.spawn(EntityTypes.PIG, new BlockPos(1, 1, 1));
+        LivingEntity armored = helper.spawn(EntityTypes.PIG, new BlockPos(3, 1, 1));
         ItemStack boots = new ItemStack(Items.IRON_BOOTS);
         CompatEnchantments.enchantFireProtection(helper.getLevel(), boots, 4);
         armored.setItemSlot(EquipmentSlot.FEET, boots);
@@ -145,7 +147,7 @@ public final class SmallGameTests {
                 "the fallout layer scheduled a tick; 1.7's has none");
         double before = ChunkRadiationManager.proxy.getRadiation(level, layer);
 
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(4, 1, 4));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(4, 1, 4));
         state.getBlock().stepOn(level, layer, state, pig);
         var effect = Effects.getRegistered(pig, ModEffects.RADIATION.get());
         helper.assertTrue(effect != null && effect.getAmplifier() == 0 && effect.getDuration() == 12000,
@@ -174,7 +176,7 @@ public final class SmallGameTests {
         BlockPos rel = new BlockPos(2, 1, 2);
         BlockPos abs = helper.absolutePos(rel);
         double before = ChunkRadiationManager.proxy.getRadiation(level, abs);
-        Mob pig = helper.spawn(EntityType.PIG, rel);
+        Mob pig = helper.spawn(EntityTypes.PIG, rel);
         pig.setNoAi(true); // a wandering pig can leave the 2.5-block aura within 40 ticks
         EntityZirnoxDebris debris = helper.spawn(ModEntities.ZIRNOX_DEBRIS.get(), new Vec3(2.5, 1.1, 3.5));
         debris.setDebrisType(EntityZirnoxDebris.DebrisType.ELEMENT);
@@ -193,7 +195,7 @@ public final class SmallGameTests {
 
     /** The lock-on target is stored as the entity's UUID (never its network id) and resolves back on the server. */
     private static void lockon(GameTestHelper helper) {
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(1, 1, 1));
         ItemStack stinger = new ItemStack(ModGunItems.gun_stinger.get());
         ItemGunBaseNT.setLockonTarget(stinger, pig);
         helper.assertTrue(pig.getUUID().toString().equals(ItemGunBaseNT.getLockonTarget(stinger)),

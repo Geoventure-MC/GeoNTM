@@ -31,7 +31,7 @@ public final class RadCounterOverlay {
 
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.options.hideGui) return;
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.gui.hud.isHidden()) return;
         if (!carriesCounter(mc.player) || hasCustomGeiger(mc.player)) return;
 
         float in = (float) GeoNtmLivingProps.getRadiation(mc.player);

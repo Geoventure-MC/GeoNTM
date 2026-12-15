@@ -26,7 +26,7 @@ public final class RadarUtilityClientRegistrations {
         sink.register(ModRadarUtilityMenus.FORCEFIELD.get(), GUIForceField::new);
         sink.register(ModRadarUtilityMenus.SOYUZ_CAPSULE.get(), GUISoyuzCapsule::new);
         // 1.7 GUI id 0: the radar map is a client-only screen with no menu
-        MachineRadar.OPEN_SCREEN = radar -> Minecraft.getInstance().setScreen(new GUIMachineRadarNT(radar));
+        MachineRadar.OPEN_SCREEN = radar -> Minecraft.getInstance().gui.setScreen(new GUIMachineRadarNT(radar));
     }
 
     public static void registerRenderers(GeoNtmBlockEntityRenderers.Sink sink) {

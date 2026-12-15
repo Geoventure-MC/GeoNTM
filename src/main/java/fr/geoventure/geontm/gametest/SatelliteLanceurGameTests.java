@@ -154,7 +154,7 @@ public final class SatelliteLanceurGameTests {
     }
 
     private static @Nullable UUID tagged(ItemStack stack) {
-        return stack.getTag() != null && stack.getTag().hasUUID(CLE) ? stack.getTag().getUUID(CLE) : null;
+        return fr.geoventure.geontm.pont.PontEspace.lanceur(stack);
     }
 
     private static ItemStack satellite() {

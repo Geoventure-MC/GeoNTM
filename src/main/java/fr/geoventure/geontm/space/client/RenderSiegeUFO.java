@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
 
@@ -36,8 +36,8 @@ public class RenderSiegeUFO extends CompatEntityRenderer<EntitySiegeUFO, RenderS
         state.spin = (entity.tickCount + partialTicks) * 5 % 360D;
         state.alive = entity.isAlive();
         state.tilt = entity.deathTime + partialTicks;
-        state.hurt = entity.invulnerableTime - partialTicks;
-        state.hurtActive = entity.invulnerableTime > 0;
+        state.hurt = entity.getInvulnerableTime() - partialTicks;
+        state.hurtActive = entity.getInvulnerableTime() > 0;
         state.skin = SpaceMobModels.texture("ufo_siege_" + entity.getTier().name);
     }
 
@@ -66,6 +66,6 @@ public class RenderSiegeUFO extends CompatEntityRenderer<EntitySiegeUFO, RenderS
         float tilt;
         float hurt;
         boolean hurtActive;
-        ResourceLocation skin;
+        Identifier skin;
     }
 }

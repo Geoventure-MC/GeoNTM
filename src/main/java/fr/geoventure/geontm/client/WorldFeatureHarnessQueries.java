@@ -243,8 +243,8 @@ public final class WorldFeatureHarnessQueries {
                 var found = structure.site(registries, rand, new ChunkPos(cx, cz), terrain);
                 if (found.isEmpty()) continue;
                 ScatteredStructure.Site site = found.get();
-                var biome = generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(site.x()), QuartPos.fromBlock(site.y()),
-                        QuartPos.fromBlock(site.z()), state.sampler());
+                var biome = generator.getBiomeSource().createResolver(state.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED)).getNoiseBiome(QuartPos.fromBlock(site.x()), QuartPos.fromBlock(site.y()),
+                        QuartPos.fromBlock(site.z()));
                 if (!structure.biomes().contains(biome)) continue;
                 int depth = 0;
                 while (terrain.block(site.x(), site.y() - 1 - depth, site.z()) == LegacyDungeonBlocks.Blocks.water) depth++;

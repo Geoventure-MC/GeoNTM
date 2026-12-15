@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.entity.item;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geocore.data.CompatPrimedTnt;
 import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;

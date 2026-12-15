@@ -67,7 +67,7 @@ public final class ModEnergyBedrockBlocks {
             REG.block("red_wire_coated", WireCoated::new, iron()).transform(Presets.cubeAll().and(IRON));
     /** 1.7 blockTab; renderer-drawn, so nothing may cull or suffocate against it. */
     public static final RegistryObject<Charger> charger = REG.block("charger", Charger::new,
-            p -> iron().apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false))
+            p -> iron().apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false))
             .transform(Presets.rendered(Variants.uniform("facing", "north", "east", "south", "west")).and(IRON))
             .transform(ModEnergyBedrockBlocks::chargerItem);
 

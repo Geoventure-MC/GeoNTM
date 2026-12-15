@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModDecoContent;
 import fr.geoventure.geontm.blocks.generic.DungeonSpawner.EnumSpawnerType;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
@@ -44,7 +46,7 @@ public final class X5894ContentGameTests {
                 "the rock mill crushes bog dirt");
 
         helper.assertTrue(ModTerrainItems.bacteria_anthrax_inert.get() != null, "inert anthrax is registered");
-        var pig = helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1));
+        var pig = helper.spawn(EntityTypes.PIG, new BlockPos(1, 1, 1));
         pig.setHealth(5F);
         GeoNtmLivingProps.applyAnthrax(pig);
         pig.heal(4F);

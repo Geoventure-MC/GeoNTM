@@ -59,7 +59,7 @@ public class ItemTeleLink extends CompatItem {
                     SoundSource.PLAYERS, 1.0F, 1.0F);
             player.sendSystemMessage(Component.literal("[TeleLink] Set teleporter exit to "
                     + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + ".").withStyle(ChatFormatting.AQUA));
-            player.swing(context.getHand(), true);
+            player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
             return InteractionResult.SUCCESS;
         }
 
@@ -78,7 +78,7 @@ public class ItemTeleLink extends CompatItem {
                 SoundSource.PLAYERS, 1.0F, 1.0F);
         player.sendSystemMessage(Component.literal("[TeleLink] Teleporters destination has been set!")
                 .withStyle(ChatFormatting.AQUA));
-        player.swing(context.getHand(), true);
+        player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         return InteractionResult.SUCCESS;
     }
 

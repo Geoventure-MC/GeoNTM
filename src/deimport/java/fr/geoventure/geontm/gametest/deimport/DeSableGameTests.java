@@ -25,7 +25,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -139,7 +139,7 @@ public final class DeSableGameTests {
         BlockPos owned = helper.absolutePos(new BlockPos(3, 1, 1));
         try {
             DeCtx earlier = DeImportGameTests.ctx(world, level.getServer());
-            String dim = level.dimension().location().toString();
+            String dim = level.dimension().identifier().toString();
             int dx = 10000 << 7 << 4;
             BlockPos cable = new BlockPos(1, 64, 1), core = new BlockPos(5, 64, 5);
             // an older run cut short before its live phase: its records at the plot place wait in a shard
@@ -187,7 +187,7 @@ public final class DeSableGameTests {
             CompoundTag lost = new CompoundTag();
             lost.putBoolean("conductor", true);
             lost.putLongArray("cells", new long[]{cell.asLong()});
-            helper.setBlock(new BlockPos(2, 1, 1), BuiltInRegistries.BLOCK.get(ResourceLocation.parse(cableState.getString("Name"))));
+            helper.setBlock(new BlockPos(2, 1, 1), BuiltInRegistries.BLOCK.get(Identifier.parse(cableState.getString("Name"))));
             PowerGraph.get(level).addNode(real.asLong(), CableData.INSTANCE, MachineCaps.FACE_MASK_ALL);
             CompoundTag standing = new CompoundTag();
             standing.putBoolean("conductor", true);

@@ -216,7 +216,7 @@ public final class Fix3GameTests {
         // ChemicalPlantRecipes:236 meth: Items.dye meta 3 is cocoa beans
         ChemicalPlantRecipes.INSTANCE.registerRecipes();
         GenericRecipe meth = ChemicalPlantRecipes.INSTANCE.getRecipe("chem.meth");
-        helper.assertTrue(countFor(meth, new ItemStack(Items.COCOA_BEANS)) == 2 && countFor(meth, new ItemStack(Items.BROWN_DYE)) == -1,
+        helper.assertTrue(countFor(meth, new ItemStack(Items.COCOA_BEANS)) == 2 && countFor(meth, new ItemStack(Items.DYE.pick(net.minecraft.world.item.DyeColor.BROWN))) == -1,
                 "chem.meth takes 2 cocoa beans");
         // PlasmaForgeRecipes:183 REDD; :103 fusion vessel uses the motor component
         PlasmaForgeRecipes.INSTANCE.registerRecipes();

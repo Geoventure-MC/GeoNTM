@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.machine.pile.ModPileBlocks;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
@@ -155,7 +157,7 @@ public final class Hazard17GameTests {
 
     /** The hazard types' per-application amounts, with the hazard tick's rate folded in. */
     public static void hazardTypes17(GameTestHelper helper) {
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         int rate = IHazardType.hazardRate;
         try {
             // digamma: level / 20 per tick, the stack size ignored
@@ -193,7 +195,7 @@ public final class Hazard17GameTests {
 
     /** 1.7 GeoNtmPotion.radaway: level + 1 RAD removed every tick. */
     public static void radaway17(GameTestHelper helper) {
-        LivingEntity pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
         // Mutation makes the pig radiation-immune to the environment (neighbouring plots irradiate their chunks),
         // while RadAway removes rads straight from the props, as 1.7's incrementRadiation did.
         Effects.addRegistered(pig, ModEffects.MUTATION.get(), 200, 0);
@@ -221,9 +223,9 @@ public final class Hazard17GameTests {
     private static void lungDisease17Now(GameTestHelper helper) {
         helper.assertTrue(EntityHbmProps.MAX_BLACKLUNG == 2 * 60 * 60 * 20,
                 "max black lung must be 1.7's 144000, got " + EntityHbmProps.MAX_BLACKLUNG);
-        LivingEntity healing = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 1));
-        LivingEntity sick = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 1));
-        LivingEntity doomed = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 3));
+        LivingEntity healing = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 1));
+        LivingEntity sick = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(3, 2, 1));
+        LivingEntity doomed = helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(1, 2, 3));
         int max = EntityHbmProps.MAX_BLACKLUNG;
         int below = (int) (max * 0.4); // under half: heals one a tick
         int above = (int) (max * 0.8); // over half: stays; over 75%: weakness III

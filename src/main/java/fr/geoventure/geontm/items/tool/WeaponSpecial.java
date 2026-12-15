@@ -150,7 +150,7 @@ public class WeaponSpecial extends CompatSwordItem {
     /** 1.7 added straight onto {@code motionX/Y/Z}; a player target only moves if the server says so. */
     static void push(LivingEntity entity, Vec3 delta) {
         entity.setDeltaMovement(entity.getDeltaMovement().add(delta));
-        entity.hurtMarked = true;
+        entity.syncVelocity = true;
     }
 
     @Override

@@ -9,7 +9,7 @@ import fr.geoventure.geontm.pont.PeuplementPlanetes;
 import fr.geoventure.geontm.pont.PontEspace;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -21,8 +21,8 @@ public final class PontsEspaceGameTests {
 
     private PontsEspaceGameTests() {}
 
-    private static ResourceLocation id(String s) {
-        return new ResourceLocation(s);
+    private static Identifier id(String s) {
+        return Identifier.parse(s);
     }
 
     /** L'astre d'une dimension d'orbite et sa surface : les six astres d'Ad Astra, Glacio inclus. */

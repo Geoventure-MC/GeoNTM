@@ -77,7 +77,7 @@ public final class WorldgenConfigGameTests {
         RandomSource rand = RandomSource.create(0L);
         for (Block block : BuiltInRegistries.BLOCK) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-                if (rule.test(state, rand) != old.test(state)) return String.valueOf(state);
+                if (rule.test(state, net.minecraft.core.BlockPos.ZERO, rand) != old.test(state)) return String.valueOf(state);
             }
         }
         return null;

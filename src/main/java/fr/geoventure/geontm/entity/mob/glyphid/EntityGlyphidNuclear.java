@@ -169,7 +169,7 @@ public class EntityGlyphidNuclear extends EntityGlyphid {
                             EntityParasiteMaggot maggot = new EntityParasiteMaggot(EntityParasiteMaggot.TYPE.get(), server);
                             maggot.snapTo(getX() + f, getY() + 0.5D, getZ() + f1, random.nextFloat() * 360.0F, 0F);
                             maggot.setDeltaMovement(f, 0D, f1);
-                            maggot.hurtMarked = true;
+                            maggot.syncVelocity = true;
                             server.addFreshEntity(maggot);
                         }
                     }

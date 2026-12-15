@@ -1,5 +1,7 @@
 package fr.geoventure.geontm.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.environment.Environment;
 import fr.geoventure.geontm.blocks.ModFalloutBlocks;
@@ -665,7 +667,7 @@ public final class EnvironmentGameTests {
     /** The living tick hook runs in HBM's entity update, and an ambient radiation floor contaminates. */
     public static void living(GameTestHelper helper) {
         register();
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(1, 1, 1));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(1, 1, 1));
         UUID id = pig.getUUID();
         WATCHED.add(id);
         try {
