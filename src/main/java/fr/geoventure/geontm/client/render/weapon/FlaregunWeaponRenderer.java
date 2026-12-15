@@ -7,12 +7,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Exact Gem port of 1.7 ItemRenderFlaregun. */
 public final class FlaregunWeaponRenderer extends WeaponRenderer {
-    private static final ResourceLocation MODEL_ID = Ids.of("geontm", "models/weapons/flaregun.obj");
+    private static final Identifier MODEL_ID = Ids.of("geontm", "models/weapons/flaregun.obj");
     private static final Surface BODY = Surface.cutout("geontm:textures/models/weapons/flaregun.png");
     private WavefrontObj model;
 
@@ -63,8 +63,8 @@ public final class FlaregunWeaponRenderer extends WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         super.setupInv(pose, stack);
         pose.scale(1F, 1F, 1F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         pose.translate(-0.5F, 0F, 0F);
     }
 

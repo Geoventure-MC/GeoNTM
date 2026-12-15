@@ -92,10 +92,10 @@ public final class CoreComponentRenderers {
          */
         private static void aim(PoseStack ps, Direction facing) {
             ps.translate(0.5F, 0F, 0.5F);
-            ps.mulPose(Axis.YP.rotationDegrees(90F));
+            ps.rotate(Axis.YP.rotationDegrees(90F));
             ps.translate(0F, aimUp(facing), aimForward(facing));
-            ps.mulPose(Axis.XP.rotationDegrees(aimPitch(facing)));
-            ps.mulPose(Axis.YP.rotationDegrees(aimYaw(facing)));
+            ps.rotate(Axis.XP.rotationDegrees(aimPitch(facing)));
+            ps.rotate(Axis.YP.rotationDegrees(aimYaw(facing)));
         }
 
         private static float aimUp(Direction facing) {

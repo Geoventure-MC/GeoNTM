@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** OBJ renderers for the Gen-3 Greasegun, LAG, Uzi, and Uzi akimbo guns. */
@@ -33,7 +33,7 @@ public final class Sedna9mmWeaponRenderer extends WeaponRenderer {
     private static final Surface GREASEGUN_CLEAN = Surface.cutout("geontm:textures/models/weapons/greasegun_clean.png");
 
     private final Variant variant;
-    private final ResourceLocation modelId;
+    private final Identifier modelId;
     private final Surface body;
     private WavefrontObj model;
 
@@ -309,8 +309,8 @@ public final class Sedna9mmWeaponRenderer extends WeaponRenderer {
         }
         super.setupInv(pose, stack);
         pose.scale(1.5F, 1.5F, 1.5F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         switch (variant) {
             case GREASEGUN -> pose.translate(-0.5F, 2F, 0F);
             case LAG -> pose.translate(2.5F, 1F, 0F);

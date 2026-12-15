@@ -53,8 +53,8 @@ public class RenderGenericGrenade<T extends Entity> extends CompatEntityRenderer
         // 1.7: translate dropped - dispatcher does it
         pose.scale(0.5F, 0.5F, 0.5F);
         // 1.7: camera orientation quaternion IS the rotate pair
-        pose.mulPose(camera.orientation);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        pose.rotate(camera.orientation);
+        pose.rotate(Axis.YP.rotationDegrees(180.0F));
         sink.submitItem(pose, state.item, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }

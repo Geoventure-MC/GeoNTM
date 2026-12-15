@@ -60,7 +60,7 @@ public final class RBMKKeyPadRenderer extends GemBER<BlockEntityRBMKKeyPad, RBMK
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(.5D, 0D, .5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         for (int i = 0; i < 4; i++) {
             if (!state.active[i] || state.label[i] == null) continue;
             pose.pushPose();

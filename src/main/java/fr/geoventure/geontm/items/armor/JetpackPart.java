@@ -62,11 +62,11 @@ public class JetpackPart extends CompatItem {
     @Override
     protected InteractionResult compatUse(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide()) return InteractionResult.PASS;
+        if (level.isClientSide()) return InteractionResult.TRY_WITH_EMPTY_HAND;
         ItemStack jetpack = getWornJetpack(player);
-        if (jetpack.isEmpty()) return InteractionResult.PASS;
+        if (jetpack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
-        if (JetpackModular.isPartInstalled(jetpack, part)) return InteractionResult.PASS;
+        if (JetpackModular.isPartInstalled(jetpack, part)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         if (part.tankType != null) {
             EnumJetpackPart existingTank = JetpackModular.getInstalledTank(jetpack);
@@ -87,7 +87,7 @@ public class JetpackPart extends CompatItem {
 
         // extension tanks need a tank first
         if (part == EnumJetpackPart.EXTENSION_TANKS && JetpackModular.getInstalledTank(jetpack) == null) {
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
         JetpackModular.togglePart(jetpack, part, true);

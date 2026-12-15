@@ -58,8 +58,8 @@ public class RenderMoonCow extends CompatMobRenderer<EntityMoonCow, RenderMoonCo
         RenderObjMob.livingFrame(state, poseStack, flipDegrees(), state.isBaby ? 0.5F : 1F);
         float f5 = 0.0625F;
         poseStack.translate(0F * f5, 4F * f5, -8F * f5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot));
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.xRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yRot));
+        poseStack.rotate(Axis.XP.rotationDegrees(state.xRot));
         poseStack.translate(0F, 0F, -0.25F);
         poseStack.scale(0.7F, 0.7F, 0.7F);
         int light = state.lightCoords;

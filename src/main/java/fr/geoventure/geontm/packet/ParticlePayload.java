@@ -5,7 +5,7 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.net.GeoCoreCodec;
 import fr.geoventure.geocore.net.GeoCorePayload;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * S2C: play one of HBM's own particle effects at a world position: the 26.1 equivalent of the old
@@ -45,7 +45,7 @@ public record ParticlePayload(String effect, double x, double y, double z, Compo
                     buffer.readDouble(), buffer.readNbt()));
 
     @Override
-    public ResourceLocation id() {
+    public Identifier id() {
         return CODEC.id();
     }
 }

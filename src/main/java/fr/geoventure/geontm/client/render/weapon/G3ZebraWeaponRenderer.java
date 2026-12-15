@@ -7,12 +7,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Exact 1.7 G3 renderer with the Zebra's permanent scope and silencer skin. */
 public final class G3ZebraWeaponRenderer extends WeaponRenderer {
-    private static final ResourceLocation MODEL_ID=Ids.of("geontm","models/weapons/g3.obj");
+    private static final Identifier MODEL_ID=Ids.of("geontm","models/weapons/g3.obj");
     private static final Surface BODY=Surface.cutout("geontm:textures/models/weapons/g3_zebra.png");
     private static final Surface ATTACHMENTS=Surface.cutout("geontm:textures/models/weapons/g3_attachments.png");
     private WavefrontObj model;
@@ -29,13 +29,13 @@ public final class G3ZebraWeaponRenderer extends WeaponRenderer {
         boolean silencer = G3WeaponRenderer.hasSilencer(stack);
         if (G3WeaponRenderer.hasStock(stack)) {
             pose.scale(0.875F, 0.875F, 0.875F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(silencer ? 50F : 45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(silencer ? 50F : 45F));
             pose.translate(silencer ? 0.75F : -0.5F, 0.5F, 0F);
         } else {
             pose.scale(1.125F, 1.125F, 1.125F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(silencer ? 55F : 45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(silencer ? 55F : 45F));
             pose.translate(2.5F, 0.5F, 0F);
         }
     }

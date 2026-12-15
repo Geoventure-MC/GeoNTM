@@ -15,7 +15,7 @@ import fr.geoventure.geontm.tileentity.TileEntityLoadedBase;
 import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -154,7 +154,7 @@ public class TileEntityHeatBoilerIndustrial extends TileEntityLoadedBase impleme
     @Override public FluidTankNTM[] getAllTanks() { return tanks; }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeInt(heat);
         tanks[0].serialize(buf);
@@ -163,7 +163,7 @@ public class TileEntityHeatBoilerIndustrial extends TileEntityLoadedBase impleme
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         heat = buf.readInt();
         tanks[0].deserialize(buf);

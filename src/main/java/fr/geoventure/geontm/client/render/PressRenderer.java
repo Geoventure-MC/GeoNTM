@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -53,7 +53,7 @@ public class PressRenderer<T extends BlockEntity> extends GemBER<T, PressRenderS
     private final float itemYaw;
     private final Function<T, ItemStack> pressed;
 
-    public PressRenderer(ResourceLocation bodyObj, ResourceLocation bodyTex, ResourceLocation headObj, ResourceLocation headTex,
+    public PressRenderer(Identifier bodyObj, Identifier bodyTex, Identifier headObj, Identifier headTex,
                          float baseYaw, boolean applyFacing, float headBaseOffset, float headScaleXZ,
                          boolean headTurnsWithBody, int maxProgress, ToIntFunction<T> progress,
                          ToIntFunction<T> lastProgress, float itemOffsetX, float itemYaw,
@@ -133,14 +133,14 @@ public class PressRenderer<T extends BlockEntity> extends GemBER<T, PressRenderS
         if (!state.showItem) return;
         pose.pushPose();
         pose.translate(0.5F, 1F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(baseYaw + state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(baseYaw + state.yaw));
         pose.translate(itemOffsetX, 0F, 0F);
         if (state.itemIs3d) {
             pose.translate(0F, 0.125F, 0F);
         } else {
-            pose.mulPose(Axis.YP.rotationDegrees(itemYaw));
-            pose.mulPose(Axis.XP.rotationDegrees(-90F));
-            pose.mulPose(Axis.YP.rotationDegrees(180F));
+            pose.rotate(Axis.YP.rotationDegrees(itemYaw));
+            pose.rotate(Axis.XP.rotationDegrees(-90F));
+            pose.rotate(Axis.YP.rotationDegrees(180F));
         }
         pose.scale(0.5F, 0.5F, 0.5F);
         sink.submitItem(pose, state.pressed, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

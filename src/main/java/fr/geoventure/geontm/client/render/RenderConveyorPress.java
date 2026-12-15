@@ -13,7 +13,7 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -70,7 +70,7 @@ public final class RenderConveyorPress extends GemBER<TileEntityConveyorPress, C
     protected void submitUndeclared(ConveyorPressRenderState state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         float v = state.beltScroll;
         int light = state.lightCoords;
         sink.submitCustomGeometry(poseStack, beltType, (pose, buffer) ->

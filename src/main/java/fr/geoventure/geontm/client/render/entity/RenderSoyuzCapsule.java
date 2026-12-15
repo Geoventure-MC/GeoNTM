@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /**
@@ -49,8 +49,8 @@ public class RenderSoyuzCapsule extends CompatEntityRenderer<EntitySoyuzCapsule,
         int light = state.lightCoords;
         poseStack.pushPose();
         poseStack.translate(0D, PIVOT, 0D);
-        poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.sin(state.time) * 5D)));
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) (Math.sin(state.time + Math.PI * 0.5D) * 5D)));
+        poseStack.rotate(Axis.ZP.rotationDegrees((float) (Math.sin(state.time) * 5D)));
+        poseStack.rotate(Axis.XP.rotationDegrees((float) (Math.sin(state.time + Math.PI * 0.5D) * 5D)));
         poseStack.translate(0D, -PIVOT, 0D);
         sink.submitCustomGeometry(poseStack, LANDER, (pose, buffer) ->
                 NtmEntityModels.SOYUZ_LANDER.renderPart("Capsule", pose, buffer, light, OverlayTexture.NO_OVERLAY));

@@ -7,12 +7,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Exact Gem port of 1.7 ItemRenderQuadro. */
 public final class QuadroWeaponRenderer extends WeaponRenderer {
-    private static final ResourceLocation MODEL_ID=Ids.of("geontm","models/weapons/quadro.obj");
+    private static final Identifier MODEL_ID=Ids.of("geontm","models/weapons/quadro.obj");
     private static final Surface BODY=Surface.cutout("geontm:textures/models/weapons/quadro.png");
     private static final Surface ROCKET=Surface.cutout("geontm:textures/models/weapons/quadro_rocket.png");
     private WavefrontObj model;
@@ -25,8 +25,8 @@ public final class QuadroWeaponRenderer extends WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         super.setupInv(pose, stack);
         pose.scale(4.75F, 4.75F, 4.75F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         pose.translate(0F, -1F, 0F);
     }
 

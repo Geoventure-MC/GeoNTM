@@ -39,8 +39,8 @@ public class SkyEffectSatDebris extends SkyEffect {
 
         pose.pushPose();
         pose.translate(x, y, z);
-        pose.mulPose(Axis.YP.rotationDegrees(angleYaw));
-        pose.mulPose(Axis.ZP.rotationDegrees(anglePitch + 45));
+        pose.rotate(Axis.YP.rotationDegrees(angleYaw));
+        pose.rotate(Axis.ZP.rotationDegrees(anglePitch + 45));
 
         double alpha = ticksExisted < burnDelay ? 0D : ticksExisted > lifetime - 100
                 ? 1D - (ticksExisted - lifetime + 100) / 100D : (ticksExisted - burnDelay) / (double) burnDelay;

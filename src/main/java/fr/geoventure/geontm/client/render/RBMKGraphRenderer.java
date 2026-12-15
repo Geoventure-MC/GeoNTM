@@ -56,7 +56,7 @@ public final class RBMKGraphRenderer extends GemBER<BlockEntityRBMKGraph, RBMKGr
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(.5D, 0D, .5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         for (int i = 0; i < 2; i++) {
             if (!state.active[i]) continue;
             pose.pushPose();
@@ -69,7 +69,7 @@ public final class RBMKGraphRenderer extends GemBER<BlockEntityRBMKGraph, RBMKGr
             double lineScale = 0.0025D;
             pose.translate(.032D, .5D - .03125D * 1.5D, -.375D + .03125D);
             pose.scale((float) lineScale, (float) -lineScale, (float) lineScale);
-            pose.mulPose(Axis.YP.rotationDegrees(90F));
+            pose.rotate(Axis.YP.rotationDegrees(90F));
             FormattedCharSequence lower = Component.literal("" + lowest).getVisualOrderText();
             FormattedCharSequence upper = Component.literal("" + highest).getVisualOrderText();
             sink.submitText(pose, font, -font.width(lower), -font.lineHeight / 2, lower, false, Font.DisplayMode.NORMAL, 0xF000F0, 0xFF00FF00, 0);

@@ -226,7 +226,7 @@ public class EntityArtilleryShell extends EntityThrowableInterp implements IChun
             if (!this.cargo.isEmpty()) player.getInventory().add(this.cargo.copy());
             discard();
         }
-        return InteractionResult.PASS;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     @Override

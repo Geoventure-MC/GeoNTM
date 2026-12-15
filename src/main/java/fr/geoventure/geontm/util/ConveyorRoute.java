@@ -178,8 +178,8 @@ public final class ConveyorRoute {
         }
 
         @Override
-        public int getMinBuildHeight() {
-            return level.getMinBuildHeight();
+        public int getMinY() {
+            return level.getMinY();
         }
     }
 

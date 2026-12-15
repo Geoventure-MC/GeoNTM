@@ -112,13 +112,13 @@ public final class G3WeaponRenderer extends WeaponRenderer {
         boolean silencer = hasSilencer(stack);
         if (hasStock(stack)) {
             pose.scale(0.875F, 0.875F, 0.875F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(silencer ? 50F : 45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(silencer ? 50F : 45F));
             pose.translate(silencer ? 0.75F : -0.5F, 0.5F, 0F);
         } else {
             pose.scale(1.125F, 1.125F, 1.125F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(silencer ? 55F : 45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(silencer ? 55F : 45F));
             pose.translate(2.5F, 0.5F, 0F);
         }
     }

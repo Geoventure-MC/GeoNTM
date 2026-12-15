@@ -42,8 +42,8 @@ public final class BulletProjectileRenderer extends GemEntityRenderer<EntityBull
         if (state.config == null) return;
         state.cameraOrientation = camera.orientation;
         if (state.config.renderRotations) {
-            pose.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-            pose.mulPose(Axis.ZP.rotationDegrees(state.pitch + 180F));
+            pose.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+            pose.rotate(Axis.ZP.rotationDegrees(state.pitch + 180F));
         }
         TracerRegistry.BulletTracer tracer = TracerRegistry.bullet(state.config.id);
         if (tracer != null) tracer.draw(state, pose, sink);

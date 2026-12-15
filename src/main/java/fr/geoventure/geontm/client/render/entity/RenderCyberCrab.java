@@ -8,7 +8,7 @@ import fr.geoventure.geocore.render.living.CompatLivingRenderState;
 import fr.geoventure.geocore.render.living.CompatMobRenderer;
 import fr.geoventure.geocore.render.living.LivingModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * 1.7 RenderCyberCrab. 1.7's ModelCrab lifted itself 1.5 blocks and yawed -90 inside {@code renderAll}; here that is
@@ -29,11 +29,11 @@ public class RenderCyberCrab extends CompatMobRenderer<EntityCyberCrab, CompatLi
     @Override
     protected void scale(CompatLivingRenderState state, PoseStack poseStack) {
         poseStack.translate(0F, 1.5F, 0F);
-        poseStack.mulPose(Axis.YN.rotationDegrees(90F));
+        poseStack.rotate(Axis.YN.rotationDegrees(90F));
     }
 
     @Override
-    protected ResourceLocation texture(CompatLivingRenderState state) {
+    protected Identifier texture(CompatLivingRenderState state) {
         return ResourceManager.crab_tex;
     }
 }

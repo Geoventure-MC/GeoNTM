@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /** 1.7 {@code RenderDropship}: the cargo pod and its four landing struts, folded up 150 degrees in flight. */
@@ -49,9 +49,9 @@ public class RenderDropship extends CompatEntityRenderer<EntitySatellitePod, Ren
 
         for (int i = 0; i < 4; i++) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(45 + 90 * i));
+            poseStack.rotate(Axis.YP.rotationDegrees(45 + 90 * i));
             poseStack.translate(0.5D, 1.75D, 0D);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(150F * (1F - state.legs)));
+            poseStack.rotate(Axis.ZP.rotationDegrees(150F * (1F - state.legs)));
             poseStack.translate(-0.5D, -1.75D, 0D);
             sink.submitCustomGeometry(poseStack, TYPE, (pose, buffer) ->
                     MODEL.renderPart("Leg", pose, buffer, light, OverlayTexture.NO_OVERLAY));

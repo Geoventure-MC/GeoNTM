@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.Entity;
 
@@ -66,13 +66,13 @@ public class RenderBoxcar<T extends Entity> extends CompatEntityRenderer<T, Rend
         switch (this.kind) {
             case BOXCAR -> {
                 pose.translate(0, 0, -1.5F);
-                pose.mulPose(Axis.ZP.rotationDegrees(180));
-                pose.mulPose(Axis.XP.rotationDegrees(90));
+                pose.rotate(Axis.ZP.rotationDegrees(180));
+                pose.rotate(Axis.XP.rotationDegrees(90));
             }
             case DUCHESS_GAMBIT -> pose.translate(0, 0, -1.0F);
             case BUILDING -> {
             }
-            case TORPEDO -> pose.mulPose(Axis.XP.rotationDegrees(Math.min(85, state.age * 3)));
+            case TORPEDO -> pose.rotate(Axis.XP.rotationDegrees(Math.min(85, state.age * 3)));
         }
 
         sink.submitCustomGeometry(pose, body, (p, buf) -> model.renderAll(p, buf, light, OverlayTexture.NO_OVERLAY));

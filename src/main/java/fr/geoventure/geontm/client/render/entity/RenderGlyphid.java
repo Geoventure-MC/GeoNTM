@@ -11,9 +11,9 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.living.LivingLooks;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
@@ -64,9 +64,9 @@ public class RenderGlyphid<T extends EntityGlyphid> extends CompatEntityRenderer
     }
 
     protected void applyBaseTransform(PoseStack pose, State state) {
-        pose.mulPose(Axis.YP.rotationDegrees(180F - state.bodyYaw));
+        pose.rotate(Axis.YP.rotationDegrees(180F - state.bodyYaw));
         LivingLooks.tilt(pose, state.deathTilt);
-        pose.mulPose(Axis.YP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(180F));
         float s = (float) state.scale;
         pose.scale(s, s, s);
     }
@@ -92,16 +92,16 @@ public class RenderGlyphid<T extends EntityGlyphid> extends CompatEntityRenderer
 
         pose.pushPose();
         pose.translate(0.25F, 0.625F, 0.0625F);
-        pose.mulPose(Axis.YP.rotationDegrees(10F));
-        pose.mulPose(Axis.XP.rotationDegrees((float) (35 + cy1 * 20)));
+        pose.rotate(Axis.YP.rotationDegrees(10F));
+        pose.rotate(Axis.XP.rotationDegrees((float) (35 + cy1 * 20)));
         pose.translate(-0.25F, -0.625F, -0.0625F);
         part(pose, sink, light, overlay, type, color, "ArmLeftUpper");
         pose.translate(0.25F, 0.625F, 0.4375F);
-        pose.mulPose(Axis.XP.rotationDegrees((float) (-75 - cy1 * 20 + cy0 * 20)));
+        pose.rotate(Axis.XP.rotationDegrees((float) (-75 - cy1 * 20 + cy0 * 20)));
         pose.translate(-0.25F, -0.625F, -0.4375F);
         part(pose, sink, light, overlay, type, color, "ArmLeftMid");
         pose.translate(0.25F, 0.625F, 0.9375F);
-        pose.mulPose(Axis.XP.rotationDegrees((float) (90 - cy0 * 45)));
+        pose.rotate(Axis.XP.rotationDegrees((float) (90 - cy0 * 45)));
         pose.translate(-0.25F, -0.625F, -0.9375F);
         part(pose, sink, light, overlay, type, color, "ArmLeftLower");
         if ((armor & (1 << 3)) > 0) part(pose, sink, light, overlay, type, color, "ArmLeftArmor");
@@ -109,16 +109,16 @@ public class RenderGlyphid<T extends EntityGlyphid> extends CompatEntityRenderer
 
         pose.pushPose();
         pose.translate(-0.25F, 0.625F, 0.0625F);
-        pose.mulPose(Axis.YP.rotationDegrees(-10F));
-        pose.mulPose(Axis.XP.rotationDegrees((float) (35 + cy2 * 20)));
+        pose.rotate(Axis.YP.rotationDegrees(-10F));
+        pose.rotate(Axis.XP.rotationDegrees((float) (35 + cy2 * 20)));
         pose.translate(0.25F, -0.625F, -0.0625F);
         part(pose, sink, light, overlay, type, color, "ArmRightUpper");
         pose.translate(-0.25F, 0.625F, 0.4375F);
-        pose.mulPose(Axis.XP.rotationDegrees((float) (-75 - cy2 * 20 + cy3 * 20)));
+        pose.rotate(Axis.XP.rotationDegrees((float) (-75 - cy2 * 20 + cy3 * 20)));
         pose.translate(0.25F, -0.625F, -0.4375F);
         part(pose, sink, light, overlay, type, color, "ArmRightMid");
         pose.translate(-0.25F, 0.625F, 0.9375F);
-        pose.mulPose(Axis.XP.rotationDegrees((float) (90 - cy3 * 45)));
+        pose.rotate(Axis.XP.rotationDegrees((float) (90 - cy3 * 45)));
         pose.translate(0.25F, -0.625F, -0.9375F);
         part(pose, sink, light, overlay, type, color, "ArmRightLower");
         if ((armor & (1 << 4)) > 0) part(pose, sink, light, overlay, type, color, "ArmRightArmor");
@@ -126,28 +126,28 @@ public class RenderGlyphid<T extends EntityGlyphid> extends CompatEntityRenderer
 
         pose.pushPose();
         pose.translate(0F, 0.5F, 0.25F);
-        pose.mulPose(Axis.ZP.rotationDegrees((float) headTilt));
+        pose.rotate(Axis.ZP.rotationDegrees((float) headTilt));
         pose.translate(0F, -0.5F, -0.25F);
 
         pose.pushPose();
         pose.translate(0F, 0.5F, 0.25F);
-        pose.mulPose(Axis.XP.rotationDegrees((float) -bite));
+        pose.rotate(Axis.XP.rotationDegrees((float) -bite));
         pose.translate(0F, -0.5F, -0.25F);
         part(pose, sink, light, overlay, type, color, "JawTop");
         pose.popPose();
 
         pose.pushPose();
         pose.translate(0F, 0.5F, 0.25F);
-        pose.mulPose(Axis.YP.rotationDegrees((float) bite));
-        pose.mulPose(Axis.XP.rotationDegrees((float) bite));
+        pose.rotate(Axis.YP.rotationDegrees((float) bite));
+        pose.rotate(Axis.XP.rotationDegrees((float) bite));
         pose.translate(0F, -0.5F, -0.25F);
         part(pose, sink, light, overlay, type, color, "JawLeft");
         pose.popPose();
 
         pose.pushPose();
         pose.translate(0F, 0.5F, 0.25F);
-        pose.mulPose(Axis.YP.rotationDegrees((float) -bite));
-        pose.mulPose(Axis.XP.rotationDegrees((float) bite));
+        pose.rotate(Axis.YP.rotationDegrees((float) -bite));
+        pose.rotate(Axis.XP.rotationDegrees((float) bite));
         pose.translate(0F, -0.5F, -0.25F);
         part(pose, sink, light, overlay, type, color, "JawRight");
         pose.popPose();
@@ -162,24 +162,24 @@ public class RenderGlyphid<T extends EntityGlyphid> extends CompatEntityRenderer
 
             pose.pushPose();
             pose.translate(0F, 0.25F, 0F);
-            pose.mulPose(Axis.YP.rotationDegrees((float) (i * 30 - 15 + c0 * 7.5)));
-            pose.mulPose(Axis.ZP.rotationDegrees((float) (steppy + c1 * steppy)));
+            pose.rotate(Axis.YP.rotationDegrees((float) (i * 30 - 15 + c0 * 7.5)));
+            pose.rotate(Axis.ZP.rotationDegrees((float) (steppy + c1 * steppy)));
             pose.translate(0F, -0.25F, 0F);
             part(pose, sink, light, overlay, type, color, "LegLeftUpper");
             pose.translate(0.5625F, 0.25F, 0F);
-            pose.mulPose(Axis.ZP.rotationDegrees((float) (-bend - c1 * steppy)));
+            pose.rotate(Axis.ZP.rotationDegrees((float) (-bend - c1 * steppy)));
             pose.translate(-0.5625F, -0.25F, 0F);
             part(pose, sink, light, overlay, type, color, "LegLeftLower");
             pose.popPose();
 
             pose.pushPose();
             pose.translate(0F, 0.25F, 0F);
-            pose.mulPose(Axis.YP.rotationDegrees((float) (i * 30 - 45 + c0 * 7.5)));
-            pose.mulPose(Axis.ZP.rotationDegrees((float) (-steppy + c1 * steppy)));
+            pose.rotate(Axis.YP.rotationDegrees((float) (i * 30 - 45 + c0 * 7.5)));
+            pose.rotate(Axis.ZP.rotationDegrees((float) (-steppy + c1 * steppy)));
             pose.translate(0F, -0.25F, 0F);
             part(pose, sink, light, overlay, type, color, "LegRightUpper");
             pose.translate(-0.5625F, 0.25F, 0F);
-            pose.mulPose(Axis.ZP.rotationDegrees((float) (bend - c1 * steppy)));
+            pose.rotate(Axis.ZP.rotationDegrees((float) (bend - c1 * steppy)));
             pose.translate(0.5625F, -0.25F, 0F);
             part(pose, sink, light, overlay, type, color, "LegRightLower");
             pose.popPose();
@@ -193,7 +193,7 @@ public class RenderGlyphid<T extends EntityGlyphid> extends CompatEntityRenderer
     }
 
     public static class State extends CompatEntityRenderState {
-        public ResourceLocation texture = ResourceManager.glyphid_tex;
+        public Identifier texture = ResourceManager.glyphid_tex;
         public float bodyYaw;
         public double scale = 1D;
         public byte armor;

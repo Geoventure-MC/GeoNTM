@@ -150,7 +150,7 @@ public final class RenderOverhead {
         });
 
         // port: 1.7's 100 blocks plus the depth its world floor (y 0) lies above this one's, so deposits keep their labels
-        int labelRange = 100 - Math.min(0, mc.level.getMinBuildHeight());
+        int labelRange = 100 - Math.min(0, mc.level.getMinY());
         Vec3 look = player.getViewVector(partial);
         float viewY = player.getViewYRot(partial);
         float viewX = player.getViewXRot(partial);
@@ -309,8 +309,8 @@ public final class RenderOverhead {
         float scale = 0.016666668F * 1.6F;
         PoseStack pose = new PoseStack();
         pose.translate((float) x, (float) y + offset, (float) z);
-        pose.mulPose(Axis.YP.rotationDegrees(-viewY));
-        pose.mulPose(Axis.XP.rotationDegrees(viewX));
+        pose.rotate(Axis.YP.rotationDegrees(-viewY));
+        pose.rotate(Axis.XP.rotationDegrees(viewX));
         pose.scale(-scale, -scale, scale);
         int heightOffset = name.equals("deadmau5") ? -10 : 0;
         float left = -font.width(name) / 2F;

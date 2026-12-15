@@ -71,14 +71,14 @@ public class ItemBlueprints extends CompatItem implements ModelState {
         String poolName = grabPool(stack);
         if (level.isClientSide() || poolName == null
                 || poolName.startsWith(GenericRecipes.POOL_PREFIX_SECRET)) {
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
         if (!fr.geoventure.geontm.pont.PontProgression.rechercheAcquise(player, poolName)) {
             player.displayClientMessage(Component.literal("Votre pays n'a pas la recherche pour copier ce schéma."), true);
             return InteractionResult.FAIL;
         }
-        if (!player.isCreative() && !consumePaper(player)) return InteractionResult.PASS;
+        if (!player.isCreative() && !consumePaper(player)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         player.swing(hand);
         ItemStack copy = stack.copy();

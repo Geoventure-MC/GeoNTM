@@ -16,7 +16,7 @@ import fr.geoventure.geocore.render.gem.Surface;
 import fr.geoventure.geocore.world.SubLevels;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -98,7 +98,7 @@ public class SolderingStationRenderer extends GemBER<TileEntityMachineSolderingS
         if (!s.showItem) return;
         ps.pushPose();
         ps.translate(0.5F, 0F, 0.5F);
-        ps.mulPose(Axis.YP.rotationDegrees(BASE_YAW + s.yaw));
+        ps.rotate(Axis.YP.rotationDegrees(BASE_YAW + s.yaw));
         ps.translate(-0.5F, 0F, 0.5F);
         ps.translate(0F, 1.1F, 0F);
         if (s.itemIs3d) {
@@ -106,8 +106,8 @@ public class SolderingStationRenderer extends GemBER<TileEntityMachineSolderingS
             ps.scale(1.25F, 1.25F, 1.25F);
         } else {
             ps.translate(0F, 0.015F, 0F);
-            ps.mulPose(Axis.XP.rotationDegrees(-90F));
-            ps.mulPose(Axis.ZP.rotationDegrees(-90F));
+            ps.rotate(Axis.XP.rotationDegrees(-90F));
+            ps.rotate(Axis.ZP.rotationDegrees(-90F));
             ps.scale(0.85F, 0.85F, 0.85F);
         }
         col.submitItem(ps, s.outputItem, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);

@@ -39,8 +39,8 @@ public final class EntityRenderSmokeClient {
 
     private static void tick() {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.level == null || minecraft.screen != null
-                || minecraft.getOverlay() != null) return;
+        if (minecraft.player == null || minecraft.level == null || minecraft.gui.screen() != null
+                || minecraft.gui.overlay() != null) return;
 
         if (System.getenv("GEONTM_ENTITY_SMOKE_CLEAN") != null) {
             // Maintenance mode: strip every non-player entity from the save (an earlier fixture left its roster
@@ -109,7 +109,7 @@ public final class EntityRenderSmokeClient {
         minecraft.player.setYRot(sweep * 35F);
 
         if (ticks == 8 || ticks == 40 || ticks == 80 || ticks == 120 || ticks == 190 || ticks == 230 || ticks == 270) {
-            Screenshot.grab(minecraft.gameDirectory, minecraft.getMainRenderTarget(),
+            Screenshot.grab(minecraft.gameDirectory, minecraft.gameRenderer.mainRenderTarget(),
                     message -> Constants.LOG.info("[GEONTM] Entity render capture: {}", message.getString()));
         }
 

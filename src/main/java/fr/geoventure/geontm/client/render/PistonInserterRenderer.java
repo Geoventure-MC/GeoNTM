@@ -61,12 +61,12 @@ public class PistonInserterRenderer extends GemBER<TileEntityPistonInserter, Pis
 
     private static void orient(PoseStack poseStack, Direction facing) {
         switch (facing) {
-            case DOWN -> poseStack.mulPose(Axis.XP.rotationDegrees(180F));
+            case DOWN -> poseStack.rotate(Axis.XP.rotationDegrees(180F));
             case UP -> {}
-            case NORTH -> { poseStack.mulPose(Axis.XP.rotationDegrees(-90F)); poseStack.mulPose(Axis.YP.rotationDegrees(180F)); }
-            case WEST -> { poseStack.mulPose(Axis.ZP.rotationDegrees(90F)); poseStack.mulPose(Axis.YP.rotationDegrees(-90F)); }
-            case SOUTH -> poseStack.mulPose(Axis.XP.rotationDegrees(90F));
-            case EAST -> { poseStack.mulPose(Axis.ZP.rotationDegrees(-90F)); poseStack.mulPose(Axis.YP.rotationDegrees(90F)); }
+            case NORTH -> { poseStack.rotate(Axis.XP.rotationDegrees(-90F)); poseStack.rotate(Axis.YP.rotationDegrees(180F)); }
+            case WEST -> { poseStack.rotate(Axis.ZP.rotationDegrees(90F)); poseStack.rotate(Axis.YP.rotationDegrees(-90F)); }
+            case SOUTH -> poseStack.rotate(Axis.XP.rotationDegrees(90F));
+            case EAST -> { poseStack.rotate(Axis.ZP.rotationDegrees(-90F)); poseStack.rotate(Axis.YP.rotationDegrees(90F)); }
         }
     }
 
@@ -104,7 +104,7 @@ public class PistonInserterRenderer extends GemBER<TileEntityPistonInserter, Pis
             poseStack.translate(0D, 1.125D, 0D);
         } else {
             poseStack.translate(0D, 1.0625D, 0.1D);
-            poseStack.mulPose(Axis.XN.rotationDegrees(90F));
+            poseStack.rotate(Axis.XN.rotationDegrees(90F));
         }
         poseStack.scale(0.5F, 0.5F, 0.5F);
         sink.submitItem(poseStack, state.item, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

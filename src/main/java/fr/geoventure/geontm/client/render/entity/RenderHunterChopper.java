@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.ModelParts;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -62,9 +62,9 @@ public class RenderHunterChopper extends CompatEntityRenderer<EntityHunterChoppe
         poseStack.translate(0F, 2F, 0F);
         poseStack.translate(0F, 0.75F, 0F);
         poseStack.scale(4F, 4F, 4F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(180F));
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+        poseStack.rotate(Axis.XP.rotationDegrees(180F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch));
         int light = state.lightCoords;
         float age = state.age;
         // The rotors are posed inside the draw callback: the part tree is shared by every chopper this

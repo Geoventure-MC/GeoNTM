@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
@@ -49,8 +49,8 @@ public class RenderBombletZeta extends CompatEntityRenderer<EntityBombletZeta, R
     public void submit(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         int light = state.lightCoords;
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        pose.rotate(Axis.ZP.rotationDegrees(state.pitch));
         // 1.7: the zeta halves the shared theta mesh
         pose.scale(0.5F, 0.5F, 0.5F);
         sink.submitCustomGeometry(pose, body, (p, buf) ->

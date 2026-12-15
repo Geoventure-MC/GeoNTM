@@ -81,7 +81,7 @@ public final class RenderRadarScreen extends GemBER<TileEntityMachineRadarScreen
     protected void submitUndeclared(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
 
         int light = state.lightCoords;
         if (state.linked) {

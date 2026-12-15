@@ -4,7 +4,7 @@ import fr.geoventure.geontm.client.model.WavefrontObj;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import fr.geoventure.geocore.render.SubmitSink;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -17,10 +17,10 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderGavel implements CustomItemRenderer {
 
-    private static final ResourceLocation WOOD = tex("textures/models/weapons/gavel_wood.png");
-    private static final ResourceLocation LEAD = tex("textures/models/weapons/gavel_lead.png");
-    private static final ResourceLocation DIAMOND = tex("textures/models/weapons/gavel_diamond.png");
-    private static final ResourceLocation MESE = tex("textures/models/weapons/gavel_mese.png");
+    private static final Identifier WOOD = tex("textures/models/weapons/gavel_wood.png");
+    private static final Identifier LEAD = tex("textures/models/weapons/gavel_lead.png");
+    private static final Identifier DIAMOND = tex("textures/models/weapons/gavel_diamond.png");
+    private static final Identifier MESE = tex("textures/models/weapons/gavel_mese.png");
 
     private final WavefrontObj gavel = obj("models/weapons/gavel.obj");
 
@@ -33,7 +33,7 @@ final class ItemRenderGavel implements CustomItemRenderer {
     public void render(ItemStack stack, Type type, PoseStack pose, SubmitSink sink, int light, int overlay,
                        @Nullable LivingEntity owner) {
         String id = id(stack);
-        ResourceLocation skin = switch (id) {
+        Identifier skin = switch (id) {
             case "lead_gavel" -> LEAD;
             case "diamond_gavel" -> DIAMOND;
             case "mese_gavel" -> MESE;
@@ -47,16 +47,16 @@ final class ItemRenderGavel implements CustomItemRenderer {
                 pose.translate(1D, 0.5D, 0D);
                 // 1.7 read Minecraft.thePlayer; in first person the owner is that player
                 if (owner != null && owner.isBlocking()) pose.translate(-0.5D, 0D, 0D);
-                pose.mulPose(Axis.ZP.rotationDegrees(45F));
-                pose.mulPose(Axis.YP.rotationDegrees(90F));
+                pose.rotate(Axis.ZP.rotationDegrees(45F));
+                pose.rotate(Axis.YP.rotationDegrees(90F));
                 if (mese) pose.scale(2F, 2F, 2F);
             }
             case ENTITY, EQUIPPED -> {
                 if (type == Type.ENTITY) pose.translate(-0.5D, 0D, 0D);
                 pose.scale(0.5F, 0.5F, 0.5F);
-                pose.mulPose(Axis.ZP.rotationDegrees(45F));
+                pose.rotate(Axis.ZP.rotationDegrees(45F));
                 pose.translate(1.375D, 0D, 0D);
-                pose.mulPose(Axis.YP.rotationDegrees(90F));
+                pose.rotate(Axis.YP.rotationDegrees(90F));
                 if (mese) {
                     pose.scale(2F, 2F, 2F);
                     pose.translate(0D, 0.25D, 0D);

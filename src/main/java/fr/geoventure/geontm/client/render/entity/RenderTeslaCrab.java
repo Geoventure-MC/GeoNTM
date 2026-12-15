@@ -18,9 +18,9 @@ import fr.geoventure.geocore.render.living.LivingLooks;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
@@ -40,7 +40,7 @@ public class RenderTeslaCrab<T extends Mob> extends CompatEntityRenderer<T, Rend
     private final float baseYaw;
     private final double arcHeight;
 
-    protected RenderTeslaCrab(EntityRendererProvider.Context context, WavefrontObj model, ResourceLocation texture,
+    protected RenderTeslaCrab(EntityRendererProvider.Context context, WavefrontObj model, Identifier texture,
                               String left, String right, float baseYaw, double arcHeight) {
         super(context);
         this.model = model;
@@ -99,16 +99,16 @@ public class RenderTeslaCrab<T extends Mob> extends CompatEntityRenderer<T, Rend
         float swing = -(Mth.cos(state.walkCycle * 0.6662F * 2F) * 0.4F) * state.walkSpeed * 57.3F;
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F - state.bodyYaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(180F - state.bodyYaw));
         LivingLooks.tilt(poseStack, state.deathTilt);
-        poseStack.mulPose(Axis.YP.rotationDegrees(baseYaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(baseYaw));
         part(poseStack, sink, light, state.overlay, body);
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(swing));
+        poseStack.rotate(Axis.YP.rotationDegrees(swing));
         part(poseStack, sink, light, state.overlay, legsLeft);
         poseStack.popPose();
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YN.rotationDegrees(swing));
+        poseStack.rotate(Axis.YN.rotationDegrees(swing));
         part(poseStack, sink, light, state.overlay, legsRight);
         poseStack.popPose();
         poseStack.popPose();

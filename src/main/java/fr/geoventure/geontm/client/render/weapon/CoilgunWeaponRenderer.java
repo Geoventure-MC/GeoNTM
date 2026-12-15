@@ -50,8 +50,8 @@ public final class CoilgunWeaponRenderer extends WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         super.setupInv(pose, stack);
         pose.scale(4F, 4F, 4F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         pose.translate(-0.25F, -0.25F, 0F);
     }
 

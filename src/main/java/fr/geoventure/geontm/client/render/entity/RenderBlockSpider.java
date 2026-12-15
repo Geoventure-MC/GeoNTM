@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.living.LivingLooks;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
@@ -58,21 +58,21 @@ public class RenderBlockSpider extends CompatEntityRenderer<EntityBlockSpider, R
 
         int light = state.lightCoords;
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F - state.bodyYaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(180F - state.bodyYaw));
         LivingLooks.tilt(poseStack, state.deathTilt);
         // ModelBlockSpider's quarter turn is rotate(90,0,-1,0), but it ran inside RendererLivingEntity's
         // scale(-1,-1,1); that flip conjugates a Y rotation into its opposite, so the turn is +90 out here
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));
 
         poseStack.pushPose();
         poseStack.translate(0D, state.swing * 0.005D, 0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.swing));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.swing));
         for (String leg : ODD) legPart(poseStack, sink, light, state.overlay, leg);
         poseStack.popPose();
 
         poseStack.pushPose();
         poseStack.translate(0D, state.swing * -0.005D, 0D);
-        poseStack.mulPose(Axis.YN.rotationDegrees(state.swing));
+        poseStack.rotate(Axis.YN.rotationDegrees(state.swing));
         for (String leg : EVEN) legPart(poseStack, sink, light, state.overlay, leg);
         poseStack.popPose();
 

@@ -9,7 +9,7 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** OBJ renderers for the Gen-3 AM180, Star F, and Star F akimbo guns. */
@@ -29,11 +29,11 @@ public final class Sedna22lrWeaponRenderer extends WeaponRenderer {
         }
     }
 
-    private static final ResourceLocation SILENCER_MODEL = Ids.of("geontm", "models/weapons/uzi.obj");
+    private static final Identifier SILENCER_MODEL = Ids.of("geontm", "models/weapons/uzi.obj");
     private static final Surface SILENCER = Surface.cutout("geontm:textures/models/weapons/uzi.png");
 
     private final Variant variant;
-    private final ResourceLocation modelId;
+    private final Identifier modelId;
     private final Surface body;
     private WavefrontObj model;
     private WavefrontObj silencerModel;
@@ -257,13 +257,13 @@ public final class Sedna22lrWeaponRenderer extends WeaponRenderer {
         super.setupInv(pose, stack);
         if (variant == Variant.AM180) {
             pose.scale(0.75F, 0.75F, 0.75F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(45F));
             pose.translate(1.5F, 0F, 0F);
         } else {
             pose.scale(1.5F, 1.5F, 1.5F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(45F));
             pose.translate(-1F, -0.5F, 0F);
         }
     }

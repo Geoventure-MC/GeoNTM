@@ -124,7 +124,7 @@ public class BarrelRenderer<T extends BlockEntity> extends GemBER<T, BarrelRende
             poseStack.scale(1.0F, 0.25F, 0.25F);
             DiamondPronter.pront(poseStack, sink, state.hazard);
             poseStack.popPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(90F));
+            poseStack.rotate(Axis.YP.rotationDegrees(90F));
         }
         poseStack.popPose();
     }

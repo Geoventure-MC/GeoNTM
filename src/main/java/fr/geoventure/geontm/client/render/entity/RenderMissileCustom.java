@@ -46,9 +46,9 @@ public class RenderMissileCustom extends CompatEntityRenderer<EntityMissileCusto
     public void submit(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         if (state.parts == null) return;
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch));
-        poseStack.mulPose(Axis.YN.rotationDegrees(state.yaw - 90F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch));
+        poseStack.rotate(Axis.YN.rotationDegrees(state.yaw - 90F));
         pronter.pront(state.parts, poseStack, sink, state.lightCoords);
         poseStack.popPose();
     }

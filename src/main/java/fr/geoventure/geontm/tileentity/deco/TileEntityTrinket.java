@@ -5,7 +5,7 @@ import fr.geoventure.geontm.util.SavedIds;
 import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -45,13 +45,13 @@ public abstract class TileEntityTrinket extends TileEntityLoadedBase {
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buffer) {
+    public void serialize(RegistryFriendlyByteBuf buffer) {
         super.serialize(buffer);
         buffer.writeUtf(typeValues()[typeOrdinal()].name());
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buffer) {
+    public void deserialize(RegistryFriendlyByteBuf buffer) {
         super.deserialize(buffer);
         this.type = readType(buffer.readUtf(), typeValues());
     }

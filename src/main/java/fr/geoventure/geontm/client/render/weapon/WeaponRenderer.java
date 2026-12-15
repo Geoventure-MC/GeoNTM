@@ -83,10 +83,10 @@ public abstract class WeaponRenderer {
 
         float armPitch = Mth.lerp(interp, player.xBobO, player.xBob);
         float armYaw = Mth.lerp(interp, player.yBobO, player.yBob);
-        pose.mulPose(Axis.XP.rotationDegrees((player.getViewXRot(interp) - armPitch) * 0.1F * turnMagnitude));
-        pose.mulPose(Axis.YP.rotationDegrees((player.getViewYRot(interp) - armYaw) * 0.1F * turnMagnitude));
+        pose.rotate(Axis.XP.rotationDegrees((player.getViewXRot(interp) - armPitch) * 0.1F * turnMagnitude));
+        pose.rotate(Axis.YP.rotationDegrees((player.getViewYRot(interp) - armYaw) * 0.1F * turnMagnitude));
 
-        pose.mulPose(Axis.YP.rotationDegrees(180));
+        pose.rotate(Axis.YP.rotationDegrees(180));
 
         float distanceInterp = ViewBob.walkDistance(player, interp);
         float bob = ViewBob.bob(player, interp);
@@ -94,8 +94,8 @@ public abstract class WeaponRenderer {
                 Mth.sin(distanceInterp * (float) Math.PI * swayPeriod) * bob * 0.5F * swayMagnitude,
                 -Math.abs(Mth.cos(distanceInterp * (float) Math.PI * swayPeriod) * bob) * swayMagnitude,
                 0.0F);
-        pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(distanceInterp * (float) Math.PI * swayPeriod) * bob * 3.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(
+        pose.rotate(Axis.ZP.rotationDegrees(Mth.sin(distanceInterp * (float) Math.PI * swayPeriod) * bob * 3.0F));
+        pose.rotate(Axis.XP.rotationDegrees(
                 Math.abs(Mth.cos(distanceInterp * (float) Math.PI * swayPeriod - 0.2F) * bob) * 5.0F));
 
         setupFirstPerson(stack, pose);
@@ -110,9 +110,9 @@ public abstract class WeaponRenderer {
             pose.translate(0, -3.875 / 8D, 0);
         } else {
             float offset = 0.8F;
-            pose.mulPose(Axis.YP.rotationDegrees(180));
+            pose.rotate(Axis.YP.rotationDegrees(180));
             pose.translate(offset, -0.75F * offset, -0.5F * offset);
-            pose.mulPose(Axis.YP.rotationDegrees(180));
+            pose.rotate(Axis.YP.rotationDegrees(180));
         }
     }
 
@@ -279,23 +279,23 @@ public abstract class WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         pose.scale(1F, 1F, -1F);
         pose.translate(8F, 8F, 0F);
-        pose.mulPose(Axis.ZP.rotationDegrees(225F));
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.ZP.rotationDegrees(225F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
     }
 
     /** {@code ItemRenderWeaponBase.setupThirdPerson}, which the head slot inherits. */
     protected void setupThirdPerson(PoseStack pose, ItemStack stack) {
         pose.scale(0.125F, 0.125F, 0.125F);
-        pose.mulPose(Axis.ZP.rotationDegrees(15F));
-        pose.mulPose(Axis.YP.rotationDegrees(12.5F));
-        pose.mulPose(Axis.XP.rotationDegrees(15F));
+        pose.rotate(Axis.ZP.rotationDegrees(15F));
+        pose.rotate(Axis.YP.rotationDegrees(12.5F));
+        pose.rotate(Axis.XP.rotationDegrees(15F));
         pose.translate(3.5F, 0F, 0F);
     }
 
     /** {@code ItemRenderWeaponBase.setupEntity}: the dropped item, and with it the frame and shelf. */
     protected void setupEntity(PoseStack pose, ItemStack stack) {
         pose.scale(0.125F, 0.125F, 0.125F);
-        pose.mulPose(Axis.YP.rotationDegrees(-90F));
+        pose.rotate(Axis.YP.rotationDegrees(-90F));
     }
 
     /** Recorded because {@code renderStatic} is not handed it and Dani's rest pose depends on it. */

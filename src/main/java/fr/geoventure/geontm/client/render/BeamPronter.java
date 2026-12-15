@@ -7,7 +7,7 @@ import fr.geoventure.geocore.render.Vertexes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Random;
@@ -88,9 +88,9 @@ public final class BeamPronter {
         float sqrt = (float) Math.sqrt(skeleton.x * skeleton.x + skeleton.z * skeleton.z);
         float sPitch = (float) Math.toDegrees(Math.atan2(skeleton.y, sqrt));
 
-        ps.mulPose(Axis.YP.rotationDegrees(180));
-        ps.mulPose(Axis.YP.rotationDegrees(sYaw));
-        ps.mulPose(Axis.XP.rotationDegrees(sPitch - 90));
+        ps.rotate(Axis.YP.rotationDegrees(180));
+        ps.rotate(Axis.YP.rotationDegrees(sYaw));
+        ps.rotate(Axis.XP.rotationDegrees(sPitch - 90));
 
         int segmentCount = Math.max(1, segments);
         float segmentLength = (float) skeleton.length() / segmentCount;

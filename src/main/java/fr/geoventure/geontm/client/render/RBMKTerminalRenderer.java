@@ -87,7 +87,7 @@ public final class RBMKTerminalRenderer extends GemBER<BlockEntityRBMKTerminal, 
     protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(.5D, 0D, .5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         pose.translate(.25D, 0D, 0D);
         pose.translate(.0635D, .125D, .0625D * 5.5D);
 
@@ -96,7 +96,7 @@ public final class RBMKTerminalRenderer extends GemBER<BlockEntityRBMKTerminal, 
             pose.translate(0D, 10D * scale, 0D);
             pose.pushPose();
             pose.scale(scale, -scale, scale);
-            pose.mulPose(Axis.YP.rotationDegrees(90F));
+            pose.rotate(Axis.YP.rotationDegrees(90F));
             // measured on the render thread, not in extract: measuring a glyph first uploads its texture
             FormattedCharSequence line = clip(i == 0 || !state.label[i].isEmpty(), state.label[i], i == 0 && state.caret);
             sink.submitText(pose, font, 0, -font.lineHeight / 2F, line, false,

@@ -14,7 +14,7 @@ import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.phys.Vec3;
 
 
@@ -79,8 +79,8 @@ public final class SolarMirrorRenderer extends GemBER<TileEntitySolarMirror, Sol
         poseStack.translate(0.5F, 0F, 0.5F);
         poseStack.translate(0F, 1F, 0F);
         if (state.targetAbove) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+            poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
+            poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch));
         }
         poseStack.translate(0F, -1F, 0F);
         sink.submitCustomGeometry(poseStack, beamType,

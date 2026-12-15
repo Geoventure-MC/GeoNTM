@@ -30,7 +30,7 @@ final class RBMKPanelRenderers {
         int width = font.width(text);
         float scale = Math.min(.0125F, fit / Math.max(width, 1));
         pose.scale(scale, -scale, scale);
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         sink.submitText(pose, font, -width / 2F, -font.lineHeight / 2F, text, false, Font.DisplayMode.NORMAL, light, color, 0);
     }
 }

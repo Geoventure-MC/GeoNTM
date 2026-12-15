@@ -43,8 +43,8 @@ public final class RenderBeamBomb extends GemEntityRenderer<EntityB92Beam, Rende
     @Override
     protected void submitUndeclared(State state, PoseStack poseStack, SubmitSink collector, CameraInfo camera) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
-        poseStack.mulPose(Axis.XN.rotationDegrees(state.pitch));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.XN.rotationDegrees(state.pitch));
         collector.submitCustomGeometry(poseStack, CompatRenderTypes.additiveDepthWrite(),
                 (pose, buffer) -> {
                     for (int layer = 0; layer <= LAYERS; layer++) {

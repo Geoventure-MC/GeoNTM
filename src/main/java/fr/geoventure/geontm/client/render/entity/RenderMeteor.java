@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.Vertexes;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import org.joml.Quaternionf;
 
@@ -72,10 +72,10 @@ public final class RenderMeteor extends CompatEntityRenderer<EntityMeteor, Rende
     public void submit(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         // the dispatcher pre-translates, so 1.7's glTranslated drops
-        pose.mulPose(Axis.XP.rotationDegrees(180));
-        pose.mulPose(new Quaternionf().rotateAxis((float) Math.toRadians(state.spin), 1F, 1F, 1F));
+        pose.rotate(Axis.XP.rotationDegrees(180));
+        pose.rotate(new Quaternionf().rotateAxis((float) Math.toRadians(state.spin), 1F, 1F, 1F));
         pose.scale(5F, 5F, 5F);
-        pose.mulPose(Axis.ZP.rotationDegrees(180));
+        pose.rotate(Axis.ZP.rotationDegrees(180));
         sink.submitCustomGeometry(pose, type, RenderMeteor::draw);
         pose.popPose();
     }

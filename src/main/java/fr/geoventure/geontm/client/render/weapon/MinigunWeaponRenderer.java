@@ -7,12 +7,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Exact Gem port of 1.7 ItemRenderMinigun, including the Lacunae skin and the half-length barrels of Bullet Hell. */
 public final class MinigunWeaponRenderer extends WeaponRenderer {
-    private static final ResourceLocation MODEL_ID=Ids.of("geontm","models/weapons/minigun.obj");
+    private static final Identifier MODEL_ID=Ids.of("geontm","models/weapons/minigun.obj");
     private final Surface body;
     private final boolean shortened;
     private WavefrontObj model;
@@ -32,14 +32,14 @@ public final class MinigunWeaponRenderer extends WeaponRenderer {
         super.setupInv(pose, stack);
         if (shortened) {
             pose.scale(1.125F, 1.125F, 1.125F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(45F));
             pose.translate(-3.5F, 0F, 0F);
             return;
         }
         pose.scale(0.875F, 0.875F, 0.875F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         pose.translate(-0.25F, 0.5F, 0F);
     }
 

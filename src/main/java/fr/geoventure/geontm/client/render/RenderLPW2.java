@@ -13,7 +13,7 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 
@@ -194,7 +194,7 @@ public final class RenderLPW2 extends GemBER<TileEntityMachineLPW2, LPW2RenderSt
     protected void submitUndeclared(LPW2RenderState state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         poseStack.translate(state.sy * SERVER_SWAY, 0F, state.sx * SERVER_SWAY);
         int light = state.lightCoords;
         float scroll = state.errorScroll;

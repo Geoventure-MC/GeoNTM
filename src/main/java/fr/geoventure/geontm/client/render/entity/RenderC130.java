@@ -11,7 +11,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
@@ -57,9 +57,9 @@ public class RenderC130 extends CompatEntityRenderer<EntityC130, RenderC130.Stat
     public void submit(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         int light = state.lightCoords;
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        pose.mulPose(Axis.ZP.rotationDegrees(90));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        pose.rotate(Axis.ZP.rotationDegrees(90));
+        pose.rotate(Axis.ZP.rotationDegrees(state.pitch));
 
         sink.submitCustomGeometry(pose, body, (p, buf) ->
                 NtmEntityModels.C130.renderPart("Plane", p, buf, light, OverlayTexture.NO_OVERLAY));
@@ -69,7 +69,7 @@ public class RenderC130 extends CompatEntityRenderer<EntityC130, RenderC130.Stat
             String part = PROP[i];
             pose.pushPose();
             pose.translate(pivot[0], pivot[1], pivot[2]);
-            pose.mulPose(Axis.XP.rotationDegrees(state.spin));
+            pose.rotate(Axis.XP.rotationDegrees(state.spin));
             pose.translate(-pivot[0], -pivot[1], -pivot[2]);
             sink.submitCustomGeometry(pose, body, (p, buf) ->
                     NtmEntityModels.C130.renderPart(part, p, buf, light, OverlayTexture.NO_OVERLAY));

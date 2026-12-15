@@ -79,11 +79,11 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
     /** {@link #livingFrame} with the renderer's own scale ({@code preRenderCallback}, vanilla's {@code scale}) applied after the flip. */
     public static void livingFrame(CompatLivingRenderState state, PoseStack poseStack, float flipDegrees, float modelScale) {
         poseStack.scale(state.scale, state.scale, state.scale);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F - state.bodyRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(180F - state.bodyRot));
         if (state.deathTime > 0F) {
             float f = Mth.sqrt((state.deathTime - 1F) / 20F * 1.6F);
             if (f > 1F) f = 1F;
-            poseStack.mulPose(Axis.ZP.rotationDegrees(f * flipDegrees));
+            poseStack.rotate(Axis.ZP.rotationDegrees(f * flipDegrees));
         }
         poseStack.scale(-1F, -1F, 1F);
         poseStack.scale(modelScale, modelScale, modelScale);
@@ -92,15 +92,15 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
 
     /** 1.7 {@code GL11.glRotated(angle, x, y, z)} about a principal axis, in degrees. */
     protected static void rotX(PoseStack poseStack, double degrees) {
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) degrees));
+        poseStack.rotate(Axis.XP.rotationDegrees((float) degrees));
     }
 
     protected static void rotY(PoseStack poseStack, double degrees) {
-        poseStack.mulPose(Axis.YP.rotationDegrees((float) degrees));
+        poseStack.rotate(Axis.YP.rotationDegrees((float) degrees));
     }
 
     protected static void rotZ(PoseStack poseStack, double degrees) {
-        poseStack.mulPose(Axis.ZP.rotationDegrees((float) degrees));
+        poseStack.rotate(Axis.ZP.rotationDegrees((float) degrees));
     }
 
     /** Draws named OBJ parts at the pose stack's current pose. */

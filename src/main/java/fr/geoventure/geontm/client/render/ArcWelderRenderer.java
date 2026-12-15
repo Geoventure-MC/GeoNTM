@@ -73,11 +73,11 @@ public class ArcWelderRenderer extends GemBER<TileEntityMachineArcWelder, ArcWel
         if (!state.showItem) return;
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F + state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F + state.yaw));
         poseStack.translate(-0.5F, 0F, 0F);
         poseStack.translate(0D, 1.125D, 0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-90F));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));
+        poseStack.rotate(Axis.XP.rotationDegrees(-90F));
         poseStack.scale(0.76923075F, 0.76923075F, 0.76923075F);
         sink.submitItem(poseStack, state.outputItem, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

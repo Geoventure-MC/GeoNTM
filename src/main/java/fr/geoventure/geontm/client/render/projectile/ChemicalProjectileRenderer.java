@@ -16,7 +16,7 @@ import fr.geoventure.geocore.render.gem.GemEntityRenderer;
 import java.awt.Color;
 import java.util.Random;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
@@ -31,7 +31,7 @@ public final class ChemicalProjectileRenderer<E extends Entity>
         int maxAge(E entity);
     }
 
-    private static final ResourceLocation PARTICLE_TEXTURE =
+    private static final Identifier PARTICLE_TEXTURE =
             Ids.of("geontm", "textures/particle/particle_base.png");
 
     private final Carrier<E> carrier;
@@ -117,8 +117,8 @@ public final class ChemicalProjectileRenderer<E extends Entity>
         float pitch = (float) Math.toDegrees(Math.atan2(direction.y,
                 Math.sqrt(direction.x * direction.x + direction.z * direction.z)));
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(yaw));
-        pose.mulPose(Axis.XP.rotationDegrees(-pitch - 90F));
+        pose.rotate(Axis.YP.rotationDegrees(yaw));
+        pose.rotate(Axis.XP.rotationDegrees(-pitch - 90F));
         final float beamLength = (float) length;
         collector.submitCustomGeometry(pose, CompatRenderTypes.additiveTriangles(), (last, buffer) -> {
             float radius = 0.0625F;

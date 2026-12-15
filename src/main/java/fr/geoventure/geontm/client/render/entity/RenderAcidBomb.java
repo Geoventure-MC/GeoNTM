@@ -35,8 +35,8 @@ public final class RenderAcidBomb extends CompatEntityRenderer<EntityAcidBomb, R
     public void submit(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.scale(0.5F, 0.5F, 0.5F);
-        pose.mulPose(camera.orientation);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        pose.rotate(camera.orientation);
+        pose.rotate(Axis.YP.rotationDegrees(180.0F));
         sink.submitItem(pose, state.item, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }

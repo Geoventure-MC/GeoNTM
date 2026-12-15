@@ -54,9 +54,9 @@ public final class RenderNTMSkyboxImpact {
         if (f18 > 0.0F) {
             // Blend (770, 771) and texturing off, as set before the stars in 1.7.
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-            pose.mulPose(Axis.XP.rotationDegrees(celestial * 360.0F));
-            pose.mulPose(Axis.YP.rotationDegrees(-19.0F));
+            pose.rotate(Axis.YP.rotationDegrees(-90.0F));
+            pose.rotate(Axis.XP.rotationDegrees(celestial * 360.0F));
+            pose.rotate(Axis.YP.rotationDegrees(-19.0F));
             sky.quads(Sky.Blend.ALPHA, f18, f18, f18, f18 * rain, stars());
             pose.popPose();
         }
@@ -64,8 +64,8 @@ public final class RenderNTMSkyboxImpact {
         // OpenGlHelper.glBlendFunc(SRC_ALPHA, ONE, ONE, ZERO) from here on.
         pose.pushPose();
         pose.translate(0.0F, 0.0F, 0.0F);
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(celestial * 360.0F));
+        pose.rotate(Axis.YP.rotationDegrees(-90.0F));
+        pose.rotate(Axis.XP.rotationDegrees(celestial * 360.0F));
 
         // Render sun. "Some blanking to conceal the stars" - additive black, so it conceals nothing (see class comment).
         float f10 = 30.0F;
@@ -93,10 +93,10 @@ public final class RenderNTMSkyboxImpact {
 
         // Digamma star - still inside the sun's push, so this rotation stacks on the sun's (1.7 as written).
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(celestial * 360.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(140.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(-40.0F));
+        pose.rotate(Axis.YP.rotationDegrees(-90.0F));
+        pose.rotate(Axis.XP.rotationDegrees(celestial * 360.0F));
+        pose.rotate(Axis.XP.rotationDegrees(140.0F));
+        pose.rotate(Axis.ZP.rotationDegrees(-40.0F));
         float digamma = digamma();
         float var12 = 1F * (1 + digamma * 0.25F);
         double dist = 100D - digamma * 2.5;
@@ -106,9 +106,9 @@ public final class RenderNTMSkyboxImpact {
 
         // Bobmazon satellite.
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(-40.0F));
-        pose.mulPose(Axis.YP.rotationDegrees((System.currentTimeMillis() % (360 * 1000) / 1000F)));
-        pose.mulPose(Axis.XP.rotationDegrees((System.currentTimeMillis() % (360 * 100) / 100F)));
+        pose.rotate(Axis.XP.rotationDegrees(-40.0F));
+        pose.rotate(Axis.YP.rotationDegrees((System.currentTimeMillis() % (360 * 1000) / 1000F)));
+        pose.rotate(Axis.XP.rotationDegrees((System.currentTimeMillis() % (360 * 100) / 100F)));
         sky.texturedQuads(BOBMAZON_SAT, Sky.Blend.ADDITIVE, brightness, brightness, brightness, rain, quad(0.5F, 100.0F));
         pose.popPose();
 

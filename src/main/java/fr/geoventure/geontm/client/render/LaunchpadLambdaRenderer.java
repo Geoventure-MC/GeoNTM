@@ -15,7 +15,7 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -68,7 +68,7 @@ public final class LaunchpadLambdaRenderer extends GemBER<TileEntityLaunchpadLam
 
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.rotation));
+        pose.rotate(Axis.YP.rotationDegrees(state.rotation));
 
         drawClipped(pose, sink, "DoorLeft", new double[][] {DOOR_LEFT}, 0, 0, state.doors, light, overlay);
         drawClipped(pose, sink, "DoorRight", new double[][] {DOOR_RIGHT}, 0, 0, -state.doors, light, overlay);
@@ -89,7 +89,7 @@ public final class LaunchpadLambdaRenderer extends GemBER<TileEntityLaunchpadLam
         if (state.erecting && !state.erected) {
             pose.translate(0D, 2D, 0D);
             local.translate(0F, 2F, 0F);
-            pose.mulPose(Axis.YP.rotationDegrees(-state.rotation));
+            pose.rotate(Axis.YP.rotationDegrees(-state.rotation));
             local.rotateY((float) Math.toRadians(-state.rotation));
             if (rocket == null) rocket = new ClippedObjPart(RenderLambdaRocket.MODEL, "Circle");
             ClippedObjPart body = rocket;
@@ -114,7 +114,7 @@ public final class LaunchpadLambdaRenderer extends GemBER<TileEntityLaunchpadLam
 
     private static void rotate(PoseStack pose, Matrix4f local, float px, float py, float pz, Axis axis, float degrees) {
         pose.translate(px, py, pz);
-        pose.mulPose(axis.rotationDegrees(degrees));
+        pose.rotate(axis.rotationDegrees(degrees));
         pose.translate(-px, -py, -pz);
         local.translate(px, py, pz);
         if (axis == Axis.XP) local.rotateX((float) Math.toRadians(degrees));

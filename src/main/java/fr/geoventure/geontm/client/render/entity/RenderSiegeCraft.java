@@ -15,7 +15,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -29,8 +29,8 @@ import java.util.Random;
  */
 public class RenderSiegeCraft extends CompatEntityRenderer<EntitySiegeCraft, RenderSiegeCraft.State> {
 
-    private static final ResourceLocation WHITE = Ids.of("geontm", "textures/models/misc/white.png");
-    private static final ResourceLocation GLINT = Ids.of("geontm", "textures/misc/glint_siege_craft.png");
+    private static final Identifier WHITE = Ids.of("geontm", "textures/models/misc/white.png");
+    private static final Identifier GLINT = Ids.of("geontm", "textures/misc/glint_siege_craft.png");
 
     public RenderSiegeCraft(EntityRendererProvider.Context context) {
         super(context);
@@ -67,11 +67,11 @@ public class RenderSiegeCraft extends CompatEntityRenderer<EntitySiegeCraft, Ren
         ps.translate(0D, 0.5D, 0D);
         ps.pushPose();
 
-        ps.mulPose(Axis.YP.rotationDegrees((float) state.spin));
+        ps.rotate(Axis.YP.rotationDegrees((float) state.spin));
 
         if (!state.alive) {
             // glRotatef(tilt * 5, 1, 0, 1) normalises the axis
-            ps.mulPose(new Quaternionf().rotateAxis(state.tilt * 5 * Mth.DEG_TO_RAD, 0.70710677F, 0F, 0.70710677F));
+            ps.rotate(new Quaternionf().rotateAxis(state.tilt * 5 * Mth.DEG_TO_RAD, 0.70710677F, 0F, 0.70710677F));
         }
 
         sink.submitCustomGeometry(ps, CompatRenderTypes.entityCutoutNoCull(state.skin),
@@ -91,7 +91,7 @@ public class RenderSiegeCraft extends CompatEntityRenderer<EntitySiegeCraft, Ren
 
         ps.pushPose();
         for (int i = 0; i < 8; i++) {
-            ps.mulPose(Axis.YP.rotationDegrees(45F));
+            ps.rotate(Axis.YP.rotationDegrees(45F));
             if (rand.nextInt(5) == 0 || state.beam) {
                 ps.pushPose();
                 ps.translate(4D, 0D, 0D);
@@ -126,6 +126,6 @@ public class RenderSiegeCraft extends CompatEntityRenderer<EntitySiegeCraft, Ren
         boolean beam;
         Vec3 lockon = Vec3.ZERO;
         int age;
-        ResourceLocation skin;
+        Identifier skin;
     }
 }

@@ -9,13 +9,13 @@ import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.WorldEffects;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** 1.7 {@code SkyEffectSatExplosion}: a flash and a widening shockwave in the sky, additive, for ten seconds. */
 public class SkyEffectSatExplosion extends SkyEffect {
 
-    private static final ResourceLocation FLASH_TEX = Ids.of(Constants.MOD_ID, "textures/particle/flare.png");
-    private static final ResourceLocation WAVE_TEX = Ids.of(Constants.MOD_ID, "textures/particle/shockwave.png");
+    private static final Identifier FLASH_TEX = Ids.of(Constants.MOD_ID, "textures/particle/flare.png");
+    private static final Identifier WAVE_TEX = Ids.of(Constants.MOD_ID, "textures/particle/shockwave.png");
 
     public SkyEffectSatExplosion(ClientLevel world) {
         super(world);

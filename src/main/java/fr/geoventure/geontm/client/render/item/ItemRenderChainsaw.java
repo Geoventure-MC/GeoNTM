@@ -8,8 +8,8 @@ import com.mojang.math.Axis;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -29,7 +29,7 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderChainsaw implements CustomItemRenderer {
 
-    private static final ResourceLocation TEXTURE = tex("textures/models/weapons/chainsaw.png");
+    private static final Identifier TEXTURE = tex("textures/models/weapons/chainsaw.png");
 
     private final WavefrontObj chainsaw = obj("models/weapons/chainsaw.obj");
 
@@ -77,31 +77,31 @@ final class ItemRenderChainsaw implements CustomItemRenderer {
 
                 float s0 = 0.35F;
                 pose.translate(0.5D, 0.25D, -0.25D);
-                pose.mulPose(Axis.ZP.rotationDegrees(45F));
-                pose.mulPose(Axis.YP.rotationDegrees(80F));
+                pose.rotate(Axis.ZP.rotationDegrees(45F));
+                pose.rotate(Axis.YP.rotationDegrees(80F));
                 pose.scale(s0, s0, s0);
                 if (owner == null || !owner.isBlocking()) {
                     double[] sRot = GeoNtmAnimations.getRelevantTransformation("SWING_ROT");
                     double[] sTrans = GeoNtmAnimations.getRelevantTransformation("SWING_TRANS");
                     pose.translate(sTrans[0], sTrans[1], sTrans[2]);
-                    pose.mulPose(Axis.ZP.rotationDegrees((float) sRot[2]));
-                    pose.mulPose(Axis.YP.rotationDegrees((float) sRot[1]));
-                    pose.mulPose(Axis.XP.rotationDegrees((float) sRot[0]));
+                    pose.rotate(Axis.ZP.rotationDegrees((float) sRot[2]));
+                    pose.rotate(Axis.YP.rotationDegrees((float) sRot[1]));
+                    pose.rotate(Axis.XP.rotationDegrees((float) sRot[0]));
                 }
             }
             case EQUIPPED -> {
                 float scale = -0.375F;
                 pose.scale(scale, scale, scale);
-                pose.mulPose(Axis.YP.rotationDegrees(85F));
-                pose.mulPose(Axis.XP.rotationDegrees(135F));
+                pose.rotate(Axis.YP.rotationDegrees(85F));
+                pose.rotate(Axis.XP.rotationDegrees(135F));
                 pose.translate(-0.125D, -2.0D, 1.75D);
             }
             case ENTITY -> pose.scale(0.5F, 0.5F, 0.5F);
             case INVENTORY -> {
                 float s = 4F;
                 pose.translate(8D, 10D, 0D);
-                pose.mulPose(Axis.YP.rotationDegrees(-90F));
-                pose.mulPose(Axis.XP.rotationDegrees(-135F));
+                pose.rotate(Axis.YP.rotationDegrees(-90F));
+                pose.rotate(Axis.XP.rotationDegrees(-135F));
                 pose.scale(s, s, -s);
             }
         }
@@ -117,7 +117,7 @@ final class ItemRenderChainsaw implements CustomItemRenderer {
             pose.translate(0D, 0D, 1.9375D);
             pose.translate(0D, 0.375D, 0.5625D);
             double angle = Mth.clamp(forward, 0, 0.25 * Math.PI);
-            pose.mulPose(Axis.XP.rotationDegrees((float) (angle * 180D / (Math.PI * 0.25))));
+            pose.rotate(Axis.XP.rotationDegrees((float) (angle * 180D / (Math.PI * 0.25))));
             pose.translate(0D, -0.375D, -0.5625D);
             if (forward < 0) pose.translate(0D, 0D, forward);
             if (forward > Math.PI * 0.25) pose.translate(0D, 0D, forward - Math.PI * 0.25);

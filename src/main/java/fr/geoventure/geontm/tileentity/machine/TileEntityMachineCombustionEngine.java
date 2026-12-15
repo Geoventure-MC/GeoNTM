@@ -27,7 +27,7 @@ import fr.geoventure.geontm.tileentity.TileEntityMachinePolluting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
@@ -208,7 +208,7 @@ public class TileEntityMachineCombustionEngine extends TileEntityMachinePollutin
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeInt(playersUsing);
         buf.writeInt(setting);
@@ -219,7 +219,7 @@ public class TileEntityMachineCombustionEngine extends TileEntityMachinePollutin
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         playersUsing = buf.readInt();
         setting = buf.readInt();

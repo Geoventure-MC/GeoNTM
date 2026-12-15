@@ -76,8 +76,8 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
 
         ps.pushPose();
         ps.translate(0D, 1D, 0D);
-        ps.mulPose(Axis.YP.rotationDegrees(-state.yaw));
-        ps.mulPose(Axis.XP.rotationDegrees(state.pitch));
+        ps.rotate(Axis.YP.rotationDegrees(-state.yaw));
+        ps.rotate(Axis.XP.rotationDegrees(state.pitch));
 
         double time = state.time;
         double cy0 = Math.sin(time * 0.3 % (Math.PI * 2));
@@ -126,8 +126,8 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
     private static void wing(PoseStack ps, SubmitSink sink, WavefrontObj m, String name, int light,
                              Axis first, double firstDegrees, Axis second, double secondDegrees) {
         ps.pushPose();
-        ps.mulPose(first.rotationDegrees((float) firstDegrees));
-        ps.mulPose(second.rotationDegrees((float) secondDegrees));
+        ps.rotate(first.rotationDegrees((float) firstDegrees));
+        ps.rotate(second.rotationDegrees((float) secondDegrees));
         part(ps, sink, m, name, light);
         ps.popPose();
     }
@@ -145,11 +145,11 @@ public class RenderBFA extends CompatEntityRenderer<EntityBFAngel, RenderBFA.Sta
         ps.translate(1D, 2.2D, 1D);
 
         for (int i = 0; i < 64; i++) {
-            ps.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F + seed));
-            ps.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F + seed));
-            ps.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360.0F + seed));
-            ps.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F + seed));
-            ps.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F + seed));
+            ps.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F + seed));
+            ps.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F + seed));
+            ps.rotate(Axis.ZP.rotationDegrees(random.nextFloat() * 360.0F + seed));
+            ps.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F + seed));
+            ps.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F + seed));
 
             float vert1 = (random.nextFloat() * 20.0F + 5.0F + 1 * 10.0F) * (float) (intensity * intensity * scale);
             float vert2 = (random.nextFloat() * 2.0F + 1.0F + 1 * 2.0F) * (float) (intensity * intensity * scale);

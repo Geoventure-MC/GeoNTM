@@ -120,7 +120,7 @@ public final class WeaponEffects {
             }
             case "gun_star_f", "gun_star_f_akimbo" -> staticNormal(state, pose, sink, 0, 3, 6.25, .75F, 75, 7.5);
             case "gun_greasegun" -> staticNormal(state, pose, sink, 0, 0, 8, .5F, 75, 7.5);
-            case "gun_lag" -> { pose.mulPose(Axis.YP.rotationDegrees(90)); pose.translate(-10.25, 1, 0); staticNormal(state, pose, sink, 0, 0, 0, .5F, 75, 7.5); }
+            case "gun_lag" -> { pose.rotate(Axis.YP.rotationDegrees(90)); pose.translate(-10.25, 1, 0); staticNormal(state, pose, sink, 0, 0, 0, .5F, 75, 7.5); }
             case "gun_uzi", "gun_uzi_akimbo" -> {
                 if (!SpecialWeaponRenderers.hasUpgrade(state.stack, 0, XWeaponModManager.ID_SILENCER))
                     staticNormal(state, pose, sink, 0, .75, 8.5, 1, 75, 7.5);
@@ -129,29 +129,29 @@ public final class WeaponEffects {
             case "gun_maresleg", "gun_maresleg_broken" -> staticNormal(state, pose, sink, 0, 1,
                     id.endsWith("broken") ? 3.75 : 8, 1, 75, 5);
             case "gun_heavy_revolver", "gun_heavy_revolver_lilmac", "gun_heavy_revolver_protege" -> {
-                pose.mulPose(Axis.YP.rotationDegrees(90)); pose.translate(.125, 2.5, 0); gap(sink, pose, shot(state, 0));
+                pose.rotate(Axis.YP.rotationDegrees(90)); pose.translate(.125, 2.5, 0); gap(sink, pose, shot(state, 0));
             }
             case "gun_hangman" -> staticNormal(state, pose, sink, 0, 0, 29, 2, 75, 7.5);
-            case "gun_pepperbox" -> { staticNormal(state, pose, sink, 0, .5, 7, .5F, 75, 15); pose.mulPose(Axis.XP.rotationDegrees(45)); staticNormal(state, pose, sink, 0, 0, 0, 1, 75, 15); }
+            case "gun_pepperbox" -> { staticNormal(state, pose, sink, 0, .5, 7, .5F, 75, 15); pose.rotate(Axis.XP.rotationDegrees(45)); staticNormal(state, pose, sink, 0, 0, 0, 1, 75, 15); }
             case "gun_g3", "gun_g3_zebra" -> {
                 if (!id.equals("gun_g3_zebra") && !SpecialWeaponRenderers.hasUpgrade(state.stack, 0, XWeaponModManager.ID_SILENCER)) {
-                    pose.translate(0, 0, 12); pose.mulPose(Axis.YP.rotationDegrees(90)); pose.mulPose(Axis.XP.rotationDegrees(-25)); pose.scale(.75F, .75F, .75F); muzzle(sink, pose, shot(state, 0), 75, 10, 1);
+                    pose.translate(0, 0, 12); pose.rotate(Axis.YP.rotationDegrees(90)); pose.rotate(Axis.XP.rotationDegrees(-25)); pose.scale(.75F, .75F, .75F); muzzle(sink, pose, shot(state, 0), 75, 10, 1);
                 }
             }
             case "gun_carbine" -> staticNormal(state, pose, sink, 0, 1, 8, .5F, 75, 7.5);
             case "gun_liberator" -> staticNormal(state, pose, sink, 0, .5, 8, 1.5F, 75, 5);
             case "gun_congolake" -> staticNormal(state, pose, sink, 0, 1.75, 4.25, .5F, 150, 7.5);
-            case "gun_spas12" -> { pose.mulPose(Axis.YP.rotationDegrees(180)); pose.translate(0, 1.5, -11); pose.mulPose(Axis.YP.rotationDegrees(-90)); muzzle(sink, pose, shot(state, 0), 75, 7.5, 1); }
-            case "gun_stg77" -> { pose.translate(0, 0, 7.5); pose.mulPose(Axis.YP.rotationDegrees(90)); pose.scale(.25F, .25F, .25F); pose.mulPose(Axis.XP.rotationDegrees(-5)); gap(sink, pose, shot(state, 0)); }
-            case "gun_minigun", "gun_minigun_dual", "gun_minigun_hell" -> { pose.translate(0, 0, id.equals("gun_minigun_hell") ? 5.125 : 12.25); pose.mulPose(Axis.YP.rotationDegrees(90)); pose.translate(0, .5, 0); pose.scale(1.5F, 1.5F, 1.5F); muzzle(sink, pose, shot(state, 0), 50, 7.5, 1); }
-            case "gun_minigun_lacunae" -> { pose.translate(0, 0, 12.25); pose.mulPose(Axis.YP.rotationDegrees(90)); laser(sink, pose, shot(state, 0), 50, 1, 0xFF00FF); pose.translate(0, 0, -.25); laser(sink, pose, shot(state, 0), 50, .5, 0xFF0080); }
+            case "gun_spas12" -> { pose.rotate(Axis.YP.rotationDegrees(180)); pose.translate(0, 1.5, -11); pose.rotate(Axis.YP.rotationDegrees(-90)); muzzle(sink, pose, shot(state, 0), 75, 7.5, 1); }
+            case "gun_stg77" -> { pose.translate(0, 0, 7.5); pose.rotate(Axis.YP.rotationDegrees(90)); pose.scale(.25F, .25F, .25F); pose.rotate(Axis.XP.rotationDegrees(-5)); gap(sink, pose, shot(state, 0)); }
+            case "gun_minigun", "gun_minigun_dual", "gun_minigun_hell" -> { pose.translate(0, 0, id.equals("gun_minigun_hell") ? 5.125 : 12.25); pose.rotate(Axis.YP.rotationDegrees(90)); pose.translate(0, .5, 0); pose.scale(1.5F, 1.5F, 1.5F); muzzle(sink, pose, shot(state, 0), 50, 7.5, 1); }
+            case "gun_minigun_lacunae" -> { pose.translate(0, 0, 12.25); pose.rotate(Axis.YP.rotationDegrees(90)); laser(sink, pose, shot(state, 0), 50, 1, 0xFF00FF); pose.translate(0, 0, -.25); laser(sink, pose, shot(state, 0), 50, .5, 0xFF0080); }
             case "gun_mas36" -> staticNormal(state, pose, sink, 0, 1, 8, .5F, 75, 10);
             case "gun_m2" -> staticNormal(state, pose, sink, 0, 1.625, 5, .5F, 75, 7.5);
             case "gun_autoshotgun", "gun_autoshotgun_shredder" -> staticNormal(state, pose, sink, 0, 1, 7.5, .75F, 75, 7.5);
             case "gun_autoshotgun_sexy", "gun_autoshotgun_heretic" -> staticNormal(state, pose, sink, 0, 0, 8, 1, 150, 7.5);
             case "gun_amat", "gun_amat_subtlety", "gun_amat_penance" -> {
                 if (!id.equals("gun_amat_penance") && !SpecialWeaponRenderers.hasUpgrade(state.stack, 0, XWeaponModManager.ID_SILENCER)) {
-                    pose.translate(0, .5, 11); pose.mulPose(Axis.YP.rotationDegrees(90)); pose.scale(.75F, .75F, .75F); gap(sink, pose, shot(state, 0));
+                    pose.translate(0, .5, 11); pose.rotate(Axis.YP.rotationDegrees(90)); pose.scale(.75F, .75F, .75F); gap(sink, pose, shot(state, 0));
                 }
             }
             case "gun_aberrator", "gun_aberrator_eott" -> {
@@ -164,9 +164,9 @@ public final class WeaponEffects {
                 fireball(sink, pose, shot(state, 0));
                 pose.popPose();
             }
-            case "gun_lasrifle" -> { pose.translate(0, 1.5, 12); pose.mulPose(Axis.YP.rotationDegrees(90)); laser(sink, pose, shot(state, 0), 150, 1.5, 0xFF0000); pose.translate(0, 0, -.25); laser(sink, pose, shot(state, 0), 150, .75, 0xFF8000); }
-            case "gun_laser_pistol", "gun_laser_pistol_pew_pew", "gun_laser_pistol_morning_glory" -> { boolean green = id.endsWith("morning_glory"); pose.translate(0, 2, 4.75); pose.mulPose(Axis.YP.rotationDegrees(90)); laser(sink, pose, shot(state, 0), 150, 1.5, green ? 0x008000 : 0xFF0000); pose.translate(0, 0, -.25); laser(sink, pose, shot(state, 0), 150, .75, green ? 0x80FF00 : 0xFF8000); }
-            case "gun_n_i_4_n_i" -> { pose.translate(0, .75, 4); pose.mulPose(Axis.YP.rotationDegrees(90)); pose.mulPose(Axis.XP.rotationDegrees(90F * state.shotRand)); pose.scale(.125F, .125F, .125F); laser(sink, pose, shot(state, 0), 75, 7.5, 0xFFFFFF); }
+            case "gun_lasrifle" -> { pose.translate(0, 1.5, 12); pose.rotate(Axis.YP.rotationDegrees(90)); laser(sink, pose, shot(state, 0), 150, 1.5, 0xFF0000); pose.translate(0, 0, -.25); laser(sink, pose, shot(state, 0), 150, .75, 0xFF8000); }
+            case "gun_laser_pistol", "gun_laser_pistol_pew_pew", "gun_laser_pistol_morning_glory" -> { boolean green = id.endsWith("morning_glory"); pose.translate(0, 2, 4.75); pose.rotate(Axis.YP.rotationDegrees(90)); laser(sink, pose, shot(state, 0), 150, 1.5, green ? 0x008000 : 0xFF0000); pose.translate(0, 0, -.25); laser(sink, pose, shot(state, 0), 150, .75, green ? 0x80FF00 : 0xFF8000); }
+            case "gun_n_i_4_n_i" -> { pose.translate(0, .75, 4); pose.rotate(Axis.YP.rotationDegrees(90)); pose.rotate(Axis.XP.rotationDegrees(90F * state.shotRand)); pose.scale(.125F, .125F, .125F); laser(sink, pose, shot(state, 0), 75, 7.5, 0xFFFFFF); }
             case "gun_mk108" -> staticNormal(state, pose, sink, 0, 0, 8.125, 1, 50, 5);
             case "gun_missile_launcher", "gun_missile_launcher_laser" -> staticNormal(state, pose, sink, 0, 1, 6.75, .75F, 75, 7.5);
             case "gun_panzerschreck" -> staticNormal(state, pose, sink, 0, 0, 6.5, .75F, 150, 7.5);
@@ -174,7 +174,7 @@ public final class WeaponEffects {
             case "gun_fliegerfaust" -> staticNormal(state, pose, sink, 0, 0, 10, .75F, 150, 7.5); // after the drum's z 2
             case "gun_stinger" -> staticNormal(state, pose, sink, 0, 3.5, -10.3795, .75F, 150, 10);
             case "gun_double_barrel", "gun_double_barrel_sacred_dragon" -> {
-                pose.translate(0, 0, 8); pose.mulPose(Axis.YP.rotationDegrees(90));
+                pose.translate(0, 0, 8); pose.rotate(Axis.YP.rotationDegrees(90));
                 pose.scale(2F, 2F, 2F); muzzle(sink, pose, shot(state, 0), 75, 5, 1);
             }
             // Proven no-effect source renderers: their active method has no transient effect call.
@@ -182,7 +182,7 @@ public final class WeaponEffects {
                     "gun_fatman", "gun_folly", "gun_tau", "gun_tesla_cannon",
                     "gun_bolter", "gun_flamer", "gun_flamer_topaz", "gun_flamer_daybreaker",
                     "gun_pa_melee", "gun_fireext", "gun_pa_ranged" -> { }
-            case "gun_debug" -> { pose.mulPose(Axis.YP.rotationDegrees(90)); pose.translate(.125, 2.5, 0); gap(sink, pose, shot(state, 0)); }
+            case "gun_debug" -> { pose.rotate(Axis.YP.rotationDegrees(90)); pose.translate(.125, 2.5, 0); gap(sink, pose, shot(state, 0)); }
             default -> { }
         }
     }
@@ -190,7 +190,7 @@ public final class WeaponEffects {
     private static void staticNormal(WeaponPose state, PoseStack pose, SubmitSink sink, int index,
             double y, double z, float scale, int duration, double length) {
         pose.translate(0, y, z);
-        pose.mulPose(Axis.YP.rotationDegrees(90));
+        pose.rotate(Axis.YP.rotationDegrees(90));
         if (scale != 1F) pose.scale(scale, scale, scale);
         muzzle(sink, pose, shot(state, index), duration, length, 1);
     }
@@ -243,9 +243,9 @@ public final class WeaponEffects {
         pose.translate(t[0], t[1], t[2]);
         for (int i = 0; i < 3; i++) {
             switch ((int) t[12 + i]) {
-                case 0 -> pose.mulPose(Axis.XP.rotationDegrees((float) t[3]));
-                case 1 -> pose.mulPose(Axis.YP.rotationDegrees((float) t[4]));
-                case 2 -> pose.mulPose(Axis.ZP.rotationDegrees((float) t[5]));
+                case 0 -> pose.rotate(Axis.XP.rotationDegrees((float) t[3]));
+                case 1 -> pose.rotate(Axis.YP.rotationDegrees((float) t[4]));
+                case 2 -> pose.rotate(Axis.ZP.rotationDegrees((float) t[5]));
                 default -> throw new IllegalStateException("Invalid weapon animation axis");
             }
         }
@@ -375,48 +375,48 @@ public final class WeaponEffects {
 
     private static void atlas(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         p.scale(.125F, .125F, .125F); recoil(p, s, 10); equipNeg(p, s, 0, 0, -7, 7);
-        p.pushPose(); p.translate(0, 1.5, 9.25); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("RECOIL")[2] * 10));
-        p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .5); p.popPose();
+        p.pushPose(); p.translate(0, 1.5, 9.25); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("RECOIL")[2] * 10));
+        p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .5); p.popPose();
         p.translate(0, 0, 0); bus(p, s, "RELOAD_MOVE"); rotateReload(p, s);
-        p.pushPose(); p.translate(0, 1.5, 9.25); p.mulPose(Axis.YP.rotationDegrees(90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.pushPose(); p.translate(0, 1.5, 9.25); p.rotate(Axis.YP.rotationDegrees(90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void am180(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.1875F, .1875F, .1875F); equip(p, s, 0, -2, -6, 6); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); p.translate(0, 0, s.bus("RECOIL")[2]);
+        p.scale(.1875F, .1875F, .1875F); equip(p, s, 0, -2, -6, 6); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); p.translate(0, 0, s.bus("RECOIL")[2]);
         boolean silenced = SpecialWeaponRenderers.hasUpgrade(s.stack, 0, XWeaponModManager.ID_SILENCER);
-        p.pushPose(); p.translate(0, 1.875, silenced ? 17 : 13); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose();
-        p.pushPose(); p.translate(0, 1.875, silenced ? 16.75 : 12); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(silenced ? .5F : .75F, silenced ? .5F : .75F, silenced ? .5F : .75F); muzzle(c, p, shot(s, 0), silenced ? 75 : 50, silenced ? 5 : 7.5, 1); p.popPose();
+        p.pushPose(); p.translate(0, 1.875, silenced ? 17 : 13); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose();
+        p.pushPose(); p.translate(0, 1.875, silenced ? 16.75 : 12); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(silenced ? .5F : .75F, silenced ? .5F : .75F, silenced ? .5F : .75F); muzzle(c, p, shot(s, 0), silenced ? 75 : 50, silenced ? 5 : 7.5, 1); p.popPose();
     }
 
     private static void star(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         if (SpecialWeaponRenderers.hasUpgrade(s.stack, 0, XWeaponModManager.ID_SILENCER)) return;
-        p.scale(.25F, .25F, .25F); equip(p, s, 0, -2, -8, 8); p.translate(0, 1, -3); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("TILT")[0])); p.translate(0, -1, 3); p.translate(0, 0, s.bus("RECOIL")[2]);
-        p.pushPose(); p.translate(0, 3, 6.125); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .75); p.popPose();
-        p.pushPose(); p.translate(0, 3, 6.125); p.scale(.75F, .75F, .75F); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.scale(.25F, .25F, .25F); equip(p, s, 0, -2, -8, 8); p.translate(0, 1, -3); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); p.rotate(Axis.XP.rotationDegrees((float) s.bus("TILT")[0])); p.translate(0, -1, 3); p.translate(0, 0, s.bus("RECOIL")[2]);
+        p.pushPose(); p.translate(0, 3, 6.125); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .75); p.popPose();
+        p.pushPose(); p.translate(0, 3, 6.125); p.scale(.75F, .75F, .75F); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void starAkimbo(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         for (int side = -1; side <= 1; side += 2) {
             int rail = side < 0 ? 0 : 1;
             if (SpecialWeaponRenderers.hasUpgrade(s.stack, rail, XWeaponModManager.ID_SILENCER)) continue;
-            p.pushPose(); p.translate(-2F * .8F * side, -1.75F * .8F, 2.5F * .8F); p.scale(.25F, .25F, .25F); equipRail(p, s, rail, 0, -2, -8); p.translate(0, 1, -3); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("TURN", rail)[2] * side)); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("TILT", rail)[0])); p.translate(0, -1, 3); p.translate(0, 0, s.bus("RECOIL", rail)[2]);
-            p.pushPose(); p.translate(0, 3, 6.125); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, rail, .75); p.popPose();
-            p.pushPose(); p.translate(0, 3, 6.125); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, rail), 75, 7.5, 1); p.popPose(); p.popPose();
+            p.pushPose(); p.translate(-2F * .8F * side, -1.75F * .8F, 2.5F * .8F); p.scale(.25F, .25F, .25F); equipRail(p, s, rail, 0, -2, -8); p.translate(0, 1, -3); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("TURN", rail)[2] * side)); p.rotate(Axis.XP.rotationDegrees((float) s.bus("TILT", rail)[0])); p.translate(0, -1, 3); p.translate(0, 0, s.bus("RECOIL", rail)[2]);
+            p.pushPose(); p.translate(0, 3, 6.125); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, rail, .75); p.popPose();
+            p.pushPose(); p.translate(0, 3, 6.125); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, rail), 75, 7.5, 1); p.popPose(); p.popPose();
         }
     }
 
     private static void maresleg(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         p.scale(.375F, .375F, .375F);
         p.translate(s.bus("RECOIL")[0] * 2, s.bus("RECOIL")[1], s.bus("RECOIL")[2]);
-        p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 5));
-        p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2]));
-        p.translate(0, 0, -4); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("LIFT")[0])); p.translate(0, 0, 4);
-        p.translate(0, 0, -4); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("EQUIP")[0])); p.translate(0, 0, 4);
-        p.translate(0, 0, -2); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("FLIP")[0])); p.translate(0, 0, 2);
+        p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 5));
+        p.rotate(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2]));
+        p.translate(0, 0, -4); p.rotate(Axis.XP.rotationDegrees((float) s.bus("LIFT")[0])); p.translate(0, 0, 4);
+        p.translate(0, 0, -4); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("EQUIP")[0])); p.translate(0, 0, 4);
+        p.translate(0, 0, -2); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("FLIP")[0])); p.translate(0, 0, 2);
         boolean shortened = itemPath(s.stack).equals("gun_maresleg_broken");
         double z = shortened ? 3.75D : 8D;
-        p.pushPose(); p.translate(0, 1, z); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("FLIP")[0])); p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose();
-        p.pushPose(); p.translate(0, 1, z); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
+        p.pushPose(); p.translate(0, 1, z); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.rotate(Axis.XP.rotationDegrees((float) s.bus("FLIP")[0])); p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose();
+        p.pushPose(); p.translate(0, 1, z); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
     }
 
     private static void mareslegAkimbo(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
@@ -424,32 +424,32 @@ public final class WeaponEffects {
             int rail = side < 0 ? 0 : 1;
             p.pushPose(); p.translate(-1.5F * .8F * side, -.8F, 2F * .8F); p.scale(.375F, .375F, .375F);
             p.translate(s.bus("RECOIL", rail)[0] * 2, s.bus("RECOIL", rail)[1], s.bus("RECOIL", rail)[2]);
-            p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL", rail)[2] * 5));
-            p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("TURN", rail)[2]));
-            p.translate(0, 0, -4); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("LIFT", rail)[0])); p.translate(0, 0, 4);
-            p.translate(0, 0, -4); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("EQUIP", rail)[0])); p.translate(0, 0, 4);
-            p.translate(0, 0, -2); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("FLIP", rail)[0])); p.translate(0, 0, 2);
-            p.pushPose(); p.translate(0, 1, 3.75); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("TURN", rail)[2])); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("FLIP", rail)[0])); p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, rail, .25); p.popPose();
-            p.pushPose(); p.translate(0, 1, 3.75); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, rail), 75, 5, 1); p.popPose(); p.popPose();
+            p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL", rail)[2] * 5));
+            p.rotate(Axis.ZP.rotationDegrees((float) s.bus("TURN", rail)[2]));
+            p.translate(0, 0, -4); p.rotate(Axis.XP.rotationDegrees((float) s.bus("LIFT", rail)[0])); p.translate(0, 0, 4);
+            p.translate(0, 0, -4); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("EQUIP", rail)[0])); p.translate(0, 0, 4);
+            p.translate(0, 0, -2); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("FLIP", rail)[0])); p.translate(0, 0, 2);
+            p.pushPose(); p.translate(0, 1, 3.75); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("TURN", rail)[2])); p.rotate(Axis.XP.rotationDegrees((float) s.bus("FLIP", rail)[0])); p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, rail, .25); p.popPose();
+            p.pushPose(); p.translate(0, 1, 3.75); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, rail), 75, 5, 1); p.popPose(); p.popPose();
         }
     }
 
     private static void greasegun(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, -3, -3, 3); lift(p, s, 0, -3, -3, 3); if (ItemGunBaseNT.aimingProgress < 1F) p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); p.translate(0, 0, s.bus("RECOIL")[2]);
-        p.pushPose(); p.translate(-.25, 0, 1.5); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose();
-        p.pushPose(); p.translate(0, 0, 8); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose();
-        p.pushPose(); p.translate(0, 0, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, -3, -3, 3); lift(p, s, 0, -3, -3, 3); if (ItemGunBaseNT.aimingProgress < 1F) p.rotate(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); p.translate(0, 0, s.bus("RECOIL")[2]);
+        p.pushPose(); p.translate(-.25, 0, 1.5); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose();
+        p.pushPose(); p.translate(0, 0, 8); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose();
+        p.pushPose(); p.translate(0, 0, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void lag(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.25F, .25F, .25F); p.mulPose(Axis.YP.rotationDegrees(90)); p.translate(4, -4, 0); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("EQUIP")[0])); p.translate(-4, 4, 0); bus(p, s, "ADD_TRANS"); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("ADD_ROT")[2])); p.mulPose(Axis.YP.rotationDegrees((float) s.bus("ADD_ROT")[1]));
-        p.pushPose(); p.translate(-10.25, 1, 0); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(-10.25, 1, 0); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.scale(.25F, .25F, .25F); p.rotate(Axis.YP.rotationDegrees(90)); p.translate(4, -4, 0); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("EQUIP")[0])); p.translate(-4, 4, 0); bus(p, s, "ADD_TRANS"); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("ADD_ROT")[2])); p.rotate(Axis.YP.rotationDegrees((float) s.bus("ADD_ROT")[1]));
+        p.pushPose(); p.translate(-10.25, 1, 0); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(-10.25, 1, 0); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void uzi(WeaponPose s, PoseStack p, SubmitSink c, int l, int o, int index, int rail, int side) {
         if (SpecialWeaponRenderers.hasUpgrade(s.stack, index, XWeaponModManager.ID_SILENCER)) return;
-        p.scale(.25F, .25F, .25F); bus(p, s, "YEET", rail); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("SPEEN", rail)[0] * side)); equipRail(p, s, rail, 0, -2, -4); liftRail(p, s, rail, 0, 0, -6, 6); p.translate(0, 0, s.bus("RECOIL", rail)[2]);
-        p.pushPose(); p.translate(0, .75, 8.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, index, .75); p.popPose(); p.pushPose(); p.translate(0, .75, 8.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, index), 75, 7.5, 1); p.popPose();
+        p.scale(.25F, .25F, .25F); bus(p, s, "YEET", rail); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("SPEEN", rail)[0] * side)); equipRail(p, s, rail, 0, -2, -4); liftRail(p, s, rail, 0, 0, -6, 6); p.translate(0, 0, s.bus("RECOIL", rail)[2]);
+        p.pushPose(); p.translate(0, .75, 8.5); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, index, .75); p.popPose(); p.pushPose(); p.translate(0, .75, 8.5); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, index), 75, 7.5, 1); p.popPose();
     }
 
     private static void uziAkimbo(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
@@ -461,139 +461,139 @@ public final class WeaponEffects {
     }
 
     private static void henry(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); p.translate(s.bus("RECOIL")[0] * 2, s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 5)); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); bus(p, s, "YEET"); p.translate(0, 1, 0); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("ROLL")[2])); p.translate(0, -1, 0); lift(p, s, 0, -4, 4); equipNeg(p, s, 0, -2, 4, -4);
-        p.pushPose(); p.translate(0, 1, 8); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose(); p.pushPose(); p.translate(0, 1, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
+        p.scale(.375F, .375F, .375F); p.translate(s.bus("RECOIL")[0] * 2, s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 5)); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("TURN")[2])); bus(p, s, "YEET"); p.translate(0, 1, 0); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("ROLL")[2])); p.translate(0, -1, 0); lift(p, s, 0, -4, 4); equipNeg(p, s, 0, -2, 4, -4);
+        p.pushPose(); p.translate(0, 1, 8); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("TURN")[2])); p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose(); p.pushPose(); p.translate(0, 1, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
     }
 
     private static void heavyRevolver(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.125F, .125F, .125F); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("SPIN")[0])); p.translate(6, -3, 0); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("ROTATE")[0])); p.translate(-6, 3, 0); p.translate(aimLerp(s, 0, -s.bus("RECOIL")[2]), 0, aimLerp(s, s.bus("RECOIL")[2], 0)); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("RECOIL")[2] * 10));
-        p.pushPose(); p.translate(-9, 2.5, 0); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("RECOIL")[2] * -10)); smoke(s, p, c, 0, .5); p.popPose(); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("RELOAD_LIFT")[0])); p.translate(s.bus("RELOAD_JOLT")[0], 0, 0); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RELAOD_TILT")[0])); p.pushPose(); p.translate(.125, 2.5, 0); gap(c, p, shot(s, 0)); p.popPose();
+        p.scale(.125F, .125F, .125F); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("SPIN")[0])); p.translate(6, -3, 0); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("ROTATE")[0])); p.translate(-6, 3, 0); p.translate(aimLerp(s, 0, -s.bus("RECOIL")[2]), 0, aimLerp(s, s.bus("RECOIL")[2], 0)); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("RECOIL")[2] * 10));
+        p.pushPose(); p.translate(-9, 2.5, 0); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("RECOIL")[2] * -10)); smoke(s, p, c, 0, .5); p.popPose(); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("RELOAD_LIFT")[0])); p.translate(s.bus("RELOAD_JOLT")[0], 0, 0); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RELAOD_TILT")[0])); p.pushPose(); p.translate(.125, 2.5, 0); gap(c, p, shot(s, 0)); p.popPose();
     }
 
     private static void hangman(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.translate(1.2F, 0, -1); p.mulPose(Axis.YP.rotationDegrees((float) s.bus("TURN")[1])); p.translate(-1.2F, 0, 1); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("ROLL")[2])); p.translate(s.bus("SMACK")[0], s.bus("SMACK")[1], s.bus("SMACK")[2]); p.scale(.125F, .125F, .125F); equip(p, s, 0, -4, -10, 10); p.translate(0, 0, s.bus("RECOIL")[2]);
-        p.pushPose(); p.translate(0, 0, 29); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(1.5F, 1.5F, 1.5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, 29); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(2F, 2F, 2F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.translate(1.2F, 0, -1); p.rotate(Axis.YP.rotationDegrees((float) s.bus("TURN")[1])); p.translate(-1.2F, 0, 1); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("ROLL")[2])); p.translate(s.bus("SMACK")[0], s.bus("SMACK")[1], s.bus("SMACK")[2]); p.scale(.125F, .125F, .125F); equip(p, s, 0, -4, -10, 10); p.translate(0, 0, s.bus("RECOIL")[2]);
+        p.pushPose(); p.translate(0, 0, 29); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(1.5F, 1.5F, 1.5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, 29); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(2F, 2F, 2F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void dani(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        for (int side = -1; side <= 1; side += 2) { int rail = side < 0 ? 0 : 1; p.pushPose(); p.translate(-1.5F * .8F * side, -.75F * .8F, .8F); p.scale(.125F, .125F, .125F); p.translate(s.bus("RECOIL", rail)[0], s.bus("RECOIL", rail)[1], s.bus("RECOIL", rail)[2]); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL", rail)[2] * 10)); p.translate(0, -2, -2); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("EQUIP", rail)[0])); p.translate(0, 2, 2); p.pushPose(); p.translate(0, 1.5, 9.25); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("RECOIL", rail)[2] * 10)); p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, rail, .5); p.popPose(); p.translate(s.bus("RELOAD_MOVE", rail)[0], s.bus("RELOAD_MOVE", rail)[1], s.bus("RELOAD_MOVE", rail)[2]); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RELOAD_ROT", rail)[0])); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("RELOAD_ROT", rail)[2] * side)); p.mulPose(Axis.YP.rotationDegrees((float) s.bus("RELOAD_ROT", rail)[1] * side)); p.pushPose(); p.translate(0, 1.5, 9.25); p.mulPose(Axis.YP.rotationDegrees(90)); muzzle(c, p, shot(s, rail), 75, 7.5, 1); p.popPose(); p.popPose(); }
+        for (int side = -1; side <= 1; side += 2) { int rail = side < 0 ? 0 : 1; p.pushPose(); p.translate(-1.5F * .8F * side, -.75F * .8F, .8F); p.scale(.125F, .125F, .125F); p.translate(s.bus("RECOIL", rail)[0], s.bus("RECOIL", rail)[1], s.bus("RECOIL", rail)[2]); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL", rail)[2] * 10)); p.translate(0, -2, -2); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("EQUIP", rail)[0])); p.translate(0, 2, 2); p.pushPose(); p.translate(0, 1.5, 9.25); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("RECOIL", rail)[2] * 10)); p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, rail, .5); p.popPose(); p.translate(s.bus("RELOAD_MOVE", rail)[0], s.bus("RELOAD_MOVE", rail)[1], s.bus("RELOAD_MOVE", rail)[2]); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RELOAD_ROT", rail)[0])); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("RELOAD_ROT", rail)[2] * side)); p.rotate(Axis.YP.rotationDegrees((float) s.bus("RELOAD_ROT", rail)[1] * side)); p.pushPose(); p.translate(0, 1.5, 9.25); p.rotate(Axis.YP.rotationDegrees(90)); muzzle(c, p, shot(s, rail), 75, 7.5, 1); p.popPose(); p.popPose(); }
     }
 
     private static void pepperbox(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.25F, .25F, .25F); bus(p, s, "TRANSLATE"); p.translate(0, 0, -5); p.mulPose(Axis.XN.rotationDegrees((float) s.bus("RECOIL")[0])); p.translate(0, 0, 5); p.pushPose(); p.translate(0, .5, 7); p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, .5, 7); p.scale(.5F, .5F, .5F); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 15, 1); p.mulPose(Axis.XP.rotationDegrees(45)); muzzle(c, p, shot(s, 0), 75, 15, 1); p.popPose();
+        p.scale(.25F, .25F, .25F); bus(p, s, "TRANSLATE"); p.translate(0, 0, -5); p.rotate(Axis.XN.rotationDegrees((float) s.bus("RECOIL")[0])); p.translate(0, 0, 5); p.pushPose(); p.translate(0, .5, 7); p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, .5, 7); p.scale(.5F, .5F, .5F); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 15, 1); p.rotate(Axis.XP.rotationDegrees(45)); muzzle(c, p, shot(s, 0), 75, 15, 1); p.popPose();
     }
 
     private static void g3(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         boolean zebra = itemPath(s.stack).equals("gun_g3_zebra");
         if (zebra || SpecialWeaponRenderers.hasUpgrade(s.stack, 0, XWeaponModManager.ID_SILENCER)) return;
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, -2, -6, 6); lift(p, s, 0, 0, -4, 4); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 13); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, 12); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(-25 + s.shotRand * 10)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 10, 1); p.popPose();
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, -2, -6, 6); lift(p, s, 0, 0, -4, 4); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 13); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, 12); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(-25 + s.shotRand * 10)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 10, 1); p.popPose();
     }
 
     private static void carbine(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.5F, .5F, .5F); equip(p, s, 0, -1, -2, 2); lift(p, s, 0, 0, -2, 2); bus(p, s, "STAB"); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1, 8); p.mulPose(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose(); p.pushPose(); p.translate(0, 1, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.scale(.5F, .5F, .5F); equip(p, s, 0, -1, -2, 2); lift(p, s, 0, 0, -2, 2); bus(p, s, "STAB"); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1, 8); p.rotate(Axis.YP.rotationDegrees(90)); smoke(s, p, c, 0, .25); p.popPose(); p.pushPose(); p.translate(0, 1, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void liberator(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -3, 3); lift(p, s, 0, -3, -3, 3); p.translate(s.bus("RECOIL")[0] * 2, s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 10)); p.pushPose(); p.translate(0, .25, 7.25); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.375F, .375F, .375F); p.translate(0, 0, .25 / .375); smoke(s, p, c, 0, 1); p.translate(0, 0, -.5 / .375); smoke(s, p, c, 0, 1); p.translate(0, .5 / .375, 0); smoke(s, p, c, 0, 1); p.translate(0, 0, .5 / .375); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, .5, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(1.5F, 1.5F, 1.5F); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -3, 3); lift(p, s, 0, -3, -3, 3); p.translate(s.bus("RECOIL")[0] * 2, s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 10)); p.pushPose(); p.translate(0, .25, 7.25); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.375F, .375F, .375F); p.translate(0, 0, .25 / .375); smoke(s, p, c, 0, 1); p.translate(0, 0, -.5 / .375); smoke(s, p, c, 0, 1); p.translate(0, .5 / .375, 0); smoke(s, p, c, 0, 1); p.translate(0, 0, .5 / .375); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, .5, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(1.5F, 1.5F, 1.5F); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
     }
 
     private static void congoLake(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.5F, .5F, .5F); bus(p, s, "Gun"); p.pushPose(); p.translate(0, 1.75, 4.25); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("Gun")[5])); p.mulPose(Axis.YN.rotationDegrees((float) s.bus("Gun")[4])); p.mulPose(Axis.XN.rotationDegrees((float) s.bus("Gun")[3])); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, 1.75, 4.25); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
+        p.scale(.5F, .5F, .5F); bus(p, s, "Gun"); p.pushPose(); p.translate(0, 1.75, 4.25); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("Gun")[5])); p.rotate(Axis.YN.rotationDegrees((float) s.bus("Gun")[4])); p.rotate(Axis.XN.rotationDegrees((float) s.bus("Gun")[3])); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, 1.75, 4.25); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
     }
 
     private static void spas12(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.5F, .5F, .5F); p.mulPose(Axis.YP.rotationDegrees(180)); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("EQUIP")[0])); p.pushPose(); p.translate(0, 1.5, -11); p.mulPose(Axis.YP.rotationDegrees(-90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, .75); p.popPose(); p.pushPose(); p.translate(0, 1.5, -11); p.mulPose(Axis.YP.rotationDegrees(-90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.scale(.5F, .5F, .5F); p.rotate(Axis.YP.rotationDegrees(180)); p.rotate(Axis.XP.rotationDegrees((float) s.bus("EQUIP")[0])); p.pushPose(); p.translate(0, 1.5, -11); p.rotate(Axis.YP.rotationDegrees(-90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, .75); p.popPose(); p.pushPose(); p.translate(0, 1.5, -11); p.rotate(Axis.YP.rotationDegrees(-90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void stg77(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.5F, .5F, .5F); equip(p, s, 0, -1, -4, 4); lift(p, s, 0, 0, -4, 4); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, 7.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); p.mulPose(Axis.XP.rotationDegrees(-5 + s.shotRand * 10)); gap(c, p, shot(s, 0)); p.popPose();
+        p.scale(.5F, .5F, .5F); equip(p, s, 0, -1, -4, 4); lift(p, s, 0, 0, -4, 4); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, 7.5); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); p.rotate(Axis.XP.rotationDegrees(-5 + s.shotRand * 10)); gap(c, p, shot(s, 0)); p.popPose();
     }
 
     private static void minigun(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, 3, -6, 6); p.translate(0, 0, s.bus("RECOIL")[2]); if (itemPath(s.stack).equals("gun_minigun_lacunae")) { p.pushPose(); p.translate(0, 0, 12); p.mulPose(Axis.YP.rotationDegrees(90)); laser(c, p, shot(s, 0), 50, 1, 0xFF00FF); p.translate(0, 0, -.25F); laser(c, p, shot(s, 0), 50, .5, 0xFF0080); p.popPose(); } else { p.pushPose(); p.translate(-2, 1.25, -3.5); p.mulPose(Axis.YP.rotationDegrees(45)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, itemPath(s.stack).equals("gun_minigun_hell") ? 5 : 12); p.mulPose(Axis.YP.rotationDegrees(90)); p.translate(0, .5, 0); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(1.5F, 1.5F, 1.5F); muzzle(c, p, shot(s, 0), 50, 7.5, 1); p.popPose(); }
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, 3, -6, 6); p.translate(0, 0, s.bus("RECOIL")[2]); if (itemPath(s.stack).equals("gun_minigun_lacunae")) { p.pushPose(); p.translate(0, 0, 12); p.rotate(Axis.YP.rotationDegrees(90)); laser(c, p, shot(s, 0), 50, 1, 0xFF00FF); p.translate(0, 0, -.25F); laser(c, p, shot(s, 0), 50, .5, 0xFF0080); p.popPose(); } else { p.pushPose(); p.translate(-2, 1.25, -3.5); p.rotate(Axis.YP.rotationDegrees(45)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 0, itemPath(s.stack).equals("gun_minigun_hell") ? 5 : 12); p.rotate(Axis.YP.rotationDegrees(90)); p.translate(0, .5, 0); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(1.5F, 1.5F, 1.5F); muzzle(c, p, shot(s, 0), 50, 7.5, 1); p.popPose(); }
     }
 
     private static void minigunDual(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        for (int side = -1; side <= 1; side += 2) { int rail = side < 0 ? 0 : 1; p.pushPose(); p.translate(-2.75F * .8F * side, -1.75F * .8F, 2.5F * .8F); p.scale(.375F, .375F, .375F); equipRail(p, s, rail, 0, 3, -6); p.translate(0, 0, s.bus("RECOIL", rail)[2]); p.translate(0, 0, 12); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(1.5F, 1.5F, 1.5F); muzzle(c, p, shot(s, rail), 50, 7.5, 1); p.popPose(); }
+        for (int side = -1; side <= 1; side += 2) { int rail = side < 0 ? 0 : 1; p.pushPose(); p.translate(-2.75F * .8F * side, -1.75F * .8F, 2.5F * .8F); p.scale(.375F, .375F, .375F); equipRail(p, s, rail, 0, 3, -6); p.translate(0, 0, s.bus("RECOIL", rail)[2]); p.translate(0, 0, 12); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(1.5F, 1.5F, 1.5F); muzzle(c, p, shot(s, rail), 50, 7.5, 1); p.popPose(); }
     }
 
     private static void mas36(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, -3, -3, 3); lift(p, s, 0, 0, 0, 0); bus(p, s, "STAB"); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1.125, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, 1, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, -3, -3, 3); lift(p, s, 0, 0, 0, 0); bus(p, s, "STAB"); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1.125, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.25F, .25F, .25F); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, 1, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void m2(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.75F, .75F, .75F); equip(p, s, 0, 1, -2.25F, 2.25F); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1.625, 5); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .375); p.popPose(); p.pushPose(); p.translate(0, 1.625, 5); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.scale(.75F, .75F, .75F); equip(p, s, 0, 1, -2.25F, 2.25F); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1.625, 5); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .375); p.popPose(); p.pushPose(); p.translate(0, 1.625, 5); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.5F, .5F, .5F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void shredder(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         p.scale(.25F, .25F, .25F); equip(p, s, 0, -2, -6, 6); lift(p, s, 0, 0, -4, 4); p.translate(0, 0, s.bus("RECOIL")[2]);
         if (WeaponRenderer.fullyAimed()) {
-            p.pushPose(); p.translate(labelWidth(SHREDDER_LABEL) / 2F * .04F, 3.25, -1.75); p.scale(.04F, -.04F, .04F); p.mulPose(Axis.YP.rotationDegrees(180)); label(c, p, SHREDDER_LABEL, flicker(.9F, 0F, 1F, 0F)); p.popPose();
+            p.pushPose(); p.translate(labelWidth(SHREDDER_LABEL) / 2F * .04F, 3.25, -1.75); p.scale(.04F, -.04F, .04F); p.rotate(Axis.YP.rotationDegrees(180)); label(c, p, SHREDDER_LABEL, flicker(.9F, 0F, 1F, 0F)); p.popPose();
         }
-        p.pushPose(); p.translate(0, 1, 7.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 1, 7.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.pushPose(); p.translate(0, 1, 7.5); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 1, 7.5); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void sexy(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -8, 8); p.translate(0, 0, -6); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("LOWER")[0])); p.translate(0, 0, 6); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -8, 8); p.translate(0, 0, -6); p.rotate(Axis.XP.rotationDegrees((float) s.bus("LOWER")[0])); p.translate(0, 0, 6); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
     }
 
     private static void amat(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         if (itemPath(s.stack).equals("gun_amat_penance") || SpecialWeaponRenderers.hasUpgrade(s.stack, 0, XWeaponModManager.ID_SILENCER)) return;
-        p.scale(.375F, .375F, .375F); p.translate(0, 0, s.bus("RECOIL")[2]); lift(p, s, 0, -3, -8, 8); equip(p, s, 0, -3, -8, 8); p.pushPose(); p.translate(0, .625, 12); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, .5, 11); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); gap(c, p, shot(s, 0)); p.popPose();
+        p.scale(.375F, .375F, .375F); p.translate(0, 0, s.bus("RECOIL")[2]); lift(p, s, 0, -3, -8, 8); equip(p, s, 0, -3, -8, 8); p.pushPose(); p.translate(0, .625, 12); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, 1); p.popPose(); p.pushPose(); p.translate(0, .5, 11); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.75F, .75F, .75F); gap(c, p, shot(s, 0)); p.popPose();
     }
 
     private static void aberrator(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.25F, .25F, .25F); p.translate(0, s.bus("RISE")[1], 0); equip(p, s, 0, 1, -2.25, 2.25); p.translate(0, -1, -4); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[0])); p.translate(0, 1, 4); p.translate(0, 1, 0); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("ROLL")[2])); p.translate(0, -1, 0); p.pushPose(); p.translate(0, 2, 4); p.mulPose(Axis.XN.rotationDegrees((float) s.bus("RECOIL")[0])); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("ROLL")[2])); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 2, 4); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose(); p.pushPose(); p.translate(0, 2, -1.5); p.scale(.5F, .5F, .5F); fireball(c, p, shot(s, 0)); p.popPose();
+        p.scale(.25F, .25F, .25F); p.translate(0, s.bus("RISE")[1], 0); equip(p, s, 0, 1, -2.25, 2.25); p.translate(0, -1, -4); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[0])); p.translate(0, 1, 4); p.translate(0, 1, 0); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("ROLL")[2])); p.translate(0, -1, 0); p.pushPose(); p.translate(0, 2, 4); p.rotate(Axis.XN.rotationDegrees((float) s.bus("RECOIL")[0])); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("ROLL")[2])); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(0, 2, 4); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose(); p.pushPose(); p.translate(0, 2, -1.5); p.scale(.5F, .5F, .5F); fireball(c, p, shot(s, 0)); p.popPose();
     }
 
     private static void eott(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        for (int side = -1; side <= 1; side += 2) { int rail = side < 0 ? 0 : 1; p.pushPose(); p.translate(-.8F * side, -1F, 1F); p.scale(.25F, .25F, .25F); p.translate(0, s.bus("RISE", rail)[1], 0); equipRail(p, s, rail, 0, 1, -2.25F); p.translate(0, -1, -4); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL", rail)[0])); p.translate(0, 1, 4); p.translate(0, 1, 0); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("ROLL", rail)[2] * side)); p.translate(0, -1, 0); p.pushPose(); p.translate(0, 2, 4); p.mulPose(Axis.XN.rotationDegrees((float) s.bus("RECOIL", rail)[0])); p.mulPose(Axis.ZN.rotationDegrees((float) s.bus("ROLL", rail)[2] * side)); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, rail, .5); p.popPose(); p.pushPose(); p.translate(0, 2, 4); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, rail), 75, 7.5, 1); p.popPose(); p.pushPose(); p.translate(0, 2, -1.5); p.scale(.5F, .5F, .5F); fireball(c, p, shot(s, rail)); p.popPose(); p.popPose(); }
+        for (int side = -1; side <= 1; side += 2) { int rail = side < 0 ? 0 : 1; p.pushPose(); p.translate(-.8F * side, -1F, 1F); p.scale(.25F, .25F, .25F); p.translate(0, s.bus("RISE", rail)[1], 0); equipRail(p, s, rail, 0, 1, -2.25F); p.translate(0, -1, -4); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL", rail)[0])); p.translate(0, 1, 4); p.translate(0, 1, 0); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("ROLL", rail)[2] * side)); p.translate(0, -1, 0); p.pushPose(); p.translate(0, 2, 4); p.rotate(Axis.XN.rotationDegrees((float) s.bus("RECOIL", rail)[0])); p.rotate(Axis.ZN.rotationDegrees((float) s.bus("ROLL", rail)[2] * side)); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, rail, .5); p.popPose(); p.pushPose(); p.translate(0, 2, 4); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, rail), 75, 7.5, 1); p.popPose(); p.pushPose(); p.translate(0, 2, -1.5); p.scale(.5F, .5F, .5F); fireball(c, p, shot(s, rail)); p.popPose(); p.popPose(); }
     }
 
     private static void lasrifle(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.3125F, .3125F, .3125F); equip(p, s, 0, -1, -6, 6); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1.5, 12); p.mulPose(Axis.YP.rotationDegrees(90)); laser(c, p, shot(s, 0), 150, 1.5, 0xFF0000); p.translate(0, 0, -.25F); laser(c, p, shot(s, 0), 150, .75, 0xFF8000); p.popPose();
+        p.scale(.3125F, .3125F, .3125F); equip(p, s, 0, -1, -6, 6); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 1.5, 12); p.rotate(Axis.YP.rotationDegrees(90)); laser(c, p, shot(s, 0), 150, 1.5, 0xFF0000); p.translate(0, 0, -.25F); laser(c, p, shot(s, 0), 150, .75, 0xFF8000); p.popPose();
     }
 
     private static void laserPistol(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -6, 6); lift(p, s, 0, 2, -2, 2); p.translate(0, 0, s.bus("RECOIL")[2]); p.translate(s.bus("JOLT")[0], s.bus("JOLT")[1], s.bus("JOLT")[2]); p.pushPose(); p.translate(0, 2, 4.75); p.mulPose(Axis.YP.rotationDegrees(90)); boolean green = itemPath(s.stack).equals("gun_laser_pistol_morning_glory"); laser(c, p, shot(s, 0), 150, 1.5, green ? 0x008000 : 0xFF0000); p.translate(0, 0, -.25F); laser(c, p, shot(s, 0), 150, .75, green ? 0x80FF00 : 0xFF8000); p.popPose();
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -6, 6); lift(p, s, 0, 2, -2, 2); p.translate(0, 0, s.bus("RECOIL")[2]); p.translate(s.bus("JOLT")[0], s.bus("JOLT")[1], s.bus("JOLT")[2]); p.pushPose(); p.translate(0, 2, 4.75); p.rotate(Axis.YP.rotationDegrees(90)); boolean green = itemPath(s.stack).equals("gun_laser_pistol_morning_glory"); laser(c, p, shot(s, 0), 150, 1.5, green ? 0x008000 : 0xFF0000); p.translate(0, 0, -.25F); laser(c, p, shot(s, 0), 150, .75, green ? 0x80FF00 : 0xFF8000); p.popPose();
     }
 
     private static void ni4ni(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.3125F, .3125F, .3125F); equip(p, s, 0, 0, -2.25, 2.25); p.translate(0, -1, -6); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[0])); p.translate(0, 1, 6); p.pushPose(); p.translate(0, .75, 4); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.125F, .125F, .125F); laser(c, p, shot(s, 0), 75, 7.5, 0xFFFFFF); p.popPose();
+        p.scale(.3125F, .3125F, .3125F); equip(p, s, 0, 0, -2.25, 2.25); p.translate(0, -1, -6); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[0])); p.translate(0, 1, 6); p.pushPose(); p.translate(0, .75, 4); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.125F, .125F, .125F); laser(c, p, shot(s, 0), 75, 7.5, 0xFFFFFF); p.popPose();
     }
 
     private static void mk108(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -8, 8); lift(p, s, 0, 1, -4, 4); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 8.125); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 50, 5, 1); p.popPose();
+        p.scale(.375F, .375F, .375F); equip(p, s, 0, -1, -8, 8); lift(p, s, 0, 1, -4, 4); p.translate(0, 0, s.bus("RECOIL")[2]); p.pushPose(); p.translate(0, 0, 8.125); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); muzzle(c, p, shot(s, 0), 50, 5, 1); p.popPose();
     }
 
     private static void missileLauncher(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         p.scale(.5F, .5F, .5F); equip(p, s, 0, -2, -2, 2);
         if (WeaponRenderer.fullyAimed()) {
-            p.pushPose(); p.translate(.9375, 2.25, -.5625 + labelWidth(MISSILE_LABEL) / 2F * .04F); p.scale(.04F, -.04F, .04F); p.mulPose(Axis.YP.rotationDegrees(90)); label(c, p, MISSILE_LABEL, flicker(.7F, 1F, 0F, 0F)); p.popPose();
+            p.pushPose(); p.translate(.9375, 2.25, -.5625 + labelWidth(MISSILE_LABEL) / 2F * .04F); p.scale(.04F, -.04F, .04F); p.rotate(Axis.YP.rotationDegrees(90)); label(c, p, MISSILE_LABEL, flicker(.7F, 1F, 0F, 0F)); p.popPose();
         }
-        p.pushPose(); p.translate(0, 1, 6.75); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
+        p.pushPose(); p.translate(0, 1, 6.75); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 7.5, 1); p.popPose();
     }
 
     private static void panzerschreck(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(1.25F, 1.25F, 1.25F); equip(p, s, 0, -1, -1, 1); p.pushPose(); p.translate(0, 0, 6.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
+        p.scale(1.25F, 1.25F, 1.25F); equip(p, s, 0, -1, -1, 1); p.pushPose(); p.translate(0, 0, 6.5); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
     }
 
     private static void quadro(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(1.75F, 1.75F, 1.75F); equip(p, s, 0, -1, -1, 1); p.translate(0, 0, s.bus("RECOIL")[2]); p.translate(0, -1, -1); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RELOAD_ROTATE")[2])); p.translate(0, 1, 1);
+        p.scale(1.75F, 1.75F, 1.75F); equip(p, s, 0, -1, -1, 1); p.translate(0, 0, s.bus("RECOIL")[2]); p.translate(0, -1, -1); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RELOAD_ROTATE")[2])); p.translate(0, 1, 1);
         if (WeaponRenderer.fullyAimed()) {
-            p.pushPose(); p.translate(-.375, 2.25, .875); p.mulPose(Axis.YN.rotationDegrees(180F + System.currentTimeMillis() / 2 % 360)); p.translate(-labelWidth(QUADRO_LABEL) / 2F * .04F, 0, 0); p.scale(.04F, -.04F, .04F); label(c, p, QUADRO_LABEL, 0xFF00FFFF); p.popPose();
+            p.pushPose(); p.translate(-.375, 2.25, .875); p.rotate(Axis.YN.rotationDegrees(180F + System.currentTimeMillis() / 2 % 360)); p.translate(-labelWidth(QUADRO_LABEL) / 2F * .04F, 0, 0); p.scale(.04F, -.04F, .04F); label(c, p, QUADRO_LABEL, 0xFF00FFFF); p.popPose();
         }
-        p.pushPose(); p.translate(-1, .75, 6.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
+        p.pushPose(); p.translate(-1, .75, 6.5); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 150, 7.5, 1); p.popPose();
     }
 
     private static void fliegerfaust(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(1.25F, 1.25F, 1.25F); p.mulPose(Axis.ZP.rotationDegrees((float) aimLerp(s, 0, -45))); equip(p, s, 0, 0, 1, 1);
-        p.translate(0, -6, -1); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RELOAD")[0])); p.translate(0, 6, 1); p.translate(0, 0, s.bus("RECOIL")[2]);
-        p.pushPose(); p.translate(0, 0, 8); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
+        p.scale(1.25F, 1.25F, 1.25F); p.rotate(Axis.ZP.rotationDegrees((float) aimLerp(s, 0, -45))); equip(p, s, 0, 0, 1, 1);
+        p.translate(0, -6, -1); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RELOAD")[0])); p.translate(0, 6, 1); p.translate(0, 0, s.bus("RECOIL")[2]);
+        p.pushPose(); p.translate(0, 0, 8); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 75, 5, 1); p.popPose();
     }
 
     private static void stinger(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(1.5F, 1.5F, 1.5F); equip(p, s, 0, -1, -1, 1); p.pushPose(); p.translate(0, 0, 6.5); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 150, 10, 1); p.popPose();
+        p.scale(1.5F, 1.5F, 1.5F); equip(p, s, 0, -1, -1, 1); p.pushPose(); p.translate(0, 0, 6.5); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.XP.rotationDegrees(s.shotRand * 90)); p.scale(.75F, .75F, .75F); muzzle(c, p, shot(s, 0), 150, 10, 1); p.popPose();
     }
 
     /**
@@ -603,38 +603,38 @@ public final class WeaponEffects {
      * aiming: it is a display on the gun, readable whenever the gun is.
      */
     private static void bolter(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.5F, .5F, .5F); p.mulPose(Axis.YP.rotationDegrees(180)); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[0] * 5)); p.translate(0, 0, s.bus("RECOIL")[0]); p.translate(0, s.bus("TILT")[0], 3); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("TILT")[0] * 35)); p.translate(0, 0, -3);
+        p.scale(.5F, .5F, .5F); p.rotate(Axis.YP.rotationDegrees(180)); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[0] * 5)); p.translate(0, 0, s.bus("RECOIL")[0]); p.translate(0, s.bus("TILT")[0], 3); p.rotate(Axis.XP.rotationDegrees((float) s.bus("TILT")[0] * 35)); p.translate(0, 0, -3);
         ItemGunBaseNT gun = (ItemGunBaseNT) s.stack.getItem();
         String rounds = String.valueOf(gun.getConfig(s.stack, 0).getReceivers(s.stack)[0].getMagazine(s.stack).getAmount(s.stack, null));
-        p.translate(.025 - labelWidth(rounds) / 2F * .04F, 2.11, 2.91); p.scale(.04F, -.04F, .04F); p.mulPose(Axis.XP.rotationDegrees(45)); label(c, p, rounds, 0xFFFF0000);
+        p.translate(.025 - labelWidth(rounds) / 2F * .04F, 2.11, 2.91); p.scale(.04F, -.04F, .04F); p.rotate(Axis.XP.rotationDegrees(45)); label(c, p, rounds, 0xFFFF0000);
     }
 
     private static void flaregun(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.125F, .125F, .125F); p.translate(s.bus("RECOIL")[0], s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 10)); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("FLIP")[0])); equipNeg(p, s, 0, 0, -8, 8); p.pushPose(); p.translate(0, 4, 9); p.mulPose(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, 2.5); p.translate(0, 0, .1); smoke(s, p, c, 0, 2); p.popPose();
+        p.scale(.125F, .125F, .125F); p.translate(s.bus("RECOIL")[0], s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * 10)); p.rotate(Axis.XP.rotationDegrees((float) s.bus("FLIP")[0])); equipNeg(p, s, 0, 0, -8, 8); p.pushPose(); p.translate(0, 4, 9); p.rotate(Axis.YP.rotationDegrees(90)); p.scale(.5F, .5F, .5F); smoke(s, p, c, 0, 2.5); p.translate(0, 0, .1); smoke(s, p, c, 0, 2); p.popPose();
     }
 
     private static void doubleBarrel(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
         p.pushPose();
-        p.translate(0, 0, 8); p.mulPose(Axis.YP.rotationDegrees(90));
-        p.mulPose(Axis.XP.rotationDegrees(90F * s.shotRand)); p.scale(2F, 2F, 2F);
+        p.translate(0, 0, 8); p.rotate(Axis.YP.rotationDegrees(90));
+        p.rotate(Axis.XP.rotationDegrees(90F * s.shotRand)); p.scale(2F, 2F, 2F);
         muzzle(c, p, shot(s, 0), 75, 5, 1);
         p.popPose();
     }
 
     private static void debug(WeaponPose s, PoseStack p, SubmitSink c, int l, int o) {
-        p.scale(.125F, .125F, .125F); p.mulPose(Axis.YP.rotationDegrees(90)); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("ROTATE")[0])); p.pushPose(); p.translate(-9, 2.5, 0); p.mulPose(Axis.ZP.rotationDegrees((float) -s.bus("RECOIL")[2] * 10)); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(.125, 2.5, 0); gap(c, p, shot(s, 0)); p.popPose();
+        p.scale(.125F, .125F, .125F); p.rotate(Axis.YP.rotationDegrees(90)); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("ROTATE")[0])); p.pushPose(); p.translate(-9, 2.5, 0); p.rotate(Axis.ZP.rotationDegrees((float) -s.bus("RECOIL")[2] * 10)); smoke(s, p, c, 0, .5); p.popPose(); p.pushPose(); p.translate(.125, 2.5, 0); gap(c, p, shot(s, 0)); p.popPose();
     }
 
-    private static void recoil(PoseStack p, WeaponPose s, double angle) { p.translate(s.bus("RECOIL")[0], s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * (float) angle)); }
-    private static void equip(PoseStack p, WeaponPose s, double x, double y, double z, double ignored) { p.translate(x, y, z); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("EQUIP")[0])); p.translate(-x, -y, -z); }
-    private static void equipNeg(PoseStack p, WeaponPose s, double x, double y, double z, double ignored) { p.translate(x, y, z); p.mulPose(Axis.XP.rotationDegrees((float) -s.bus("EQUIP")[0])); p.translate(-x, -y, -z); }
-    private static void lift(PoseStack p, WeaponPose s, double x, double y, double z, double ignored) { p.translate(x, y, z); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("LIFT")[0])); p.translate(-x, -y, -z); }
+    private static void recoil(PoseStack p, WeaponPose s, double angle) { p.translate(s.bus("RECOIL")[0], s.bus("RECOIL")[1], s.bus("RECOIL")[2]); p.rotate(Axis.XP.rotationDegrees((float) s.bus("RECOIL")[2] * (float) angle)); }
+    private static void equip(PoseStack p, WeaponPose s, double x, double y, double z, double ignored) { p.translate(x, y, z); p.rotate(Axis.XP.rotationDegrees((float) s.bus("EQUIP")[0])); p.translate(-x, -y, -z); }
+    private static void equipNeg(PoseStack p, WeaponPose s, double x, double y, double z, double ignored) { p.translate(x, y, z); p.rotate(Axis.XP.rotationDegrees((float) -s.bus("EQUIP")[0])); p.translate(-x, -y, -z); }
+    private static void lift(PoseStack p, WeaponPose s, double x, double y, double z, double ignored) { p.translate(x, y, z); p.rotate(Axis.XP.rotationDegrees((float) s.bus("LIFT")[0])); p.translate(-x, -y, -z); }
     private static void lift(PoseStack p, WeaponPose s, double x, double y, double z) { lift(p, s, x, y, z, 0D); }
-    private static void equipRail(PoseStack p, WeaponPose s, int rail, double x, double y, double z) { p.translate(x, y, z); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("EQUIP", rail)[0])); p.translate(-x, -y, -z); }
-    private static void liftRail(PoseStack p, WeaponPose s, int rail, double x, double y, double z, double ignored) { p.translate(x, y, z); p.mulPose(Axis.XP.rotationDegrees((float) s.bus("LIFT", rail)[0])); p.translate(-x, -y, -z); }
+    private static void equipRail(PoseStack p, WeaponPose s, int rail, double x, double y, double z) { p.translate(x, y, z); p.rotate(Axis.XP.rotationDegrees((float) s.bus("EQUIP", rail)[0])); p.translate(-x, -y, -z); }
+    private static void liftRail(PoseStack p, WeaponPose s, int rail, double x, double y, double z, double ignored) { p.translate(x, y, z); p.rotate(Axis.XP.rotationDegrees((float) s.bus("LIFT", rail)[0])); p.translate(-x, -y, -z); }
     private static double aimLerp(WeaponPose s, double hip, double sighted) {
         float progress = ItemGunBaseNT.aimingProgress(Frames.partialTick());
         return hip + progress * (sighted - hip);
     }
-    private static void rotateReload(PoseStack p, WeaponPose s) { p.mulPose(Axis.XP.rotationDegrees((float) s.bus("RELOAD_ROT")[0])); p.mulPose(Axis.ZP.rotationDegrees((float) s.bus("RELOAD_ROT")[2])); p.mulPose(Axis.YP.rotationDegrees((float) s.bus("RELOAD_ROT")[1])); }
+    private static void rotateReload(PoseStack p, WeaponPose s) { p.rotate(Axis.XP.rotationDegrees((float) s.bus("RELOAD_ROT")[0])); p.rotate(Axis.ZP.rotationDegrees((float) s.bus("RELOAD_ROT")[2])); p.rotate(Axis.YP.rotationDegrees((float) s.bus("RELOAD_ROT")[1])); }
 }

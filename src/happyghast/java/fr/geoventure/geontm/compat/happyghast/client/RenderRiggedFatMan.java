@@ -60,13 +60,13 @@ public class RenderRiggedFatMan extends EntityRenderer<EntityRiggedFatMan, Rende
         poseStack.pushPose();
         // -yRot is the turn vanilla gives the leash attachment points (Vec3.yRot(-yRot)), so the ropes stay on the body
         // as it swings round; with MODEL_YAW after it, a freshly rigged bomb sits at its block's yaw (BombObjRenderer)
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.yaw));
         // the model's own quarter turn; the rope ends are turned by the same amount (EntityRiggedFatMan.MODEL_YAW)
-        poseStack.mulPose(Axis.YP.rotationDegrees(EntityRiggedFatMan.MODEL_YAW));
+        poseStack.rotate(Axis.YP.rotationDegrees(EntityRiggedFatMan.MODEL_YAW));
         if (state.tip != 0F) {
             // nose (-X) down: +Z turns +X towards +Y
             poseStack.translate(0F, TIP_PIVOT_Y, 0F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(state.tip));
+            poseStack.rotate(Axis.ZP.rotationDegrees(state.tip));
             poseStack.translate(0F, -TIP_PIVOT_Y, 0F);
         }
         collector.submitCustomGeometry(poseStack, TYPE, (pose, buffer) ->

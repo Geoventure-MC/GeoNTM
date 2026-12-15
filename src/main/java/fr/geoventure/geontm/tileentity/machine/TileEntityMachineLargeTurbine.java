@@ -19,7 +19,7 @@ import fr.geoventure.geocore.data.DataOut;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -167,7 +167,7 @@ public class TileEntityMachineLargeTurbine extends TileEntityMachineBase
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeLong(power);
         buf.writeBoolean(shouldTurn);
@@ -175,7 +175,7 @@ public class TileEntityMachineLargeTurbine extends TileEntityMachineBase
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         power = buf.readLong();
         shouldTurn = buf.readBoolean();

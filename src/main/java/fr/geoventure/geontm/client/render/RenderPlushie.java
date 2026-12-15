@@ -19,7 +19,7 @@ import fr.geoventure.geocore.render.gem.GemBER;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -41,12 +41,12 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
         public final CompatItemRenderState cigarette = new CompatItemRenderState();
     }
 
-    static final ResourceLocation YOMI = Ids.of(Constants.MOD_ID, "textures/models/trinkets/yomi.png");
-    static final ResourceLocation NUMBERNINE = Ids.of(Constants.MOD_ID, "textures/models/horse/numbernine.png");
-    static final ResourceLocation HUNDUN = Ids.of(Constants.MOD_ID, "textures/models/trinkets/hundun.png");
-    static final ResourceLocation DERG = Ids.of(Constants.MOD_ID, "textures/models/trinkets/derg.png");
-    static final ResourceLocation NO9 = Ids.of(Constants.MOD_ID, "textures/armor/no9.png");
-    static final ResourceLocation NO9_INSIGNIA = Ids.of(Constants.MOD_ID, "textures/armor/no9_insignia.png");
+    static final Identifier YOMI = Ids.of(Constants.MOD_ID, "textures/models/trinkets/yomi.png");
+    static final Identifier NUMBERNINE = Ids.of(Constants.MOD_ID, "textures/models/horse/numbernine.png");
+    static final Identifier HUNDUN = Ids.of(Constants.MOD_ID, "textures/models/trinkets/hundun.png");
+    static final Identifier DERG = Ids.of(Constants.MOD_ID, "textures/models/trinkets/derg.png");
+    static final Identifier NO9 = Ids.of(Constants.MOD_ID, "textures/armor/no9.png");
+    static final Identifier NO9_INSIGNIA = Ids.of(Constants.MOD_ID, "textures/armor/no9_insignia.png");
 
     private final WavefrontObj yomi = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/trinkets/yomi.obj"));
     private final WavefrontObj hundun = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/trinkets/hundun.obj"));
@@ -71,7 +71,7 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
         state.miserable = plushie.miseryFactor > 0.01F;
         state.misery = plushie.lastMiseryFactor + (plushie.miseryFactor - plushie.lastMiseryFactor) * interp;
         if (state.type == PlushieType.NUMBERNINE) {
-            state.cigarette.extract(plushie.getLevel(), new ItemStack(BuiltInRegistries.ITEM.get(
+            state.cigarette.extract(plushie.getLevel(), new ItemStack(BuiltInRegistries.ITEM.getValue(
                     Ids.of(Constants.MOD_ID, "cigarette"))), ItemDisplayContext.NONE);
         } else {
             state.cigarette.clear();
@@ -81,7 +81,7 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
     public static void rootPose(PoseStack pose, Plushie type, int rotation, boolean miserable, double misery,
                                 boolean squishing, double squish) {
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(-(22.5F * rotation + 90F)));
+        pose.rotate(Axis.YP.rotationDegrees(-(22.5F * rotation + 90F)));
         if (miserable) pose.scale(1F, (float) (1D - misery), 1F);
         else if (squishing) pose.scale(1F, (float) (1D + (-Math.sin(squish) * squish) * 0.025D), 1F);
         pose.scale(type.scaleX(), type.scaleY(), type.scaleZ());
@@ -106,7 +106,7 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
         state.squish = -1F;
         if (type == PlushieType.NUMBERNINE) {
             state.cigarette.extract(Minecraft.getInstance().level, new ItemStack(
-                    BuiltInRegistries.ITEM.get(Ids.of(Constants.MOD_ID, "cigarette"))), ItemDisplayContext.NONE);
+                    BuiltInRegistries.ITEM.getValue(Ids.of(Constants.MOD_ID, "cigarette"))), ItemDisplayContext.NONE);
         } else {
             state.cigarette.clear();
         }
@@ -128,14 +128,14 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
     }
 
     private void numberNine(PoseStack pose, SubmitSink sink, State state, int light) {
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
-        pose.mulPose(Axis.XP.rotationDegrees(-15F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.XP.rotationDegrees(-15F));
         pose.translate(0D, -0.25D, 0.75D);
 
         double r = 45;
         // HorsePronter: yaw about Y, pitch about X, roll about Z, about each part's offset; unculled
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees((float) -r));
+        pose.rotate(Axis.XP.rotationDegrees((float) -r));
         part(pose, sink, horse, NUMBERNINE, "Body", light, false);
         horsePart(pose, sink, light, new double[]{0, 1.125, 0.375}, new double[]{0, r + 15, 0}, "Head", "Mane", "NoseFemale");
         horsePart(pose, sink, light, new double[]{0.125, 0.75, 0.3125}, new double[]{0, r - 25, 5}, "LeftFrontLeg");
@@ -145,12 +145,12 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
         horsePart(pose, sink, light, new double[]{0, 1.125, -0.4375}, new double[]{0, 60, 90}, "Tail");
         pose.popPose();
 
-        pose.mulPose(Axis.XP.rotationDegrees(15F));
+        pose.rotate(Axis.XP.rotationDegrees(15F));
         pose.pushPose();
         pose.translate(0D, 1D, -0.6875D);
         float s = 0.0625F * 1.125F;
         pose.scale(s, s, s);
-        pose.mulPose(Axis.XP.rotationDegrees(180F));
+        pose.rotate(Axis.XP.rotationDegrees(180F));
         part(pose, sink, no9, NO9, "Helmet", light, false);
         part(pose, sink, no9, NO9_INSIGNIA, "Insignia", light, false);
         pose.popPose();
@@ -159,8 +159,8 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
         float scale = 0.25F;
         pose.translate(-0.06D, 1.13D, -0.42D);
         pose.scale(scale, scale, scale);
-        pose.mulPose(Axis.YP.rotationDegrees(-90F));
-        pose.mulPose(Axis.ZP.rotationDegrees(-60F));
+        pose.rotate(Axis.YP.rotationDegrees(-90F));
+        pose.rotate(Axis.ZP.rotationDegrees(-60F));
         pose.translate(0.5D, 0.5D, -0.03125D);
         if (!state.cigarette.isEmpty()) sink.submitItem(pose, state.cigarette, light, OverlayTexture.NO_OVERLAY, 0);
     }
@@ -168,15 +168,15 @@ public final class RenderPlushie extends GemBER<TileEntityPlushie, RenderPlushie
     private void horsePart(PoseStack pose, SubmitSink sink, int light, double[] offset, double[] rot, String... parts) {
         pose.pushPose();
         pose.translate(offset[0], offset[1], offset[2]);
-        pose.mulPose(Axis.YP.rotationDegrees((float) rot[0]));
-        pose.mulPose(Axis.XP.rotationDegrees((float) rot[1]));
-        pose.mulPose(Axis.ZP.rotationDegrees((float) rot[2]));
+        pose.rotate(Axis.YP.rotationDegrees((float) rot[0]));
+        pose.rotate(Axis.XP.rotationDegrees((float) rot[1]));
+        pose.rotate(Axis.ZP.rotationDegrees((float) rot[2]));
         pose.translate(-offset[0], -offset[1], -offset[2]);
         for (String part : parts) part(pose, sink, horse, NUMBERNINE, part, light, false);
         pose.popPose();
     }
 
-    static void part(PoseStack pose, SubmitSink sink, WavefrontObj model, ResourceLocation texture, String name, int light,
+    static void part(PoseStack pose, SubmitSink sink, WavefrontObj model, Identifier texture, String name, int light,
                      boolean cull) {
         sink.submitCustomGeometry(pose, cull ? CompatRenderTypes.entityCutoutCull(texture)
                         : CompatRenderTypes.entityCutoutNoCull(texture),

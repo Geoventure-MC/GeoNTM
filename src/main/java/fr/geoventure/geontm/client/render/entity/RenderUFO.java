@@ -14,7 +14,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -63,11 +63,11 @@ public class RenderUFO extends CompatEntityRenderer<EntityUFO, RenderUFO.State> 
         int x = Mth.floor(entity.getX());
         int z = Mth.floor(entity.getZ());
 
-        for (int y = (int) Math.ceil(entity.getY()); y >= entity.level().getMinBuildHeight(); y--) {
+        for (int y = (int) Math.ceil(entity.getY()); y >= entity.level().getMinY(); y--) {
             if (!entity.level().getBlockState(pos.set(x, y, z)).isAir()) return y;
         }
 
-        return entity.level().getMinBuildHeight();
+        return entity.level().getMinY();
     }
 
     @Override
@@ -77,11 +77,11 @@ public class RenderUFO extends CompatEntityRenderer<EntityUFO, RenderUFO.State> 
         poseStack.pushPose();
         poseStack.translate(0F, 1F, 0F);
 
-        if (!state.alive) poseStack.mulPose(new Quaternionf().rotateAxis(
+        if (!state.alive) poseStack.rotate(new Quaternionf().rotateAxis(
                 state.deathTilt * Mth.DEG_TO_RAD, 0.7071068F, 0F, 0.7071068F));
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.spin));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.spin));
         poseStack.scale((float) SCALE, (float) SCALE, (float) SCALE);
         sink.submitCustomGeometry(poseStack, TYPE, (pose, buffer) ->
                 NtmEntityModels.UFO.renderAll(pose, buffer, light, OverlayTexture.NO_OVERLAY));

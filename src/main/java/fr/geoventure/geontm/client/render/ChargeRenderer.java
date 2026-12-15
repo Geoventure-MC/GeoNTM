@@ -87,13 +87,13 @@ public final class ChargeRenderer extends GemBER<TileEntityCharge, ChargeRendere
     protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(0.5D, 0.5D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.roll));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.ZP.rotationDegrees(state.roll));
         float f3 = 0.0125F;
         pose.translate(-0.05F, 0.315F - 0.5F, 0.15F);
         pose.scale(f3, -f3, f3);
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
-        pose.mulPose(Axis.XP.rotationDegrees(90F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.XP.rotationDegrees(90F));
         // 1.7 drew with depth writes off but depth-tested; NORMAL keeps the test, full-bright keeps the LED look.
         sink.submitText(pose, font, 0F, 0F, state.text, false, Font.DisplayMode.NORMAL, 0xF000F0, 0xFF00FF00, 0);
         pose.popPose();

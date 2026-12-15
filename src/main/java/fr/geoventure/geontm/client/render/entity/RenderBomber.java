@@ -12,9 +12,9 @@ import fr.geoventure.geocore.render.SubmitSink;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
@@ -27,7 +27,7 @@ public final class RenderBomber extends CompatEntityRenderer<EntityBomber, Rende
         shadowRadius = 0F;
     }
 
-    private static ResourceLocation texture(int style) {
+    private static Identifier texture(int style) {
         return switch (style) {
             case 2 -> ResourceManager.dornier_2_tex;
             case 4 -> ResourceManager.dornier_4_tex;
@@ -63,10 +63,10 @@ public final class RenderBomber extends CompatEntityRenderer<EntityBomber, Rende
     @Override
     public void submit(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        pose.mulPose(Axis.ZP.rotationDegrees(90F));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.pitch));
-        pose.mulPose(Axis.XP.rotationDegrees(state.wobble));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        pose.rotate(Axis.ZP.rotationDegrees(90F));
+        pose.rotate(Axis.ZP.rotationDegrees(state.pitch));
+        pose.rotate(Axis.XP.rotationDegrees(state.wobble));
         RenderType type = CompatRenderTypes.entityCutoutNoCull(texture(state.style));
         int light = state.light;
         Skin custom = state.skin.isEmpty() ? null : SKINS.get(state.skin);
@@ -74,12 +74,12 @@ public final class RenderBomber extends CompatEntityRenderer<EntityBomber, Rende
             custom.render(pose, sink, light);
         } else if (state.style >= 0 && state.style <= 4) {
             pose.scale(5F, 5F, 5F);
-            pose.mulPose(Axis.YP.rotationDegrees(-90F));
+            pose.rotate(Axis.YP.rotationDegrees(-90F));
             sink.submitCustomGeometry(pose, type, (p, buffer) ->
                     NtmEntityModels.DORNIER.renderAll(p, buffer, light, OverlayTexture.NO_OVERLAY));
         } else {
             pose.scale(30F / 3.1F, 30F / 3.1F, 30F / 3.1F);
-            pose.mulPose(Axis.YP.rotationDegrees(180F));
+            pose.rotate(Axis.YP.rotationDegrees(180F));
             sink.submitCustomGeometry(pose, type, (p, buffer) ->
                     NtmEntityModels.B29.renderAll(p, buffer, light, OverlayTexture.NO_OVERLAY));
         }

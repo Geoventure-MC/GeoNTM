@@ -21,7 +21,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -68,7 +68,7 @@ public class FoundryCastingRenderer<T extends TileEntityFoundryCastingBase> exte
             this.body = WavefrontObj.load(Ids.of(Constants.MOD_ID, bodyObjPath));
             var mtl = WavefrontObj.loadMtl(Ids.of(Constants.MOD_ID, bodyObjPath.replace(".obj", ".mtl")));
             for (String mat : body.materialNames()) {
-                ResourceLocation tex = mtl.get(mat);
+                Identifier tex = mtl.get(mat);
                 if (tex != null) materials.put(mat, Surface.cutout(tex.toString()));
             }
         } else {
@@ -153,14 +153,14 @@ public class FoundryCastingRenderer<T extends TileEntityFoundryCastingBase> exte
         ps.pushPose();
         ps.translate(0.5F, height, 0.5F);
         if (!is3d) {
-            ps.mulPose(Axis.YP.rotationDegrees(-180F));
+            ps.rotate(Axis.YP.rotationDegrees(-180F));
             ps.scale(0.5F, 0.5F, 0.5F);
         } else {
             ps.translate(0F, -0.352F, 0F);
         }
         float scale = 24F / 16F;
         ps.scale(scale, scale, scale);
-        ps.mulPose(Axis.XP.rotationDegrees(90F));
+        ps.rotate(Axis.XP.rotationDegrees(90F));
         col.submitItem(ps, item, light, OverlayTexture.NO_OVERLAY, 0);
         ps.popPose();
     }

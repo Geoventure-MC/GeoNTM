@@ -15,7 +15,7 @@ import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 
@@ -80,12 +80,12 @@ public final class RenderExcavator extends GemBER<TileEntityMachineExcavator, Ex
     protected void submitUndeclared(ExcavatorRenderState state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         poseStack.translate(0F, -3F, 0F);
 
         // Shaft segments, stacked upward from the drill bit every two blocks while ext >= -1.5.
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.drillRotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.drillRotation));
         poseStack.translate(0F, -state.extension, 0F);
         float ext = state.extension;
         int light = state.lightCoords;

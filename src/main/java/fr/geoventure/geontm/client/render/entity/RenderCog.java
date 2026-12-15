@@ -11,7 +11,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /**
@@ -56,9 +56,9 @@ public class RenderCog extends CompatEntityRenderer<EntityCog, RenderCog.State> 
         pose.pushPose();
 
         switch (state.orientation % 6) {
-            case 5 -> pose.mulPose(Axis.YP.rotationDegrees(90F));
-            case 2 -> pose.mulPose(Axis.YP.rotationDegrees(180F));
-            case 4 -> pose.mulPose(Axis.YP.rotationDegrees(270F));
+            case 5 -> pose.rotate(Axis.YP.rotationDegrees(90F));
+            case 2 -> pose.rotate(Axis.YP.rotationDegrees(180F));
+            case 4 -> pose.rotate(Axis.YP.rotationDegrees(270F));
             default -> {
             }
         }
@@ -66,7 +66,7 @@ public class RenderCog extends CompatEntityRenderer<EntityCog, RenderCog.State> 
         pose.translate(0D, 0D, -1D);
 
         if (state.orientation < LANDED) {
-            pose.mulPose(Axis.ZN.rotationDegrees((GameTime.now() % COG_SPIN_PERIOD) / SPIN_DIVISOR));
+            pose.rotate(Axis.ZN.rotationDegrees((GameTime.now() % COG_SPIN_PERIOD) / SPIN_DIVISOR));
         }
 
         pose.translate(0D, -1.375D, 0D);

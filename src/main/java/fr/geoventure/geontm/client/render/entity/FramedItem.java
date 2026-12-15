@@ -112,7 +112,7 @@ public final class FramedItem {
         poseStack.translate(0.0, FRAMED_BOB, 0.0);
         poseStack.scale(1.25F, 1.25F, 1.25F);
         poseStack.translate(0.0, 0.05F, 0.0);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(-90.0F));
         // f9 = 0.25; renderItemIn3d admits no 0.5
         poseStack.scale(F9, F9, F9);
     }
@@ -129,7 +129,7 @@ public final class FramedItem {
      * FRONT face where NONE centres it.
      */
     public static void framedSpriteAnchor(PoseStack poseStack) {
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
         poseStack.translate(0.0F, SPRITE_ANCHOR_Y, SPRITE_ANCHOR_Z);
     }
 

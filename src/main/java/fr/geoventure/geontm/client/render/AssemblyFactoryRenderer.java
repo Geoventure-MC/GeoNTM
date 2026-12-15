@@ -19,9 +19,9 @@ import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
 import fr.geoventure.geocore.world.SubLevels;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -162,21 +162,21 @@ public final class AssemblyFactoryRenderer
         int light = state.lightCoords;
         pose.pushPose();
         pose.translate(0.5F, 0F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(BASE_YAW + state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(BASE_YAW + state.yaw));
 
         for (int lane = 0; lane < TileEntityMachineAssemblyFactory.LANES; lane++) {
             if (!state.showItems[lane]) continue;
             pose.pushPose();
             pose.translate(1.5F - lane, 0F, 0F);
-            pose.mulPose(Axis.YP.rotationDegrees(90F));
+            pose.rotate(Axis.YP.rotationDegrees(90F));
             pose.translate(0F, 1.0625F, 0F);
             if (state.outputItems[lane].isGui3d()) {
                 pose.translate(0F, 0.125F, 0F);
                 pose.scale(1.25F, 1.25F, 1.25F);
             } else {
                 pose.translate(0F, 0.015F, 0F);
-                pose.mulPose(Axis.XP.rotationDegrees(-90F));
-                pose.mulPose(Axis.ZP.rotationDegrees(-90F));
+                pose.rotate(Axis.XP.rotationDegrees(-90F));
+                pose.rotate(Axis.ZP.rotationDegrees(-90F));
                 pose.scale(0.85F, 0.85F, 0.85F);
             }
             collector.submitItem(pose, state.outputItems[lane], light, OverlayTexture.NO_OVERLAY, 0);

@@ -58,7 +58,7 @@ public final class RBMKIndicatorRenderer extends GemBER<BlockEntityRBMKIndicator
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(.5D, 0D, .5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         for (int i = 0; i < 6; i++) {
             if (!state.active[i] || state.label[i] == null) continue;
             pose.pushPose();

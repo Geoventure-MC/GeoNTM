@@ -61,7 +61,7 @@ public final class CanneryClient {
                 .append(GeoNtmKeybindsClient.qmawKey.getTranslatedKeyMessage());
         lines.add(Component.translatable("cannery.f1", keys).withStyle(ChatFormatting.GREEN));
         lastCannery = cannery;
-        lastCanneryScreen = Minecraft.getInstance().screen;
+        lastCanneryScreen = Minecraft.getInstance().gui.screen();
         canneryTimestamp = System.currentTimeMillis();
     }
 
@@ -73,9 +73,9 @@ public final class CanneryClient {
         // drawn within the last 100 ms, and at a low frame rate that can take more than the first tick of
         // the press. Opening replaces the screen the tooltip belonged to, so this cannot fire twice.
         if (!KeyMappings.isHeld(key) || !shiftHeld()) return;
-        if (mc.screen == null || mc.player == null) return;
+        if (mc.gui.screen() == null || mc.player == null) return;
         CanneryBase cannery = canneryTimestamp > System.currentTimeMillis() - TOOLTIP_WINDOW_MS
-                && mc.screen == lastCanneryScreen ? lastCannery : null;
+                && mc.gui.screen() == lastCanneryScreen ? lastCannery : null;
         if (cannery == null) return;
         mc.player.closeContainer();
         GuiWorldInAJar.open(cannery);

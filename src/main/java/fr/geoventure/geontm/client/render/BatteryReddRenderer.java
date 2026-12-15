@@ -17,7 +17,7 @@ import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
 import fr.geoventure.geocore.world.SubLevels;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -95,11 +95,11 @@ public final class BatteryReddRenderer extends GemBER<TileEntityBatteryREDD, Bat
     protected void submitUndeclared(BatteryReddRenderState state, PoseStack poseStack, SubmitSink collector, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
 
         poseStack.pushPose();
         poseStack.translate(0F, 5.5F, 0F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.rotation));
+        poseStack.rotate(Axis.XP.rotationDegrees(state.rotation));
         poseStack.translate(0F, -5.5F, 0F);
         renderTrails(state, poseStack, collector);
         renderPlasma(state, poseStack, collector);

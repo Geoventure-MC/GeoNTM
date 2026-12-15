@@ -17,6 +17,6 @@ public final class ClientPlayerAccess {
 
     /** The original tooltip lists accepted modifiers only while the weapon table screen is open. */
     public static boolean weaponTableOpen() {
-        return Minecraft.getInstance().screen instanceof GUIWeaponTable;
+        return Minecraft.getInstance().gui.screen() instanceof GUIWeaponTable;
     }
 }

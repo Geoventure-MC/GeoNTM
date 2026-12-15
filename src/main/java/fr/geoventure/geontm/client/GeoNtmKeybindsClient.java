@@ -102,11 +102,11 @@ public final class GeoNtmKeybindsClient {
 
         // 1.7 KeyInputEvent: only fires with no screen open; the calculator replaces the (absent) screen.
         while (calculatorKey.consumeClick()) {
-            if (mc.screen == null) mc.setScreen(new GUIScreenCalculator());
+            if (mc.gui.screen() == null) mc.gui.setScreen(new GUIScreenCalculator());
         }
 
         // 1.7 reads the raw O key, not a mapping: there is no Controls entry for it.
-        if (!ducked && mc.screen == null && KeyMappings.isKeyDown(GLFW.GLFW_KEY_O)) {
+        if (!ducked && mc.gui.screen() == null && KeyMappings.isKeyDown(GLFW.GLFW_KEY_O)) {
             ducked = true;
             GeoCoreNetwork.sendToServer(DuckPayload.CODEC, new DuckPayload());
         }
@@ -116,12 +116,12 @@ public final class GeoNtmKeybindsClient {
                 input.sneak(), input.sprint());
 
         // Legacy GeoNtmKeybinds.JETPACK follows vanilla Jump; only the advanced glider has a J toggle.
-        boolean jetpack = mc.screen == null && (JetpackHandler.hasGlider(player)
+        boolean jetpack = mc.gui.screen() == null && (JetpackHandler.hasGlider(player)
                 ? jetpackActivateKey.isHeld() : KeyMappings.isHeld(mc.options.keyJump));
-        boolean hover = mc.screen == null && jetpackHoverKey.isHeld();
-        boolean hud = mc.screen == null && jetpackHudKey.isHeld();
-        boolean toggleJetpack = mc.screen == null && toggleJetpackKey.isHeld();
-        boolean toggleHead = mc.screen == null && toggleHeadKey.isHeld();
+        boolean hover = mc.gui.screen() == null && jetpackHoverKey.isHeld();
+        boolean hud = mc.gui.screen() == null && jetpackHudKey.isHeld();
+        boolean toggleJetpack = mc.gui.screen() == null && toggleJetpackKey.isHeld();
+        boolean toggleHead = mc.gui.screen() == null && toggleHeadKey.isHeld();
         reportJetpack(player, EnumKeybind.JETPACK, jetpack, lastJetpack);
         reportJetpack(player, EnumKeybind.JETPACK_HOVER, hover, lastJetpackHover);
         reportJetpack(player, EnumKeybind.JETPACK_HUD, hud, lastJetpackHud);
@@ -132,17 +132,17 @@ public final class GeoNtmKeybindsClient {
         lastJetpackHud = hud;
         lastToggleJetpack = toggleJetpack;
         lastToggleHead = toggleHead;
-        report(EnumKeybind.CYCLE_JETPACK, mc.screen == null && cycleJetpackKey.isHeld());
+        report(EnumKeybind.CYCLE_JETPACK, mc.gui.screen() == null && cycleJetpackKey.isHeld());
 
         boolean holdingGun = holdingGun(player);
         // A screen is open: report everything released, so opening the inventory mid-burst stops it.
-        boolean suppressed = mc.screen != null || !holdingGun;
+        boolean suppressed = mc.gui.screen() != null || !holdingGun;
 
         // The vanilla attack mapping is drained below, so poll its physical mouse button.
         // Keyboard rebindings retain their ordinary mapping state.
         boolean primary = !suppressed && KeyMappings.isHeld(mc.options.keyAttack);
         // The sword beam reads the attack key from any weapon, not only guns.
-        if (!holdingGun && mc.screen == null && ItemStacks.hasAttackDamageModifier(player.getMainHandItem())) {
+        if (!holdingGun && mc.gui.screen() == null && ItemStacks.hasAttackDamageModifier(player.getMainHandItem())) {
             primary = KeyMappings.isHeld(mc.options.keyAttack);
         }
         report(EnumKeybind.GUN_PRIMARY, primary);
@@ -152,7 +152,7 @@ public final class GeoNtmKeybindsClient {
         report(EnumKeybind.GUN_TERTIARY, !suppressed && gunTertiaryKey.isHeld());
         report(EnumKeybind.RELOAD, !suppressed && reloadKey.isHeld());
 
-        if (holdingGun && mc.screen == null) {
+        if (holdingGun && mc.gui.screen() == null) {
             suppressAttack(mc);
             updateAiming(player);
             ItemGunBaseNT.clientHeldTick(player);
@@ -191,7 +191,7 @@ public final class GeoNtmKeybindsClient {
     private static void onMouseButton(int button, boolean pressed) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.level == null || mc.screen != null
+        if (player == null || mc.level == null || mc.gui.screen() != null
                 || !holdingGun(player)) {
             return;
         }

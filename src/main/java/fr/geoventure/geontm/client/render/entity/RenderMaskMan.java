@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.living.LivingLooks;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -64,10 +64,10 @@ public class RenderMaskMan extends CompatEntityRenderer<EntityMaskMan, RenderMas
         // ModelMaskMan opened with rotate(180,1,0,0) + translate(0,-1.5,0), but that is not a transform: it is the
         // model undoing the scale(-1,-1,1) + translate(0,-1.5,0) RendererLivingEntity had already applied. The pair
         // cancels to a 180 turn, so the whole inherited chain nets out to yaw plus the model's own quarter turn.
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F - state.bodyYaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(180F - state.bodyYaw));
         LivingLooks.tilt(poseStack, state.deathTilt);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.swing * -0.1F));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));
+        poseStack.rotate(Axis.XP.rotationDegrees(state.swing * -0.1F));
 
         part(poseStack, sink, BODY, "Torso", light, overlay);
 
@@ -78,7 +78,7 @@ public class RenderMaskMan extends CompatEntityRenderer<EntityMaskMan, RenderMas
 
         poseStack.pushPose();
         poseStack.translate(0.5F, 4F, 0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.headYaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.headYaw));
 
         if (state.wounded) {
             part(poseStack, sink, BODY, "Skull", light, overlay);
@@ -95,7 +95,7 @@ public class RenderMaskMan extends CompatEntityRenderer<EntityMaskMan, RenderMas
                              float x, float y, float z, float roll) {
         poseStack.pushPose();
         poseStack.translate(x, y, z);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(roll));
+        poseStack.rotate(Axis.ZP.rotationDegrees(roll));
         part(poseStack, sink, BODY, part, light, overlay);
         poseStack.popPose();
     }

@@ -31,8 +31,9 @@ stonecutter {
         }
 
         match("1.20.1", "forge")
+        match("26.3", "neoforge")
 
-        vcsVersion = "1.20.1-forge"
+        vcsVersion = "26.3-neoforge"
     }
 }
 
@@ -46,10 +47,10 @@ rootProject.name = "geontm"
 // mapping has to be spelled out.
 // Must list only nodes GeoCore actually declares — substituting a missing project fails the build.
 // Keep in step with GeoCore/settings.gradle.kts as nodes are added.
-val geoCoreDir = providers.gradleProperty("geocore.dir").orElse(providers.gradleProperty("geocore.dir").orElse("../_wt-geocore-amont108").get()).get()
+val geoCoreDir = providers.gradleProperty("geocore.dir").orElse(providers.gradleProperty("geocore.dir").orElse("../GeoCore").get()).get()
 includeBuild(geoCoreDir) {
     dependencySubstitution {
-        listOf("1.20.1-forge").forEach { node ->
+        listOf("1.20.1-forge", "26.3-neoforge").forEach { node ->
             val (mc, loader) = node.split('-', limit = 2)
             substitute(module("fr.geoventure:geocore-$loader-$mc")).using(project(":$node"))
         }

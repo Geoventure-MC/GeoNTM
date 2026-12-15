@@ -46,9 +46,9 @@ public final class FireExtWeaponRenderer extends WeaponRenderer {
     }
 
     @Override public void setupFirstPerson(ItemStack stack, PoseStack pose) {
-        pose.mulPose(Axis.ZP.rotationDegrees(25F));
+        pose.rotate(Axis.ZP.rotationDegrees(25F));
         pose.translate(0.5F, -0.5F, -0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(80F));
+        pose.rotate(Axis.YP.rotationDegrees(80F));
         pose.scale(0.35F, 0.35F, 0.35F);
     }
     @Override protected void setup(Gem.Model<WeaponPose> declaration) {
@@ -67,9 +67,9 @@ public final class FireExtWeaponRenderer extends WeaponRenderer {
     @Override
     protected void setupInv(PoseStack pose, ItemStack stack, float spinDegrees) {
         pose.translate(2F, 14F, 0F);
-        pose.mulPose(Axis.YP.rotationDegrees(-90F));
-        pose.mulPose(Axis.XP.rotationDegrees(-135F));
-        pose.mulPose(Axis.YP.rotationDegrees(spinDegrees));
+        pose.rotate(Axis.YP.rotationDegrees(-90F));
+        pose.rotate(Axis.XP.rotationDegrees(-135F));
+        pose.rotate(Axis.YP.rotationDegrees(spinDegrees));
         pose.scale(4.5F, 4.5F, -4.5F);
     }
 
@@ -81,10 +81,10 @@ public final class FireExtWeaponRenderer extends WeaponRenderer {
     @Override
     protected void setupThirdPerson(PoseStack pose, ItemStack stack) {
         pose.scale(0.5F, 0.5F, 0.5F);
-        pose.mulPose(Axis.ZP.rotationDegrees(20F));
-        pose.mulPose(Axis.of(new Vector3f(0F, 1F, 1F).normalize()).rotationDegrees(-5F));
-        pose.mulPose(Axis.YP.rotationDegrees(10F));
-        pose.mulPose(Axis.XP.rotationDegrees(15F));
+        pose.rotate(Axis.ZP.rotationDegrees(20F));
+        pose.rotate(Axis.of(new Vector3f(0F, 1F, 1F).normalize()).rotationDegrees(-5F));
+        pose.rotate(Axis.YP.rotationDegrees(10F));
+        pose.rotate(Axis.XP.rotationDegrees(15F));
         pose.translate(0.75F, -2.75F, 0.5F);
     }
 

@@ -21,7 +21,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -130,7 +130,7 @@ public final class AddonSeamGameTests {
                             || config.id.getNamespace().equals("ntmspace")),
                     "HBM's string register must put every round in geontm (or ntmspace for the space creatures), found " + config.id);
         }
-        ResourceLocation taken = all.get(0).id;
+        Identifier taken = all.get(0).id;
         int before = all.size();
         boolean rejected = false;
         try {
@@ -138,7 +138,7 @@ public final class AddonSeamGameTests {
         } catch (IllegalStateException expected) {
             rejected = true;
         }
-        helper.assertTrue(rejected, "the ResourceLocation register must refuse a taken id (" + taken + ")");
+        helper.assertTrue(rejected, "the Identifier register must refuse a taken id (" + taken + ")");
         helper.assertTrue(BulletConfigs.all().size() == before && BulletConfigs.get(taken) == all.get(0),
                 "a refused register must leave the registry untouched");
         helper.succeed();
@@ -174,7 +174,7 @@ public final class AddonSeamGameTests {
         helper.assertTrue(LegacyStructurePalette.resolve("addonseamtest:tile.nothing", 0).state().is(Blocks.AIR),
                 "an unregistered addon block must place air");
         for (var entry : BuiltInRegistries.BLOCK.entrySet()) {
-            ResourceLocation id = Ids.keyId(entry.getKey());
+            Identifier id = Ids.keyId(entry.getKey());
             if (id.getNamespace().equals("minecraft") || id.getNamespace().equals(Constants.MOD_ID)) continue;
             Block block = entry.getValue();
             if (block instanceof StairBlock) continue;

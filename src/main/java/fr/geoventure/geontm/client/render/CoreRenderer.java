@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatBER;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.Vertexes;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Random;
@@ -128,12 +128,12 @@ public class CoreRenderer implements CompatBER<TileEntityCore, CoreRenderState> 
 
         Random random = new Random(432L);
         for (int i = 0; i < FLARE_RAYS; i++) {
-            ps.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
-            ps.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
-            ps.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360F));
-            ps.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
-            ps.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
-            ps.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360F + spin * 90F));
+            ps.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
+            ps.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
+            ps.rotate(Axis.ZP.rotationDegrees(random.nextFloat() * 360F));
+            ps.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
+            ps.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
+            ps.rotate(Axis.ZP.rotationDegrees(random.nextFloat() * 360F + spin * 90F));
 
             float length = random.nextFloat() * 2F + 5F;
             float width = random.nextFloat() + 1F;

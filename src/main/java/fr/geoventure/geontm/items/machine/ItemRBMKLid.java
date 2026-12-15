@@ -23,12 +23,12 @@ public class ItemRBMKLid extends Item {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         if (!(level.getBlockState(pos).getBlock() instanceof RBMKBase rbmk) || rbmk.hasOwnLid()) {
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         BlockPos core = MultiblockSurface.coreOfAny(level, pos);
-        if (core == null) return InteractionResult.PASS;
+        if (core == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
         BlockState coreState = level.getBlockState(core);
-        if (RBMKBase.lidOf(coreState).present()) return InteractionResult.PASS;
+        if (RBMKBase.lidOf(coreState).present()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         if (!level.isClientSide()) {
             if (level instanceof ServerLevel server) rbmk.writeLid(server, core, coreState, lid);

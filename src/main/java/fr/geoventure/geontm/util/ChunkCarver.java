@@ -112,7 +112,7 @@ public final class ChunkCarver {
         this.chunkX = chunkX;
         this.chunkZ = chunkZ;
         this.maxY = maxY;
-        this.minSectionY = level.getMinSection();
+        this.minSectionY = level.getMinSectionY();
         this.touched = new boolean[chunk.getSections().length];
         this.cursor = hits.nextSetBit(0);
     }
@@ -246,7 +246,7 @@ public final class ChunkCarver {
      */
     public static void repairAndResend(ServerLevel level, LevelChunk chunk, int chunkX, int chunkZ,
                                        boolean[] touched) {
-        int minSectionY = level.getMinSection();
+        int minSectionY = level.getMinSectionY();
         LevelChunkSection[] sections = chunk.getSections();
 
         Heightmap.primeHeightmaps(chunk, CARVED_HEIGHTMAPS);

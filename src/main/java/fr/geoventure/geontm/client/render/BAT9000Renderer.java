@@ -11,7 +11,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.gem.Gem;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /** Exact world renderer for BAT-9000, including its four colored fluid faces. */
@@ -42,14 +42,14 @@ public final class BAT9000Renderer extends GiantTankRenderer<TileEntityMachineBA
     protected void submitHazards(GiantTankRenderState state, PoseStack poseStack, SubmitSink collector) {
         FluidHazard hazard = hazardFor(state.fluidType);
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(45F));
+        poseStack.rotate(Axis.YP.rotationDegrees(45F));
         for (int i = 0; i < 4; i++) {
             poseStack.pushPose();
             poseStack.translate(2.5F, 2.25F, 0F);
             poseStack.scale(1F, 0.75F, 0.75F);
             submitHazardQuad(poseStack, collector, hazard);
             poseStack.popPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(90F));
+            poseStack.rotate(Axis.YP.rotationDegrees(90F));
         }
         poseStack.popPose();
     }

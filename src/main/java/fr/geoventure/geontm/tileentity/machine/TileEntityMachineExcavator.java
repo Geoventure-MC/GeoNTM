@@ -44,7 +44,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -162,7 +162,7 @@ public class TileEntityMachineExcavator extends TileEntityMachineBase
             te.speed *= (1 + speedLevel / 2D);
 
             // 1.7: yCoord - 4 with the world floor at 0; the floor is the level's minimum here.
-            int maxDepth = pos.getY() - 4 - level.getMinBuildHeight();
+            int maxDepth = pos.getY() - 4 - level.getMinY();
 
             if ((te.bedrockDrilling || te.targetDepth <= maxDepth) && te.tryDrill(1 + radiusLevel * 2)) {
                 te.targetDepth++;
@@ -239,7 +239,7 @@ public class TileEntityMachineExcavator extends TileEntityMachineBase
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeBoolean(enableDrill);
         buf.writeBoolean(enableCrusher);
@@ -254,7 +254,7 @@ public class TileEntityMachineExcavator extends TileEntityMachineBase
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         enableDrill = buf.readBoolean();
         enableCrusher = buf.readBoolean();
@@ -277,7 +277,7 @@ public class TileEntityMachineExcavator extends TileEntityMachineBase
         int y = getY();
         int xCoord = worldPosition.getX(), zCoord = worldPosition.getZ();
 
-        if (targetDepth == 0 || y == level.getMinBuildHeight()) {
+        if (targetDepth == 0 || y == level.getMinY()) {
             radius = 1;
         }
 

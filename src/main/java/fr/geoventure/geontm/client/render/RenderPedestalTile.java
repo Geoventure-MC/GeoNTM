@@ -56,7 +56,7 @@ public class RenderPedestalTile implements CompatBER<TileEntityPedestal, RenderP
 
         if (!state.arm.block()) {
             pose.translate(0, 0.125, 0);
-            pose.mulPose(Axis.YN.rotationDegrees(state.yaw + 180));
+            pose.rotate(Axis.YN.rotationDegrees(state.yaw + 180));
             pose.translate(0, bob, 0);
             FramedItem.framedFlatArm(pose, state.arm);
         } else {

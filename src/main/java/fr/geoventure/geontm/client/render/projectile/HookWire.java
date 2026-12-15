@@ -13,7 +13,7 @@ import fr.geoventure.geocore.render.Vertexes;
 import java.util.UUID;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
  */
 final class HookWire implements TracerRegistry.BulletTracer {
 
-    private static final ResourceLocation WIRE = Ids.of("geontm", "textures/models/network/wire_greyscale.png");
+    private static final Identifier WIRE = Ids.of("geontm", "textures/models/network/wire_greyscale.png");
     private static final int COUNT = 10;
     private static final int COLOR = 0xFF606060;
 
@@ -77,8 +77,8 @@ final class HookWire implements TracerRegistry.BulletTracer {
     public void draw(BulletProjectileRenderer.State state, PoseStack pose, SubmitSink sink) {
         // the hook config skips the renderer's rotations, so 1.7 turns the model itself
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.pitch + 180F));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        pose.rotate(Axis.ZP.rotationDegrees(state.pitch + 180F));
         hook.draw(state, pose, sink);
         pose.popPose();
         if (!state.wire) return;

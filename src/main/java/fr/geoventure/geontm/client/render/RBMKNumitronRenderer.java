@@ -21,7 +21,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.phys.Vec3;
 
@@ -32,7 +32,7 @@ import net.minecraft.world.phys.Vec3;
 public final class RBMKNumitronRenderer extends GemBER<BlockEntityRBMKNumitron, RBMKNumitronRenderer.State> {
     static final WavefrontObj MODEL = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/rbmk/numitron.obj"));
     static final String TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/network/numitron.png").toString();
-    private static final ResourceLocation LIGHTS = Ids.of(Constants.MOD_ID, "textures/models/network/numitron_lights.png");
+    private static final Identifier LIGHTS = Ids.of(Constants.MOD_ID, "textures/models/network/numitron_lights.png");
     private final Font font = Minecraft.getInstance().font;
 
     @Override protected void setup(Gem.Model<State> declaration) {
@@ -85,7 +85,7 @@ public final class RBMKNumitronRenderer extends GemBER<BlockEntityRBMKNumitron, 
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(.5D, 0D, .5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         for (int i = 0; i < 2; i++) {
             if (!state.active[i]) continue;
             pose.pushPose();

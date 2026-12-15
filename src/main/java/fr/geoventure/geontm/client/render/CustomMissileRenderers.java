@@ -25,10 +25,10 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -47,7 +47,7 @@ public final class CustomMissileRenderers {
         return WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/" + path));
     }
 
-    private static ResourceLocation tex(String path) {
+    private static Identifier tex(String path) {
         return Ids.of(Constants.MOD_ID, "textures/models/" + path);
     }
 
@@ -96,7 +96,7 @@ public final class CustomMissileRenderers {
         public void submit(MissileState state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
             pose.pushPose();
             pose.translate(0.5F, 0F, 0.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            pose.rotate(Axis.YP.rotationDegrees(state.yaw));
             draw(sink, pose, rack, rackSkin, state.lightCoords);
 
             MissileStruct missile = state.load;
@@ -111,10 +111,10 @@ public final class CustomMissileRenderers {
                     }
                 }
                 pose.translate(0F, 1.5F, 0F);
-                pose.mulPose(Axis.ZP.rotationDegrees(180));
+                pose.rotate(Axis.ZP.rotationDegrees(180));
                 pose.translate(-missile.height() / 2, 0, 0);
-                pose.mulPose(Axis.XP.rotationDegrees(-90));
-                pose.mulPose(Axis.ZP.rotationDegrees(-90));
+                pose.rotate(Axis.XP.rotationDegrees(-90));
+                pose.rotate(Axis.ZP.rotationDegrees(-90));
                 pronter.pront(missile, pose, sink, state.lightCoords);
             }
             pose.popPose();
@@ -195,7 +195,7 @@ public final class CustomMissileRenderers {
             int light = state.lightCoords;
             pose.pushPose();
             pose.translate(0.5F, 0F, 0.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            pose.rotate(Axis.YP.rotationDegrees(state.yaw));
 
             draw(sink, pose, base, baseSkin, light);
             if (state.padSize == PartSize.SIZE_10 || state.padSize == PartSize.SIZE_15) draw(sink, pose, smallPad, smallPadSkin, light);
@@ -278,7 +278,7 @@ public final class CustomMissileRenderers {
             int light = state.lightCoords;
             pose.pushPose();
             pose.translate(0.5F, 0F, 0.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            pose.rotate(Axis.YP.rotationDegrees(state.yaw));
 
             drawPart(sink, pose, erector, "Pad", padSkin, light);
 
@@ -300,7 +300,7 @@ public final class CustomMissileRenderers {
                 drawPart(sink, pose, erector, prefix + "_Pad", erectorSkin, light);
                 if (state.toRender != null && state.erected) drawPart(sink, pose, erector, prefix + "_Rope", erectorSkin, light);
                 pose.translate(0, offset[1], -offset[0]);
-                pose.mulPose(Axis.XP.rotationDegrees(-state.erector));
+                pose.rotate(Axis.XP.rotationDegrees(-state.erector));
                 pose.translate(0, -offset[1], offset[0]);
                 drawPart(sink, pose, erector, prefix + "_Pivot", erectorSkin, light);
                 pose.translate(0, state.lift, 0);
@@ -356,7 +356,7 @@ public final class CustomMissileRenderers {
             int light = state.lightCoords;
             pose.pushPose();
             pose.translate(0.5F, 0F, 0.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            pose.rotate(Axis.YP.rotationDegrees(state.yaw));
             draw(sink, pose, silo, siloSkin, light);
             if (state.missileLoaded) {
                 MissileModels.MissileModel body = MissileModels.get(ModMissileItems.missile_doomsday_rusted.get());

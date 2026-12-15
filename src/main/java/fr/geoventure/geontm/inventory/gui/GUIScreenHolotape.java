@@ -9,7 +9,7 @@ import fr.geoventure.geocore.gui.KeyInput;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -36,12 +36,12 @@ public class GUIScreenHolotape extends CompatScreen {
         if (stack.getItem() instanceof ItemHolotapeImage tape) {
             this.holo = (EnumHoloImage) tape.getType(stack);
         } else {
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
         }
     }
 
     @Override
-    protected void extractBackgroundCompat(GuiGraphics g, int mouseX, int mouseY, float f) {
+    protected void extractBackgroundCompat(GuiGraphicsExtractor g, int mouseX, int mouseY, float f) {
         if (this.holo == null) return;
 
         double sizeX = 300;
@@ -85,7 +85,7 @@ public class GUIScreenHolotape extends CompatScreen {
     protected boolean keyPressedCompat(KeyInput event) {
         Minecraft mc = Minecraft.getInstance();
         if (event.key() == 256 || event.matches(mc.options.keyInventory)) {
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
             return true;
         }
         return false;

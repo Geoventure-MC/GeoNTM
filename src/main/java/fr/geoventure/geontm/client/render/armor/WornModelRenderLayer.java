@@ -20,7 +20,7 @@ import fr.geoventure.geocore.world.ArmorSlot;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
@@ -37,7 +37,7 @@ import org.joml.Matrix4fc;
  */
 public class WornModelRenderLayer extends CompatHumanoidLayer {
 
-    private static final ResourceLocation GOGGLES = Ids.of("geontm", "textures/models/goggles.png");
+    private static final Identifier GOGGLES = Ids.of("geontm", "textures/models/goggles.png");
 
     @SuppressWarnings("rawtypes")
     public WornModelRenderLayer(RenderLayerParent parent) {
@@ -79,8 +79,8 @@ public class WornModelRenderLayer extends CompatHumanoidLayer {
         }
         ModelPart head = parts.head();
         pose.translate(head.x / 16F, head.y / 16F, 0F);
-        pose.mulPose(Axis.YP.rotation(head.yRot));
-        pose.mulPose(Axis.XP.rotation(head.xRot));
+        pose.rotate(Axis.YP.rotation(head.yRot));
+        pose.rotate(Axis.XP.rotation(head.xRot));
     }
 
     /** ModelGoggles.render: google copies the head's X/Y point, yaw and pitch; scale 1/16. */

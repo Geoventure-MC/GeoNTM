@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /**
@@ -52,8 +52,8 @@ public class RenderParachuteCrate extends CompatEntityRenderer<EntityParachuteCr
         pose.pushPose();
 
         pose.translate(0, PIVOT_HEIGHT, 0);
-        pose.mulPose(Axis.ZP.rotationDegrees(state.swingZ));
-        pose.mulPose(Axis.XP.rotationDegrees(state.swingX));
+        pose.rotate(Axis.ZP.rotationDegrees(state.swingZ));
+        pose.rotate(Axis.XP.rotationDegrees(state.swingX));
         pose.translate(0, -PIVOT_HEIGHT, 0);
 
         sink.submitCustomGeometry(pose, crate, (p, buf) ->

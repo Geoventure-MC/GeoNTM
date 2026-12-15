@@ -13,9 +13,9 @@ import fr.geoventure.geocore.render.CompatItemRenderState;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
@@ -32,7 +32,7 @@ public class RenderTrainCargoTram<T extends EntityRailCarBase> extends CompatEnt
         this(context, NtmEntityModels.TRAIN_CARGO_TRAM, ResourceManager.train_tram_tex);
     }
 
-    protected RenderTrainCargoTram(EntityRendererProvider.Context context, WavefrontObj mesh, ResourceLocation texture) {
+    protected RenderTrainCargoTram(EntityRendererProvider.Context context, WavefrontObj mesh, Identifier texture) {
         super(context);
         this.mesh = mesh;
         this.type = CompatRenderTypes.entityCutoutNoCull(texture);
@@ -65,8 +65,8 @@ public class RenderTrainCargoTram<T extends EntityRailCarBase> extends CompatEnt
     public void submit(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(-state.offsetX, -state.offsetY, -state.offsetZ);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.yaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-state.pitch));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.yaw));
+        poseStack.rotate(Axis.XP.rotationDegrees(-state.pitch));
 
         int light = state.lightCoords;
         sink.submitCustomGeometry(poseStack, type, (pose, buffer) ->

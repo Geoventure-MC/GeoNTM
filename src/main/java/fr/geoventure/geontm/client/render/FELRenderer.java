@@ -15,7 +15,7 @@ import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
 import java.awt.Color;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -80,7 +80,7 @@ public class FELRenderer extends GemBER<TileEntityFEL, FELRenderState> {
     protected void submitUndeclared(FELRenderState s, PoseStack ps, SubmitSink col, CameraInfo camera) {
         ps.pushPose();
         ps.translate(0.5F, 0F, 0.5F);
-        ps.mulPose(Axis.YP.rotationDegrees(s.yaw));
+        ps.rotate(Axis.YP.rotationDegrees(s.yaw));
 
         if (s.beam) {
             ps.pushPose();

@@ -16,7 +16,7 @@ public final class PwrClientRegistrations {
             Minecraft minecraft = Minecraft.getInstance();
             if (minecraft.player == null) return;
             if (!(minecraft.player.getMainHandItem().getItem() instanceof ItemPWRPrinter)) return;
-            minecraft.setScreen(new GUIScreenSlicePrinter(x1, y1, z1, x2, y2, z2, dir, whitelist));
+            minecraft.gui.setScreen(new GUIScreenSlicePrinter(x1, y1, z1, x2, y2, z2, dir, whitelist));
         };
     }
 }

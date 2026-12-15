@@ -46,7 +46,7 @@ public class RenderMovingItem extends CompatEntityRenderer<EntityMovingItem, Ren
             FramedItem.framedBlockPrefix(poseStack);
         } else {
             // 1.7 RenderMovingItem:34-35 - the caller's gate fails for the flat arm
-            poseStack.mulPose(Axis.XP.rotationDegrees(90F));
+            poseStack.rotate(Axis.XP.rotationDegrees(90F));
             poseStack.translate(0F, -0.1875F, 0F);
             FramedItem.framedFlatArm(poseStack, state.arm);
         }

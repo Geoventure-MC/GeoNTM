@@ -4,7 +4,7 @@ import fr.geoventure.geontm.client.model.WavefrontObj;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import fr.geoventure.geocore.render.SubmitSink;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -19,7 +19,7 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderDecoBlock implements CustomItemRenderer {
 
-    private static final ResourceLocation TEXTURE = tex("textures/models/deco/steelroof.png");
+    private static final Identifier TEXTURE = tex("textures/models/deco/steelroof.png");
 
     private final WavefrontObj roof = obj("models/deco/steel_roof.obj");
 
@@ -35,7 +35,7 @@ final class ItemRenderDecoBlock implements CustomItemRenderer {
         switch (type) {
             case ENTITY -> {
                 pose.scale(0.5F, 0.5F, 0.5F);
-                pose.mulPose(Axis.XP.rotationDegrees(180F));
+                pose.rotate(Axis.XP.rotationDegrees(180F));
                 pose.translate(0D, -1D, 0D);
             }
             case EQUIPPED -> {
@@ -43,7 +43,7 @@ final class ItemRenderDecoBlock implements CustomItemRenderer {
                 pose.translate(0.8D, -0.3D, 0.2D);
             }
             case EQUIPPED_FIRST_PERSON -> {
-                pose.mulPose(Axis.ZP.rotationDegrees(-135F));
+                pose.rotate(Axis.ZP.rotationDegrees(-135F));
                 pose.translate(-0.6D, -0.6D, -0.1D);
                 pose.scale(0.5F, 0.5F, 0.5F);
             }

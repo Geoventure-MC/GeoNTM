@@ -16,7 +16,7 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.Worn;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
@@ -27,7 +27,7 @@ import org.joml.Matrix4fc;
  */
 public final class EgonBackpackRenderLayer extends CompatHumanoidLayer {
 
-    private static final ResourceLocation TEXTURE = Ids.of("geontm", "textures/models/weapons/egon.png");
+    private static final Identifier TEXTURE = Ids.of("geontm", "textures/models/weapons/egon.png");
     private static WavefrontObj model;
 
     @SuppressWarnings("rawtypes")
@@ -55,8 +55,8 @@ public final class EgonBackpackRenderLayer extends CompatHumanoidLayer {
         }
         pose.translate(0F, 0.75F, 0F);
         pose.scale(0.0625F, 0.0625F, 0.0625F);
-        pose.mulPose(Axis.ZP.rotationDegrees(180F));
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.ZP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         // 1.12 drew the living model with culling off
         sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutoutNoCull(TEXTURE),
                 (p, buffer) -> obj.renderAll(p, buffer, light, OverlayTexture.NO_OVERLAY));

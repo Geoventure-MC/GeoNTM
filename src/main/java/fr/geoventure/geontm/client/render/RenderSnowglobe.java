@@ -18,7 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -32,9 +32,9 @@ public final class RenderSnowglobe extends GemBER<TileEntitySnowglobe, RenderSno
         public SnowglobeType type = SnowglobeType.NONE;
     }
 
-    static final ResourceLocation SOCKET = Ids.of(Constants.MOD_ID, "textures/models/trinkets/snowglobe.png");
-    static final ResourceLocation GLASS = Ids.of(Constants.MOD_ID, "textures/models/trinkets/snowglobe_glass.png");
-    static final ResourceLocation FEATURES = Ids.of(Constants.MOD_ID, "textures/models/trinkets/snowglobe_features.png");
+    static final Identifier SOCKET = Ids.of(Constants.MOD_ID, "textures/models/trinkets/snowglobe.png");
+    static final Identifier GLASS = Ids.of(Constants.MOD_ID, "textures/models/trinkets/snowglobe_glass.png");
+    static final Identifier FEATURES = Ids.of(Constants.MOD_ID, "textures/models/trinkets/snowglobe_features.png");
 
     private final WavefrontObj model = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/trinkets/snowglobe.obj"));
     private final Font font = Minecraft.getInstance().font;
@@ -58,7 +58,7 @@ public final class RenderSnowglobe extends GemBER<TileEntitySnowglobe, RenderSno
     protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         int light = state.lightCoords;
 
         float scale = 0.0625F;
@@ -79,14 +79,14 @@ public final class RenderSnowglobe extends GemBER<TileEntitySnowglobe, RenderSno
         pose.translate(4.025D, 0.5D, 0D);
         pose.scale(f3, -f3, f3);
         pose.translate(0D, -font.lineHeight / 2F, font.width(state.type.label) * 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         pose.translate(0F, 1F, 0F);
         sink.submitText(pose, font, 0F, 0F, Component.literal(state.type.label).getVisualOrderText(), false,
                 Font.DisplayMode.NORMAL, light, 0xFFFFFFFF, 0);
         pose.popPose();
     }
 
-    private void part(PoseStack pose, SubmitSink sink, ResourceLocation texture, String name, int light) {
+    private void part(PoseStack pose, SubmitSink sink, Identifier texture, String name, int light) {
         sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutoutNoCull(texture),
                 (p, buffer) -> model.renderPart(name, p, buffer, light, OverlayTexture.NO_OVERLAY));
     }

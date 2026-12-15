@@ -52,8 +52,8 @@ public final class RenderICFController extends GemBER<TileEntityICFController, R
 
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.5D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         // unlit, full-bright, untextured: BeamPronter's own render type
         BeamPronter.prontBeam(poseStack, sink, new Vec3(state.laserLength, 0, 0), BeamPronter.EnumWaveType.SPIRAL,
                 BeamPronter.EnumBeamType.SOLID, 0, 1, 0F, 0x202020, 0x100000, 10, 0.125F);

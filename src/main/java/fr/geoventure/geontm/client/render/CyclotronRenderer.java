@@ -81,15 +81,15 @@ public final class CyclotronRenderer extends GemBER<TileEntityMachineCyclotron, 
         Font font = Minecraft.getInstance().font;
         pose.pushPose();
         pose.translate(0.5D, 2D, 0.5D);
-        pose.mulPose(Axis.XP.rotationDegrees(180F));
+        pose.rotate(Axis.XP.rotationDegrees(180F));
         float rotation = state.rotation;
         for (char character : INSCRIPTION.toCharArray()) {
             Component text = Component.literal(String.valueOf(character));
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(rotation));
+            pose.rotate(Axis.YP.rotationDegrees(rotation));
             rotation -= font.width(text.getVisualOrderText()) * 2F;
             pose.translate(2.75D, 0D, 0D);
-            pose.mulPose(Axis.YP.rotationDegrees(-90F));
+            pose.rotate(Axis.YP.rotationDegrees(-90F));
             pose.scale(0.1F, 0.1F, 0.1F);
             sink.submitText(pose, font, 0F, 0F, text.getVisualOrderText(), false,
                     Font.DisplayMode.POLYGON_OFFSET, 0xF000F0, 0xFF600060, 0);

@@ -204,7 +204,7 @@ public final class DebrisParticles {
                     Mth.lerp(partial, zo, z) - camera.pos.z);
             // Upstream turns about Y then Z, which is why a chunk tumbles end over end rather than
             // spinning like a top.
-            pose.mulPose(new Quaternionf()
+            pose.rotate(new Quaternionf()
                     .rotateY(Mth.lerp(partial, turnYo, turnY) * Mth.DEG_TO_RAD)
                     .rotateZ(Mth.lerp(partial, turnZo, turnZ) * Mth.DEG_TO_RAD));
             pose.translate(-jar.sizeX / 2F, -jar.sizeY / 2F, -jar.sizeZ / 2F);

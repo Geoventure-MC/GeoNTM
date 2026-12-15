@@ -30,7 +30,7 @@ import org.jspecify.annotations.Nullable;
 import fr.geoventure.geocore.Ids;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -366,7 +366,7 @@ public abstract class TileEntityOilDrillBase extends TileEntityMachineBase
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeLong(power);
         buf.writeInt(indicator);
@@ -374,7 +374,7 @@ public abstract class TileEntityOilDrillBase extends TileEntityMachineBase
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         this.power = buf.readLong();
         this.indicator = buf.readInt();

@@ -7,7 +7,7 @@ import com.mojang.math.Axis;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -21,7 +21,7 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderBoltgun implements CustomItemRenderer {
 
-    private static final ResourceLocation TEXTURE = tex("textures/models/weapons/boltgun.png");
+    private static final Identifier TEXTURE = tex("textures/models/weapons/boltgun.png");
 
     private final WavefrontObj boltgun = obj("models/weapons/boltgun.obj");
 
@@ -43,8 +43,8 @@ final class ItemRenderBoltgun implements CustomItemRenderer {
             case EQUIPPED_FIRST_PERSON -> {
                 float s0 = 0.15F;
                 pose.translate(0.5D, 0.35D, -0.25D);
-                pose.mulPose(Axis.ZP.rotationDegrees(15F));
-                pose.mulPose(Axis.YP.rotationDegrees(80F));
+                pose.rotate(Axis.ZP.rotationDegrees(15F));
+                pose.rotate(Axis.YP.rotationDegrees(80F));
                 pose.scale(s0, s0, s0);
 
                 pose.pushPose();
@@ -60,17 +60,17 @@ final class ItemRenderBoltgun implements CustomItemRenderer {
             case EQUIPPED -> {
                 float scale = 0.25F;
                 pose.scale(scale, scale, scale);
-                pose.mulPose(Axis.YP.rotationDegrees(10F));
-                pose.mulPose(Axis.ZP.rotationDegrees(10F));
-                pose.mulPose(Axis.XP.rotationDegrees(10F));
+                pose.rotate(Axis.YP.rotationDegrees(10F));
+                pose.rotate(Axis.ZP.rotationDegrees(10F));
+                pose.rotate(Axis.XP.rotationDegrees(10F));
                 pose.translate(1.5D, -0.25D, 1D);
             }
             case ENTITY -> pose.scale(0.1F, 0.1F, 0.1F);
             case INVENTORY -> {
                 float s = 1.75F;
                 pose.translate(7D, 10D, 0D);
-                pose.mulPose(Axis.YP.rotationDegrees(-90F));
-                pose.mulPose(Axis.XP.rotationDegrees(-135F));
+                pose.rotate(Axis.YP.rotationDegrees(-90F));
+                pose.rotate(Axis.XP.rotationDegrees(-135F));
                 pose.scale(s, s, -s);
             }
         }

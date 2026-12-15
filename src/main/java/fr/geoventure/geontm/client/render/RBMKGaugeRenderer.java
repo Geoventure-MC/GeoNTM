@@ -19,13 +19,13 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.phys.Vec3;
 
 public final class RBMKGaugeRenderer extends GemBER<BlockEntityRBMKGauge, RBMKGaugeRenderer.State> {
     private static final WavefrontObj MODEL = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/rbmk/gauge.obj"));
-    private static final ResourceLocation TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/machines/rbmk_gauge.png");
+    private static final Identifier TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/machines/rbmk_gauge.png");
     private final Font font;
 
     public RBMKGaugeRenderer() {
@@ -78,7 +78,7 @@ public final class RBMKGaugeRenderer extends GemBER<BlockEntityRBMKGauge, RBMKGa
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(.5D, 0D, .5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         for (int i = 0; i < 4; i++) {
             if (!state.active[i]) continue;
             pose.pushPose();
@@ -86,11 +86,11 @@ public final class RBMKGaugeRenderer extends GemBER<BlockEntityRBMKGauge, RBMKGa
             for (int bound = 0; bound < 2; bound++) {
                 pose.pushPose();
                 pose.translate(0D, .4375D, -.125D);
-                pose.mulPose(Axis.XN.rotationDegrees(10F + bound * 50F));
+                pose.rotate(Axis.XN.rotationDegrees(10F + bound * 50F));
                 pose.translate(0D, -.4375D, .125D);
                 pose.translate(.032D, .4375D, .125D);
                 pose.scale(.0025F, -.0025F, .0025F);
-                pose.mulPose(Axis.YP.rotationDegrees(90F));
+                pose.rotate(Axis.YP.rotationDegrees(90F));
                 sink.submitText(pose, font, 0, -font.lineHeight / 2F, bound == 0 ? state.lower[i] : state.upper[i], false,
                         Font.DisplayMode.NORMAL, state.lightCoords, 0xFF000000, 0);
                 pose.popPose();
@@ -100,7 +100,7 @@ public final class RBMKGaugeRenderer extends GemBER<BlockEntityRBMKGauge, RBMKGa
                 int width = font.width(state.label[i]);
                 float scale = Math.min(.0125F, .4F / Math.max(width, 1));
                 pose.scale(scale, -scale, scale);
-                pose.mulPose(Axis.YP.rotationDegrees(90F));
+                pose.rotate(Axis.YP.rotationDegrees(90F));
                 sink.submitText(pose, font, -width / 2F, -font.lineHeight / 2F, state.label[i], false,
                         Font.DisplayMode.NORMAL, 0xF000F0, 0xFF00FF00, 0);
             }

@@ -105,8 +105,8 @@ public final class TextParticles {
             PoseStack pose = new PoseStack();
             pose.translate(x - camera.pos.x, py - camera.pos.y, z - camera.pos.z);
             // 1.7: rotationYaw = -player yaw, rotationPitch = player pitch, then scale(-1, -1, 1)
-            pose.mulPose(Axis.YP.rotationDegrees(-player.getViewYRot(partial)));
-            pose.mulPose(Axis.XP.rotationDegrees(player.getViewXRot(partial)));
+            pose.rotate(Axis.YP.rotationDegrees(-player.getViewYRot(partial)));
+            pose.rotate(Axis.XP.rotationDegrees(player.getViewXRot(partial)));
             pose.scale(-1F, -1F, 1F);
             pose.scale(scale * 0.01F, scale * 0.01F, scale * 0.01F);
             WorldEffects.submitText(pose, 20, font, text, -(int) (font.width(text) * 0.5F), -(int) (font.lineHeight * 0.5F),

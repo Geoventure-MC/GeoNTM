@@ -5,7 +5,7 @@ import fr.geoventure.geontm.blocks.ModEnergyNetContent;
 import fr.geoventure.geocore.gui.GuiDraw;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -19,9 +19,9 @@ public final class WiringHudOverlay {
 
     private WiringHudOverlay() {}
 
-    public static void render(GuiGraphics graphics) {
+    public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.screen != null || mc.options.hideGui) return;
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.options.hideGui) return;
 
         ItemStack stack = mc.player.getItemInHand(InteractionHand.MAIN_HAND);
         if (!(stack.getItem() instanceof ItemWiring)) stack = mc.player.getItemInHand(InteractionHand.OFF_HAND);

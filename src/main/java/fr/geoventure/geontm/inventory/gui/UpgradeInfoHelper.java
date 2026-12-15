@@ -16,7 +16,7 @@ public final class UpgradeInfoHelper {
     private UpgradeInfoHelper() {}
 
     public static @Nullable IUpgradeInfoProvider resolveProvider() {
-        Screen open = Minecraft.getInstance().screen;
+        Screen open = Minecraft.getInstance().gui.screen();
         if (open instanceof IUpgradeInfoProviderSource source) return source.getUpgradeInfoProvider();
         return null;
     }

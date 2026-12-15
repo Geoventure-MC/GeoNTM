@@ -19,7 +19,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +36,7 @@ public final class RenderMassStorage implements CompatBER<TileEntityMassStorage,
 
     private static final int FULL_BRIGHT = 0xF000F0;
     /** 1.7 draws the bar with texturing and lighting off; a white sprite on a flat, unlit sheet is that. */
-    private static final ResourceLocation WHITE =
+    private static final Identifier WHITE =
             Ids.of(Constants.MOD_ID, "textures/models/misc/white.png");
 
     private final Font font = Minecraft.getInstance().font;
@@ -77,8 +77,8 @@ public final class RenderMassStorage implements CompatBER<TileEntityMassStorage,
         pose.pushPose();
         // align item (and flip)
         pose.translate(0.5F, 0.5F, 0.5F);
-        pose.mulPose(Axis.ZP.rotationDegrees(180F));
-        pose.mulPose(Axis.YP.rotationDegrees(panelAngle(state.facing)));
+        pose.rotate(Axis.ZP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(panelAngle(state.facing)));
         pose.translate(-0.5F, -0.5F, -0.5F);
 
         pose.translate(0F, 0F, -0.005F); // offset to prevent z-fighting

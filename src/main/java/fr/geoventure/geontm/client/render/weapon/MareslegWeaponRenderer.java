@@ -8,12 +8,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Exact Gem port of 1.7 ItemRenderMaresleg; the constructor selects the broken skin. */
 public final class MareslegWeaponRenderer extends WeaponRenderer {
-    private static final ResourceLocation MODEL_ID=Ids.of("geontm","models/weapons/maresleg.obj");
+    private static final Identifier MODEL_ID=Ids.of("geontm","models/weapons/maresleg.obj");
     private final Surface body;
     private WavefrontObj model;
     public MareslegWeaponRenderer(String texture){body=Surface.cutout("geontm:textures/models/weapons/"+texture+".png");}
@@ -29,13 +29,13 @@ public final class MareslegWeaponRenderer extends WeaponRenderer {
         super.setupInv(pose, stack);
         if (shortened(stack)) {
             pose.scale(2.5F, 2.5F, 2.5F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(45F));
             pose.translate(-1F, 0F, 0F);
         } else {
             pose.scale(1.4375F, 1.4375F, 1.4375F);
-            pose.mulPose(Axis.XP.rotationDegrees(25F));
-            pose.mulPose(Axis.YP.rotationDegrees(45F));
+            pose.rotate(Axis.XP.rotationDegrees(25F));
+            pose.rotate(Axis.YP.rotationDegrees(45F));
             pose.translate(-0.5F, 0.5F, 0F);
         }
     }

@@ -109,10 +109,10 @@ public final class FollyWeaponRenderer extends WeaponRenderer {
         pose.pushPose();
         pose.scale(0.75F, 0.75F, 0.75F);
         pose.translate(0F, 1F, -4F);
-        pose.mulPose(Axis.XP.rotationDegrees((float) -state.bus("EQUIP")[0]));
+        pose.rotate(Axis.XP.rotationDegrees((float) -state.bus("EQUIP")[0]));
         pose.translate(0F, -1F, 4F);
         pose.translate(0F, -2F, -2F);
-        pose.mulPose(Axis.XP.rotationDegrees((float) state.bus("LOAD")[0]));
+        pose.rotate(Axis.XP.rotationDegrees((float) state.bus("LOAD")[0]));
         pose.translate(0F, 2F, 2F);
 
         if (System.currentTimeMillis() - timeAiming > 5000L && state.bus("LOAD")[0] == 0D) {
@@ -127,7 +127,7 @@ public final class FollyWeaponRenderer extends WeaponRenderer {
         float size = 0.005F;
         pose.translate(2.5F, 1.375F, -2.75F);
         pose.scale(size, -size, size);
-        pose.mulPose(Axis.YP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(180F));
         for (int i = 0; i < tty.size(); i++) {
             sink.submitText(pose, font, 0F, i * (font.lineHeight + 2F), tty.get(i).getVisualOrderText(), false,
                     Font.DisplayMode.NORMAL, FULL_BRIGHT, color, 0);
@@ -140,7 +140,7 @@ public final class FollyWeaponRenderer extends WeaponRenderer {
         pose.pushPose();
         pose.translate((font.width(text) / 2) * size + 2F, 1F + font.lineHeight * size / 2F, -2.75F);
         pose.scale(size, -size, size);
-        pose.mulPose(Axis.YP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(180F));
         sink.submitText(pose, font, 0F, 0F, text.getVisualOrderText(), false, Font.DisplayMode.NORMAL, FULL_BRIGHT,
                 color, 0);
         pose.popPose();
@@ -195,8 +195,8 @@ public final class FollyWeaponRenderer extends WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         super.setupInv(pose, stack);
         pose.scale(1.25F, 1.25F, 1.25F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         pose.translate(0F, -0.5F, 0F);
     }
 

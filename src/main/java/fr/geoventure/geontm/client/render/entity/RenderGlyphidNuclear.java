@@ -8,7 +8,7 @@ import fr.geoventure.geocore.render.CameraInfo;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.Mth;
 
 /**
@@ -79,7 +79,7 @@ public final class RenderGlyphidNuclear extends RenderGlyphid<EntityGlyphidNucle
                                        int color) {
         pose.pushPose();
         pose.translate(0F, 1F, 0F);
-        pose.mulPose(Axis.XP.rotationDegrees(90F));
+        pose.rotate(Axis.XP.rotationDegrees(90F));
         sink.submitCustomGeometry(pose, type, (p, buf) ->
                 NtmEntityModels.PROJECTILES.renderPart("MiniNuke", p, buf, light, overlay, color));
         pose.popPose();

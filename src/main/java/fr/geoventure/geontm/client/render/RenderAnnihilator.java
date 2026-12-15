@@ -13,7 +13,7 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 
@@ -66,8 +66,8 @@ public final class RenderAnnihilator extends GemBER<TileEntityMachineAnnihilator
     protected void submitUndeclared(AnnihilatorRenderState state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         int light = state.lightCoords;
         float scroll = -state.belt;
         sink.submitCustomGeometry(poseStack, beltType,

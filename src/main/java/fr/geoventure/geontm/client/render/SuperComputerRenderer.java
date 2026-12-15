@@ -13,7 +13,7 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 
@@ -55,7 +55,7 @@ public class SuperComputerRenderer extends GemBER<TileEntityMachineSuperComputer
     protected void submitUndeclared(SuperComputerRenderState state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         int color = state.running ? 0xFFFFFFFF : 0xFF000000;
         sink.submitCustomGeometry(poseStack, lights, (pose, buffer) ->
                 model.renderPart("Lights", pose, buffer, 0xF000F0, OverlayTexture.NO_OVERLAY, color, -state.scroll, 0F, false));

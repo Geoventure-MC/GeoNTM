@@ -6,7 +6,7 @@ import fr.geoventure.geocore.render.living.CompatLivingRenderState;
 import fr.geoventure.geocore.render.living.CompatMobRenderer;
 import fr.geoventure.geocore.render.living.LivingModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** Vanilla silverfish geometry under the maggot's own sheet; it dies flat on its back like a silverfish. */
 public final class RenderParasiteMaggot extends CompatMobRenderer<EntityParasiteMaggot, CompatLivingRenderState> {
@@ -26,7 +26,7 @@ public final class RenderParasiteMaggot extends CompatMobRenderer<EntityParasite
     }
 
     @Override
-    protected ResourceLocation texture(CompatLivingRenderState state) {
+    protected Identifier texture(CompatLivingRenderState state) {
         return ResourceManager.parasite_maggot_tex;
     }
 }

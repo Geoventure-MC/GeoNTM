@@ -22,7 +22,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -44,8 +44,8 @@ public final class RenderDecoBlockAlt extends GemBER<TileEntityDecoBlockAltF, Re
         public final CompatItemRenderState watch = new CompatItemRenderState();
     }
 
-    private static final ResourceLocation TEXTURE = Ids.of("geontm", "textures/models/modelstatue.png");
-    private static final ResourceLocation GUN_TEXTURE = Ids.of("geontm", "textures/models/modelgun.png");
+    private static final Identifier TEXTURE = Ids.of("geontm", "textures/models/modelstatue.png");
+    private static final Identifier GUN_TEXTURE = Ids.of("geontm", "textures/models/modelgun.png");
 
     private static final ModelPart STATUE = statue();
     private static final ModelPart GUN = gun();
@@ -82,15 +82,15 @@ public final class RenderDecoBlockAlt extends GemBER<TileEntityDecoBlockAltF, Re
         int light = state.lightCoords;
         pose.pushPose();
         pose.translate(0.5F, 1.5F, 0.5F);
-        pose.mulPose(Axis.ZP.rotationDegrees(180F));
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.ZP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
 
         ModelParts.submit(sink, pose, CompatRenderTypes.entityCutoutNoCull(TEXTURE), STATUE, light,
                 OverlayTexture.NO_OVERLAY);
         float g = 0.0625F;
         float q = g * 2 + 0.0625F / 3;
         pose.translate(0.0F, -2 * g, q);
-        pose.mulPose(Axis.ZP.rotationDegrees(180F));
+        pose.rotate(Axis.ZP.rotationDegrees(180F));
         pose.pushPose();
         pose.translate(0F, -0.05F, 0F);
         pose.scale(0.5128205F, 0.5128205F, 0.5128205F);
@@ -98,11 +98,11 @@ public final class RenderDecoBlockAlt extends GemBER<TileEntityDecoBlockAltF, Re
         pose.popPose();
 
         pose.translate(0.0F, 2 * g, -q);
-        pose.mulPose(Axis.ZP.rotationDegrees(180F));
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.ZP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         pose.scale(0.5F, 0.5F, 0.5F);
         pose.translate(-g * 20, g * 4, g * 11);
-        pose.mulPose(Axis.ZP.rotationDegrees(-20F));
+        pose.rotate(Axis.ZP.rotationDegrees(-20F));
         ModelParts.submit(sink, pose, CompatRenderTypes.entityCutoutNoCull(GUN_TEXTURE), GUN, light,
                 OverlayTexture.NO_OVERLAY);
         pose.popPose();

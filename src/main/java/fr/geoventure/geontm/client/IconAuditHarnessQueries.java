@@ -93,7 +93,7 @@ public final class IconAuditHarnessQueries {
     private static JsonObject query(Minecraft mc, JsonObject params) {
         JsonObject json = new JsonObject();
         if (params.has("close")) {
-            mc.setScreen(null);
+            mc.gui.setScreen(null);
             json.addProperty("closed", true);
             return json;
         }
@@ -146,7 +146,7 @@ public final class IconAuditHarnessQueries {
                 slots.add(entry);
             }
         }
-        mc.setScreen(new IconAuditScreen(shown, perPage, params.has("alt") && params.get("alt").getAsBoolean()));
+        mc.gui.setScreen(new IconAuditScreen(shown, perPage, params.has("alt") && params.get("alt").getAsBoolean()));
         json.addProperty("alt", params.has("alt") && params.get("alt").getAsBoolean());
         json.addProperty("page", page);
         json.add("slots", slots);

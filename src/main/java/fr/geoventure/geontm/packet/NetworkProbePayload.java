@@ -7,7 +7,7 @@ import fr.geoventure.geocore.net.GeoCorePayload;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * A liveness probe, and the mod's one off-thread handler.
@@ -34,7 +34,7 @@ public record NetworkProbePayload(long nonce, long sentAtMillis) implements GeoC
     private static final int MAX_SEEN = 256;
 
     @Override
-    public ResourceLocation id() {
+    public Identifier id() {
         return CODEC.id();
     }
 

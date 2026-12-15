@@ -58,14 +58,14 @@ public final class UtilityToolClientRegistrations {
         UtilityToolScreens.setClientOpener((kind, stack) -> {
             Minecraft mc = Minecraft.getInstance();
             switch (kind) {
-                case PAGER -> mc.setScreen(new GUIScreenPager(stack));
-                case RTTY_DESIGNATOR -> mc.setScreen(new GUIScreenPager(stack, Component.translatable("container.rttyDesignator"),
+                case PAGER -> mc.gui.setScreen(new GUIScreenPager(stack));
+                case RTTY_DESIGNATOR -> mc.gui.setScreen(new GUIScreenPager(stack, Component.translatable("container.rttyDesignator"),
                         Ids.of(Constants.MOD_ID, "textures/gui/machine/gui_rtty_designator.png")));
-                case FLUID_MULTI -> mc.setScreen(new GUIScreenFluid());
-                case GUIDE -> mc.setScreen(new GUIScreenGuide(stack));
-                case BOOK_LORE -> mc.setScreen(new GUIBookLore(stack));
-                case HOLOTAPE -> mc.setScreen(new GUIScreenHolotape());
-                case CLAY_TABLET -> mc.setScreen(new GUIScreenClayTablet());
+                case FLUID_MULTI -> mc.gui.setScreen(new GUIScreenFluid());
+                case GUIDE -> mc.gui.setScreen(new GUIScreenGuide(stack));
+                case BOOK_LORE -> mc.gui.setScreen(new GUIBookLore(stack));
+                case HOLOTAPE -> mc.gui.setScreen(new GUIScreenHolotape());
+                case CLAY_TABLET -> mc.gui.setScreen(new GUIScreenClayTablet());
             }
         });
         sink.register(ModUtilityToolMenus.LEAD_BOX.get(), GUILeadBox::new);

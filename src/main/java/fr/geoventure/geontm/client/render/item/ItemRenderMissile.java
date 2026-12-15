@@ -47,12 +47,12 @@ final class ItemRenderMissile implements CustomItemRenderer {
             double scale = size / height;
 
             pose.translate(height / 2 * scale, 0D, 0D);
-            pose.mulPose(Axis.ZP.rotationDegrees(135F));
-            pose.mulPose(Axis.XP.rotationDegrees(215F));
+            pose.rotate(Axis.ZP.rotationDegrees(135F));
+            pose.rotate(Axis.XP.rotationDegrees(215F));
             pose.translate(7D, 14D, 0D);
             pose.scale((float) -scale, (float) -scale, (float) -scale);
             // (int) (millis / 25 % 360) about -Y: whole degrees, as the long arithmetic gave them
-            pose.mulPose(Axis.YP.rotationDegrees(-(float) (System.currentTimeMillis() / 25 % 360)));
+            pose.rotate(Axis.YP.rotationDegrees(-(float) (System.currentTimeMillis() / 25 % 360)));
         } else {
             float s = 0.2F;
             pose.scale(s, s, s);

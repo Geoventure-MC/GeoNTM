@@ -78,7 +78,7 @@ public final class SpecialPlayerRenderLayer extends CompatHumanoidLayer {
         pose.pushPose();
         Matrix4fc frame = BodyAnimations.frame(parts, Bone.CHEST);
         if (frame != null) Poses.mulPose(pose, new Matrix4f(frame));
-        else if (parts.sneaking) pose.mulPose(Axis.XP.rotationDegrees(28.6479F));
+        else if (parts.sneaking) pose.rotate(Axis.XP.rotationDegrees(28.6479F));
         // 1.7 order: the left group (-25, -90), then the right; each starts with the same centre flame, drawn twice
         for (int side = 1; side >= -1; side -= 2) {
             pose.pushPose();
@@ -88,21 +88,21 @@ public final class SpecialPlayerRenderLayer extends CompatHumanoidLayer {
 
             pose.pushPose();
             pose.translate(0F, PIXEL * 3F, PIXEL * 5.5F);
-            pose.mulPose(Axis.YP.rotationDegrees(-25F * side));
-            pose.mulPose(Axis.ZP.rotationDegrees(-90F * side));
+            pose.rotate(Axis.YP.rotationDegrees(-25F * side));
+            pose.rotate(Axis.ZP.rotationDegrees(-90F * side));
             pose.translate(0F, PIXEL * 5F, 0F);
             flame(pose, sink);
 
             pose.pushPose();
             pose.translate(0F, -PIXEL * 5F, 0F);
-            pose.mulPose(Axis.ZP.rotationDegrees(45F));
+            pose.rotate(Axis.ZP.rotationDegrees(45F));
             pose.translate(-PIXEL, PIXEL * 5.5F, 0F);
             flame(pose, sink);
             pose.popPose();
 
             pose.pushPose();
             pose.translate(0F, -PIXEL * 5F, 0F);
-            pose.mulPose(Axis.ZP.rotationDegrees(-45F));
+            pose.rotate(Axis.ZP.rotationDegrees(-45F));
             pose.translate(PIXEL, PIXEL * 5.5F, 0F);
             flame(pose, sink);
             pose.popPose();

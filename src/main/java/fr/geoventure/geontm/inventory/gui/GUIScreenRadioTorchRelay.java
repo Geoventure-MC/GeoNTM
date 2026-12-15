@@ -9,11 +9,11 @@ import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.gui.MouseInput;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.List;
@@ -22,7 +22,7 @@ import java.util.Optional;
 /** 1.7 {@code GUIScreenRadioTorchRelay}: the relay's channel, its expression, concatenate, polling and save. */
 public final class GUIScreenRadioTorchRelay extends CompatContainerScreen<RadioRelayMenu> {
 
-    private static final ResourceLocation TEXTURE = Ids.of("geontm", "textures/gui/machine/gui_rtty_relay.png");
+    private static final Identifier TEXTURE = Ids.of("geontm", "textures/gui/machine/gui_rtty_relay.png");
 
     private EditBox frequency;
     private EditBox expression;
@@ -59,25 +59,25 @@ public final class GUIScreenRadioTorchRelay extends CompatContainerScreen<RadioR
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int x, int y, float tick) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float tick) {
         GuiDraw.blit(graphics, TEXTURE, leftPos, topPos, 0, 0, 256, 78, 256, 256);
         if (polling()) GuiDraw.blit(graphics, TEXTURE, leftPos + 173, topPos + 17, 0, 78, 18, 18, 256, 256);
         if (concat()) GuiDraw.blit(graphics, TEXTURE, leftPos + 137, topPos + 17, 18, 78, 18, 18, 256, 256);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int x, int y) {
+    protected void extractLabels(GuiGraphicsExtractor graphics, int x, int y) {
         GuiDraw.text(graphics, font, title, (256 - font.width(title)) / 2, 6, 0xFF404040, false);
     }
 
     @Override
-    protected void extractOwnTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (over(mouseX, mouseY, 137)) tooltip(graphics, concat() ? "Concatenate" : "Calculate", mouseX, mouseY);
         else if (over(mouseX, mouseY, 173)) tooltip(graphics, polling() ? "Polling" : "State Change", mouseX, mouseY);
         else if (over(mouseX, mouseY, 209)) tooltip(graphics, "Save Settings", mouseX, mouseY);
     }
 
-    private void tooltip(GuiGraphics graphics, String text, int x, int y) {
+    private void tooltip(GuiGraphicsExtractor graphics, String text, int x, int y) {
         GuiDraw.tooltip(graphics, font, List.of(Component.literal(text)), Optional.empty(), x, y);
     }
 

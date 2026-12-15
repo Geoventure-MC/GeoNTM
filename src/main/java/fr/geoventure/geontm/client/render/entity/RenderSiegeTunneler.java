@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
@@ -45,12 +45,12 @@ public class RenderSiegeTunneler extends CompatEntityRenderer<EntitySiegeTunnele
         // 1.7's yOffset 0.5 drew it from the box centre
         ps.translate(0D, 0.5D, 0D);
 
-        ps.mulPose(Axis.YP.rotationDegrees(state.yaw - 90.0F));
-        ps.mulPose(Axis.ZP.rotationDegrees(state.pitch - 90.0F));
+        ps.rotate(Axis.YP.rotationDegrees(state.yaw - 90.0F));
+        ps.rotate(Axis.ZP.rotationDegrees(state.pitch - 90.0F));
 
         sink.submitCustomGeometry(ps, TYPE,
                 (pose, buffer) -> NtmEntityModels.TUNNELER.renderPart("Body", pose, buffer, light, OverlayTexture.NO_OVERLAY));
-        ps.mulPose(Axis.YN.rotationDegrees(System.currentTimeMillis() / 3L % 360));
+        ps.rotate(Axis.YN.rotationDegrees(System.currentTimeMillis() / 3L % 360));
         sink.submitCustomGeometry(ps, TYPE,
                 (pose, buffer) -> NtmEntityModels.TUNNELER.renderPart("Drill", pose, buffer, light, OverlayTexture.NO_OVERLAY));
 

@@ -5,8 +5,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
 
 /**
  * 1.12.2 {@code BobbleSkinModel}: a bobblehead figure built from a player's real skin, each body part a base box and a
@@ -93,16 +93,16 @@ public final class BobbleSkinModel {
     }
 
     private static void rotate(PoseStack pose, double[] rot) {
-        pose.mulPose(Axis.XP.rotationDegrees((float) rot[0]));
-        pose.mulPose(Axis.YP.rotationDegrees((float) rot[1]));
-        pose.mulPose(Axis.ZP.rotationDegrees((float) rot[2]));
+        pose.rotate(Axis.XP.rotationDegrees((float) rot[0]));
+        pose.rotate(Axis.YP.rotationDegrees((float) rot[1]));
+        pose.rotate(Axis.ZP.rotationDegrees((float) rot[2]));
     }
 
     /** 1.12.2 {@code render(time, rotLeftArm, rotRightArm, rotLeftLeg, rotRightLeg, rotBody, rotHead)}. */
-    public void render(PoseStack pose, SubmitSink sink, ResourceLocation texture, long time, BobbleFigure.Pose figure, int light) {
+    public void render(PoseStack pose, SubmitSink sink, Identifier texture, long time, BobbleFigure.Pose figure, int light) {
         RenderType type = CompatRenderTypes.entityTranslucent(texture);
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees((float) figure.body() - 90.0F));
+        pose.rotate(Axis.YP.rotationDegrees((float) figure.body() - 90.0F));
 
         // LEFT LEG
         pose.pushPose();
@@ -147,8 +147,8 @@ public final class BobbleSkinModel {
         double amplitude = 1;
         pose.pushPose();
         pose.translate(0, 1.75, 0);
-        pose.mulPose(Axis.XP.rotationDegrees((float) (Math.sin(time * speed) * amplitude)));
-        pose.mulPose(Axis.ZP.rotationDegrees((float) (Math.sin(time * speed + Math.PI * 0.5) * amplitude)));
+        pose.rotate(Axis.XP.rotationDegrees((float) (Math.sin(time * speed) * amplitude)));
+        pose.rotate(Axis.ZP.rotationDegrees((float) (Math.sin(time * speed + Math.PI * 0.5) * amplitude)));
         rotate(pose, figure.head());
         renderPartPair(pose, sink, type, light, headBase, headOverlay, HEAD_SCALE, HEAD_OVERLAY_XZ, HEAD_OVERLAY_Y, HEAD_PIVOT_Y);
         pose.popPose();

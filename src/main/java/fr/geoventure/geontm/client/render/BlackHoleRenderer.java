@@ -23,18 +23,18 @@ import fr.geoventure.geocore.render.gem.GemEntityRenderer;
 import fr.geoventure.geocore.render.gem.Surface;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /** Renders the legacy sphere, swirl/disc and axial jets of the black-hole fields. */
 public final class BlackHoleRenderer extends GemEntityRenderer<EntityBlackHole, BlackHoleRenderer.State> {
-    private static final ResourceLocation SPHERE_TEXTURE =
+    private static final Identifier SPHERE_TEXTURE =
             Ids.of(Constants.MOD_ID, "textures/models/explosion/blackhole.png");
-    private static final ResourceLocation SWIRL_TEXTURE = Ids.of(Constants.MOD_ID, "textures/entity/bhole.png");
-    private static final ResourceLocation DISC_TEXTURE = Ids.of(Constants.MOD_ID, "textures/entity/bholedisc.png");
+    private static final Identifier SWIRL_TEXTURE = Ids.of(Constants.MOD_ID, "textures/entity/bhole.png");
+    private static final Identifier DISC_TEXTURE = Ids.of(Constants.MOD_ID, "textures/entity/bholedisc.png");
     /** 1.7 {@code RenderQuasar.quasar}: {@code textures/entity/bholeD.png}. */
-    private static final ResourceLocation QUASAR_DISC_TEXTURE = Ids.of(Constants.MOD_ID, "textures/entity/bholed.png");
+    private static final Identifier QUASAR_DISC_TEXTURE = Ids.of(Constants.MOD_ID, "textures/entity/bholed.png");
     private static final int RAGING_COLOR = 0xE8390D;
     /** Assumed distance of the lensed background behind the hole, in blocks (no depth is sampled). */
     private static final float LENS_BACKGROUND = 32F;
@@ -149,7 +149,7 @@ public final class BlackHoleRenderer extends GemEntityRenderer<EntityBlackHole, 
          * sum (the fixed-point size) put the quad's two triangles' centres apart, a seam along its diagonal.
          */
         private void submitField(EntityBlackHole entity, PoseStack pose, float partial) {
-            Matrix4f modelView = new Matrix4f(RenderSystem.getModelViewMatrix());
+            Matrix4f modelView = new Matrix4f(RenderSystem.getModelViewMatrixCopy());
             Vector3f right = new Vector3f(modelView.m00(), modelView.m10(), modelView.m20()).normalize();
             Vector3f up = new Vector3f(modelView.m01(), modelView.m11(), modelView.m21()).normalize();
             // the world's Einstein radius (E = (D_LS / D_S) * D_L / b_c) and the field's projected reach
@@ -169,7 +169,7 @@ public final class BlackHoleRenderer extends GemEntityRenderer<EntityBlackHole, 
             Vector3f tangent = frame.transformDirection(new Vector3f(1F, 0F, 0F)).normalize();
             int type = entity instanceof EntityRagingVortex ? 3 : entity instanceof EntityVortex ? 2
                     : entity instanceof EntityQuasar ? 1 : 0;
-            ResourceLocation texture = type >= 2 ? SWIRL_TEXTURE : type == 1 ? QUASAR_DISC_TEXTURE : DISC_TEXTURE;
+            Identifier texture = type >= 2 ? SWIRL_TEXTURE : type == 1 ? QUASAR_DISC_TEXTURE : DISC_TEXTURE;
             int colour = (type << 24) | (unit(tangent.x()) << 16) | (unit(tangent.y()) << 8) | unit(tangent.z());
             int size = Math.min(Math.round(shadow * 1024F), 65535);
             int range = Math.round(Math.min(worldEdge, edge) * 256F);
@@ -220,15 +220,15 @@ public final class BlackHoleRenderer extends GemEntityRenderer<EntityBlackHole, 
 
     private static void renderDisc(EntityBlackHole entity, float partial, PoseStack pose, SubmitSink sink) {
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(entity.getId() % 90 - 45));
-        pose.mulPose(Axis.YP.rotationDegrees(entity.getId() % 360));
+        pose.rotate(Axis.XP.rotationDegrees(entity.getId() % 90 - 45));
+        pose.rotate(Axis.YP.rotationDegrees(entity.getId() % 360));
         // 1.7 RenderQuasar overrides discTex() and setColorFromIteration(); steps() stays 15.
         boolean quasar = entity instanceof EntityQuasar;
-        ResourceLocation discTexture = quasar ? QUASAR_DISC_TEXTURE : DISC_TEXTURE;
+        Identifier discTexture = quasar ? QUASAR_DISC_TEXTURE : DISC_TEXTURE;
         int glow = argb(0.75F, 1F, 1F, 1F);
         for (int i = 0; i < 15; i++) {
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees((entity.tickCount + partial % 360F)
+            pose.rotate(Axis.YP.rotationDegrees((entity.tickCount + partial % 360F)
                     * -(float) Math.pow(i + 1, 1.25D)));
             float inner = 3F - i * 0.175F;
             int innerColor = quasar ? quasarColor(i, 1F) : iterationColor(i, 1F);
@@ -245,8 +245,8 @@ public final class BlackHoleRenderer extends GemEntityRenderer<EntityBlackHole, 
 
     private static void renderJets(EntityBlackHole entity, PoseStack pose, SubmitSink sink) {
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(entity.getId() % 90 - 45));
-        pose.mulPose(Axis.YP.rotationDegrees(entity.getId() % 360));
+        pose.rotate(Axis.XP.rotationDegrees(entity.getId() % 90 - 45));
+        pose.rotate(Axis.YP.rotationDegrees(entity.getId() % 360));
         // 1.7 draws each jet as a GL_TRIANGLE_FAN with culling off; a fan is expanded into its triangles here.
         sink.submitCustomGeometry(pose, CompatRenderTypes.additiveTriangles(), (last, buffer) -> {
             int centre = argb(0.35F, 1F, 1F, 1F);
@@ -267,9 +267,9 @@ public final class BlackHoleRenderer extends GemEntityRenderer<EntityBlackHole, 
     }
 
     private static void rotateField(EntityBlackHole entity, float partial, PoseStack pose, float speed) {
-        pose.mulPose(Axis.XP.rotationDegrees(entity.getId() % 90 - 45));
-        pose.mulPose(Axis.YP.rotationDegrees(entity.getId() % 360));
-        pose.mulPose(Axis.YP.rotationDegrees((entity.tickCount + partial) * speed));
+        pose.rotate(Axis.XP.rotationDegrees(entity.getId() % 90 - 45));
+        pose.rotate(Axis.YP.rotationDegrees(entity.getId() % 360));
+        pose.rotate(Axis.YP.rotationDegrees((entity.tickCount + partial) * speed));
     }
 
     private static void ring(VertexConsumer buffer, PoseStack.Pose pose,

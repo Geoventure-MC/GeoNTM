@@ -37,7 +37,7 @@ public final class B92WeaponRenderer extends WeaponRenderer {
     public void submitFirstPerson(ItemStack stack, PoseStack pose, SubmitSink collector, int light,
             int overlay, boolean otherArm) {
         pose.pushPose();
-        pose.mulPose(Axis.ZP.rotationDegrees(-135F));
+        pose.rotate(Axis.ZP.rotationDegrees(-135F));
         pose.translate(-0.5F, 0F, -0.2F);
         pose.scale(0.25F, 0.25F, 0.25F);
         pose.translate(-0.2F, -0.1F, -0.1F);
@@ -67,11 +67,11 @@ public final class B92WeaponRenderer extends WeaponRenderer {
 
     @Override
     protected void setupThirdPerson(PoseStack pose, ItemStack stack) {
-        pose.mulPose(Axis.ZP.rotationDegrees(-200F));
-        pose.mulPose(Axis.YP.rotationDegrees(75F));
-        pose.mulPose(Axis.XP.rotationDegrees(-30F));
+        pose.rotate(Axis.ZP.rotationDegrees(-200F));
+        pose.rotate(Axis.YP.rotationDegrees(75F));
+        pose.rotate(Axis.XP.rotationDegrees(-30F));
         pose.translate(0F, -0.2F, -0.5F);
-        pose.mulPose(Axis.ZP.rotationDegrees(-5F));
+        pose.rotate(Axis.ZP.rotationDegrees(-5F));
         pose.scale(0.5F, 0.5F, 0.5F);
         pose.translate(-0.3F, -0.4F, 0.15F);
     }

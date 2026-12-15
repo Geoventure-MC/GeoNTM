@@ -1,25 +1,25 @@
 package fr.geoventure.geontm.client.render.turret;
 
 import fr.geoventure.geontm.tileentity.turret.TileEntityTurretSentry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
 public class RenderTurretSentry<T extends TileEntityTurretSentry> extends RenderTurretBase<T> {
 
-    private final ResourceLocation texture;
+    private final Identifier texture;
 
     public RenderTurretSentry() {
         this(TurretResources.SENTRY);
     }
 
-    protected RenderTurretSentry(ResourceLocation texture) {
+    protected RenderTurretSentry(Identifier texture) {
         this.texture = texture;
     }
 
     @Override
     protected TurretState.Emitter<T> emitter() {
-        ResourceLocation skin = texture;
+        Identifier skin = texture;
         return (turret, state, frame) -> {
             frame.push().obj(TurretResources.SENTRY_MODEL, "Base").texture(skin);
 

@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 
 /**
  * 1.7 RenderChopperMine: the dropped mine cube, 1.5x and flipped.
@@ -36,7 +36,7 @@ public class RenderChopperMine extends CompatEntityRenderer<EntityChopperMine, C
     public void submit(CompatEntityRenderState state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
         poseStack.scale(1.5F, 1.5F, 1.5F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(180F));
+        poseStack.rotate(Axis.XP.rotationDegrees(180F));
         RenderBoxModel.submit(poseStack, sink, TYPE, RenderBoxModel.CHOPPER_MINE, state.lightCoords);
         poseStack.popPose();
     }

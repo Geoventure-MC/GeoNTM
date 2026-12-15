@@ -19,13 +19,13 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.phys.Vec3;
 
 public final class RBMKConsoleRenderer extends GemBER<BlockEntityRBMKConsole, RBMKConsoleRenderer.State> {
     private static final WavefrontObj MODEL = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/rbmk/rbmk_console.obj"));
-    private static final ResourceLocation TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/machines/rbmk_console.png");
+    private static final Identifier TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/machines/rbmk_console.png");
     private final Font font;
     public RBMKConsoleRenderer() { font = Minecraft.getInstance().font; }
     @Override protected void setup(Gem.Model<State> declaration) {
@@ -56,7 +56,7 @@ public final class RBMKConsoleRenderer extends GemBER<BlockEntityRBMKConsole, RB
      * changes every tick, and the six screens are glyph quads; neither has a mesh to be declared as.
      */
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
-        pose.pushPose(); pose.translate(.5D, 0D, .5D); pose.mulPose(Axis.YP.rotationDegrees(state.yaw)); pose.translate(.5D, 0D, 0D);
+        pose.pushPose(); pose.translate(.5D, 0D, .5D); pose.rotate(Axis.YP.rotationDegrees(state.yaw)); pose.translate(.5D, 0D, 0D);
         if (state.columns != null) sink.submitCustomGeometry(pose, CompatRenderTypes.entitySolid(Ids.of(Constants.MOD_ID, "textures/models/misc/white.png")),
                 (last, buffer) -> grid(last, buffer, state.columns, state.lightCoords));
         pose.translate(-.42D, 3.5D, 1.75D);
@@ -66,7 +66,7 @@ public final class RBMKConsoleRenderer extends GemBER<BlockEntityRBMKConsole, RB
             pose.translate(0D, -.75D * (i >> 1), 0D);
             if (state.text[i] != null) {
                 int width = font.width(state.text[i]); float scale = Math.min(.03F, .8F / Math.max(width, 1));
-                pose.scale(scale, -scale, scale); pose.mulPose(Axis.YP.rotationDegrees(90F));
+                pose.scale(scale, -scale, scale); pose.rotate(Axis.YP.rotationDegrees(90F));
                 sink.submitText(pose, font, -width / 2F, -font.lineHeight / 2F, state.text[i], false,
                         Font.DisplayMode.POLYGON_OFFSET, 0xF000F0, 0xFF00FF00, 0);
             }

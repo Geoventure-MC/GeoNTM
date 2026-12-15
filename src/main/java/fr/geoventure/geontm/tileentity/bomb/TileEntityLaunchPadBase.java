@@ -40,7 +40,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.WorldlyContainer;
@@ -624,7 +624,7 @@ public abstract class TileEntityLaunchPadBase extends TileEntityMachineBase
     // --- sync + persistence ---
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeLong(this.power);
         buf.writeInt(this.state);
@@ -639,7 +639,7 @@ public abstract class TileEntityLaunchPadBase extends TileEntityMachineBase
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         this.power = buf.readLong();
         this.state = buf.readInt();

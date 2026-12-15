@@ -45,10 +45,10 @@ public class RenderTNTPrimedBase extends CompatEntityRenderer<EntityTntNtm, Rend
         pose.pushPose();
         pose.translate(0.0F, 0.5F, 0.0F);
         // geontm-space turns before the swell (vanilla has no turn at all)
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.pitch));
-        pose.mulPose(Axis.YP.rotationDegrees(90.0F));
+        pose.rotate(Axis.YP.rotationDegrees(-90.0F));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.ZP.rotationDegrees(state.pitch));
+        pose.rotate(Axis.YP.rotationDegrees(90.0F));
         if (state.fuse < 10.0F) {
             float swell = Mth.clamp(1.0F - state.fuse / 10.0F, 0.0F, 1.0F);
             swell *= swell;
@@ -56,9 +56,9 @@ public class RenderTNTPrimedBase extends CompatEntityRenderer<EntityTntNtm, Rend
             float scale = 1.0F + swell * 0.3F;
             pose.scale(scale, scale, scale);
         }
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        pose.rotate(Axis.YP.rotationDegrees(-90.0F));
         pose.translate(-0.5F, -0.5F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(90.0F));
+        pose.rotate(Axis.YP.rotationDegrees(90.0F));
         boolean flash = (int) state.fuse / 5 % 2 == 0;
         int overlay = flash ? OverlayTexture.pack(OverlayTexture.u(1.0F), 10) : OverlayTexture.NO_OVERLAY;
         sink.submitBlock(pose, state.block, state.lightCoords, overlay);

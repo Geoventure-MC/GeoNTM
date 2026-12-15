@@ -98,11 +98,11 @@ public final class AmatFlashParticles {
             // The rotations are applied to the pose itself, not inside the geometry callback: each ray is one
             // submission at the accumulated orientation, as each 1.7 tessellator draw was.
             for (int i = 0; i < RAYS; i++) {
-                pose.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F));
-                pose.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F));
-                pose.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360.0F));
-                pose.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F));
-                pose.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F));
+                pose.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F));
+                pose.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F));
+                pose.rotate(Axis.ZP.rotationDegrees(random.nextFloat() * 360.0F));
+                pose.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360.0F));
+                pose.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F));
 
                 float vert1 = (random.nextFloat() * 20.0F + 5.0F + 10.0F) * grow;
                 float vert2 = (random.nextFloat() * 2.0F + 1.0F + 2.0F) * grow;

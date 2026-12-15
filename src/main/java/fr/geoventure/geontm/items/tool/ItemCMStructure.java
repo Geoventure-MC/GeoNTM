@@ -163,7 +163,7 @@ public class ItemCMStructure extends CompatItem implements IItemLookOverlay {
         }
 
         if (getAnchor(stack) == null) {
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (level.isClientSide()) return InteractionResult.SUCCESS;
 

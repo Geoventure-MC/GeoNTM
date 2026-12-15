@@ -77,8 +77,8 @@ public final class TorexBenchmarkClient {
             restoreAndStop(minecraft);
             return;
         }
-        if (minecraft.player == null || minecraft.level == null || minecraft.screen != null
-                || minecraft.getOverlay() != null) return;
+        if (minecraft.player == null || minecraft.level == null || minecraft.gui.screen() != null
+                || minecraft.gui.overlay() != null) return;
         if (!sent) {
             previousFrameLimit = minecraft.options.framerateLimit().get();
             previousFov = minecraft.options.fov().get();
@@ -102,7 +102,7 @@ public final class TorexBenchmarkClient {
             return;
         }
         if (finished && !captured) {
-            Screenshot.grab(minecraft.gameDirectory, minecraft.getMainRenderTarget(),
+            Screenshot.grab(minecraft.gameDirectory, minecraft.gameRenderer.mainRenderTarget(),
                     message -> Constants.LOG.info("[TOREX-BENCH] capture {}", message.getString()));
             captured = true;
         }

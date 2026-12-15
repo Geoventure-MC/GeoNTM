@@ -51,7 +51,7 @@ public final class RBMKLeverRenderer extends GemBER<BlockEntityRBMKLever, RBMKLe
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(.5D, 0D, .5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         for (int i = 0; i < 2; i++) {
             if (!state.active[i] || state.label[i] == null) continue;
             pose.pushPose();

@@ -17,15 +17,15 @@ import fr.geoventure.geocore.render.gem.GemEntityRenderer;
 import fr.geoventure.geocore.render.gem.Surface;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Random;
 
 /** The 1.12.2 digamma spear: full-bright lance blade, settling ghost and stable 64-spike flash. */
 public final class RenderSpear extends GemEntityRenderer<EntitySpear, RenderSpear.State> {
     private static final WavefrontObj LANCE = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/weapons/lance.obj"));
-    private static final ResourceLocation LANCE_TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/weapons/lance.png");
-    private static final ResourceLocation WHITE_TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/misc/white.png");
+    private static final Identifier LANCE_TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/weapons/lance.png");
+    private static final Identifier WHITE_TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/misc/white.png");
 
     public RenderSpear(EntityRendererProvider.Context context) { super(context); }
 
@@ -52,7 +52,7 @@ public final class RenderSpear extends GemEntityRenderer<EntitySpear, RenderSpea
     @Override protected void submitUndeclared(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(0D, 15D, 0D);
-        pose.mulPose(Axis.XP.rotationDegrees(180F));
+        pose.rotate(Axis.XP.rotationDegrees(180F));
         pose.scale(2F, 2F, 2F);
         if (state.ticks > 0F) {
             float intensity = state.ticks / 200F, squared = intensity * intensity;
@@ -61,11 +61,11 @@ public final class RenderSpear extends GemEntityRenderer<EntitySpear, RenderSpea
             pose.pushPose(); pose.scale(.2F, .2F, .2F);
             Random random = new Random(432L);
             for (int i = 0; i < 64; i++) {
-                pose.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
-                pose.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
-                pose.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360F));
-                pose.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
-                pose.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
+                pose.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
+                pose.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
+                pose.rotate(Axis.ZP.rotationDegrees(random.nextFloat() * 360F));
+                pose.rotate(Axis.XP.rotationDegrees(random.nextFloat() * 360F));
+                pose.rotate(Axis.YP.rotationDegrees(random.nextFloat() * 360F));
                 float v1 = (random.nextFloat() * 30F + 15F) * (squared * 25F);
                 float v2 = (random.nextFloat() * 4F + 3F) * (squared * 25F);
                 sink.submitCustomGeometry(pose, LightningRenderType.get(),

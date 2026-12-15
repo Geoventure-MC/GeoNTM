@@ -32,8 +32,8 @@ public final class RenderNTMSkyboxChainloader {
 
         if (NTMSkyboxes.renderLodeStar) {
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-75.0F));
-            pose.mulPose(Axis.YP.rotationDegrees(10.0F));
+            pose.rotate(Axis.XP.rotationDegrees(-75.0F));
+            pose.rotate(Axis.YP.rotationDegrees(10.0F));
             sky.texturedQuads(LODE_STAR, Sky.Blend.ADDITIVE, 1F, 1F, 1F, 1.0F, RenderNTMSkyboxImpact.quad(var12, dist));
             pose.popPose();
         }
@@ -42,10 +42,10 @@ public final class RenderNTMSkyboxChainloader {
         brightness *= brightness;
 
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(celestial * 360.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(140.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(-40.0F));
+        pose.rotate(Axis.YP.rotationDegrees(-90.0F));
+        pose.rotate(Axis.XP.rotationDegrees(celestial * 360.0F));
+        pose.rotate(Axis.XP.rotationDegrees(140.0F));
+        pose.rotate(Axis.ZP.rotationDegrees(-40.0F));
         float digamma = RenderNTMSkyboxImpact.digamma();
         var12 = 1F * (1 + digamma * 0.25F);
         double digammaDist = 100D - digamma * 2.5;
@@ -55,9 +55,9 @@ public final class RenderNTMSkyboxChainloader {
 
         // Same colour as the digamma star: 1.7 sets glColor4f(brightness, ..., 1) once for both.
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(-40.0F));
-        pose.mulPose(Axis.YP.rotationDegrees((System.currentTimeMillis() % (360 * 1000) / 1000F)));
-        pose.mulPose(Axis.XP.rotationDegrees((System.currentTimeMillis() % (360 * 100) / 100F)));
+        pose.rotate(Axis.XP.rotationDegrees(-40.0F));
+        pose.rotate(Axis.YP.rotationDegrees((System.currentTimeMillis() % (360 * 1000) / 1000F)));
+        pose.rotate(Axis.XP.rotationDegrees((System.currentTimeMillis() % (360 * 100) / 100F)));
         sky.texturedQuads(RenderNTMSkyboxImpact.BOBMAZON_SAT, Sky.Blend.ADDITIVE, brightness, brightness, brightness, 1.0F,
                 RenderNTMSkyboxImpact.quad(0.5F, 100.0F));
         pose.popPose();

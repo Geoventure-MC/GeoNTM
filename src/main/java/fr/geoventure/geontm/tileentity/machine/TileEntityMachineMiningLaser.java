@@ -41,7 +41,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -170,7 +170,7 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
                 te.power -= consumption;
 
                 // The old "targetY <= 0" world-bottom reset, retargeted to the 26.1 world floor.
-                if (te.targetY <= level.getMinBuildHeight())
+                if (te.targetY <= level.getMinY())
                     te.targetY = pos.getY() - 2;
 
                 te.scan(range);
@@ -595,7 +595,7 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
     // Sync (BufPacket) + persistence (old serialize/deserialize order preserved)
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeLong(power);
         buf.writeInt(lastTargetX);
@@ -611,7 +611,7 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         power = buf.readLong();
         lastTargetX = buf.readInt();

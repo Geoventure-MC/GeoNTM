@@ -54,7 +54,7 @@ public final class CommandWikiRender {
                             Minecraft mc = Minecraft.getInstance();
                             GUIScreenWikiRender screen = new GUIScreenWikiRender(stacks.toArray(new ItemStack[0]),
                                     type, "wiki-block-renders-256", 16);
-                            CompletableFuture.runAsync(() -> mc.execute(() -> mc.setScreen(screen)),
+                            CompletableFuture.runAsync(() -> mc.execute(() -> mc.gui.setScreen(screen)),
                                     CompletableFuture.delayedExecutor(100,
                                             TimeUnit.MILLISECONDS));
                             return stacks.size();

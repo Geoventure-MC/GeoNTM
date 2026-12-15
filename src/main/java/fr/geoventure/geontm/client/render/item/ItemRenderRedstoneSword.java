@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -23,7 +23,7 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderRedstoneSword implements CustomItemRenderer {
 
-    private static final ResourceLocation TEXTURE = tex("textures/models/modelswordredstone.png");
+    private static final Identifier TEXTURE = tex("textures/models/modelswordredstone.png");
 
     private final ModelPart model = createModel().bakeRoot();
 
@@ -36,7 +36,7 @@ final class ItemRenderRedstoneSword implements CustomItemRenderer {
     public void render(ItemStack stack, Type type, PoseStack pose, SubmitSink sink, int light, int overlay,
                        @Nullable LivingEntity owner) {
         pose.pushPose();
-        pose.mulPose(Axis.ZP.rotationDegrees(-135.0F));
+        pose.rotate(Axis.ZP.rotationDegrees(-135.0F));
         pose.translate(-0.8F, 0.4F, -0.1F);
         sink.submitCustomGeometry(pose, heldFaces(type, TEXTURE), (p, buffer) -> {
             PoseStack local = new PoseStack();

@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public class AtlasWeaponRenderer extends WeaponRenderer {
 
-    private static final ResourceLocation MODEL = Ids.of("geontm", "models/weapons/bio_revolver.obj");
-    private final ResourceLocation texture;
+    private static final Identifier MODEL = Ids.of("geontm", "models/weapons/bio_revolver.obj");
+    private final Identifier texture;
 
     private WavefrontObj model;
 
@@ -98,8 +98,8 @@ public class AtlasWeaponRenderer extends WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         super.setupInv(pose, stack);
         pose.scale(1.125F, 1.125F, 1.125F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         pose.translate(-0.5F, 1.5F, 0F);
     }
 

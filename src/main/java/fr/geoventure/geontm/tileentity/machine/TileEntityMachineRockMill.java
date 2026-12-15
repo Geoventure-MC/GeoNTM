@@ -25,7 +25,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -185,7 +185,7 @@ public class TileEntityMachineRockMill extends TileEntityMachineBase
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         for (FluidTankNTM tank : inputTanks) tank.serialize(buf);
         for (FluidTankNTM tank : outputTanks) tank.serialize(buf);
@@ -196,7 +196,7 @@ public class TileEntityMachineRockMill extends TileEntityMachineBase
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         for (FluidTankNTM tank : inputTanks) tank.deserialize(buf);
         for (FluidTankNTM tank : outputTanks) tank.deserialize(buf);

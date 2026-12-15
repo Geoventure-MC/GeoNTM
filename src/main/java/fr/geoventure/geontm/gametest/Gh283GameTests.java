@@ -94,7 +94,7 @@ public final class Gh283GameTests {
     }
 
     private static Item item(String id) {
-        return BuiltInRegistries.ITEM.get(Ids.parse(id));
+        return BuiltInRegistries.ITEM.getValue(Ids.parse(id));
     }
 
     private static ItemStack of(String id) {

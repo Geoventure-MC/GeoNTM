@@ -53,7 +53,7 @@ public final class RenderBreeder extends MachineObjRenderer<TileEntityMachineRea
         poseStack.translate(0.5D, 0D, 0.5D);
         for (int i = 0; i < 3; i++) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees((float) (Math.PI * i)));
+            poseStack.rotate(Axis.YP.rotationDegrees((float) (Math.PI * i)));
             renderSpark(poseStack, sink, (int) ((breeder.millis % 10000) / 100 + i), 0, 1.5625, 0, 0.15F, 3, 4, 0x00ff00, 0xffffff);
             poseStack.popPose();
         }

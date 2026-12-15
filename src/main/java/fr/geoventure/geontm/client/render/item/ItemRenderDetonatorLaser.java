@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -29,8 +29,8 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderDetonatorLaser implements CustomItemRenderer {
 
-    private static final ResourceLocation TEXTURE = tex("textures/models/weapons/detonator_laser.png");
-    private static final ResourceLocation WHITE = tex("textures/models/misc/white.png");
+    private static final Identifier TEXTURE = tex("textures/models/weapons/detonator_laser.png");
+    private static final Identifier WHITE = tex("textures/models/misc/white.png");
 
     private final WavefrontObj model = obj("models/weapons/detonator_laser.obj");
 
@@ -53,29 +53,29 @@ final class ItemRenderDetonatorLaser implements CustomItemRenderer {
             case EQUIPPED_FIRST_PERSON -> {
                 float s0 = 0.25F;
                 pose.scale(s0, s0, s0);
-                pose.mulPose(Axis.YP.rotationDegrees(80F));
-                pose.mulPose(Axis.XP.rotationDegrees(-20F));
+                pose.rotate(Axis.YP.rotationDegrees(80F));
+                pose.rotate(Axis.XP.rotationDegrees(-20F));
                 pose.translate(1.0D, 0.5D, 3.0D);
             }
             case EQUIPPED -> {
                 float scale = 0.125F;
                 pose.scale(-scale, -scale, -scale);
-                pose.mulPose(Axis.YP.rotationDegrees(85F));
-                pose.mulPose(Axis.XP.rotationDegrees(145F));
+                pose.rotate(Axis.YP.rotationDegrees(85F));
+                pose.rotate(Axis.XP.rotationDegrees(145F));
                 pose.translate(-0.5D, -1.0D, 6.5D);
             }
             case ENTITY -> {
                 float s1 = 0.25F;
-                pose.mulPose(Axis.YP.rotationDegrees(-90F));
+                pose.rotate(Axis.YP.rotationDegrees(-90F));
                 pose.scale(s1, s1, s1);
             }
             case INVENTORY -> {
                 float s = 3.5F;
                 pose.scale(s, s, -s);
                 pose.translate(1.5D, 2.75D, 0.0D);
-                pose.mulPose(Axis.XP.rotationDegrees(180F));
-                pose.mulPose(Axis.YP.rotationDegrees(-90F));
-                pose.mulPose(Axis.XP.rotationDegrees(-45F));
+                pose.rotate(Axis.XP.rotationDegrees(180F));
+                pose.rotate(Axis.YP.rotationDegrees(-90F));
+                pose.rotate(Axis.XP.rotationDegrees(-45F));
             }
         }
 
@@ -116,7 +116,7 @@ final class ItemRenderDetonatorLaser implements CustomItemRenderer {
         float f3 = 0.01F;
         pose.translate(0.5625D, 1.3125D, 0.875D);
         pose.scale(f3, -f3, f3);
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         pose.translate(3D, -2D, 0.2D);
         for (int i = 0; i < 3; i++) {
             String s = (rand.nextInt(900000) + 100000) + "";

@@ -9,12 +9,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Exact Gem port of 1.7 ItemRenderCongoLake. */
 public final class CongoLakeWeaponRenderer extends WeaponRenderer {
-    private static final ResourceLocation MODEL_ID=Ids.of("geontm","models/weapons/congolake.obj");
+    private static final Identifier MODEL_ID=Ids.of("geontm","models/weapons/congolake.obj");
     private static final Surface BODY=Surface.cutout("geontm:textures/models/weapons/congolake.png");
     private static final Surface CASING=Surface.cutout("geontm:textures/particle/casings.png");
     private WavefrontObj model;
@@ -33,8 +33,8 @@ public final class CongoLakeWeaponRenderer extends WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         super.setupInv(pose, stack);
         pose.scale(2.5F, 2.5F, 2.5F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(45F));
         pose.translate(0F, -1.25F, 0F);
     }
 

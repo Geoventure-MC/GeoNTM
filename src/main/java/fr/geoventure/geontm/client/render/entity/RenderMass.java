@@ -11,7 +11,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /** 1.7 {@code RenderMass}: every fragment drawn at its interpolated offset and spin, culling off. */
@@ -59,9 +59,9 @@ public class RenderMass extends CompatEntityRenderer<EntityMass, RenderMass.Stat
             String part = state.parts[i];
             poseStack.pushPose();
             poseStack.translate(t[i * 6], t[i * 6 + 1], t[i * 6 + 2]);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(t[i * 6 + 4]));
-            poseStack.mulPose(Axis.YP.rotationDegrees(t[i * 6 + 3]));
-            poseStack.mulPose(Axis.XP.rotationDegrees(t[i * 6 + 5]));
+            poseStack.rotate(Axis.ZP.rotationDegrees(t[i * 6 + 4]));
+            poseStack.rotate(Axis.YP.rotationDegrees(t[i * 6 + 3]));
+            poseStack.rotate(Axis.XP.rotationDegrees(t[i * 6 + 5]));
             poseStack.scale(SCALE, SCALE, SCALE);
             sink.submitCustomGeometry(poseStack, TYPE, (pose, buffer) ->
                     NtmEntityModels.MASS.renderPart(part, pose, buffer, light, OverlayTexture.NO_OVERLAY));

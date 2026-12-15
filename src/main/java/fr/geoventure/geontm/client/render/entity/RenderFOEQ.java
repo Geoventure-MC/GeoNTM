@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import java.util.Random;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
@@ -56,9 +56,9 @@ public class RenderFOEQ extends CompatEntityRenderer<EntityBurningFOEQ, RenderFO
         int light = state.lightCoords;
         poseStack.pushPose();
         poseStack.translate(0D, -75D, 0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(180F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch));
         sink.submitCustomGeometry(poseStack, BODY, (pose, buffer) ->
                 NtmEntityModels.SAT_FOEQ_BURNING.renderAll(pose, buffer, light, OverlayTexture.NO_OVERLAY));
 
@@ -68,7 +68,7 @@ public class RenderFOEQ extends CompatEntityRenderer<EntityBurningFOEQ, RenderFO
         for (int i = 0; i < 10; i++) {
             for (int shell = 0; shell < FLAME.length; shell++) {
                 int color = FLAME[shell];
-                poseStack.mulPose(Axis.YP.rotationDegrees(rand.nextInt(360)));
+                poseStack.rotate(Axis.YP.rotationDegrees(rand.nextInt(360)));
                 sink.submitCustomGeometry(poseStack, CloudRenderTypes.ADDITIVE, (pose, buffer) ->
                         NtmEntityModels.SAT_FOEQ_FIRE.renderAll(pose, buffer, CloudRenderTypes.FULL_BRIGHT,
                                 OverlayTexture.NO_OVERLAY, color));

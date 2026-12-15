@@ -8,7 +8,7 @@ import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -94,7 +94,7 @@ public class TileEntityEmitter extends TileEntityLoadedBase {
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         buf.writeInt(this.beam);
         buf.writeInt(this.color);
         buf.writeFloat(this.girth);
@@ -102,7 +102,7 @@ public class TileEntityEmitter extends TileEntityLoadedBase {
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         this.beam = buf.readInt();
         this.color = buf.readInt();
         this.girth = buf.readFloat();

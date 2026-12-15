@@ -40,9 +40,9 @@ public class RenderSawblade extends CompatEntityRenderer<EntitySawblade, RenderS
         pose.pushPose();
 
         switch (state.orientation % 6) {
-            case 5 -> pose.mulPose(Axis.YP.rotationDegrees(90F));
-            case 2 -> pose.mulPose(Axis.YP.rotationDegrees(180F));
-            case 4 -> pose.mulPose(Axis.YP.rotationDegrees(270F));
+            case 5 -> pose.rotate(Axis.YP.rotationDegrees(90F));
+            case 2 -> pose.rotate(Axis.YP.rotationDegrees(180F));
+            case 4 -> pose.rotate(Axis.YP.rotationDegrees(270F));
             default -> {
             }
         }
@@ -50,7 +50,7 @@ public class RenderSawblade extends CompatEntityRenderer<EntitySawblade, RenderS
         pose.translate(0D, 0D, -1D);
 
         if (state.orientation < EntitySawblade.LANDED) {
-            pose.mulPose(Axis.ZN.rotationDegrees((GameTime.now() % SPIN_PERIOD) / 3F));
+            pose.rotate(Axis.ZN.rotationDegrees((GameTime.now() % SPIN_PERIOD) / 3F));
         }
 
         pose.translate(0D, -1.375D, 0D);

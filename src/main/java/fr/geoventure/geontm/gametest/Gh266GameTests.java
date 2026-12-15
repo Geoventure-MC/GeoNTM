@@ -42,7 +42,7 @@ public final class Gh266GameTests {
         BlockPos core = GameTests.paddedCentre(8, 1);
         FoldedTestSupport.assemble(helper, ModBatteryBlocks.machine_battery_socket.get(), core);
         TileEntityBatterySocket socket = GameTestHelpers.blockEntity(helper, core, TileEntityBatterySocket.class);
-        Item niobium = BuiltInRegistries.ITEM.get(Ids.of(Constants.MOD_ID, "capacitor_niobium"));
+        Item niobium = BuiltInRegistries.ITEM.getValue(Ids.of(Constants.MOD_ID, "capacitor_niobium"));
         ItemStack stack = new ItemStack(niobium);
         ((IBatteryItem) niobium).setCharge(stack, ((IBatteryItem) niobium).getMaxCharge(stack) / 2);
         socket.inventory.setStackInSlot(0, stack);

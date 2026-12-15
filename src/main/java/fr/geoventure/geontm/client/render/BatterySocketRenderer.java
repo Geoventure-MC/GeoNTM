@@ -22,7 +22,7 @@ import fr.geoventure.geontm.tileentity.machine.storage.TileEntityBatterySocket;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -43,13 +43,13 @@ public class BatterySocketRenderer extends GemBER<TileEntityBatterySocket, Batte
     /** 1.7's {@code battery.obj} "Supports" part, split into its own file so the pack icons need not exclude it. */
     private final WavefrontObj supports = WavefrontObj.load(Ids.of("geontm", "models/battery_socket_supports.obj"));
     private final WavefrontObj chuddie = WavefrontObj.load(Ids.of("geontm", "models/mobs/chuddie.obj"));
-    private static final ResourceLocation CHUDDIE = Ids.of("geontm", "textures/models/chuddie.png");
+    private static final Identifier CHUDDIE = Ids.of("geontm", "textures/models/chuddie.png");
     private static final String ENERGY_BALL = "geontm:energy_ball";
-    private static final ResourceLocation NOISE = Ids.of("geontm", "textures/misc/noise_2.png");
+    private static final Identifier NOISE = Ids.of("geontm", "textures/misc/noise_2.png");
     /** The ball's centre between chuddie's hands, in model units, and its radius in blocks (below 1, see the shader). */
     private static final float BALL_X = 0.64F, BALL_Y = 1.13F, BALL_RADIUS = 0.24F;
     // read by GemRender's instancing workers as well as the render thread
-    private final Map<ResourceLocation, Surface> skins = new ConcurrentHashMap<>();
+    private final Map<Identifier, Surface> skins = new ConcurrentHashMap<>();
 
     /** Match the 1.12.2 RenderBatterySocket placement: centre, facing-rotate, then its model offset. */
     @Override
@@ -75,7 +75,7 @@ public class BatterySocketRenderer extends GemBER<TileEntityBatterySocket, Batte
     }
 
     private Surface skinOf(BatterySocketRenderState state) {
-        ResourceLocation texture = state.batteryTexture;
+        Identifier texture = state.batteryTexture;
         return texture == null ? EMPTY : skins.computeIfAbsent(texture, id -> Surface.cutout(id.toString()));
     }
 
@@ -142,13 +142,13 @@ public class BatterySocketRenderer extends GemBER<TileEntityBatterySocket, Batte
         if (!state.creative && !state.generic && state.centrepiece == null) return;
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         pose.translate(-0.5D, 0D, 0.5D);
 
         if (state.creative) {
             pose.pushPose();
             pose.scale(0.75F, 0.75F, 0.75F);
-            pose.mulPose(Axis.YN.rotationDegrees((float) ((state.gameTime % 360 + state.interp) * 25D)));
+            pose.rotate(Axis.YN.rotationDegrees((float) ((state.gameTime % 360 + state.interp) * 25D)));
             sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutoutNoCull(CHUDDIE),
                     (p, buffer) -> chuddie.renderAll(p, buffer, state.lightCoords, OverlayTexture.NO_OVERLAY));
             float time = (state.gameTime % 24000L + state.interp) / 20F;
@@ -165,7 +165,7 @@ public class BatterySocketRenderer extends GemBER<TileEntityBatterySocket, Batte
             pose.pushPose();
             float scale = centrepiece.scale();
             pose.scale(scale, scale, scale);
-            pose.mulPose(Axis.YN.rotationDegrees((float) ((state.gameTime % 360 + state.interp)
+            pose.rotate(Axis.YN.rotationDegrees((float) ((state.gameTime % 360 + state.interp)
                     * centrepiece.degreesPerTick())));
             var mesh = centrepiece.model().get();
             sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutout(centrepiece.texture()),
@@ -176,7 +176,7 @@ public class BatterySocketRenderer extends GemBER<TileEntityBatterySocket, Batte
             pose.pushPose();
             pose.translate(0D, 0.5D, 0D);
             pose.scale(1.5F, 1.5F, 1.5F);
-            pose.mulPose(Axis.YN.rotationDegrees((float) ((state.gameTime % 360 + state.interp) * 2.5D)));
+            pose.rotate(Axis.YN.rotationDegrees((float) ((state.gameTime % 360 + state.interp) * 2.5D)));
             sink.submitItem(pose, state.other, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }

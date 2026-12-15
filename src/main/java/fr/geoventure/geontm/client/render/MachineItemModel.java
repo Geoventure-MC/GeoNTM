@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -140,9 +140,9 @@ public final class MachineItemModel {
 
         public void apply(PoseStack poseStack) {
             if (rawMesh) throw new IllegalArgumentException("raw_mesh is supported only for NONE");
-            if (rotation.x() != 0F) poseStack.mulPose(Axis.XP.rotationDegrees(rotation.x()));
-            if (rotation.y() != 0F) poseStack.mulPose(Axis.YP.rotationDegrees(rotation.y()));
-            if (rotation.z() != 0F) poseStack.mulPose(Axis.ZP.rotationDegrees(rotation.z()));
+            if (rotation.x() != 0F) poseStack.rotate(Axis.XP.rotationDegrees(rotation.x()));
+            if (rotation.y() != 0F) poseStack.rotate(Axis.YP.rotationDegrees(rotation.y()));
+            if (rotation.z() != 0F) poseStack.rotate(Axis.ZP.rotationDegrees(rotation.z()));
             poseStack.translate(translation.x(), translation.y(), translation.z());
             if (scale != 1F) poseStack.scale(scale, scale, scale);
         }
@@ -604,9 +604,9 @@ public final class MachineItemModel {
         }
         DoorDecl door = CYCLING_DOORS.get(animation);
         if (primary != null && door != null) {
-            Map<ResourceLocation, Surface> skins = new HashMap<>();
+            Map<Identifier, Surface> skins = new HashMap<>();
             boolean noCull = surface.blend() == Surface.Blend.CUTOUT_NO_CULL;
-            for (ResourceLocation skin : door.getSEDNASkins()) {
+            for (Identifier skin : door.getSEDNASkins()) {
                 skins.put(skin, noCull ? Surface.cutoutNoCull(skin.toString()) : Surface.cutout(skin.toString()));
             }
             primary.skin(state -> skins.get(door.getCyclingSkins(System.currentTimeMillis())));
@@ -755,7 +755,7 @@ public final class MachineItemModel {
         } else if (context == ItemDisplayContext.GUI) {
             poseStack.translate(guiTranslate.x, guiTranslate.y, guiTranslate.z);
             poseStack.scale(guiScale, guiScale, guiScale);
-            poseStack.mulPose(Axis.YP.rotationDegrees(guiYaw));
+            poseStack.rotate(Axis.YP.rotationDegrees(guiYaw));
         }
         boolean steppedSpin = false;
         if (context == ItemDisplayContext.GUI) {
@@ -765,19 +765,19 @@ public final class MachineItemModel {
                     case "translate" -> poseStack.translate(v.x, v.y, v.z);
                     case "scale" -> poseStack.scale(v.x, v.y, v.z);
                     case "spin" -> {
-                        poseStack.mulPose(Axis.of(new Vector3f(v).normalize()).rotationDegrees(spinDegrees));
+                        poseStack.rotate(Axis.of(new Vector3f(v).normalize()).rotationDegrees(spinDegrees));
                         steppedSpin = true;
                     }
                     default -> {
-                        if (v.x != 0F) poseStack.mulPose(Axis.XP.rotationDegrees(v.x));
-                        if (v.y != 0F) poseStack.mulPose(Axis.YP.rotationDegrees(v.y));
-                        if (v.z != 0F) poseStack.mulPose(Axis.ZP.rotationDegrees(v.z));
+                        if (v.x != 0F) poseStack.rotate(Axis.XP.rotationDegrees(v.x));
+                        if (v.y != 0F) poseStack.rotate(Axis.YP.rotationDegrees(v.y));
+                        if (v.z != 0F) poseStack.rotate(Axis.ZP.rotationDegrees(v.z));
                     }
                 }
             }
         }
         if (context == ItemDisplayContext.GUI && guiSpinSpeed != 0F && !steppedSpin) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(spinDegrees));
+            poseStack.rotate(Axis.YP.rotationDegrees(spinDegrees));
         }
 
         if (rawLegacyTransform || !blockFramed) {
@@ -785,9 +785,9 @@ public final class MachineItemModel {
             // geometry. Do not add the block centre or recenter on OBJ bounds: legacy models use
             // their authored coordinates, with the display matrix supplying the outer item frame.
             poseStack.translate(itemTranslate.x, ty + itemTranslate.y, itemTranslate.z);
-            poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+            poseStack.rotate(Axis.YP.rotationDegrees(yaw));
             poseStack.translate(itemPreTranslate.x, itemPreTranslate.y, itemPreTranslate.z);
-            if (pitch != 0F) poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
+            if (pitch != 0F) poseStack.rotate(Axis.XP.rotationDegrees(pitch));
             poseStack.scale(scale, scale, scale);
             return;
         }
@@ -803,10 +803,10 @@ public final class MachineItemModel {
         float cy = (mn[1] + mx[1]) * 0.5F;
         float cz = (mn[2] + mx[2]) * 0.5F;
         poseStack.translate(0.5F + itemTranslate.x, 0.5F + ty + itemTranslate.y, 0.5F + itemTranslate.z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(yaw));
         // The legacy bake rotates itemPreTranslate by yaw, but adds it after scaling the OBJ.
         poseStack.translate(itemPreTranslate.x, itemPreTranslate.y, itemPreTranslate.z);
-        if (pitch != 0F) poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
+        if (pitch != 0F) poseStack.rotate(Axis.XP.rotationDegrees(pitch));
         poseStack.scale(scale, scale, scale);
         poseStack.translate(-cx, -cy, -cz);
     }
@@ -852,13 +852,13 @@ public final class MachineItemModel {
                 poseStack.translate(0F, 1.5F, 0F);
             poseStack.translate(0F, -1.5F, 0F);
             poseStack.scale(3.25F, 3.25F, 3.25F);
-            poseStack.mulPose(Axis.XP.rotationDegrees(180F));
-            poseStack.mulPose(Axis.YP.rotationDegrees(-135F));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-20F));
+            poseStack.rotate(Axis.XP.rotationDegrees(180F));
+            poseStack.rotate(Axis.YP.rotationDegrees(-135F));
+            poseStack.rotate(Axis.XP.rotationDegrees(-20F));
         } else {
-            poseStack.mulPose(Axis.XP.rotationDegrees(180F));
+            poseStack.rotate(Axis.XP.rotationDegrees(180F));
             poseStack.scale(0.75F, 0.75F, 0.75F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-90F));
+            poseStack.rotate(Axis.YP.rotationDegrees(-90F));
         }
 
         // ArmorBismuth renderCommon: its own framing in front of renderStandard.

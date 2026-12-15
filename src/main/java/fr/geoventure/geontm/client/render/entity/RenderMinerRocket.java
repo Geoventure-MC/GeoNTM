@@ -9,7 +9,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.Entity;
 
@@ -48,7 +48,7 @@ public class RenderMinerRocket<T extends Entity> extends CompatEntityRenderer<T,
     public void submit(CompatEntityRenderState state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         int light = state.lightCoords;
         poseStack.pushPose();
-        if (inverted) poseStack.mulPose(Axis.XP.rotationDegrees(180F));
+        if (inverted) poseStack.rotate(Axis.XP.rotationDegrees(180F));
         sink.submitCustomGeometry(poseStack, type, (pose, buffer) ->
                 NtmEntityModels.MINER_ROCKET.renderAll(pose, buffer, light, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();

@@ -466,7 +466,7 @@ public class ItemToolAbility extends CompatToolItem implements IDepthRockTool, H
      */
     @Override
     protected InteractionResult compatUse(Level level, Player player, InteractionHand hand) {
-        if (CYCLE_REBOUND.contains(player.getUUID())) return InteractionResult.PASS;
+        if (CYCLE_REBOUND.contains(player.getUUID())) return InteractionResult.TRY_WITH_EMPTY_HAND;
         return cycle(level, player, player.getItemInHand(hand));
     }
 
@@ -474,7 +474,7 @@ public class ItemToolAbility extends CompatToolItem implements IDepthRockTool, H
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null || CYCLE_REBOUND.contains(player.getUUID())) {
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         return cycle(context.getLevel(), player, context.getItemInHand());
     }
@@ -491,10 +491,10 @@ public class ItemToolAbility extends CompatToolItem implements IDepthRockTool, H
     }
 
     protected InteractionResult cycle(Level world, Player player, ItemStack stack) {
-        if (!canOperate(stack)) return InteractionResult.PASS;
+        if (!canOperate(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         Configuration config = getConfiguration(stack);
-        if (config.presets.size() < 2) return InteractionResult.PASS;
+        if (config.presets.size() < 2) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!(player instanceof ServerPlayer playerMP)) return InteractionResult.SUCCESS;
 
         if (player.isShiftKeyDown()) {

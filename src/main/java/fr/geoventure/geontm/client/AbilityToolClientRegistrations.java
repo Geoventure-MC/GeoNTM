@@ -18,7 +18,7 @@ import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.harness.HarnessQueryRegistry;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
@@ -84,10 +84,10 @@ public final class AbilityToolClientRegistrations {
         Minecraft mc = Minecraft.getInstance();
         boolean alt = abilityAltKey != null && mc.player != null && abilityAltKey.isHeld();
         // 1.7 ItemToolAbility.handleKeybindClient: the key going down opens the editor for the held tool.
-        if (alt && !lastAlt && mc.screen == null) {
+        if (alt && !lastAlt && mc.gui.screen() == null) {
             ItemStack held = mc.player.getMainHandItem();
             if (held.getItem() instanceof ItemToolAbility tool) {
-                mc.setScreen(new GUIScreenToolAbility(tool.getAvailableAbilities()));
+                mc.gui.setScreen(new GUIScreenToolAbility(tool.getAvailableAbilities()));
             }
         }
         lastAlt = alt;
@@ -107,7 +107,7 @@ public final class AbilityToolClientRegistrations {
             send(EnumKeybind.ABILITY_CYCLE_REBOUND, rebound);
             lastRebound = rebound;
         }
-        boolean cycle = rebound && mc.screen == null && abilityCycleKey.isHeld()
+        boolean cycle = rebound && mc.gui.screen() == null && abilityCycleKey.isHeld()
                 && mc.player.getMainHandItem().getItem() instanceof ItemToolAbility;
         if (cycle != lastCycle) send(EnumKeybind.ABILITY_CYCLE, cycle);
         lastCycle = cycle;
@@ -118,9 +118,9 @@ public final class AbilityToolClientRegistrations {
     }
 
     /** 1.7 {@code ItemToolAbility.renderHUD}: the area ability's icon, inverted like the crosshair. */
-    private static void renderAbilityHud(GuiGraphics graphics) {
+    private static void renderAbilityHud(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.screen != null) return;
+        if (mc.player == null || mc.options.hideGui || mc.gui.screen() != null) return;
 
         ItemStack stack = mc.player.getMainHandItem();
         if (!(stack.getItem() instanceof ItemToolAbility tool)) return;

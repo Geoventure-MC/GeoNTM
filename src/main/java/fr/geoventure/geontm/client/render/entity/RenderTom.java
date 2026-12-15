@@ -12,7 +12,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import java.util.Random;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /**
@@ -76,10 +76,10 @@ public class RenderTom extends CompatEntityRenderer<EntityTom, RenderTom.State> 
         float scroll = state.scroll;
         poseStack.scale(0.8F, 5F, 0.8F);
         for (int shell = 0; shell < SHELL_OFFSETS.length; shell++) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(spin + SHELL_OFFSETS[shell]));
+            poseStack.rotate(Axis.YP.rotationDegrees(spin + SHELL_OFFSETS[shell]));
             sink.submitCustomGeometry(poseStack, FLAME, (pose, buffer) -> NtmEntityModels.TOM_FLAME.renderAll(
                     pose, buffer, CloudRenderTypes.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, 0F, scroll));
-            poseStack.mulPose(Axis.YN.rotationDegrees(spin));
+            poseStack.rotate(Axis.YN.rotationDegrees(spin));
             poseStack.scale(-1.015F, 0.9F, 1.015F);
         }
         poseStack.popPose();

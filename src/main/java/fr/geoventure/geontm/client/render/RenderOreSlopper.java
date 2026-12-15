@@ -92,13 +92,13 @@ public final class RenderOreSlopper extends GemBER<TileEntityMachineOreSlopper, 
         if (!state.lifting || state.ore.isEmpty()) return;
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         poseStack.translate(0F, 0F, state.slide * -3F);
         poseStack.translate(0F, -Mth.clamp(state.extend - 0.25F, 0F, 1.25F), 0F);
         poseStack.translate(0F, -Mth.clamp(state.extend, 0F, 1.25F), 0F);
         poseStack.translate(0.0625F, 4.3125F, 2F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-90F));
+        poseStack.rotate(Axis.YP.rotationDegrees(90F));
+        poseStack.rotate(Axis.XP.rotationDegrees(-90F));
         poseStack.scale(1.75F, 1.75F, 1.75F);
         sink.submitItem(poseStack, state.ore, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

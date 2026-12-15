@@ -46,13 +46,13 @@ public class RenderSiegeUFO extends CompatEntityRenderer<EntitySiegeUFO, RenderS
         int light = state.lightCoords;
         ps.pushPose();
         ps.translate(0D, 0.25D, 0D);
-        ps.mulPose(Axis.YP.rotationDegrees((float) state.spin));
+        ps.rotate(Axis.YP.rotationDegrees((float) state.spin));
 
         if (!state.alive) {
             // 1.7 glRotatef(tilt * 5, 1, 0, 1): GL normalises the axis
-            ps.mulPose(new Quaternionf().rotateAxis(state.tilt * 5 * Mth.DEG_TO_RAD, 0.70710677F, 0F, 0.70710677F));
+            ps.rotate(new Quaternionf().rotateAxis(state.tilt * 5 * Mth.DEG_TO_RAD, 0.70710677F, 0F, 0.70710677F));
         } else if (state.hurtActive) {
-            ps.mulPose(Axis.XP.rotationDegrees((float) (Math.sin(System.currentTimeMillis() * 0.01D) * state.hurt)));
+            ps.rotate(Axis.XP.rotationDegrees((float) (Math.sin(System.currentTimeMillis() * 0.01D) * state.hurt)));
         }
 
         sink.submitCustomGeometry(ps, CompatRenderTypes.entityCutoutNoCull(state.skin),

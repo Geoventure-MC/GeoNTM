@@ -66,8 +66,8 @@ public class RenderSkeletonHolder extends GemBER<TileEntitySkeletonHolder, Rende
         if (state.item.isEmpty()) return;
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         if (!state.arm.block()) pose.scale(1.5F, 1.5F, 1.5F);
         pose.translate(0, 0.125, 0);
         if (state.arm.block()) {

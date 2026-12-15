@@ -85,8 +85,8 @@ public class RenderSiegeLaser extends CompatEntityRenderer<EntitySiegeLaser, Ren
     public void submit(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         int color = state.color;
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch + 180F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch + 180F));
         poseStack.scale(-0.5F, 0.25F, 0.25F);
         sink.submitCustomGeometry(poseStack, CompatRenderTypes.additive(),
                 (pose, buffer) -> dart(buffer, pose, color));

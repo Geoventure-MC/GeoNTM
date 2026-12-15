@@ -8,7 +8,7 @@ import com.mojang.math.Axis;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** OBJ renderers for the Gen-3 Henry, heavy revolver, and Hangman .44 guns. */
@@ -35,7 +35,7 @@ public final class Sedna44WeaponRenderer extends WeaponRenderer {
     }
 
     private final Variant variant;
-    private final ResourceLocation modelId;
+    private final Identifier modelId;
     private static final Surface SCOPE = Surface.cutout("geontm:textures/misc/scope_44.png");
 
     private final Surface body;
@@ -69,7 +69,7 @@ public final class Sedna44WeaponRenderer extends WeaponRenderer {
                     0, -5 / 8D, 1);
             float aiming = ItemGunBaseNT.prevAimingProgress
                     + (ItemGunBaseNT.aimingProgress - ItemGunBaseNT.prevAimingProgress) * interp;
-            pose.mulPose(Axis.XP.rotationDegrees(-2.5F * aiming));
+            pose.rotate(Axis.XP.rotationDegrees(-2.5F * aiming));
         } else if (variant == Variant.HANGMAN) {
             pose.translate(0, 0, 0.875);
             standardAimingTransform(stack, pose, -1.5F * offset, -0.875F * offset, 1.75F * offset,
@@ -220,26 +220,26 @@ public final class Sedna44WeaponRenderer extends WeaponRenderer {
         switch (variant) {
             case HENRY, HENRY_LINCOLN, HENRY_COUNTER -> {
                 pose.scale(1.5F, 1.5F, 1.5F);
-                pose.mulPose(Axis.XP.rotationDegrees(25F));
-                pose.mulPose(Axis.YP.rotationDegrees(45F));
+                pose.rotate(Axis.XP.rotationDegrees(25F));
+                pose.rotate(Axis.YP.rotationDegrees(45F));
                 pose.translate(-0.5F, 0.5F, 0F);
             }
             case HANGMAN -> {
                 pose.scale(0.375F, 0.375F, 0.375F);
-                pose.mulPose(Axis.XP.rotationDegrees(25F));
-                pose.mulPose(Axis.YP.rotationDegrees(45F));
+                pose.rotate(Axis.XP.rotationDegrees(25F));
+                pose.rotate(Axis.YP.rotationDegrees(45F));
                 pose.translate(-0.5F, 2.5F, 0F);
             }
             default -> {
                 if (isScoped(stack)) {
                     pose.scale(1.125F, 1.125F, 1.125F);
-                    pose.mulPose(Axis.XP.rotationDegrees(25F));
-                    pose.mulPose(Axis.YP.rotationDegrees(45F));
+                    pose.rotate(Axis.XP.rotationDegrees(25F));
+                    pose.rotate(Axis.YP.rotationDegrees(45F));
                     pose.translate(0F, -0.5F, 0F);
                 } else {
                     pose.scale(1.25F, 1.25F, 1.25F);
-                    pose.mulPose(Axis.XP.rotationDegrees(25F));
-                    pose.mulPose(Axis.YP.rotationDegrees(45F));
+                    pose.rotate(Axis.XP.rotationDegrees(25F));
+                    pose.rotate(Axis.YP.rotationDegrees(45F));
                 }
             }
         }

@@ -7,7 +7,7 @@ import fr.geoventure.geocore.gui.CompatScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -71,7 +71,7 @@ public class GUIScreenSlicePrinter extends CompatScreen {
     }
 
     @Override
-    protected void extractBackgroundCompat(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractBackgroundCompat(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         GuiDraw.fill(graphics, 0, 0, width, height, 0xFFFF00FF);
         if (finished || minecraft == null || minecraft.level == null) return;
 
@@ -121,7 +121,7 @@ public class GUIScreenSlicePrinter extends CompatScreen {
         // Once we've reached the top slice, close the GUI
         if (finished || yIndex >= sizeY) {
             minecraft.player.sendSystemMessage(Component.literal("Slices saved to: .minecraft/printer/" + dirname));
-            minecraft.setScreen(null);
+            minecraft.gui.setScreen(null);
             return;
         }
 
@@ -133,7 +133,7 @@ public class GUIScreenSlicePrinter extends CompatScreen {
             finished = true;
             return;
         }
-        Screenshot.grab(printerDir, minecraft.getMainRenderTarget(), message -> {});
+        Screenshot.grab(printerDir, minecraft.gameRenderer.mainRenderTarget(), message -> {});
 
         yIndex++;
         framesOnSlice = 0;

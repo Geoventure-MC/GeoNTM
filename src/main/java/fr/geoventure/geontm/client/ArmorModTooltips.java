@@ -27,7 +27,7 @@ public final class ArmorModTooltips {
         if (!Armors.isArmor(armor) || !ArmorModHandler.hasMods(armor)) return;
 
         Minecraft minecraft = Minecraft.getInstance();
-        boolean show = KeyMappings.isHeld(minecraft.options.keyShift) || minecraft.screen instanceof GUIArmorTable;
+        boolean show = KeyMappings.isHeld(minecraft.options.keyShift) || minecraft.gui.screen() instanceof GUIArmorTable;
         if (!show) {
             lines.add(Component.literal("Hold <").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
                     .append(Component.literal("LSHIFT").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC))

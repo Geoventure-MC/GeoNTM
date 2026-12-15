@@ -17,9 +17,9 @@ import fr.geoventure.geocore.render.EntityShaderRenderType;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,9 +38,9 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 public final class ItemRenderJShotgun implements CustomItemRenderer {
 
-    static final ResourceLocation TEXTURE = tex("textures/models/jade_shotgun.png");
-    static final ResourceLocation GLOW_MAP = tex("textures/models/jade_shotgun_lmap.png");
-    static final ResourceLocation MUZZLE_FLASH = tex("textures/misc/mflash_4.png");
+    static final Identifier TEXTURE = tex("textures/models/jade_shotgun.png");
+    static final Identifier GLOW_MAP = tex("textures/models/jade_shotgun_lmap.png");
+    static final Identifier MUZZLE_FLASH = tex("textures/misc/mflash_4.png");
     static final String FLASH_SHADER = "geontm:flash_lmap";
 
     /** 1.12's {@code timeMax}: how long, in seconds after a shot, the flash shows. */
@@ -112,14 +112,14 @@ public final class ItemRenderJShotgun implements CustomItemRenderer {
             case THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND, HEAD, FIXED, GROUND -> {
                 pose.scale(0.75F, 0.75F, 0.75F);
                 pose.translate(-0.5D, -1.5D, 0.8D);
-                pose.mulPose(Axis.YP.rotationDegrees(180F));
+                pose.rotate(Axis.YP.rotationDegrees(180F));
             }
             case GUI -> {
                 pose.translate(-0.55D, 0D, 0D);
                 pose.scale(0.4F, 0.4F, 0.4F);
-                pose.mulPose(Axis.YP.rotationDegrees(180F));
-                pose.mulPose(Axis.ZP.rotationDegrees(45F));
-                pose.mulPose(Axis.XP.rotationDegrees(-30F));
+                pose.rotate(Axis.YP.rotationDegrees(180F));
+                pose.rotate(Axis.ZP.rotationDegrees(45F));
+                pose.rotate(Axis.XP.rotationDegrees(-30F));
             }
             default -> { }
         }
@@ -153,8 +153,8 @@ public final class ItemRenderJShotgun implements CustomItemRenderer {
         double recoil = GeoNtmAnimations.getRelevantTransformation(JadeShotgunClient.RECOIL, hand, 0)[0];
         pose.scale(2.5F, 2.5F, 2.5F);
         if (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND) {
-            pose.mulPose(Axis.ZP.rotationDegrees((float) (270 + recoil * 10)));
-            pose.mulPose(Axis.YP.rotationDegrees(95F));
+            pose.rotate(Axis.ZP.rotationDegrees((float) (270 + recoil * 10)));
+            pose.rotate(Axis.YP.rotationDegrees(95F));
             pose.translate(0.2D, -1.9D, -1D);
         }
         pose.translate(0D, 0D, -recoil * 1.25F);
@@ -169,7 +169,7 @@ public final class ItemRenderJShotgun implements CustomItemRenderer {
             prevFrame = 0;
         }
 
-        ResourceLocation skin = owner instanceof AbstractClientPlayer player ? PlayerSkins.texture(player) : TEXTURE;
+        Identifier skin = owner instanceof AbstractClientPlayer player ? PlayerSkins.texture(player) : TEXTURE;
         RenderType gun = flash ? EntityShaderRenderType.cutoutCull(FLASH_SHADER, TEXTURE, GLOW_MAP)
                 : CompatRenderTypes.entityCutoutCull(TEXTURE);
         RenderType arms = flash ? EntityShaderRenderType.cutoutCull(FLASH_SHADER, skin, GLOW_MAP)

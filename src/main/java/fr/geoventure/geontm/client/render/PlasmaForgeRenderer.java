@@ -18,7 +18,7 @@ import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -225,7 +225,7 @@ public class PlasmaForgeRenderer extends GemBER<TileEntityFusionPlasmaForge, Pla
     protected void submitUndeclared(PlasmaForgeRenderState state, PoseStack ps, SubmitSink sink, CameraInfo camera) {
         ps.pushPose();
         ps.translate(0.5F, 0F, 0.5F);
-        ps.mulPose(Axis.YP.rotationDegrees(90F + state.yaw));
+        ps.rotate(Axis.YP.rotationDegrees(90F + state.yaw));
 
         renderPlasma(state, ps, sink);
         renderRecipeItem(state, ps, sink);
@@ -233,15 +233,15 @@ public class PlasmaForgeRenderer extends GemBER<TileEntityFusionPlasmaForge, Pla
 
         if (state.jetPlume) {
             ps.pushPose();
-            ps.mulPose(Axis.YP.rotationDegrees((float) state.ring));
+            ps.rotate(Axis.YP.rotationDegrees((float) state.ring));
             ps.translate(2.75F, 2.5F, 0F);
-            ps.mulPose(Axis.ZP.rotationDegrees((float) state.jet[0]));
+            ps.rotate(Axis.ZP.rotationDegrees((float) state.jet[0]));
             ps.translate(-2.75F, -2.5F, 0F);
             ps.translate(2.75F, 3.75F, 0F);
-            ps.mulPose(Axis.ZP.rotationDegrees((float) state.jet[1]));
+            ps.rotate(Axis.ZP.rotationDegrees((float) state.jet[1]));
             ps.translate(-2.75F, -3.75F, 0F);
             ps.translate(1.5F, 3.75F, 0F);
-            ps.mulPose(Axis.ZP.rotationDegrees((float) state.jet[2]));
+            ps.rotate(Axis.ZP.rotationDegrees((float) state.jet[2]));
             ps.translate(-1.5F, -3.75F, 0F);
             renderJetPlume(state, ps, sink);
             ps.popPose();
@@ -295,13 +295,13 @@ public class PlasmaForgeRenderer extends GemBER<TileEntityFusionPlasmaForge, Pla
     private void renderRecipeItem(PlasmaForgeRenderState s, PoseStack ps, SubmitSink sink) {
         if (!s.showItem) return;
         ps.pushPose();
-        ps.mulPose(Axis.YP.rotationDegrees(90F));
+        ps.rotate(Axis.YP.rotationDegrees(90F));
         ps.translate(0F, 1.75F, 0F);
         if (s.itemIsBlock) {
             if (s.itemIsGui3d) ps.translate(0F, -0.0625F, 0F);
             else ps.scale(0.5F, 0.5F, 0.5F);
         } else {
-            ps.mulPose(Axis.YP.rotationDegrees(90F));
+            ps.rotate(Axis.YP.rotationDegrees(90F));
         }
         ps.translate(0F, s.itemBob, 0F);
         ps.scale(1.5F, 1.5F, 1.5F);

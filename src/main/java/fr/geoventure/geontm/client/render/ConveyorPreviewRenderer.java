@@ -208,7 +208,7 @@ public final class ConveyorPreviewRenderer {
         }
 
         @Override
-        public int getMinBuildHeight() {
+        public int getMinY() {
             return 0;
         }
     }

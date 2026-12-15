@@ -12,7 +12,7 @@ import fr.geoventure.geocore.platform.Platform;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
@@ -36,16 +36,16 @@ public final class JetpackSmokeClient {
         Minecraft minecraft = Minecraft.getInstance();
         if (System.getenv("GEONTM_TITLE_CHECK") != null) {
             if (minecraft.level != null) throw new IllegalStateException("Normal launch unexpectedly joined a world");
-            if (minecraft.screen instanceof TitleScreen && minecraft.getOverlay() == null) {
+            if (minecraft.gui.screen() instanceof TitleScreen && minecraft.gui.overlay() == null) {
                 if (++diagnostics == 20) Screenshot.grab(minecraft.gameDirectory,
-                        minecraft.getMainRenderTarget(), message -> Constants.LOG.info(
+                        minecraft.gameRenderer.mainRenderTarget(), message -> Constants.LOG.info(
                                 "Title-screen visual capture: {}", message.getString()));
                 if (diagnostics == 40) minecraft.stop();
             }
             return;
         }
-        if (minecraft.player == null || minecraft.level == null || minecraft.screen != null
-                || minecraft.getOverlay() != null) return;
+        if (minecraft.player == null || minecraft.level == null || minecraft.gui.screen() != null
+                || minecraft.gui.overlay() != null) return;
         // First-person rendering skips the local player's humanoid layers, so it cannot exercise the
         // equipment model or the scene-sampling heat path.
         boolean bomb = "bomb".equals(System.getenv("GEONTM_JETPACK_CHECK_GEAR"));
@@ -121,7 +121,7 @@ public final class JetpackSmokeClient {
             if (diagnostics == 40 || diagnostics == 80
                     || diagnostics >= 99 && diagnostics <= 105
                     || diagnostics >= 159 && diagnostics <= 165) {
-                Screenshot.grab(minecraft.gameDirectory, minecraft.getMainRenderTarget(),
+                Screenshot.grab(minecraft.gameDirectory, minecraft.gameRenderer.mainRenderTarget(),
                         message -> Constants.LOG.info("Jetpack visual capture: {}", message.getString()));
             }
             if (diagnostics == 180) {
@@ -132,7 +132,7 @@ public final class JetpackSmokeClient {
         }
     }
 
-    public static void render(GuiGraphics graphics) {
+    public static void render(GuiGraphicsExtractor graphics) {
         if (System.getenv("GEONTM_JETPACK_SCREENSHOTS") == null) return;
         String[] items = {"t51_helmet", "t51_plate", "bj_helmet", "bj_plate_jetpack", "dns_helmet",
                 "dns_plate", "dns_legs", "dns_boots", "jetpack_glider", "jetpack_fly"};
@@ -140,7 +140,7 @@ public final class JetpackSmokeClient {
             int x = 8 + i * 20;
             GuiDraw.fill(graphics, x - 1, 7, x + 17, 25, 0xFF303030);
             GuiDraw.item(graphics, new ItemStack(
-                    BuiltInRegistries.ITEM.get(
+                    BuiltInRegistries.ITEM.getValue(
                             Ids.of("geontm", items[i]))), x, 8);
         }
     }

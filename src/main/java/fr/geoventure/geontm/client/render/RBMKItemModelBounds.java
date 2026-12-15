@@ -15,7 +15,7 @@ final class RBMKItemModelBounds {
 
     static void applyColumnTransform(PoseStack pose, float scale, float yaw, float lift) {
         pose.translate(.5F, .5F + lift, .5F);
-        pose.mulPose(Axis.YP.rotationDegrees(yaw));
+        pose.rotate(Axis.YP.rotationDegrees(yaw));
         pose.scale(scale, scale, scale);
         pose.translate(-.5F, 0F, -.5F);
     }

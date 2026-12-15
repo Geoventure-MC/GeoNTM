@@ -53,7 +53,7 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -87,13 +87,13 @@ import java.util.List;
  */
 public final class CrucibleClient implements ItemSwordCutter.Client {
 
-    private static final ResourceLocation HILT = Ids.of("geontm", "textures/models/weapons/crucible_hilt.png");
-    private static final ResourceLocation GUARD = Ids.of("geontm", "textures/models/weapons/crucible_guard.png");
-    private static final ResourceLocation BLADE = Ids.of("geontm", "textures/models/weapons/crucible_blade.png");
-    private static final ResourceLocation BLADE_BLOOM = Ids.of("geontm", "textures/models/weapons/crucible_blade_bloom.png");
-    private static final ResourceLocation NOISE = Ids.of("geontm", "textures/misc/noise_2.png");
+    private static final Identifier HILT = Ids.of("geontm", "textures/models/weapons/crucible_hilt.png");
+    private static final Identifier GUARD = Ids.of("geontm", "textures/models/weapons/crucible_guard.png");
+    private static final Identifier BLADE = Ids.of("geontm", "textures/models/weapons/crucible_blade.png");
+    private static final Identifier BLADE_BLOOM = Ids.of("geontm", "textures/models/weapons/crucible_blade_bloom.png");
+    private static final Identifier NOISE = Ids.of("geontm", "textures/misc/noise_2.png");
     /** Only the harness's CPU reference draws with it: a flat noise, so the shader adds no displacement of its own. */
-    private static final ResourceLocation NOISE_FLAT = Ids.of("geontm", "textures/misc/noise_flat.png");
+    private static final Identifier NOISE_FLAT = Ids.of("geontm", "textures/misc/noise_flat.png");
     private static final String LIGHTNING_SHADER = "geontm:crucible_lightning";
 
     // ItemSwordCutter statics
@@ -643,9 +643,9 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
         boolean depleted = ItemCrucible.getCharges(stack) == 0;
         pose.scale(5, 5, 5);
         pose.translate(0.2, -1.5, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(-90));
-        pose.mulPose(Axis.XP.rotationDegrees(-20));
-        pose.mulPose(Axis.ZP.rotationDegrees(5));
+        pose.rotate(Axis.YP.rotationDegrees(-90));
+        pose.rotate(Axis.XP.rotationDegrees(-20));
+        pose.rotate(Axis.ZP.rotationDegrees(5));
 
         Anim anim = relevant(InteractionHand.MAIN_HAND);
         // Only the cut and its own SWING bus take the tilt: startPos outlives the cut, so testing for any playing
@@ -671,12 +671,12 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
             if (!flag) {
                 pose.translate(0.3F, -0.1F, 0);
                 pose.translate(-oX, -oY, -oZ);
-                pose.mulPose(Axis.ZP.rotationDegrees((float) -angle));
+                pose.rotate(Axis.ZP.rotationDegrees((float) -angle));
                 pose.translate(oX, oY, oZ);
                 pose.translate(0F, -0.2F, 0F);
-                pose.mulPose(Axis.YP.rotationDegrees(10));
+                pose.rotate(Axis.YP.rotationDegrees(10));
             }
-            pose.mulPose(Axis.XP.rotationDegrees((float) swingRot[0]));
+            pose.rotate(Axis.XP.rotationDegrees((float) swingRot[0]));
         }
 
         if (anim == null || !anim.blender) return; // AnimationWrapper.EMPTY: nothing is drawn
@@ -686,7 +686,7 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
         CrucibleEquipModel.Playhead head = model.playhead(deployElapsed(anim, stack, model));
         Matrix4f swing = swingInScene(model, head);
         if (swing != null) Poses.mulPose(pose, swing);
-        ResourceLocation skin = PlayerSkins.texture((AbstractClientPlayer) player);
+        Identifier skin = PlayerSkins.texture((AbstractClientPlayer) player);
         float partial = Frames.partialTick();
         model.walk(head, pose, (name, nodePose) -> {
             if (name.startsWith("Guard")) {
@@ -778,8 +778,8 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
         Poses.mulPose(pose, teisr.invert().mul(weapon));
         pose.translate(1.5D, -0.3D, 0D);
         pose.scale(0.3F, 0.3F, 0.3F);
-        pose.mulPose(Axis.ZP.rotationDegrees(45F));
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.ZP.rotationDegrees(45F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         Matrix4f w = swing17Matrix();
         if (w != null) Poses.mulPose(pose, w);
         fr.geoventure.geontm.client.model.WavefrontObj obj = obj17;
@@ -1021,7 +1021,7 @@ public final class CrucibleClient implements ItemSwordCutter.Client {
                     CrucibleLightning.render(bolt.thirdPersonNode, eyePos, 0.0015F, bolt.shaderTime(), p, buffer, cpu);
                 }
             };
-            ResourceLocation noise = cpu ? NOISE_FLAT : NOISE;
+            Identifier noise = cpu ? NOISE_FLAT : NOISE;
             sink.submitCustomGeometry(pose, NoiseDisplacedRenderType.of(LIGHTNING_SHADER, noise, false, slot), draw);
             if (!isolate) sink.submitCustomGeometry(pose, NoiseDisplacedRenderType.of(LIGHTNING_SHADER, noise, true, slot), draw);
             thirdPersonBoltDraws += bolts.size();

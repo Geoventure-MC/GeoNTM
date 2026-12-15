@@ -47,9 +47,9 @@ public final class RenderGrenadeUniversal extends CompatEntityRenderer<EntityGre
         pose.pushPose();
         float scale = 0.0625F;
         pose.scale(scale, scale, scale);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
-        pose.mulPose(Axis.XP.rotationDegrees(state.spin));
-        if (state.bounces > 0) pose.mulPose(Axis.ZP.rotationDegrees(-80F));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.XP.rotationDegrees(state.spin));
+        if (state.bounces > 0) pose.rotate(Axis.ZP.rotationDegrees(-80F));
         ItemRenderGrenade.renderGrenade(state.data, null, pose, sink, state.lightCoords);
         pose.popPose();
     }

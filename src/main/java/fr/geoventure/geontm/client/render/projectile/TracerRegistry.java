@@ -26,21 +26,21 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 /** Client-owned source {@code GunFactoryClient} tracer and beam lookup tables. */
 public final class TracerRegistry {
-    private static final ResourceLocation WHITE = Ids.of("geontm", "textures/models/misc/white.png");
-    private static final ResourceLocation FLARE = Ids.of("geontm", "textures/particle/flare.png");
-    private static final ResourceLocation FRESNEL = Ids.of("geontm", "textures/models/bfg/fresnel_ms.png");
-    private static final Map<ResourceLocation, BulletTracer> BULLETS = new HashMap<>();
-    private static final Map<ResourceLocation, BeamTracer> BEAMS = new HashMap<>();
-    private static final Map<ResourceLocation, WavefrontObj> MODELS = new HashMap<>();
-    private static final Set<ResourceLocation> MISSING_REPORTED = new HashSet<>();
+    private static final Identifier WHITE = Ids.of("geontm", "textures/models/misc/white.png");
+    private static final Identifier FLARE = Ids.of("geontm", "textures/particle/flare.png");
+    private static final Identifier FRESNEL = Ids.of("geontm", "textures/models/bfg/fresnel_ms.png");
+    private static final Map<Identifier, BulletTracer> BULLETS = new HashMap<>();
+    private static final Map<Identifier, BeamTracer> BEAMS = new HashMap<>();
+    private static final Map<Identifier, WavefrontObj> MODELS = new HashMap<>();
+    private static final Set<Identifier> MISSING_REPORTED = new HashSet<>();
     /** Explicit source omissions and styles whose source assets are not present in this port. */
-    private static final Set<ResourceLocation> SOURCE_UNRENDERED = Set.of(
+    private static final Set<Identifier> SOURCE_UNRENDERED = Set.of(
             id("ammo_debug_shot"), id("dgk_normal"), id("fext_water"), id("fext_foam"), id("fext_sand"),
             id("flame_nograv"), id("flame_nograv_bf"), id("r556_inc_sp"), id("r556_inc_fmj"),
             id("r556_inc_jhp"), id("r556_inc_ap"),
@@ -55,7 +55,7 @@ public final class TracerRegistry {
 
     private TracerRegistry() {}
 
-    private static ResourceLocation id(String path) { return Ids.of("geontm", path); }
+    private static Identifier id(String path) { return Ids.of("geontm", path); }
 
     public interface BulletTracer {
         void draw(BulletProjectileRenderer.State state, PoseStack pose, SubmitSink sink);
@@ -66,20 +66,20 @@ public final class TracerRegistry {
         void draw(BeamProjectileRenderer.State state, PoseStack pose, SubmitSink sink);
     }
 
-    public static BulletTracer bullet(ResourceLocation id) {
+    public static BulletTracer bullet(Identifier id) {
         if (id == null) return null;
         BulletTracer tracer = BULLETS.get(id);
         if (tracer == null) reportMissing("bullet", id);
         return tracer;
     }
-    public static BeamTracer beam(ResourceLocation id) {
+    public static BeamTracer beam(Identifier id) {
         if (id == null) return null;
         BeamTracer tracer = BEAMS.get(id);
         if (tracer == null) reportMissing("beam", id);
         return tracer;
     }
 
-    private static void reportMissing(String kind, ResourceLocation id) {
+    private static void reportMissing(String kind, Identifier id) {
         if (MISSING_REPORTED.add(id)) {
             if (SOURCE_UNRENDERED.contains(id)) {
                 Constants.LOG.warn("No usable {} tracer is available for {} (explicitly unavailable source style)", kind, id);
@@ -90,8 +90,8 @@ public final class TracerRegistry {
     }
 
     /** Public seam for factories that are initialized after client setup. */
-    public static void setBulletRenderer(ResourceLocation id, BulletTracer renderer) { if (id != null) BULLETS.put(id, renderer); }
-    public static void setBeamRenderer(ResourceLocation id, BeamTracer renderer) { if (id != null) BEAMS.put(id, renderer); }
+    public static void setBulletRenderer(Identifier id, BulletTracer renderer) { if (id != null) BULLETS.put(id, renderer); }
+    public static void setBeamRenderer(Identifier id, BeamTracer renderer) { if (id != null) BEAMS.put(id, renderer); }
 
     public static void init() {
         if (initialized) return;
@@ -132,36 +132,36 @@ public final class TracerRegistry {
                 "bmg50_equestrian");
         // 1.7 LegoClient.RENDER_BIG_NUKE (GunFactoryClient: folly_nuke): scale 0.5, rotate 90 on Z, rocket_mirv skin.
         register(model("models/projectiles/projectiles.obj", "textures/models/projectiles/rocket_mirv.png", "MissileMIRV", 0.5F,
-                pose -> pose.mulPose(Axis.ZP.rotationDegrees(90F))), "folly_nuke");
+                pose -> pose.rotate(Axis.ZP.rotationDegrees(90F))), "folly_nuke");
         register(model("models/projectiles/projectiles.obj", "textures/models/projectiles/grenade.png", "Grenade", 0.25F,
-                pose -> pose.mulPose(Axis.ZP.rotationDegrees(90F))), "nuke_tots", "g40_he", "g40_heat", "g40_demo",
+                pose -> pose.rotate(Axis.ZP.rotationDegrees(90F))), "nuke_tots", "g40_he", "g40_heat", "g40_demo",
                 "g40_inc", "g40_phosphorus", "shell_normal", "shell_explosive", "shell_ap", "shell_du", "shell_w9",
                 "hell_pellet");
         register(model("models/weapons/fatman.obj", "textures/models/weapons/fatman_mininuke.png", "MiniNuke", 0.125F,
-                pose -> { pose.mulPose(Axis.YN.rotationDegrees(90F)); pose.translate(0F, -1F, 1F); }),
+                pose -> { pose.rotate(Axis.YN.rotationDegrees(90F)); pose.translate(0F, -1F, 1F); }),
                 "nuke_standard", "nuke_demo", "nuke_high");
         register(model("models/weapons/fatman.obj", "textures/models/weapons/fatman_submunition.png", "MiniNuke", 0.0625F,
-                pose -> { pose.mulPose(Axis.YN.rotationDegrees(90F)); pose.translate(0F, -1F, 1F); }), "cluster_submunition");
+                pose -> { pose.rotate(Axis.YN.rotationDegrees(90F)); pose.translate(0F, -1F, 1F); }), "cluster_submunition");
         register(rocketModel("models/weapons/panzerschreck.obj", "textures/models/weapons/panzerschreck.png", "Rocket", 0.125F,
-                pose -> { pose.mulPose(Axis.YN.rotationDegrees(90F)); pose.translate(0F, 0F, 3.5F); }), "nuke_hive");
+                pose -> { pose.rotate(Axis.YN.rotationDegrees(90F)); pose.translate(0F, 0F, 3.5F); }), "nuke_hive");
         // 1.7 LegoClient.RENDER_NUKE_BALEFIRE: the shell through ItemRenderFatMan.renderBalefire, glint included
         register(balefireNuke(), "nuke_balefire");
         register(model("models/weapons/charge_thrower.obj", "textures/models/weapons/charge_thrower_mortar.png", "Mortar", 0.125F,
-                pose -> { pose.mulPose(Axis.YN.rotationDegrees(90F)); pose.mulPose(Axis.ZP.rotationDegrees(180F)); pose.translate(0F, 0F, -6F); }),
+                pose -> { pose.rotate(Axis.YN.rotationDegrees(90F)); pose.rotate(Axis.ZP.rotationDegrees(180F)); pose.translate(0F, 0F, -6F); }),
                 "ct_mortar", "ct_mortar_charge");
         register(new HookWire(model("models/weapons/charge_thrower.obj", "textures/models/weapons/charge_thrower_hook.png", "Hook", 0.125F,
-                pose -> { pose.mulPose(Axis.YN.rotationDegrees(90F)); pose.mulPose(Axis.ZP.rotationDegrees(180F)); pose.translate(0F, 0F, -6F); })), "ct_hook");
+                pose -> { pose.rotate(Axis.YN.rotationDegrees(90F)); pose.rotate(Axis.ZP.rotationDegrees(180F)); pose.translate(0F, 0F, -6F); })), "ct_hook");
         register(model("models/weapons/panzerschreck.obj", "textures/models/weapons/panzerschreck.png", "Rocket", 0.125F,
-                pose -> { pose.mulPose(Axis.YN.rotationDegrees(90F)); pose.translate(0F, 0F, 3.5F); }), "rocket_rpzb_he",
+                pose -> { pose.rotate(Axis.YN.rotationDegrees(90F)); pose.translate(0F, 0F, 3.5F); }), "rocket_rpzb_he",
                 "rocket_rpzb_heat", "rocket_rpzb_demo", "rocket_rpzb_inc", "rocket_rpzb_phosphorus",
                 "rocket_ncrpa_he", "rocket_ncrpa_heat", "rocket_ncrpa_demo", "rocket_ncrpa_inc", "rocket_ncrpa_phosphorus",
                 "rocket_ncrpa_steer_he", "rocket_ncrpa_steer_heat", "rocket_ncrpa_steer_demo", "rocket_ncrpa_steer_inc",
                 "rocket_ncrpa_steer_phosphorus");
         register(rocketModel("models/weapons/missile_launcher.obj", "textures/models/weapons/missile_launcher.png", "Missile", 0.25F,
-                pose -> { pose.mulPose(Axis.YN.rotationDegrees(90F)); pose.translate(0F, -1F, -4.5F); }), "rocket_ml_he",
+                pose -> { pose.rotate(Axis.YN.rotationDegrees(90F)); pose.translate(0F, -1F, -4.5F); }), "rocket_ml_he",
                 "rocket_ml_heat", "rocket_ml_demo", "rocket_ml_inc", "rocket_ml_phosphorus");
         register(rocketModel("models/projectiles/projectiles.obj", "textures/models/projectiles/rocket.png", "Rocket", 1F,
-                pose -> pose.mulPose(Axis.ZP.rotationDegrees(90F))), "rocket_qd_he", "rocket_qd_heat",
+                pose -> pose.rotate(Axis.ZP.rotationDegrees(90F))), "rocket_qd_he", "rocket_qd_heat",
                 "rocket_qd_demo", "rocket_qd_inc", "rocket_qd_phosphorus");
         register(microRocket(), "rocket_ff");
         register(model("models/projectiles/deb_graphite.obj", "textures/entity/rbmk_debris/graphite.png",
@@ -198,10 +198,10 @@ public final class TracerRegistry {
         int rendered = 0;
         int intentional = 0;
         int foreign = 0;
-        List<ResourceLocation> missing = new ArrayList<>();
+        List<Identifier> missing = new ArrayList<>();
         for (BulletConfig config :
                 BulletConfigs.all()) {
-            ResourceLocation id = config.id;
+            Identifier id = config.id;
             if (id == null) {
                 Constants.LOG.error("Bullet config has no registry id and cannot have a tracer: {}", config);
                 continue;
@@ -237,14 +237,14 @@ public final class TracerRegistry {
         for (String id : ids) setBeamRenderer(Ids.of("geontm", id), tracer);
     }
 
-    /** One tracer for several rounds, any namespace (an addon's {@code BulletConfigs.register(ResourceLocation, …)} ids). */
-    public static void register(BulletTracer tracer, ResourceLocation... ids) {
-        for (ResourceLocation id : ids) setBulletRenderer(id, tracer);
+    /** One tracer for several rounds, any namespace (an addon's {@code BulletConfigs.register(Identifier, …)} ids). */
+    public static void register(BulletTracer tracer, Identifier... ids) {
+        for (Identifier id : ids) setBulletRenderer(id, tracer);
     }
 
     /** One beam for several rounds, any namespace. */
-    public static void registerBeam(BeamTracer tracer, ResourceLocation... ids) {
-        for (ResourceLocation id : ids) setBeamRenderer(id, tracer);
+    public static void registerBeam(BeamTracer tracer, Identifier... ids) {
+        for (Identifier id : ids) setBeamRenderer(id, tracer);
     }
 
     private static BulletTracer model(String modelId, String textureId, String part, float scale,
@@ -257,7 +257,7 @@ public final class TracerRegistry {
      * after {@code transform}, textured cutout, lit by the projectile. Public with full ids so an addon's rounds can
      * use their own models.
      */
-    public static BulletTracer model(ResourceLocation model, ResourceLocation texture, String part, float scale,
+    public static BulletTracer model(Identifier model, Identifier texture, String part, float scale,
             Consumer<PoseStack> transform) {
         return (state, pose, sink) -> {
             pose.pushPose();
@@ -274,13 +274,13 @@ public final class TracerRegistry {
      * drawn over the same triangles ({@link fr.geoventure.geontm.client.render.BalefireGlint}).
      */
     private static BulletTracer balefireNuke() {
-        ResourceLocation modelId = Ids.of("geontm", "models/weapons/fatman.obj");
-        ResourceLocation texture = Ids.of("geontm", "textures/models/weapons/fatman_balefire.png");
+        Identifier modelId = Ids.of("geontm", "models/weapons/fatman.obj");
+        Identifier texture = Ids.of("geontm", "textures/models/weapons/fatman_balefire.png");
         return (state, pose, sink) -> {
             Geometry nuke = model(modelId).part("MiniNuke");
             pose.pushPose();
             pose.scale(0.125F, 0.125F, 0.125F);
-            pose.mulPose(Axis.YN.rotationDegrees(90F));
+            pose.rotate(Axis.YN.rotationDegrees(90F));
             pose.translate(0F, -1F, 1F);
             sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutout(texture),
                     (p, buffer) -> nuke.draw(p, buffer, state.lightCoords, OverlayTexture.NO_OVERLAY, -1));
@@ -309,14 +309,14 @@ public final class TracerRegistry {
     /** 1.7 {@code RENDER_FLIEGERFAUST}: a stretched grenade and a small yellow flare that faces the camera. */
     private static BulletTracer microRocket() {
         BulletTracer body = model("models/projectiles/projectiles.obj", "textures/models/projectiles/grenade.png", "Grenade", 1F,
-                pose -> { pose.scale(1F, 0.125F, 0.125F); pose.mulPose(Axis.ZP.rotationDegrees(90F)); pose.translate(0F, 0.25F, 0F); });
+                pose -> { pose.scale(1F, 0.125F, 0.125F); pose.rotate(Axis.ZP.rotationDegrees(90F)); pose.translate(0F, 0.25F, 0F); });
         return (state, pose, sink) -> {
             body.draw(state, pose, sink);
             if (state.cameraOrientation == null) return;
             pose.pushPose();
-            pose.mulPose(Axis.ZN.rotationDegrees(state.pitch + 180F));
-            pose.mulPose(Axis.YN.rotationDegrees(state.yaw - 90F));
-            pose.mulPose(state.cameraOrientation);
+            pose.rotate(Axis.ZN.rotationDegrees(state.pitch + 180F));
+            pose.rotate(Axis.YN.rotationDegrees(state.yaw - 90F));
+            pose.rotate(state.cameraOrientation);
             sink.submitCustomGeometry(pose, CompatRenderTypes.flare(FLARE), (p, buffer) -> {
                 flareQuad(p, buffer, 0.375F, 1F, 0.875F, 0.25F, 0.125F);
                 flareQuad(p, buffer, 0.1875F, 1F, 1F, 1F, 0.25F);
@@ -325,7 +325,7 @@ public final class TracerRegistry {
         };
     }
 
-    private static WavefrontObj model(ResourceLocation id) {
+    private static WavefrontObj model(Identifier id) {
         return MODELS.computeIfAbsent(id, WavefrontObj::load);
     }
 
@@ -336,7 +336,7 @@ public final class TracerRegistry {
             float scale = (float) (Math.min(5D, (state.age - 2F) * 0.5D) * (0.8D + Math.random() * 0.4D));
             Quaternionf camera = state.cameraOrientation;
             pose.pushPose();
-            pose.mulPose(camera);
+            pose.rotate(camera);
             sink.submitCustomGeometry(pose, CompatRenderTypes.flare(FLARE), (p, buffer) -> {
                 flareQuad(p, buffer, scale, red, green, blue, 0.5F);
                 flareQuad(p, buffer, scale * 0.5F, 1F, 1F, 1F, 0.75F);
@@ -455,8 +455,8 @@ public final class TracerRegistry {
 
     /** 1.7's beam frame: +Y runs along the beam, so a radial scale only widens it. */
     private static void alongBeam(BeamProjectileRenderer.State state, PoseStack pose) {
-        pose.mulPose(Axis.YP.rotationDegrees(180F - state.yaw));
-        pose.mulPose(Axis.XP.rotationDegrees(-state.pitch - 90F));
+        pose.rotate(Axis.YP.rotationDegrees(180F - state.yaw));
+        pose.rotate(Axis.XP.rotationDegrees(-state.pitch - 90F));
     }
 
     private static void beam(BeamProjectileRenderer.State state, PoseStack pose, SubmitSink sink, int start, float size,
@@ -471,7 +471,7 @@ public final class TracerRegistry {
             int light) {
         pose.scale(radial, 1F, radial);
         pose.translate(0F, (float) state.length, 0F);
-        pose.mulPose(Axis.ZN.rotationDegrees(90F));
+        pose.rotate(Axis.ZN.rotationDegrees(90F));
         bulletStandard(pose, sink, (float) state.length, dark, light, 0xF000F0);
     }
 
@@ -544,7 +544,7 @@ public final class TracerRegistry {
             if (state.cameraOrientation != null) {
                 float scale = (1F - age) * 7.5F + 1.5F;
                 pose.pushPose();
-                pose.mulPose(state.cameraOrientation);
+                pose.rotate(state.cameraOrientation);
                 sink.submitCustomGeometry(pose, CompatRenderTypes.flare(FLARE), (p, buffer) -> {
                     flareQuad(p, buffer, scale, 1F, 1F, 1F, 0.5F * age);
                     flareQuad(p, buffer, scale * 0.5F, 1F, 1F, 1F, 0.75F * age);

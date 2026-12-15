@@ -11,7 +11,7 @@ import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.world.TimeOfDay;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -30,8 +30,8 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderGunEgon implements CustomItemRenderer {
 
-    static final ResourceLocation HOSE = tex("textures/models/weapons/egon_hose.png");
-    static final ResourceLocation DISPLAY = tex("textures/models/weapons/egon_display.png");
+    static final Identifier HOSE = tex("textures/models/weapons/egon_hose.png");
+    static final Identifier DISPLAY = tex("textures/models/weapons/egon_display.png");
 
     private final WavefrontObj hose = obj("models/weapons/egon_hose.obj");
 
@@ -66,8 +66,8 @@ final class ItemRenderGunEgon implements CustomItemRenderer {
             case FIRST_PERSON_RIGHT_HAND -> {
                 pose.scale(0.5F, 0.4F, 0.5F);
                 pose.translate(-2D, -0.5D, 3D);
-                pose.mulPose(Axis.XP.rotationDegrees(90F));
-                pose.mulPose(Axis.ZP.rotationDegrees(-90F));
+                pose.rotate(Axis.XP.rotationDegrees(90F));
+                pose.rotate(Axis.ZP.rotationDegrees(-90F));
                 float partial = Frames.partialTick();
                 var level = Minecraft.getInstance().level;
                 float time = level == null ? 0F : TimeOfDay.get(level) + partial;
@@ -75,22 +75,22 @@ final class ItemRenderGunEgon implements CustomItemRenderer {
                 float[] offset = GluonGunClient.getOffset(time);
                 float[] jitter = GluonGunClient.getJitter(time);
                 pose.translate(offset[0] * fade - jitter[1] * fade * 0.1F, offset[1] * fade * fade - jitter[0] * fade * 0.05F, 0F);
-                pose.mulPose(Axis.XP.rotationDegrees(jitter[0] * fade));
-                pose.mulPose(Axis.YP.rotationDegrees(jitter[1] * fade));
+                pose.rotate(Axis.XP.rotationDegrees(jitter[0] * fade));
+                pose.rotate(Axis.YP.rotationDegrees(jitter[1] * fade));
                 float rec = -Mth.sin(Math.min(fade * 1.5F, 1F));
                 pose.translate(0F, 0F, rec * 1.5F);
-                pose.mulPose(Axis.XP.rotationDegrees(7 * rec));
+                pose.rotate(Axis.XP.rotationDegrees(7 * rec));
             }
             case THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND, HEAD, FIXED, GROUND -> {
                 pose.translate(0.5D, 0.55D, 0.7D);
-                pose.mulPose(Axis.YP.rotationDegrees(180F));
+                pose.rotate(Axis.YP.rotationDegrees(180F));
                 pose.scale(0.125F, 0.125F, 0.125F);
             }
             case GUI -> {
                 pose.translate(0.4D, 0D, 0.5D);
                 pose.scale(0.15F, 0.15F, 0.15F);
-                pose.mulPose(Axis.YP.rotationDegrees(45F));
-                pose.mulPose(Axis.XP.rotationDegrees(45F));
+                pose.rotate(Axis.YP.rotationDegrees(45F));
+                pose.rotate(Axis.XP.rotationDegrees(45F));
             }
             default -> { }
         }
@@ -105,7 +105,7 @@ final class ItemRenderGunEgon implements CustomItemRenderer {
     private static void muzzle(PoseStack pose, SubmitSink sink) {
         if (GluonGunClient.MUZZLE.isEmpty()) return;
         float partial = Frames.partialTick();
-        for (var texture : new ResourceLocation[] {GluonGunClient.MUZZLE_SMOKE, GluonGunClient.MUZZLE_GLOW}) {
+        for (var texture : new Identifier[] {GluonGunClient.MUZZLE_SMOKE, GluonGunClient.MUZZLE_GLOW}) {
             sink.submitCustomGeometry(pose, CompatRenderTypes.plasmaGlow(texture), (p, buffer) -> {
                 for (GluonGunClient.MuzzleSmoke smoke : GluonGunClient.MUZZLE) {
                     if (smoke.texture != texture) continue;

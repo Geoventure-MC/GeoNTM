@@ -28,13 +28,13 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -63,11 +63,11 @@ public final class JetpackClientVisuals {
     public static final String BJ = "bj";
     public static final String DNS = "dns";
 
-    static final ResourceLocation JETPACK_MODEL = Ids.of("geontm", "models/armor/jetpack.obj");
-    static final ResourceLocation BJ_MODEL = Ids.of("geontm", "models/armor/bj.obj");
-    static final ResourceLocation WINGS_MODEL = Ids.of("geontm", "models/armor/murk.obj");
-    private static final ResourceLocation MASK = Ids.of("geontm", "textures/models/bfg/fresnel_ms.png");
-    private static final ResourceLocation NOISE = Ids.of("geontm", "textures/misc/noise_2.png");
+    static final Identifier JETPACK_MODEL = Ids.of("geontm", "models/armor/jetpack.obj");
+    static final Identifier BJ_MODEL = Ids.of("geontm", "models/armor/bj.obj");
+    static final Identifier WINGS_MODEL = Ids.of("geontm", "models/armor/murk.obj");
+    private static final Identifier MASK = Ids.of("geontm", "textures/models/bfg/fresnel_ms.png");
+    private static final Identifier NOISE = Ids.of("geontm", "textures/misc/noise_2.png");
 
     private static JetpackColladaModel gliderModel;
     /** Harness only, see {@link #init}. */
@@ -568,12 +568,12 @@ public final class JetpackClientVisuals {
 
     private static void applyGliderRoot(PoseStack pose, boolean sneaking) {
         pose.translate(0F, 0.9F, 1.25F);
-        pose.mulPose(Axis.YP.rotationDegrees(180F));
-        pose.mulPose(Axis.ZP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(180F));
+        pose.rotate(Axis.ZP.rotationDegrees(180F));
         pose.scale(0.25F, 0.25F, 0.25F);
         if (sneaking) {
             pose.translate(0F, 5.4F, 1F);
-            pose.mulPose(Axis.XP.rotation(0.5F));
+            pose.rotate(Axis.XP.rotation(0.5F));
             pose.translate(0F, -4F, 0F);
         }
     }
@@ -590,16 +590,16 @@ public final class JetpackClientVisuals {
             float amount = Mth.clamp((float) Math.sqrt(motionX * motionX + motionZ * motionZ), 0F, 2F);
             Quaternionf rotation = new Quaternionf().fromAxisAngleRad(
                     (float) Math.sin(angle), 0F, (float) Math.cos(angle), amount * (float) Math.toRadians(22.5D));
-            pose.mulPose(rotation);
+            pose.rotate(rotation);
             return;
         }
         JetpackClientBridge.Fuel fuel = fuel(player);
         if (fuel == null || fuel.amount() <= 0) return;
         float renderYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);
-        pose.mulPose(Axis.YP.rotationDegrees(180F - renderYaw));
+        pose.rotate(Axis.YP.rotationDegrees(180F - renderYaw));
         float time = state.jetpackFlyTime() + partialTick;
         float mult = Mth.clamp(time * time * 0.5F / 100F, 0F, 1F);
-        pose.mulPose(Axis.XP.rotationDegrees((-player.getXRot() - 90F) * mult));
+        pose.rotate(Axis.XP.rotationDegrees((-player.getXRot() - 90F) * mult));
         Vec3 look = player.getViewVector(partialTick);
         float lookLength = (float) Math.sqrt(look.x * look.x + look.z * look.z);
         if (lookLength > 0F) {
@@ -611,11 +611,11 @@ public final class JetpackClientVisuals {
             float angle = (float) Math.acos(dot);
             if (!Float.isNaN(angle)) {
                 float cross = lookZ * bodyX - bodyZ * lookX;
-                pose.mulPose(Axis.YP.rotationDegrees(
+                pose.rotate(Axis.YP.rotationDegrees(
                         (float) Math.toDegrees(angle) * Math.signum(cross) * mult));
             }
         }
-        pose.mulPose(Axis.YP.rotationDegrees(-(180F - renderYaw)));
+        pose.rotate(Axis.YP.rotationDegrees(-(180F - renderYaw)));
     }
 
     private static boolean flying(Player player) {

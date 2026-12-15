@@ -11,7 +11,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import java.util.Random;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /**
@@ -41,7 +41,7 @@ public class RenderFBIDrone extends CompatEntityRenderer<EntityFBIDrone, RenderF
         int light = state.lightCoords;
         poseStack.pushPose();
         poseStack.translate(0D, 0.25D, 0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
         sink.submitCustomGeometry(poseStack, type, (pose, buffer) ->
                 NtmEntityModels.QUADCOPTER.renderAll(pose, buffer, light, OverlayTexture.NO_OVERLAY, true));
         poseStack.popPose();

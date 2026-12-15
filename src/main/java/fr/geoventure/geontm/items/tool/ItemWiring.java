@@ -31,7 +31,7 @@ public class ItemWiring extends CompatItem {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
-        if (player == null || player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (player == null || player.isShiftKeyDown()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
@@ -42,7 +42,7 @@ public class ItemWiring extends CompatItem {
         if (core != null) pos = core;
 
         BlockEntity te = level.getBlockEntity(pos);
-        if (!(te instanceof TileEntityPylonBase second)) return InteractionResult.PASS;
+        if (!(te instanceof TileEntityPylonBase second)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         BlockPos start = ModEnergyNetContent.WIRE_START.get(stack).orElse(null);
         if (start == null) {

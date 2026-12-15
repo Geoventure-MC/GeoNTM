@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
@@ -41,8 +41,8 @@ public class RenderPlasticBag extends CompatEntityRenderer<EntityPlasticBag, Ren
     public void submit(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         int light = state.lightCoords;
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw + 90F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.tilt));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw + 90F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.tilt));
         sink.submitCustomGeometry(poseStack, type, (pose, buffer) ->
                 NtmEntityModels.PLASTIC_BAG.renderAll(pose, buffer, light, OverlayTexture.NO_OVERLAY, true));
         poseStack.popPose();

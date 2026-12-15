@@ -21,7 +21,7 @@ import fr.geoventure.geocore.render.gem.Geometry;
 import fr.geoventure.geocore.render.gem.Quads;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -46,23 +46,23 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         final List<Entry> entries = new ArrayList<>();
     }
 
-    private static final ResourceLocation NCR_HELMET = Ids.of("geontm", "textures/armor/ncrpa_helmet.png");
-    private static final ResourceLocation NCR_CHEST = Ids.of("geontm", "textures/armor/ncrpa_chest.png");
-    private static final ResourceLocation NCR_ARM = Ids.of("geontm", "textures/armor/ncrpa_arm.png");
-    private static final ResourceLocation NCR_LEG = Ids.of("geontm", "textures/armor/ncrpa_leg.png");
-    private static final ResourceLocation MINI_NUKE = Ids.of("geontm", "textures/models/projectiles/mini_nuke.png");
-    private static final ResourceLocation MARESLEG = Ids.of("geontm", "textures/models/weapons/maresleg.png");
+    private static final Identifier NCR_HELMET = Ids.of("geontm", "textures/armor/ncrpa_helmet.png");
+    private static final Identifier NCR_CHEST = Ids.of("geontm", "textures/armor/ncrpa_chest.png");
+    private static final Identifier NCR_ARM = Ids.of("geontm", "textures/armor/ncrpa_arm.png");
+    private static final Identifier NCR_LEG = Ids.of("geontm", "textures/armor/ncrpa_leg.png");
+    private static final Identifier MINI_NUKE = Ids.of("geontm", "textures/models/projectiles/mini_nuke.png");
+    private static final Identifier MARESLEG = Ids.of("geontm", "textures/models/weapons/maresleg.png");
     // 1.7 ItemGunBaseNT's constructor: every Sedna gun's IIcon is gun_darter; only gun_pa_ranged renames it
-    private static final ResourceLocation GUN_ICON = Ids.of("geontm", "textures/items/gun_darter.png");
-    private static final ResourceLocation PA_RANGED_ICON = Ids.of("geontm", "textures/items/gun_pa_ranged.png");
+    private static final Identifier GUN_ICON = Ids.of("geontm", "textures/items/gun_darter.png");
+    private static final Identifier PA_RANGED_ICON = Ids.of("geontm", "textures/items/gun_pa_ranged.png");
     private static final Geometry ICON_2D = itemIn2D("geontm:loot_icon_2d", 16, 16, 0.0625F);
 
     private WavefrontObj ncr;
     private WavefrontObj trenchmaster;
-    private static final ResourceLocation TRENCH_HELMET = Ids.of("geontm", "textures/armor/trenchmaster_helmet.png");
-    private static final ResourceLocation TRENCH_CHEST = Ids.of("geontm", "textures/armor/trenchmaster_chest.png");
-    private static final ResourceLocation TRENCH_ARM = Ids.of("geontm", "textures/armor/trenchmaster_arm.png");
-    private static final ResourceLocation TRENCH_LEG = Ids.of("geontm", "textures/armor/trenchmaster_leg.png");
+    private static final Identifier TRENCH_HELMET = Ids.of("geontm", "textures/armor/trenchmaster_helmet.png");
+    private static final Identifier TRENCH_CHEST = Ids.of("geontm", "textures/armor/trenchmaster_chest.png");
+    private static final Identifier TRENCH_ARM = Ids.of("geontm", "textures/armor/trenchmaster_arm.png");
+    private static final Identifier TRENCH_LEG = Ids.of("geontm", "textures/armor/trenchmaster_leg.png");
     private WavefrontObj projectiles;
     private WavefrontObj maresleg;
 
@@ -99,7 +99,7 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         }
     }
 
-    private static void draw(SubmitSink sink, PoseStack pose, ResourceLocation texture, Geometry geometry, int light) {
+    private static void draw(SubmitSink sink, PoseStack pose, Identifier texture, Geometry geometry, int light) {
         sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutoutNoCull(texture),
                 (p, buffer) -> geometry.draw(p, buffer, light, OverlayTexture.NO_OVERLAY, -1));
     }
@@ -121,9 +121,9 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
                     if (maresleg == null) maresleg = WavefrontObj.load(Ids.of("geontm", "models/weapons/maresleg.obj"));
                     pose.scale(0.125F, 0.125F, 0.125F);
                     pose.translate(3, 0, 0);
-                    pose.mulPose(Axis.YP.rotationDegrees(25));
-                    pose.mulPose(Axis.XP.rotationDegrees(90));
-                    pose.mulPose(Axis.YP.rotationDegrees(90));
+                    pose.rotate(Axis.YP.rotationDegrees(25));
+                    pose.rotate(Axis.XP.rotationDegrees(90));
+                    pose.rotate(Axis.YP.rotationDegrees(90));
                     draw(sink, pose, MARESLEG, maresleg.all(), light);
                 }
                 case TRENCHMASTER -> {
@@ -139,7 +139,7 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
                     // path - so it lies here as the shared gun_darter sprite, the same half-block flat icon
                     pose.translate(0.25, 0, 0.25);
                     pose.scale(0.5F, 0.5F, 0.5F);
-                    pose.mulPose(Axis.XP.rotationDegrees(90));
+                    pose.rotate(Axis.XP.rotationDegrees(90));
                     boolean paRanged = BuiltInRegistries.ITEM.getKey(entry.item()).getPath().equals("gun_pa_ranged");
                     draw(sink, pose, paRanged ? PA_RANGED_ICON : GUN_ICON, ICON_2D, light);
                 }
@@ -147,7 +147,7 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
                     // 1.7 renderItemIn2D: the icon lying in the quarter-block corner, 1/16 thick
                     pose.translate(0.25, 0, 0.25);
                     pose.scale(0.5F, 0.5F, 0.5F);
-                    pose.mulPose(Axis.XP.rotationDegrees(90));
+                    pose.rotate(Axis.XP.rotationDegrees(90));
                     pose.translate(0.5, 0.5, -0.03125);
                     sink.submitItem(pose, entry.stack(), light, OverlayTexture.NO_OVERLAY, 0);
                 }
@@ -209,7 +209,7 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         pose.pushPose();
         pose.translate(0.5, 1.5, 0.5);
         pose.scale(0.0625F, 0.0625F, 0.0625F);
-        pose.mulPose(Axis.XP.rotationDegrees(180));
+        pose.rotate(Axis.XP.rotationDegrees(180));
         if (item == ModArmorSetItems.trenchmaster_helmet.get()) {
             sink.submitCustomGeometry(pose, CompatRenderTypes.entityTranslucent(TRENCH_HELMET),
                     (p, buffer) -> trenchmaster.part("Helmet").draw(p, buffer, light, OverlayTexture.NO_OVERLAY, -1));
@@ -220,7 +220,7 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         if (item == ModArmorSetItems.trenchmaster_plate.get()) {
             draw(sink, pose, TRENCH_CHEST, trenchmaster.part("Chest"), light);
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-3));
+            pose.rotate(Axis.XP.rotationDegrees(-3));
             draw(sink, pose, TRENCH_ARM, trenchmaster.part("LeftArm"), light);
             draw(sink, pose, TRENCH_ARM, trenchmaster.part("RightArm"), light);
             pose.popPose();
@@ -228,14 +228,14 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         if (item == ModArmorSetItems.trenchmaster_legs.get()) {
             draw(sink, pose, TRENCH_LEG, trenchmaster.part("LeftLeg"), light);
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-0.1F));
+            pose.rotate(Axis.XP.rotationDegrees(-0.1F));
             draw(sink, pose, TRENCH_LEG, trenchmaster.part("RightLeg"), light);
             pose.popPose();
         }
         if (item == ModArmorSetItems.trenchmaster_boots.get()) {
             draw(sink, pose, TRENCH_LEG, trenchmaster.part("LeftBoot"), light);
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-0.1F));
+            pose.rotate(Axis.XP.rotationDegrees(-0.1F));
             draw(sink, pose, TRENCH_LEG, trenchmaster.part("RightBoot"), light);
             pose.popPose();
         }
@@ -246,7 +246,7 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         pose.pushPose();
         pose.translate(0.5, 1.5, 0.5);
         pose.scale(0.0625F, 0.0625F, 0.0625F);
-        pose.mulPose(Axis.XP.rotationDegrees(180));
+        pose.rotate(Axis.XP.rotationDegrees(180));
         if (item == ModArmorItems.ncrpa_helmet.get()) {
             sink.submitCustomGeometry(pose, CompatRenderTypes.entityTranslucent(NCR_HELMET),
                     (p, buffer) -> ncr.part("Helmet").draw(p, buffer, light, OverlayTexture.NO_OVERLAY, -1));
@@ -257,7 +257,7 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         if (item == ModArmorItems.ncrpa_plate.get()) {
             draw(sink, pose, NCR_CHEST, ncr.part("Chest"), light);
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-3));
+            pose.rotate(Axis.XP.rotationDegrees(-3));
             draw(sink, pose, NCR_ARM, ncr.part("LeftArm"), light);
             draw(sink, pose, NCR_ARM, ncr.part("RightArm"), light);
             pose.popPose();
@@ -265,14 +265,14 @@ public class RenderLoot implements CompatBER<TileEntityLoot, RenderLoot.State> {
         if (item == ModArmorItems.ncrpa_legs.get()) {
             draw(sink, pose, NCR_LEG, ncr.part("LeftLeg"), light);
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-0.1F));
+            pose.rotate(Axis.XP.rotationDegrees(-0.1F));
             draw(sink, pose, NCR_LEG, ncr.part("RightLeg"), light);
             pose.popPose();
         }
         if (item == ModArmorItems.ncrpa_boots.get()) {
             draw(sink, pose, NCR_LEG, ncr.part("LeftBoot"), light);
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-0.1F));
+            pose.rotate(Axis.XP.rotationDegrees(-0.1F));
             draw(sink, pose, NCR_LEG, ncr.part("RightBoot"), light);
             pose.popPose();
         }

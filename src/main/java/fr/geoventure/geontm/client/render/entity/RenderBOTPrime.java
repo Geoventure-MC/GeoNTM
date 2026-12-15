@@ -14,9 +14,9 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 
@@ -30,7 +30,7 @@ public class RenderBOTPrime<T extends EntityWormBaseNT> extends CompatEntityRend
     private final WavefrontObj mesh;
     private final RenderType type;
 
-    private RenderBOTPrime(EntityRendererProvider.Context context, WavefrontObj mesh, ResourceLocation texture) {
+    private RenderBOTPrime(EntityRendererProvider.Context context, WavefrontObj mesh, Identifier texture) {
         super(context);
         this.mesh = mesh;
         this.type = CompatRenderTypes.entityCutoutNoCull(texture);
@@ -68,8 +68,8 @@ public class RenderBOTPrime<T extends EntityWormBaseNT> extends CompatEntityRend
     public void submit(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         int light = state.lightCoords;
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch - 90F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch - 90F));
         sink.submitCustomGeometry(poseStack, this.type, (pose, buffer) ->
                 this.mesh.renderAll(pose, buffer, light, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();

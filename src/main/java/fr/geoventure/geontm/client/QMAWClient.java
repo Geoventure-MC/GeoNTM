@@ -48,7 +48,7 @@ public final class QMAWClient {
         if (params.has("open")) {
             QuickManualAndWiki page = QMAWLoader.qmaw.get(params.get("open").getAsString());
             json.addProperty("opened", page != null);
-            if (page != null) mc.setScreen(new GuiQMAW(page));
+            if (page != null) mc.gui.setScreen(new GuiQMAW(page));
         }
         json.addProperty("pages", QMAWLoader.qmaw.size());
         json.addProperty("files", QMAWLoader.sourceFiles);
@@ -57,7 +57,7 @@ public final class QMAWClient {
         JsonArray unresolved = new JsonArray();
         QMAWLoader.unresolvedTriggers.forEach(unresolved::add);
         json.add("unresolved_list", unresolved);
-        if (mc.screen instanceof GuiQMAW gui) {
+        if (mc.gui.screen() instanceof GuiQMAW gui) {
             json.addProperty("page", gui.pageId());
             JsonArray lines = new JsonArray();
             for (List<String> line : gui.describeLines()) {
@@ -81,7 +81,7 @@ public final class QMAWClient {
         lines.add(Component.translatable("qmaw.tab", GeoNtmKeybindsClient.qmawKey.getTranslatedKeyMessage())
                 .withStyle(ChatFormatting.YELLOW));
         lastManual = manual;
-        lastManualScreen = Minecraft.getInstance().screen;
+        lastManualScreen = Minecraft.getInstance().gui.screen();
     }
 
     private static void openPending() {
@@ -105,8 +105,8 @@ public final class QMAWClient {
         qmawWasDown = true;
         // 1.7 opened the manual only without Left Shift; with it the key opens a presentation (CanneryClient).
         if (CanneryClient.shiftHeld()) return;
-        if (mc.screen == null || mc.screen != lastManualScreen || mc.player == null || lastManual == null) return;
+        if (mc.gui.screen() == null || mc.gui.screen() != lastManualScreen || mc.player == null || lastManual == null) return;
         mc.player.closeContainer();
-        mc.setScreen(new GuiQMAW(lastManual));
+        mc.gui.setScreen(new GuiQMAW(lastManual));
     }
 }

@@ -50,7 +50,7 @@ public final class JetpackGliderItemModel {
     public void submitRaw(PoseStack pose, SubmitSink sink, int light, int overlay) {
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(155F));
+        pose.rotate(Axis.YP.rotationDegrees(155F));
         pose.scale(scale, scale, scale);
         pose.translate(-center.x, -center.y, -center.z);
         model.submit(pose, sink, light, 1000L, false);

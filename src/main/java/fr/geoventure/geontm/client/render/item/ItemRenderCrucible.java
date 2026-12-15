@@ -9,7 +9,7 @@ import com.mojang.math.Axis;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -42,9 +42,9 @@ import static fr.geoventure.geontm.client.render.item.CustomItemRenderers.*;
  */
 final class ItemRenderCrucible implements CustomItemRenderer {
 
-    static final ResourceLocation HILT = tex("textures/models/weapons/crucible_hilt.png");
-    static final ResourceLocation GUARD = tex("textures/models/weapons/crucible_guard.png");
-    static final ResourceLocation BLADE = tex("textures/models/weapons/crucible_blade.png");
+    static final Identifier HILT = tex("textures/models/weapons/crucible_hilt.png");
+    static final Identifier GUARD = tex("textures/models/weapons/crucible_guard.png");
+    static final Identifier BLADE = tex("textures/models/weapons/crucible_blade.png");
 
     private final WavefrontObj crucible = obj("models/weapons/crucible.obj");
 
@@ -94,13 +94,13 @@ final class ItemRenderCrucible implements CustomItemRenderer {
     private void guardsFolded(PoseStack pose, SubmitSink sink, int light, int overlay) {
         pose.pushPose();
         pose.translate(0D, 3D, 0.5D);
-        pose.mulPose(Axis.XP.rotationDegrees(-90F));
+        pose.rotate(Axis.XP.rotationDegrees(-90F));
         pose.translate(0D, -3D, -0.5D);
         part(pose, sink, crucible, culled(GUARD), "GuardLeft", light, overlay);
         pose.popPose();
         pose.pushPose();
         pose.translate(0D, 3D, -0.5D);
-        pose.mulPose(Axis.XP.rotationDegrees(90F));
+        pose.rotate(Axis.XP.rotationDegrees(90F));
         pose.translate(0D, -3D, 0.5D);
         part(pose, sink, crucible, culled(GUARD), "GuardRight", light, overlay);
         pose.popPose();
@@ -147,8 +147,8 @@ final class ItemRenderCrucible implements CustomItemRenderer {
             }
             case INVENTORY -> {
                 pose.translate(0.15D, 0.15D, 0D);
-                pose.mulPose(Axis.ZP.rotationDegrees(-135F + 90F));
-                pose.mulPose(Axis.YP.rotationDegrees(90F));
+                pose.rotate(Axis.ZP.rotationDegrees(-135F + 90F));
+                pose.rotate(Axis.YP.rotationDegrees(90F));
                 float scale = 0.09F;
                 pose.scale(scale, scale, scale);
                 part(pose, sink, crucible, culled(HILT), "Hilt", light, overlay);

@@ -23,11 +23,11 @@ import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.world.StepHeight;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -42,7 +42,7 @@ public final class ArmorSetClient {
 
     private ArmorSetClient() {}
 
-    private static final ResourceLocation MISC = Ids.of("geontm", "textures/misc/overlay_misc.png");
+    private static final Identifier MISC = Ids.of("geontm", "textures/misc/overlay_misc.png");
     /** 1.7 {@code ServerProxy.ID_FILTER}. */
     private static final int ID_FILTER = 1;
 
@@ -127,7 +127,7 @@ public final class ArmorSetClient {
         }
         // isHeld polls the physical key: on 1.20.1 vanilla gives a key to one mapping only, and the default
         // shares left Shift with sneaking, exactly as upstream did.
-        boolean dash = mc.screen == null && dashKey.isHeld();
+        boolean dash = mc.gui.screen() == null && dashKey.isHeld();
         if (dash != lastDash) {
             // Upstream set the client's own props before sending: the dash impulse is the client's.
             ArmorDashHandler.setKeyPressed(player, dash);
@@ -145,7 +145,7 @@ public final class ArmorSetClient {
     }
 
     /** 1.7 {@code RenderScreenOverlay.renderDashBar}, drawn after the hotbar while dashes are available. */
-    public static void renderDashBar(GuiGraphics graphics) {
+    public static void renderDashBar(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) return;
         ArmorDashHandler.State props = ArmorDashHandler.state(mc.player);

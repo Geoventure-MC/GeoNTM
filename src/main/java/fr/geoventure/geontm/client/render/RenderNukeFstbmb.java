@@ -17,7 +17,7 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -31,7 +31,7 @@ import fr.geoventure.geontm.blocks.bomb.NukeBalefire;
 public class RenderNukeFstbmb extends GemBER<TileEntityNukeBalefire, RenderNukeFstbmb.State> {
 
     private static final WavefrontObj MODEL = WavefrontObj.load(Ids.of(Constants.MOD_ID, "models/bombs/fstbmb.obj"));
-    private static final ResourceLocation TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/bombs/fstbmb.png");
+    private static final Identifier TEXTURE = Ids.of(Constants.MOD_ID, "textures/models/bombs/fstbmb.png");
     /**
      * Legacy facing 2..5 in the port's numbering. 1.7 RenderNukeFstbmb: meta 2 -> 90, 4 -> 180, 3 -> 270,
      * 5 -> 0. Unlike the BlockContainer bombs, NukeBalefire was a rotatable BlockMachineBase whose 1.7
@@ -75,10 +75,10 @@ public class RenderNukeFstbmb extends GemBER<TileEntityNukeBalefire, RenderNukeF
         float f3 = 0.04F;
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(state.yaw));
         pose.translate(0.815F, 0.9275F, 0.5F);
         pose.scale(f3, -f3, f3);
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        pose.rotate(Axis.YP.rotationDegrees(90F));
         pose.translate(0F, 1F, 0F);
         // 1.7 disabled the depth mask for the digits; see-through text is the polygon-offset-free equivalent.
         sink.submitText(pose, font, 0, 0, state.timer, false, Font.DisplayMode.SEE_THROUGH, 0xF000F0, 0xFFFF0000, 0);

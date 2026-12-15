@@ -57,7 +57,7 @@ public class ItemReactorSensor extends CompatItem {
         }
         InteractionResult other = USE.invoker().useOn(context);
         if (other != null) return other;
-        return InteractionResult.PASS;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     /** What the sensor does on a block that is not a research reactor; null means "not mine". */

@@ -28,7 +28,7 @@ import fr.geoventure.geocore.data.DataOut;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
@@ -355,7 +355,7 @@ public class TileEntityFusionTorus extends TileEntityCooledBase implements MenuP
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeBoolean(didProcess);
         buf.writeLong(klystronEnergySync);
@@ -367,7 +367,7 @@ public class TileEntityFusionTorus extends TileEntityCooledBase implements MenuP
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         didProcess = buf.readBoolean();
         klystronEnergy = buf.readLong();

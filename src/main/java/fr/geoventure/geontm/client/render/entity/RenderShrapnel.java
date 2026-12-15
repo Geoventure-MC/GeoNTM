@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.entity.Entity;
 import org.joml.Vector3f;
 
@@ -49,8 +49,8 @@ public class RenderShrapnel<T extends Entity> extends CompatEntityRenderer<T, Re
     @Override
     public void submit(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.XP.rotationDegrees(180F));
-        poseStack.mulPose(Axis.of(TUMBLE).rotationDegrees(state.spin));
+        poseStack.rotate(Axis.XP.rotationDegrees(180F));
+        poseStack.rotate(Axis.of(TUMBLE).rotationDegrees(state.spin));
         poseStack.scale(state.scale, state.scale, state.scale);
         RenderBoxModel.submit(poseStack, sink, TYPE, RenderBoxModel.SHRAPNEL, state.lightCoords);
         poseStack.popPose();

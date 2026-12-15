@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatEntityRenderer;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 
@@ -62,10 +62,10 @@ public class RenderFallingNuke extends CompatEntityRenderer<EntityFallingNuke, R
         int light = state.lightCoords;
         poseStack.pushPose();
         if (state.meta >= 2 && state.meta <= 5) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(facingYaw(state.meta)));
+            poseStack.rotate(Axis.YP.rotationDegrees(facingYaw(state.meta)));
             poseStack.translate(-2.0D, 0.0D, 0.0D);
         }
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch));
         sink.submitCustomGeometry(poseStack, TYPE, (pose, buffer) ->
                 NtmEntityModels.LIL_BOY.renderAll(pose, buffer, light, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();

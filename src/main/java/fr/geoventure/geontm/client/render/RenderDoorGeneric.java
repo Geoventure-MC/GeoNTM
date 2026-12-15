@@ -10,9 +10,9 @@ import fr.geoventure.geocore.render.CameraInfo;
 import fr.geoventure.geocore.render.CompatBER;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -36,23 +36,23 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
     private static final float[] orig = new float[3];
     private static final float[] rot = new float[3];
 
-    private final Map<ResourceLocation, WavefrontObj> models = new HashMap<>();
+    private final Map<Identifier, WavefrontObj> models = new HashMap<>();
     private final Map<String, ClippedObjPart> clipped = new HashMap<>();
     private @Nullable DoorColladaModel seal;
 
-    private WavefrontObj model(ResourceLocation id) {
+    private WavefrontObj model(Identifier id) {
         return models.computeIfAbsent(id, WavefrontObj::load);
     }
 
-    private ClippedObjPart clippedPart(ResourceLocation id, String part) {
+    private ClippedObjPart clippedPart(Identifier id, String part) {
         return clipped.computeIfAbsent(id + "#" + part, key -> new ClippedObjPart(model(id), part));
     }
 
-    private static RenderType cull(ResourceLocation texture) {
+    private static RenderType cull(Identifier texture) {
         return CompatRenderTypes.entityCutoutCull(texture);
     }
 
-    private static RenderType noCull(ResourceLocation texture) {
+    private static RenderType noCull(Identifier texture) {
         return CompatRenderTypes.entityCutoutNoCull(texture);
     }
 
@@ -92,9 +92,9 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         poseStack.translate(0.5, 0, 0.5);
 
         switch (state.facing) {
-            case 2 -> poseStack.mulPose(Axis.YP.rotationDegrees(90));
-            case 4 -> poseStack.mulPose(Axis.YP.rotationDegrees(180));
-            case 3 -> poseStack.mulPose(Axis.YP.rotationDegrees(270));
+            case 2 -> poseStack.rotate(Axis.YP.rotationDegrees(90));
+            case 4 -> poseStack.rotate(Axis.YP.rotationDegrees(180));
+            case 3 -> poseStack.rotate(Axis.YP.rotationDegrees(270));
             default -> { }
         }
 
@@ -133,7 +133,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
             return;
         }
 
-        ResourceLocation modelId = door.getModel();
+        Identifier modelId = door.getModel();
         if (modelId == null) return;
         WavefrontObj model = model(modelId);
         float openTicks = state.openTicks;
@@ -144,7 +144,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
 
             poseStack.pushPose();
             {
-                ResourceLocation texture = door.getTextureForPart(state.skinIndex, partName);
+                Identifier texture = door.getTextureForPart(state.skinIndex, partName);
                 doPartTransform(door, partName, openTicks, false, poseStack);
                 drawPart(model, modelId, partName, texture, clip, poseStack, sink, light, overlay);
 
@@ -154,7 +154,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
 
                     poseStack.pushPose();
                     {
-                        ResourceLocation innerTexture = door.getTextureForPart(state.skinIndex, innerPartName);
+                        Identifier innerTexture = door.getTextureForPart(state.skinIndex, innerPartName);
                         doPartTransform(door, innerPartName, openTicks, true, poseStack);
                         drawPart(model, modelId, innerPartName, innerTexture, clip, poseStack, sink, light, overlay);
                     }
@@ -165,7 +165,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         }
     }
 
-    private void drawPart(WavefrontObj model, ResourceLocation modelId, String part, @Nullable ResourceLocation texture, double[][] clip,
+    private void drawPart(WavefrontObj model, Identifier modelId, String part, @Nullable Identifier texture, double[][] clip,
                           PoseStack poseStack, SubmitSink sink, int light, int overlay) {
         if (texture == null) return;
         if (clip.length == 0) {
@@ -181,9 +181,9 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         door.getOrigin(name, orig);
         door.getRotation(name, openTicks, rot);
         poseStack.translate(orig[0], orig[1], orig[2]);
-        if (rot[0] != 0) poseStack.mulPose(Axis.XP.rotationDegrees(rot[0]));
-        if (rot[1] != 0) poseStack.mulPose(Axis.YP.rotationDegrees(rot[1]));
-        if (rot[2] != 0) poseStack.mulPose(Axis.ZP.rotationDegrees(rot[2]));
+        if (rot[0] != 0) poseStack.rotate(Axis.XP.rotationDegrees(rot[0]));
+        if (rot[1] != 0) poseStack.rotate(Axis.YP.rotationDegrees(rot[1]));
+        if (rot[2] != 0) poseStack.rotate(Axis.ZP.rotationDegrees(rot[2]));
         poseStack.translate(-orig[0] + tran[0], -orig[1] + tran[1], -orig[2] + tran[2]);
     }
 
@@ -191,7 +191,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         sink.submitCustomGeometry(poseStack, type, (pose, buffer) -> model.renderPart(part, pose, buffer, light, overlay));
     }
 
-    private void clippedPart(ResourceLocation modelId, String part, RenderType type, double[][] planes, double ox, double oy, double oz,
+    private void clippedPart(Identifier modelId, String part, RenderType type, double[][] planes, double ox, double oy, double oz,
                              PoseStack poseStack, SubmitSink sink, int light, int overlay) {
         ClippedObjPart clippedPart = clippedPart(modelId, part);
         sink.submitCustomGeometry(poseStack, type, (pose, buffer) -> clippedPart.draw(pose, buffer, light, overlay, planes, ox, oy, oz));
@@ -200,8 +200,8 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
     // --- RenderVaultDoor ---
 
     private void renderVaultDoor(DoorRenderState state, PoseStack poseStack, SubmitSink sink, int light, int overlay) {
-        ResourceLocation doorTex = DoorDecl.PHEO_VAULT_DOOR_3;
-        ResourceLocation labelTex = DoorDecl.PHEO_LABEL_101;
+        Identifier doorTex = DoorDecl.PHEO_VAULT_DOOR_3;
+        Identifier labelTex = DoorDecl.PHEO_LABEL_101;
 
         switch (state.skinIndex) {
             case 1 -> labelTex = DoorDecl.PHEO_LABEL_87;
@@ -236,7 +236,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         poseStack.translate(-pull, 0, 0);
         poseStack.translate(0, 0, slide);
         poseStack.translate(0, 2.5, 0);
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) roll));
+        poseStack.rotate(Axis.XP.rotationDegrees((float) roll));
         poseStack.translate(0, -2.5, 0);
         part(model, "Door", cull(doorTex), poseStack, sink, light, overlay);
         part(model, "Label", cull(labelTex), poseStack, sink, light, overlay);
@@ -256,7 +256,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         }
 
         WavefrontObj model = model(DoorDecl.PHEO_FIRE_DOOR_OBJ);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90));
+        poseStack.rotate(Axis.YP.rotationDegrees(90));
         poseStack.translate(-0.5, 0, 0);
         part(model, "Frame", type, poseStack, sink, light, overlay);
         poseStack.translate(0, Mth.clamp(raise, 0, maxRaise), 0);
@@ -281,7 +281,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
             lock = state.bus("LOCK")[0] * 90;
         }
 
-        ResourceLocation obj = DoorDecl.PHEO_BLAST_DOOR_OBJ;
+        Identifier obj = DoorDecl.PHEO_BLAST_DOOR_OBJ;
         WavefrontObj model = model(obj);
         part(model, "Frame", type, poseStack, sink, light, overlay);
 
@@ -293,7 +293,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         clippedPart(obj, "LeftDoor", type, planes, 0, 0, slide, poseStack, sink, light, overlay);
         poseStack.pushPose();
         poseStack.translate(0, 1.8125, 0);
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) (90 + lock)));
+        poseStack.rotate(Axis.XP.rotationDegrees((float) (90 + lock)));
         poseStack.translate(0, -1.8125, 0);
         // The lock rides the leaf: the clip planes are the frame's, so they follow the leaf's slide only
         // (the lock's pivot rotation happens well inside the frame, as it did under GL).
@@ -306,7 +306,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
         clippedPart(obj, "RightDoor", type, planes, 0, 0, -slide, poseStack, sink, light, overlay);
         poseStack.pushPose();
         poseStack.translate(0, 1.8125, 0);
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) (90 + lock)));
+        poseStack.rotate(Axis.XP.rotationDegrees((float) (90 + lock)));
         poseStack.translate(0, -1.8125, 0);
         part(model, "LeftLock", type, poseStack, sink, light, overlay);
         poseStack.popPose();
@@ -326,7 +326,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
             raise = state.bus("DOOR")[1] * maxRaise;
         }
 
-        ResourceLocation obj = DoorDecl.PHEO_SEAL_DOOR_OBJ;
+        Identifier obj = DoorDecl.PHEO_SEAL_DOOR_OBJ;
         WavefrontObj model = model(obj);
         poseStack.translate(0.5, 0, 0);
         part(model, "Frame", type, poseStack, sink, light, overlay);
@@ -370,7 +370,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
             open = state.bus("DOOR")[1] * maxOpen;
         }
 
-        ResourceLocation obj = DoorDecl.PHEO_AIRLOCK_DOOR_OBJ;
+        Identifier obj = DoorDecl.PHEO_AIRLOCK_DOOR_OBJ;
         WavefrontObj model = model(obj);
         poseStack.translate(0, 0, 0.5);
         part(model, "Frame", type, poseStack, sink, light, overlay);
@@ -430,7 +430,7 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
             raise = state.bus("DOOR")[1] * maxRaise;
         }
 
-        ResourceLocation obj = DoorDecl.PHEO_CONTAINMENT_DOOR_OBJ;
+        Identifier obj = DoorDecl.PHEO_CONTAINMENT_DOOR_OBJ;
         WavefrontObj model = model(obj);
         poseStack.translate(0.25, 0.0, 0.0);
         part(model, "Frame", type, poseStack, sink, light, overlay);
@@ -461,11 +461,11 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
 
         WavefrontObj model = model(DoorDecl.PHEO_WATER_DOOR_OBJ);
         poseStack.translate(0.375, 0.0, 0.0);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90));
+        poseStack.rotate(Axis.YP.rotationDegrees(90));
         part(model, "Frame", type, poseStack, sink, light, overlay);
 
         poseStack.translate(-1.1875, 0, 0);
-        poseStack.mulPose(Axis.YP.rotationDegrees((float) -rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees((float) -rotation));
         poseStack.translate(1.1875, 0, 0);
         part(model, "Door_Cube.003", type, poseStack, sink, light, overlay); // ah fuck it
 
@@ -476,13 +476,13 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
 
         poseStack.pushPose();
         poseStack.translate(0.40625F, 2.28125, 0);
-        poseStack.mulPose(Axis.ZP.rotationDegrees((float) (bolt * 360)));
+        poseStack.rotate(Axis.ZP.rotationDegrees((float) (bolt * 360)));
         poseStack.translate(-0.40625F, -2.28125, 0);
         part(model, "Top", type, poseStack, sink, light, overlay);
         poseStack.popPose();
         poseStack.pushPose();
         poseStack.translate(0.40625F, 0.71875, 0);
-        poseStack.mulPose(Axis.ZP.rotationDegrees((float) (bolt * 360)));
+        poseStack.rotate(Axis.ZP.rotationDegrees((float) (bolt * 360)));
         poseStack.translate(-0.40625F, -0.71875, 0);
         part(model, "Bottom", type, poseStack, sink, light, overlay);
         poseStack.popPose();
@@ -501,9 +501,9 @@ public class RenderDoorGeneric implements CompatBER<TileEntityDoorGeneric, DoorR
             open = state.bus("DOOR")[1] * maxOpen;
         }
 
-        ResourceLocation obj = DoorDecl.PHEO_VEHICLE_DOOR_OBJ;
+        Identifier obj = DoorDecl.PHEO_VEHICLE_DOOR_OBJ;
         WavefrontObj model = model(obj);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90));
+        poseStack.rotate(Axis.YP.rotationDegrees(90));
         part(model, "Frame", type, poseStack, sink, light, overlay);
 
         double[][] planes = { { 1, 0, 0, 3.4375 }, { -1, 0, 0, 3.4375 } };

@@ -11,7 +11,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import java.util.Random;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.Mth;
 
 /**
@@ -44,10 +44,10 @@ public class RenderBullet extends CompatEntityRenderer<EntityBullet, RenderBulle
     @Override
     public void submit(State state, PoseStack poseStack, SubmitSink sink, CameraInfo camera) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw - 90F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.pitch + 180F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw - 90F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(state.pitch + 180F));
         poseStack.scale(1.5F, 1.5F, 1.5F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.roll));
+        poseStack.rotate(Axis.XP.rotationDegrees(state.roll));
         RenderBoxModel.submit(poseStack, sink, state.type, RenderBoxModel.BULLET, state.lightCoords);
         poseStack.popPose();
     }

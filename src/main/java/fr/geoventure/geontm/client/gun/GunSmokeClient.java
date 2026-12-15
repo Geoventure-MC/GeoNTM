@@ -36,14 +36,14 @@ import java.util.function.Consumer;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionHand;
@@ -162,7 +162,7 @@ public final class GunSmokeClient {
             if (started) beginRestore();
             return;
         }
-        if (mc.getOverlay() != null) return;
+        if (mc.gui.overlay() != null) return;
 
         if (!started) {
             saveState(mc);
@@ -183,7 +183,7 @@ public final class GunSmokeClient {
 
         if (runMenuFixture(mc)) return;
 
-        if (mc.screen != null) return;
+        if (mc.gui.screen() != null) return;
 
         if (stage == Stage.COMMANDS) {
             if (!serverReady || serverMutationPending) return;
@@ -368,7 +368,7 @@ public final class GunSmokeClient {
     private static boolean runMenuFixture(Minecraft mc) {
         switch (stage) {
             case BAG_USE -> {
-                if (!serverReady || serverMutationPending || mc.screen != null) return true;
+                if (!serverReady || serverMutationPending || mc.gui.screen() != null) return true;
                 if (++stageTicks == 1) {
                     mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
                     stage = Stage.BAG_WAIT;
@@ -377,7 +377,7 @@ public final class GunSmokeClient {
                 return true;
             }
             case BAG_WAIT -> {
-                if (mc.screen != null && mc.player.containerMenu instanceof MenuItemBox menu
+                if (mc.gui.screen() != null && mc.player.containerMenu instanceof MenuItemBox menu
                         && menu.getType() == ModGunSupportMenus.AMMO_BAG.get()) {
                     capture(mc, "ammo_bag");
                     stage = Stage.BAG_CLOSE;
@@ -388,8 +388,8 @@ public final class GunSmokeClient {
                 return true;
             }
             case BAG_CLOSE -> {
-                if (++stageTicks == 2 && mc.screen != null) mc.player.closeContainer();
-                if (mc.screen == null && !serverMutationPending) {
+                if (++stageTicks == 2 && mc.gui.screen() != null) mc.player.closeContainer();
+                if (mc.gui.screen() == null && !serverMutationPending) {
                     queueServerMutation("place weapon table fixture", actual -> {
                         ServerLevel level = (ServerLevel) actual.level();
                         level.setBlock(tablePos, ModWeaponTableBlocks.MACHINE_WEAPON_TABLE.get().defaultBlockState(), 3);
@@ -415,7 +415,7 @@ public final class GunSmokeClient {
                 return true;
             }
             case TABLE_USE -> {
-                if (serverMutationPending || mc.screen != null || tablePos == null) return true;
+                if (serverMutationPending || mc.gui.screen() != null || tablePos == null) return true;
                 if (++stageTicks == 1) {
                     Vec3 hit = Vec3.atCenterOf(tablePos);
                     mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
@@ -426,7 +426,7 @@ public final class GunSmokeClient {
                 return true;
             }
             case TABLE_WAIT -> {
-                if (mc.screen != null && mc.player.containerMenu instanceof ContainerWeaponTable) {
+                if (mc.gui.screen() != null && mc.player.containerMenu instanceof ContainerWeaponTable) {
                     stage = Stage.TABLE_POPULATE;
                     stageTicks = 0;
                 } else if (++stageTicks > 40) {
@@ -446,7 +446,7 @@ public final class GunSmokeClient {
                 return true;
             }
             case TABLE_POPULATE_WAIT -> {
-                if (mc.screen != null && mc.player.containerMenu instanceof ContainerWeaponTable menu
+                if (mc.gui.screen() != null && mc.player.containerMenu instanceof ContainerWeaponTable menu
                         && menu.getSlot(35).hasItem() && menu.getSlot(36).hasItem()) {
                     ContainerClicks.send(mc.gameMode, menu.containerId, 35, 0,
                             ContainerClicks.Action.PICKUP, mc.player);
@@ -515,8 +515,8 @@ public final class GunSmokeClient {
                 return true;
             }
             case TABLE_CLOSE -> {
-                if (++stageTicks == 2 && mc.screen != null) mc.player.closeContainer();
-                if (mc.screen == null && !serverMutationPending) {
+                if (++stageTicks == 2 && mc.gui.screen() != null) mc.player.closeContainer();
+                if (mc.gui.screen() == null && !serverMutationPending) {
                     queueServerMutation("restore weapon table block", actual -> {
                         ServerLevel level = (ServerLevel) actual.level();
                         if (tablePlaced) {
@@ -591,7 +591,7 @@ public final class GunSmokeClient {
     }
 
     private static ItemStack fixtureStack(String path, int count) {
-        Item item = BuiltInRegistries.ITEM.get(Ids.of(Constants.MOD_ID, path));
+        Item item = BuiltInRegistries.ITEM.getValue(Ids.of(Constants.MOD_ID, path));
         if (item == null) throw new IllegalStateException("missing fixture item geontm:" + path);
         return new ItemStack(item, count);
     }
@@ -715,12 +715,12 @@ public final class GunSmokeClient {
     }
 
     /** Render callback paired with {@link #capture}; unlike a tick callback it sees the current frame. */
-    public static void render(GuiGraphics ignored) {
+    public static void render(GuiGraphicsExtractor ignored) {
         if (pendingCapture == null || client == null || client.level == null || restored) return;
         String[] capture = pendingCapture.split("\\|", 2);
         int frame = pendingCaptureIndex++;
         if (--pendingCaptureFrames <= 0) pendingCapture = null;
-        Screenshot.grab(client.gameDirectory, client.getMainRenderTarget(),
+        Screenshot.grab(client.gameDirectory, client.gameRenderer.mainRenderTarget(),
                 message -> Constants.LOG.info("[GUN-SMOKE] capture case={} state={} frame={} path={}",
                         capture[0], capture.length > 1 ? capture[1] : "unknown", frame, message.getString()));
     }
@@ -753,10 +753,10 @@ public final class GunSmokeClient {
         List<String> guns = new ArrayList<>();
         boolean valid = true;
         for (Item item : BuiltInRegistries.ITEM) {
-            ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
             if (!Constants.MOD_ID.equals(id.getNamespace()) || !id.getPath().startsWith("gun_")
                     || !(item instanceof ItemGunBaseNT)) continue;
-            ResourceLocation definition = Ids.of(Constants.MOD_ID, "items/" + id.getPath() + ".json");
+            Identifier definition = Ids.of(Constants.MOD_ID, "items/" + id.getPath() + ".json");
             String renderer = "<missing>";
             boolean definitionPresent = false;
             boolean basePresent = false;
@@ -771,13 +771,13 @@ public final class GunSmokeClient {
                         if ("geontm:gun".equals(type)) {
                             renderer = model.get("weapon").getAsString();
                             WeaponRenderers.byName(renderer);
-                            ResourceLocation base = Ids.parse(model.get("base").getAsString());
+                            Identifier base = Ids.parse(model.get("base").getAsString());
                             basePresent = mc.getResourceManager().getResource(
                                     Ids.of(base.getNamespace(), "models/" + base.getPath() + ".json")).isPresent();
                         } else if ("minecraft:model".equals(type)) {
                             // Upstream's PA ranged gun is a plain sprite, not a weapon renderer.
                             renderer = "sprite";
-                            ResourceLocation modelId = Ids.parse(model.get("model").getAsString());
+                            Identifier modelId = Ids.parse(model.get("model").getAsString());
                             basePresent = mc.getResourceManager().getResource(
                                     Ids.of(modelId.getNamespace(), "models/" + modelId.getPath() + ".json")).isPresent();
                         } else {

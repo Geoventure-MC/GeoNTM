@@ -15,9 +15,9 @@ import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -93,7 +93,7 @@ public class PumpjackRenderer extends GemBER<TileEntityMachinePumpjack, Pumpjack
         float rotation = s.rotation;
         ps.pushPose();
         ps.translate(0.5F, 0F, 0.5F);
-        ps.mulPose(Axis.YP.rotationDegrees(BASE_YAW + s.yaw));
+        ps.rotate(Axis.YP.rotationDegrees(BASE_YAW + s.yaw));
         col.submitCustomGeometry(ps, colorType, (pose, buffer) -> drawColorGeometry(pose, buffer, rotation));
         ps.popPose();
     }

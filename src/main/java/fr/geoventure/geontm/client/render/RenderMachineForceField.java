@@ -73,7 +73,7 @@ public final class RenderMachineForceField extends GemBER<TileEntityForceField, 
         if (!state.field) return;
         poseStack.pushPose();
         poseStack.translate(0.5F, 0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F));
+        poseStack.rotate(Axis.YP.rotationDegrees(180F));
         poseStack.translate(0F, 0.5F, 0F);
 
         int segments = (int) (16 + state.radius * 0.125);
@@ -90,7 +90,7 @@ public final class RenderMachineForceField extends GemBER<TileEntityForceField, 
         float sRot = 360F / s;
         float lRot = (float) Math.PI / l;
         for (int k = 0; k < s; k++) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(sRot));
+            poseStack.rotate(Axis.YP.rotationDegrees(sRot));
             sink.submitCustomGeometry(poseStack, CompatRenderTypes.lines(), (pose, buffer) -> {
                 double x = 0, y = rad, z = 0;
                 for (int i = 0; i < l; i++) {

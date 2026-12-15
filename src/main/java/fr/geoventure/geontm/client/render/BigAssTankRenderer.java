@@ -9,7 +9,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.gem.Gem;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 
@@ -44,23 +44,23 @@ public final class BigAssTankRenderer extends GiantTankRenderer<TileEntityMachin
     protected void applyMachineTransform(GiantTankRenderState state, PoseStack poseStack) {
         if (state.tilted) {
             poseStack.translate(0F, -1F, 0F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(10F));
-            poseStack.mulPose(Axis.YP.rotationDegrees(5F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(10F));
+            poseStack.rotate(Axis.YP.rotationDegrees(5F));
         }
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yaw));
     }
 
     @Override
     protected void submitHazards(GiantTankRenderState state, PoseStack poseStack, SubmitSink collector) {
         FluidHazard hazard = hazardFor(state.fluidType);
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(22.5F));
+        poseStack.rotate(Axis.YP.rotationDegrees(22.5F));
         for (int i = 0; i < 2; i++) {
             poseStack.pushPose();
             poseStack.translate(5.5F, 2F, 0F);
             submitHazardQuad(poseStack, collector, hazard);
             poseStack.popPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(180F));
+            poseStack.rotate(Axis.YP.rotationDegrees(180F));
         }
         poseStack.popPose();
     }

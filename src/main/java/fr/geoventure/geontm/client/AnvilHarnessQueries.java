@@ -16,10 +16,10 @@ public final class AnvilHarnessQueries {
 
     private static JsonObject query(Minecraft mc, JsonObject params) {
         JsonObject json = new JsonObject();
-                boolean open = mc.screen instanceof GUIAnvil;
+                boolean open = mc.gui.screen() instanceof GUIAnvil;
         json.addProperty("open", open);
         if (open) {
-            GUIAnvil anvil = (GUIAnvil) mc.screen;
+            GUIAnvil anvil = (GUIAnvil) mc.gui.screen();
             json.addProperty("selected", anvil.selectedRecipeId());
             json.addProperty("page", anvil.pageIndex());
         }

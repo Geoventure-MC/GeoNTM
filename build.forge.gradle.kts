@@ -7,7 +7,7 @@ fun prop(name: String): String = property(name) as String
 fun propOrNull(name: String): String? = (findProperty(name) as String?)?.takeIf { it.isNotBlank() }
 
 val mcVersion = stonecutter.current.version
-val geoCoreDir = propOrNull("geocore.dir") ?: "../_wt-geocore-amont108"
+val geoCoreDir = propOrNull("geocore.dir") ?: "../GeoCore"
 apply(from = rootProject.file("$geoCoreDir/gradle/mod/gemrender-local.gradle.kts"))
 val localGemRender = extra.properties["geocore.gemrender.local"]
 val javaVersion = prop("java_version").toInt()

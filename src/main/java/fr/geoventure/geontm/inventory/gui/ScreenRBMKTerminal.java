@@ -6,7 +6,7 @@ import fr.geoventure.geocore.gui.CompatScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.CompoundTag;
 import fr.geoventure.geocore.gui.KeyInput;
@@ -32,13 +32,13 @@ public final class ScreenRBMKTerminal extends CompatScreen {
 
     /** Whether this screen is open on {@code terminal}; other terminals keep their own top line. */
     public static boolean editing(BlockEntityRBMKTerminal terminal) {
-        return Minecraft.getInstance().screen instanceof ScreenRBMKTerminal screen && screen.terminal == terminal;
+        return Minecraft.getInstance().gui.screen() instanceof ScreenRBMKTerminal screen && screen.terminal == terminal;
     }
 
     /** What {@code terminal}'s face draws on its top line while this screen is open on it. */
     public static String workingLine(BlockEntityRBMKTerminal terminal) {
-        return editing(terminal) && ((ScreenRBMKTerminal) Minecraft.getInstance().screen).line != null
-                ? ((ScreenRBMKTerminal) Minecraft.getInstance().screen).line.getValue()
+        return editing(terminal) && ((ScreenRBMKTerminal) Minecraft.getInstance().gui.screen()).line != null
+                ? ((ScreenRBMKTerminal) Minecraft.getInstance().gui.screen()).line.getValue()
                 : "";
     }
 
@@ -52,7 +52,7 @@ public final class ScreenRBMKTerminal extends CompatScreen {
     }
 
     @Override
-    protected void extractBackgroundCompat(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
+    protected void extractBackgroundCompat(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
         if (terminal.isRemoved()) {
             onClose();
             return;

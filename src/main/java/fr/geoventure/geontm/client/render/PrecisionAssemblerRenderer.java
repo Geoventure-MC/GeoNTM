@@ -125,7 +125,7 @@ public final class PrecisionAssemblerRenderer extends GemBER<TileEntityMachinePr
         if (!state.showItem) return;
         pose.pushPose();
         pose.translate(0.5F, 0F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(90F + state.yaw));
+        pose.rotate(Axis.YP.rotationDegrees(90F + state.yaw));
         pose.translate(0F, 1.0625F, 0F);
         if (state.itemIsBlock) {
             if (state.itemIs3d) pose.translate(0F, -0.0625F, 0F);
@@ -134,7 +134,7 @@ public final class PrecisionAssemblerRenderer extends GemBER<TileEntityMachinePr
                 pose.scale(0.5F, 0.5F, 0.5F);
             }
         } else {
-            pose.mulPose(Axis.XP.rotationDegrees(-90F));
+            pose.rotate(Axis.XP.rotationDegrees(-90F));
             pose.translate(0F, -0.25F, 0F);
         }
         pose.scale(1.25F, 1.25F, 1.25F);

@@ -19,7 +19,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -33,7 +33,7 @@ public class RenderRADBeast extends CompatMobRenderer<EntityRADBeast, RenderRADB
 
     private static final int COLOR = 0x004000;
     private static final double ORIGIN = 1.25D;
-    private static final ResourceLocation MASK = Ids.of("geontm", "textures/models/armor/m65_blaze.png");
+    private static final Identifier MASK = Ids.of("geontm", "textures/models/armor/m65_blaze.png");
     /** {@code ModelM65Blaze.render}: {@code 1/16 * 18}, then {@code 1.01} against z-fighting with the head. */
     private static final float MASK_SCALE = 18F / 16F * 1.01F;
 
@@ -87,16 +87,16 @@ public class RenderRADBeast extends CompatMobRenderer<EntityRADBeast, RenderRADB
         if (state.isInvisible) return;
         poseStack.pushPose();
         poseStack.scale(state.scale, state.scale, state.scale);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F - state.bodyRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(180F - state.bodyRot));
         if (state.deathTime > 0F) {
             float flip = (float) Math.sqrt((state.deathTime - 1F) / 20F * 1.6F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(Math.min(flip, 1F) * flipDegrees()));
+            poseStack.rotate(Axis.ZP.rotationDegrees(Math.min(flip, 1F) * flipDegrees()));
         }
         poseStack.scale(-1F, -1F, 1F);
         poseStack.translate(0F, -1.501F, 0F);
         poseStack.scale(MASK_SCALE, MASK_SCALE, MASK_SCALE);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot));
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.xRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.yRot));
+        poseStack.rotate(Axis.XP.rotationDegrees(state.xRot));
         int overlay = OverlayTexture.pack(OverlayTexture.u(0F), OverlayTexture.v(state.hasRedOverlay));
         ModelParts.submit(sink, poseStack, CompatRenderTypes.entityCutoutNoCull(MASK), ModelM65Blaze.MASK,
                 state.lightCoords, overlay);
@@ -104,7 +104,7 @@ public class RenderRADBeast extends CompatMobRenderer<EntityRADBeast, RenderRADB
     }
 
     @Override
-    protected ResourceLocation texture(State state) {
+    protected Identifier texture(State state) {
         return ResourceManager.radbeast_tex;
     }
 

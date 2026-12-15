@@ -64,8 +64,8 @@ public final class StingerWeaponRenderer extends WeaponRenderer {
     protected void setupInv(PoseStack pose, ItemStack stack) {
         super.setupInv(pose, stack);
         pose.scale(1.0625F, 1.0625F, 1.0625F);
-        pose.mulPose(Axis.XP.rotationDegrees(25F));
-        pose.mulPose(Axis.YP.rotationDegrees(225F));
+        pose.rotate(Axis.XP.rotationDegrees(25F));
+        pose.rotate(Axis.YP.rotationDegrees(225F));
         pose.translate(0.25F, -2.5F, 0F);
     }
 
@@ -74,6 +74,6 @@ public final class StingerWeaponRenderer extends WeaponRenderer {
         super.setupThirdPerson(pose, stack);
         pose.scale(1.5F, 1.5F, 1.5F);
         pose.translate(0F, -2.5F, -3.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(180F));
+        pose.rotate(Axis.YP.rotationDegrees(180F));
     }
 }
