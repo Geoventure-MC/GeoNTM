@@ -263,7 +263,7 @@ public final class GhIssue108To115GameTests {
         player.setItemSlot(EquipmentSlot.CHEST, steam);
         int fill = fueled.getFill(steam);
         player.setHealth(player.getMaxHealth());
-        player.setInvulnerableTime(0);
+        fr.geoventure.geocore.world.Compat.setHurtCooldown(player, 0);
         Compat.hurt(player, level, player.damageSources().mobAttack(zombie), 8F);
         helper.assertTrue(fill - fueled.getFill(steam) == 2 * fueled.consumption, "fuel suits burn the same way, lost " + (fill - fueled.getFill(steam)));
 
@@ -281,7 +281,7 @@ public final class GhIssue108To115GameTests {
     private static long chargeLost(Player player, ServerLevel level, DamageSource source, float amount, ArmorFSBPowered suit, ItemStack stack) {
         long before = suit.getCharge(stack);
         player.setHealth(player.getMaxHealth());
-        player.setInvulnerableTime(0);
+        fr.geoventure.geocore.world.Compat.setHurtCooldown(player, 0);
         Compat.hurt(player, level, source, amount);
         return before - suit.getCharge(stack);
     }

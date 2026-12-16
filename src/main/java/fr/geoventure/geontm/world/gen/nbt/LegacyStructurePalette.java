@@ -553,7 +553,8 @@ public final class LegacyStructurePalette {
 
     /** The inverse of {@link #writeState}; an unknown block is air (logged once), an unknown property is ignored. */
     public static BlockState readState(CompoundTag tag) {
-        String name = Tags.getStringOr(tag, "Name", "minecraft:air");
+        // 26.3 writes a vanilla state as {id, properties}; port-saved palettes keep {Name, Properties}
+        String name = Tags.getStringOr(tag, "Name", Tags.getStringOr(tag, "id", "minecraft:air"));
         var id = Ids.parse(name);
         Block block = id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
         if (block == null) {
@@ -561,7 +562,7 @@ public final class LegacyStructurePalette {
             return Blocks.AIR.defaultBlockState();
         }
         BlockState state = block.defaultBlockState();
-        if (tag.get("Properties") instanceof CompoundTag props) {
+        if ((tag.get("Properties") instanceof CompoundTag p ? p : tag.get("properties")) instanceof CompoundTag props) {
             for (String key : Tags.keys(props)) state = with(state, key, Tags.getStringOr(props, key, ""));
         }
         return state;

@@ -179,7 +179,7 @@ public final class DamageTypeGameTests {
         for (DamageSource source : List.of(ModDamageSources.radiation(helper.getLevel()),
                 ModDamageSources.asbestos(helper.getLevel()), ModDamageSources.digamma(helper.getLevel()))) {
             pig.setHealth(pig.getMaxHealth());
-            pig.setInvulnerableTime(0);
+            fr.geoventure.geocore.world.Compat.setHurtCooldown(pig, 0);
             pig.setDeltaMovement(Vec3.ZERO);
             Compat.hurt(pig, helper.getLevel(), source, 1F);
             helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), source.getMsgId() + " did no damage");

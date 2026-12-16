@@ -90,7 +90,7 @@ public class XFactoryDrill {
                 float damage = primary.getBaseDamage(stack);
                 if (entityHit.getEntity() instanceof LivingEntity living && living.level() instanceof ServerLevel server) {
                     float health = living.getHealth();
-                    living.setInvulnerableTime(0);
+                    fr.geoventure.geocore.world.Compat.setHurtCooldown(living, 0);
                     Vec3 before = living.getDeltaMovement();
                     boolean hurt = DamageResistanceHandler.hurt(server, living,
                             ctx.getPlayer().damageSources().playerAttack(ctx.getPlayer()), damage,

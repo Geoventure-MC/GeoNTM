@@ -94,10 +94,10 @@ public interface IWeaponAbility extends IBaseAbility {
                 // The sword hit's cooldown is kept as setHealth left it.
                 LivingHurtAccess access = (LivingHurtAccess) living;
                 float lastHurt = access.geocore$lastHurt();
-                int invulnerable = living.getInvulnerableTime();
+                int invulnerable = fr.geoventure.geocore.world.Compat.hurtCooldown(living);
                 boolean hurt = Compat.hurt(living, world, ModDamageSources.source(world, ModDamageSources.VAMPIRE), amount);
                 access.geocore$setLastHurt(lastHurt);
-                living.setInvulnerableTime(invulnerable);
+                fr.geoventure.geocore.world.Compat.setHurtCooldown(living, invulnerable);
                 if (hurt) player.heal(amount);
             }
         }

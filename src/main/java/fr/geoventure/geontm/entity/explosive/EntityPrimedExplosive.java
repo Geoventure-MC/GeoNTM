@@ -101,7 +101,11 @@ public class EntityPrimedExplosive extends CompatEntity implements Owners.Carrie
         compatHandlePortal();
         if (!isNoGravity()) setDeltaMovement(getDeltaMovement().add(0D, -0.04D, 0D));
         move(MoverType.SELF, getDeltaMovement());
-        setDeltaMovement(getDeltaMovement().scale(0.98D));
+        //? if >=26.3 {
+        setDeltaMovement(getDeltaMovement().scale(getAirDrag())); // 26.3 : la traînée vanilla est le float 0.98F
+        //?} else {
+        /*setDeltaMovement(getDeltaMovement().scale(0.98D));
+        *///?}
         if (onGround()) setDeltaMovement(getDeltaMovement().multiply(0.7D, -0.5D, 0.7D));
 
         boolean collided = horizontalCollision || verticalCollision;

@@ -13,6 +13,17 @@ val localGemRender = extra.properties["geocore.gemrender.local"]
 val javaVersion = prop("java_version").toInt()
 val modId = prop("mod.id")
 
+// Banc de GameTests (`-Pgeontm.bench=true`) : mêmes tests écartés que le nœud Forge (docs/perimetre/gametests-ecartes.tsv)
+// et les trois biomes d'Ad Astra au format 26.3 (src/bench-26.3/resources). Hors banc, rien ne change pour le jar livré.
+val benchFilter: String = if (propOrNull("geontm.bench") == "true") {
+    val ecartes = rootProject.file("docs/perimetre/gametests-ecartes.tsv").readLines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }.map { it.substringBefore('\t') }
+    if (ecartes.isEmpty()) "" else "geontm:(?!(?:" + ecartes.joinToString("|") + ")$).*"
+} else ""
+if (propOrNull("geontm.bench") == "true") {
+    sourceSets["main"].resources.srcDir(rootProject.file("src/bench-26.3/resources"))
+}
+
 group = prop("mod.group")
 version = "${prop("mod.version")}+$mcVersion"
 base.archivesName = "$modId-neoforge"
@@ -75,7 +86,9 @@ neoForge {
             type = "gameTestServer"
             gameDirectory = file("runs/gametest")
             // -Pgametest.filter=<regex> runs only the matching test ids (see Golem's GameTests.selected).
-            systemProperty("geocore.gametest.filter", providers.gradleProperty("gametest.filter").orElse("").get())
+            // Banc (`-Pgeontm.bench=true`) : sans filtre explicite, écarte les tests de docs/perimetre/gametests-ecartes.tsv,
+            // comme le nœud Forge 1.20.1.
+            systemProperty("geocore.gametest.filter", providers.gradleProperty("gametest.filter").orElse(benchFilter).get())
         }
         // Rewrites src/generated/java from the live registry, then halts before any test runs. Borrows
         // the gameTestServer type because it is the headless server that needs no EULA, and the tag

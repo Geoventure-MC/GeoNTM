@@ -55,7 +55,7 @@ public final class ChemicalSprayGameTests {
     private static float hit(EntityChemical chemical, LivingEntity target, double intensity) {
         target.setHealth(target.getMaxHealth());
         target.clearFire();
-        target.setInvulnerableTime(0);
+        fr.geoventure.geocore.world.Compat.setHurtCooldown(target, 0);
         float before = target.getHealth();
         chemical.affect(target, intensity);
         return before - target.getHealth();

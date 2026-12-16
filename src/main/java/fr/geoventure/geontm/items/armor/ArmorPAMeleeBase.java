@@ -72,7 +72,7 @@ public abstract class ArmorPAMeleeBase implements IPAMelee {
         if (hit instanceof LivingEntity living) {
             if (living.getMaxHealth() >= 100F) damage *= largeMult();
             Vec3 before = living.getDeltaMovement();
-            living.setInvulnerableTime(0);
+            fr.geoventure.geocore.world.Compat.setHurtCooldown(living, 0);
             DamageResistanceHandler.hurt((ServerLevel) player.level(), living,
                     player.damageSources().playerAttack(player), damage, threshold, piercing);
             if (!light) {

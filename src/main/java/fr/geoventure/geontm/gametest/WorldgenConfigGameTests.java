@@ -62,6 +62,14 @@ import java.util.function.Predicate;
  */
 public final class WorldgenConfigGameTests {
 
+    /** The block-state codec's name key: 26.3 renamed {@code Name} to {@code id}. */
+    //? if >=26.3 {
+    private static final String STATE_NAME = "id";
+    //?} else {
+    /*private static final String STATE_NAME = "Name";
+    *///?}
+
+
     private WorldgenConfigGameTests() {}
 
     private static <C> C d(Codec<C> codec) {
@@ -141,12 +149,12 @@ public final class WorldgenConfigGameTests {
         rule(helper, "australium", aus.host(), stone);
 
         var crust = CrustColumnFeature.Config.CODEC.parse(JsonOps.INSTANCE,
-                JsonParser.parseString("{\"state\": {\"Name\": \"geontm:geysir_nether\"}}")).result().orElseThrow();
+                JsonParser.parseString("{\"state\": {\"" + STATE_NAME + "\": \"geontm:geysir_nether\"}}")).result().orElseThrow();
         helper.assertTrue(crust.depth() == 5, "crust_column depth " + crust.depth());
         rule(helper, "crust_column", crust.host(), s -> s.is(Blocks.NETHERRACK));
 
         var flowers = LegacyFlowerFeature.Config.CODEC.parse(JsonOps.INSTANCE,
-                JsonParser.parseString("{\"state\": {\"Name\": \"geontm:plant_reeds\"}}")).result().orElseThrow();
+                JsonParser.parseString("{\"state\": {\"" + STATE_NAME + "\": \"geontm:plant_reeds\"}}")).result().orElseThrow();
         helper.assertTrue(flowers.tries() == 64 && flowers.xzSpread() == 8 && flowers.ySpread() == 4, "legacy_flowers " + flowers);
 
         var geyser = d(Geyser.Config.CODEC);
@@ -238,7 +246,7 @@ public final class WorldgenConfigGameTests {
         BlockPos origin = helper.absolutePos(new BlockPos(0, 60, 0));
         for (BlockPos pos : BlockPos.betweenClosed(origin, origin.offset(15, 0, 15))) level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2);
 
-        String json = "{\"state\": {\"Name\": \"minecraft:diamond_block\"}, \"y_level\": " + origin.getY()
+        String json = "{\"state\": {\"" + STATE_NAME + "\": \"minecraft:diamond_block\"}, \"y_level\": " + origin.getY()
                 + ", \"threshold\": -1000, \"range_mult\": 0, \"max_range\": 1000}";
         var config = SchistStratumFeature.Config.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).result().orElseThrow();
         ModFeatures.SCHIST_STRATUM.get().place(config, level, level.getChunkSource().getGenerator(), RandomSource.create(1L), origin);
@@ -251,7 +259,7 @@ public final class WorldgenConfigGameTests {
         helper.assertTrue(diamonds == 256, "the overridden band replaced " + diamonds + " of 256 stone blocks");
 
         var caves = OreCaveFeature.Config.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(
-                "{\"caves\": [{\"ore\": {\"Name\": \"minecraft:gold_block\"}, \"enabled\": \"2.C00_enableSulfurCave\"}]}"))
+                "{\"caves\": [{\"ore\": {\"" + STATE_NAME + "\": \"minecraft:gold_block\"}, \"enabled\": \"2.C00_enableSulfurCave\"}]}"))
                 .result().orElseThrow();
         helper.assertTrue(caves.caves().size() == 1 && caves.caves().get(0).stalactite().isEmpty()
                 && caves.caves().get(0).enabled().get() == (WorldConfig.enableSulfurCave ? 1 : 0), "cave list override " + caves);
@@ -262,7 +270,7 @@ public final class WorldgenConfigGameTests {
     public static void bounds(GameTestHelper helper) {
         String[][] rejected = {
                 {"australium attempts", "{\"attempts\": 0}"},
-                {"flower spread", "{\"state\": {\"Name\": \"minecraft:poppy\"}, \"xz_spread\": 0}"},
+                {"flower spread", "{\"state\": {\"" + STATE_NAME + "\": \"minecraft:poppy\"}, \"xz_spread\": 0}"},
                 {"crater sizes", "{\"min_size\": 20, \"max_size\": 20}"},
                 {"bubble sizes", "{\"min_size\": 30, \"max_size\": 10}"},
         };

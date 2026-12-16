@@ -399,7 +399,17 @@ public final class NTMComponentStructureGameTests {
             List<StructurePiece> bunker = assemble(level, "bunker", chunk);
             helper.assertTrue(!bunker.isEmpty() && bunker.get(0) instanceof BunkerComponents.StartingHub, "a bunker start: " + describe(bunker));
         }
-        helper.assertTrue(counts.size() >= 4, "several buildings: " + counts);
+        // 26.3's GameTest world is a flat desert (1.20.1's was plains): there every start takes 1.7's hot-and-dry branch,
+        // the two houses (and the odd silo); elsewhere the labs, offices and rural house join them.
+        var biome = level.getBiome(helper.absolutePos(net.minecraft.core.BlockPos.ZERO));
+        boolean hotAndDry = biome.value().getBaseTemperature() >= 1.0F && !biome.value().hasPrecipitation()
+                && !biome.is(net.minecraft.tags.BiomeTags.IS_BADLANDS);
+        if (hotAndDry) {
+            helper.assertTrue(counts.containsKey("NTMHouse1") && counts.containsKey("NTMHouse2")
+                    && java.util.Set.of("NTMHouse1", "NTMHouse2", "SiloComponent").containsAll(counts.keySet()), "desert buildings: " + counts);
+        } else {
+            helper.assertTrue(counts.size() >= 4, "several buildings: " + counts);
+        }
         Constants.LOG.info("[WG-C] features over 40 starts (superflat plains): {}", counts);
         helper.succeed();
     }

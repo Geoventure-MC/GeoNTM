@@ -104,7 +104,7 @@ public final class ArmorModGameTests {
         ServerLevel level = (ServerLevel) player.level();
         for (int i = 0; i < 3; i++) {
             Effects.clear(player);
-            player.setInvulnerableTime(0);
+            fr.geoventure.geocore.world.Compat.setHurtCooldown(player, 0);
             Compat.hurt(player, level, player.damageSources().generic(), 1000F);
             helper.assertTrue(player.isAlive() && player.getHealth() == player.getMaxHealth(),
                     "revive " + (i + 1) + " failed, health " + player.getHealth());

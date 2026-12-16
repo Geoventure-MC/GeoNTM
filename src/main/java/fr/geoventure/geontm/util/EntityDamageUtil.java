@@ -27,7 +27,7 @@ public final class EntityDamageUtil {
      */
     public static void attackEntityFromIgnoreIFrame(Entity victim, DamageSource source, float amount) {
         if (!(victim.level() instanceof ServerLevel level)) return;
-        victim.setInvulnerableTime(0);
+        fr.geoventure.geocore.world.Compat.setHurtCooldown(victim, 0);
         Compat.hurt(victim, level, source, amount);
     }
 
@@ -43,7 +43,7 @@ public final class EntityDamageUtil {
                                              float amount, boolean ignoreIFrame, boolean allowSpecialCancel,
                                              double knockbackMultiplier, float pierceDT, float pierce) {
         if (!(living.level() instanceof ServerLevel level)) return false;
-        if (ignoreIFrame) living.setInvulnerableTime(0);
+        if (ignoreIFrame) fr.geoventure.geocore.world.Compat.setHurtCooldown(living, 0);
         if (!ServerConfig.DAMAGE_COMPATIBILITY_MODE.get()) {
             return DamageResistanceHandler.hurt(level, living, source, amount, pierceDT, pierce);
         }

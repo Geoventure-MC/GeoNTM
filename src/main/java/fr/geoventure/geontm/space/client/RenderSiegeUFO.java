@@ -36,8 +36,8 @@ public class RenderSiegeUFO extends CompatEntityRenderer<EntitySiegeUFO, RenderS
         state.spin = (entity.tickCount + partialTicks) * 5 % 360D;
         state.alive = entity.isAlive();
         state.tilt = entity.deathTime + partialTicks;
-        state.hurt = entity.getInvulnerableTime() - partialTicks;
-        state.hurtActive = entity.getInvulnerableTime() > 0;
+        state.hurt = fr.geoventure.geocore.world.Compat.hurtCooldown(entity) - partialTicks;
+        state.hurtActive = fr.geoventure.geocore.world.Compat.hurtCooldown(entity) > 0;
         state.skin = SpaceMobModels.texture("ufo_siege_" + entity.getTier().name);
     }
 

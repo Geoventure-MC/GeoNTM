@@ -150,6 +150,11 @@ public final class MobSlicer {
             return;
         }
         victim.setHealth(health);
+        //? if >=26.3 {
+        // 26.3's isDeadOrDying also reads the dead flag die() just set, so a cube mob would still split on discard;
+        // 1.12 removed it before zeroing its health, with no children.
+        if (victim instanceof net.minecraft.world.entity.monster.cubemob.AbstractCubeMob cube) cube.setSize(1, false);
+        //?}
         victim.discard();
         victim.setHealth(0);
     }

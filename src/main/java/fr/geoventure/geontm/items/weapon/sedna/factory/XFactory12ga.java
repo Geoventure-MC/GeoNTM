@@ -148,7 +148,7 @@ public final class XFactory12ga {
             for (Entity entity : blast) {
                 if (!entity.isAlive()) continue;
                 if (entity instanceof LivingEntity living) {
-                    living.setInvulnerableTime(0);
+                    fr.geoventure.geocore.world.Compat.setHurtCooldown(living, 0);
                     DamageResistanceHandler.hurt(server, living, source, bullet.damage, 0F, 0F);
                 } else {
                     EntityDamageUtil.attackEntityFromIgnoreIFrame(entity, source, bullet.damage);
@@ -297,7 +297,7 @@ public final class XFactory12ga {
         for (Entity entity : blast) {
             if (!entity.isAlive()) continue;
             if (entity instanceof LivingEntity living) {
-                living.setInvulnerableTime(0);
+                fr.geoventure.geocore.world.Compat.setHurtCooldown(living, 0);
                 DamageResistanceHandler.hurt(server, living, source, beam.damage, 0F, 0F);
             } else {
                 EntityDamageUtil.attackEntityFromIgnoreIFrame(entity, source, beam.damage);

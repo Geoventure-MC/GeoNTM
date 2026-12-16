@@ -100,19 +100,29 @@ public final class PontsEspaceGameTests {
         helper.assertTrue(fuites.isEmpty(), "minerai rare hors fichiers espace_* : " + fuites);
         helper.assertTrue(espace[0] == 2, "starmetal et schrabidium : une génération chacun, vu " + espace[0]);
         int[] modificateurs = {0};
-        ressources.listResources("forge/biome_modifier", id -> id.getPath().contains("/espace_") && id.getPath().endsWith(".json"))
-                .forEach((id, resource) -> {
+        // Forge 1.20.1 : un modificateur par biome d'Ad Astra (3) ; NeoForge : un par planète, sur l'étiquette
+        // geontm:space/<planète> qui ne liste que des biomes d'Ad Astra (2).
+        java.util.Map<Identifier, net.minecraft.server.packs.resources.Resource> modifs = new java.util.HashMap<>();
+        for (String dossier : new String[] {"forge/biome_modifier", "neoforge/biome_modifier"}) {
+            modifs.putAll(ressources.listResources(dossier, id -> id.getPath().contains("/espace_") && id.getPath().endsWith(".json")));
+        }
+        boolean[] parEtiquette = {false};
+        modifs.forEach((id, resource) -> {
                     try (Reader reader = resource.openAsReader()) {
                         JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
                         JsonElement biomes = json.get("biomes");
+                        boolean etiquette = biomes != null && biomes.isJsonPrimitive() && biomes.getAsString().startsWith("#geontm:space/");
+                        parEtiquette[0] |= etiquette;
                         helper.assertTrue(biomes != null && biomes.isJsonPrimitive()
-                                && biomes.getAsString().startsWith("ad_astra:"), id + " vise autre chose qu'un biome d'Ad Astra : " + biomes);
+                                && (biomes.getAsString().startsWith("ad_astra:") || etiquette),
+                                id + " vise autre chose qu'un biome d'Ad Astra : " + biomes);
                         modificateurs[0]++;
                     } catch (IOException e) {
                         throw new IllegalStateException(id.toString(), e);
                     }
                 });
-        helper.assertTrue(modificateurs[0] == 3, "Glacio (2 biomes) et Mercure (1 biome) : 3 modificateurs, vu " + modificateurs[0]);
+        int attendus = parEtiquette[0] ? 2 : 3;
+        helper.assertTrue(modificateurs[0] == attendus, "Glacio et Mercure : " + attendus + " modificateurs, vu " + modificateurs[0]);
         helper.succeed();
     }
 }

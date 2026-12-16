@@ -75,7 +75,7 @@ public final class ToxinGameTests {
                 pig.setPos(mist.getX(), mist.getY(), mist.getZ());
                 pig.setDeltaMovement(Vec3.ZERO);
                 pig.setHealth(pig.getMaxHealth());
-                pig.setInvulnerableTime(0);
+                fr.geoventure.geocore.world.Compat.setHurtCooldown(pig, 0);
                 long time = helper.getLevel().getGameTime();
                 mist.tickCount = 29;
                 mist.tick();

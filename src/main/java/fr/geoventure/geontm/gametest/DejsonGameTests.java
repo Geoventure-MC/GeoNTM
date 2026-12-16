@@ -347,11 +347,26 @@ public final class DejsonGameTests {
             // the NBT shape below 1.20.5, so their packed content is expected to differ too.
             if (path.contains("/loot_table/")) continue;
             *///?}
+            //? if >=26.3 {
+            // GeoCore's data-26.3.gradle.kts rewrites loot tables to 26.3's condition/modifier/match_block shape,
+            // so a table with conditions or functions is expected to differ from its declaration.
+            if (path.contains("/loot_table/")) continue;
+            //?}
             JsonElement expected = unwrapped(folded.getOrDefault(path, declared.getValue()));
             if (path.contains("/tags/") && tagMatches(copies, expected)) continue;
             // Geoventure : SpaceMobs ajoute ses membres à ces étiquettes à l'exécution (EntityTag.of, Tags.member) sans
             // passer par ModTagDeclarations ; la déclaration vue ici est un sous-ensemble du fichier livré, qui est complet.
             if (path.contains("/tags/entity_type/") && tagCovers(copies, expected)) continue;
+            //? if >=26.3 {
+            // data-26.3.gradle.kts adds a neoforge:conditions mod_loaded list to recipes naming another mod's items
+            if (path.contains("/recipe/") && !(expected instanceof JsonObject declaredRecipe && declaredRecipe.has("neoforge:conditions"))) {
+                copies = copies.stream().map(copy -> {
+                    JsonObject stripped = copy.deepCopy();
+                    stripped.remove("neoforge:conditions");
+                    return stripped;
+                }).toList();
+            }
+            //?}
             if (copies.stream().noneMatch(copy -> unwrapped(withoutAddedOptionalBiomeTags(path, copy, expected)).equals(expected))) {
                 problems.add(path + " is on the classpath saying something other than "
                         + "what it was declared to say");

@@ -197,12 +197,12 @@ public final class AbilityToolGameTests {
         ServerPlayer player = GameTestHelpers.mockServerPlayerInLevel(helper);
         LivingEntity zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1));
         zombie.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
-        zombie.setInvulnerableTime(20);
+        fr.geoventure.geocore.world.Compat.setHurtCooldown(zombie, 20);
         float health = zombie.getHealth();
         player.setHealth(10F);
         IWeaponAbility.VAMPIRE.onHit(0, helper.getLevel(), player, zombie, ModAbilityToolItems.steel_sword.get());
         helper.assertTrue(zombie.getHealth() == health - 2F, "vampire must take 2 health through armor and the cooldown, left " + zombie.getHealth());
-        helper.assertTrue(zombie.getInvulnerableTime() == 20, "vampire must keep the sword hit's cooldown");
+        helper.assertTrue(fr.geoventure.geocore.world.Compat.hurtCooldown(zombie) == 20, "vampire must keep the sword hit's cooldown");
         helper.assertTrue(player.getHealth() == 12F, "vampire must heal the player by 2");
 
         LivingEntity guarded = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(3, 2, 1));
