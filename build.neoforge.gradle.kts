@@ -624,8 +624,8 @@ if (project.name == "26.3-neoforge") {
                 loadedMods.set(setOf(mods.getByName("hbmRecipes")))
                 gameDirectory = file("runs/generatedata")
                 ideName = "NeoForge Generate Data ($mcVersion)"
-                systemProperty("golem.data.output", generatedDataRoot.get().asFile.absolutePath)
-                systemProperty("golem.data.sources", "fr.geoventure.geontm.recipes.GeoNtmDataSources,fr.geoventure.geontm.recipes.MinecraftDataSources")
+                systemProperty("geocore.data.output", generatedDataRoot.get().asFile.absolutePath)
+                systemProperty("geocore.data.sources", "fr.geoventure.geontm.recipes.GeoNtmDataSources,fr.geoventure.geontm.recipes.MinecraftDataSources")
                 systemProperty("geocore.gametest.filter", "^$")
             }
         }

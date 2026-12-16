@@ -73,7 +73,7 @@ public class SchistStratumFeature extends LegacyFeature<SchistStratumFeature.Con
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int minY = level.getMinY() + 1;
-        int maxY = level.getMaxY() - 1;
+        int maxY = level.getMaxY();
 
         for (int x = cx; x < cx + 16; x++) {
             for (int z = cz; z < cz + 16; z++) {

@@ -1015,7 +1015,7 @@ public class EntityFalloutRain extends CompatEntity implements Owners.Carrier {
                                       RandomSource rand, Block layer) {
         int solidDepth = 0;
         int bottomY = chunk.getMinY();
-        int maxY = chunk.getMaxY();
+        int maxY = chunk.getMaxY() + 1;
         float stonebrickRes = Blocks.STONE_BRICKS.getExplosionResistance();
         List<FalloutEntry> entries = FalloutConfig.entries();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

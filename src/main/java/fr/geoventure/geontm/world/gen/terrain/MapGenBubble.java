@@ -131,7 +131,7 @@ public class MapGenBubble extends MapGenFeature<MapGenBubble.Config> {
         double radiusSqr = (radius * radius) / 2; // 1.7: "original OilBubble implementation divided the square by 2 for some reason"
 
         int yMin = Math.max(Math.max(1, level.getMinY()), Mth.floor(yCoord - radius));
-        int yMax = Math.min(Math.min(127, level.getMaxY()), Mth.ceil(yCoord + radius));
+        int yMax = Math.min(Math.min(127, level.getMaxY() + 1), Mth.ceil(yCoord + radius));
 
         RandomSource hostRand = RandomSource.create(originSeed);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

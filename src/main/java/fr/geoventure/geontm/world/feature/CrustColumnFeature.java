@@ -51,7 +51,7 @@ public class CrustColumnFeature extends LegacyFeature<CrustColumnFeature.Config>
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int placed = 0;
         for (int y = top.getY() - depth; y <= top.getY(); y++) {
-            if (y < level.getMinY() || y >= level.getMaxY()) continue;
+            if (y < level.getMinY() || y >= level.getMaxY() + 1) continue;
             pos.set(top.getX(), y, top.getZ());
             if (!host.test(level.getBlockState(pos), net.minecraft.core.BlockPos.ZERO, rand)) continue;
             if (!level.getBlockState(pos.above()).isAir()) continue;

@@ -74,7 +74,7 @@ public final class DepthDepositPlacer {
                                       int size, double fill, BlockState ore, BlockState genTarget, BlockState filler) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int floor = level.getMinY() + 1;
-        int ceiling = Math.min(level.getMaxY(), level.getMinY() + 126);
+        int ceiling = Math.min(level.getMaxY() + 1, level.getMinY() + 126);
 
         for (int ix = cx - size; ix <= cx + size; ix++) {
             int dx = ix - cx;

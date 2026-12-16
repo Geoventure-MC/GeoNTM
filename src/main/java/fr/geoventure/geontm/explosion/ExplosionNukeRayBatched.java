@@ -185,7 +185,7 @@ public class ExplosionNukeRayBatched implements IExplosionRay {
         this.viaLevel = !BlockStorage.inSections(world, x, z);
         // No ray reaches past the radius, so a level path's bitsets need only that band of its much taller range.
         this.minY = viaLevel ? Math.max(BlockStorage.minY(world, x, z), y - radius - 1) : world.getMinY();
-        this.maxY = viaLevel ? Math.min(BlockStorage.maxY(world, x, z), y + radius + 1) : world.getMaxY();
+        this.maxY = viaLevel ? Math.min(BlockStorage.maxY(world, x, z), y + radius + 1) : world.getMaxY() + 1;
 
         // Total number of points on the spiral sphere.
         this.gspNumMax = (int) (2.5 * Math.PI * Math.pow(this.strength, 2));

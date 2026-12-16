@@ -606,6 +606,9 @@ public final class LegacyStructurePalette {
     private static @org.jspecify.annotations.Nullable String geontmName(String name) {
         if (name.startsWith("geontm:tile.")) return name.substring("geontm:tile.".length());
         if (name.startsWith("geontm:")) return name.substring("geontm:".length());
+        // 1.7 palettes written by HBM itself or by an addon (NTM: Space's planet structures) keep HBM's own namespace
+        if (name.startsWith("hbm:tile.")) return name.substring("hbm:tile.".length());
+        if (name.startsWith("hbm:")) return name.substring("hbm:".length());
         return null;
     }
 

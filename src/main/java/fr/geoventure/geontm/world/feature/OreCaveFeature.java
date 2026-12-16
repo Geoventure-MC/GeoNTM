@@ -133,7 +133,7 @@ public class OreCaveFeature extends LegacyFeature<OreCaveFeature.Config> {
     private static void generate(WorldGenLevel level, RandomSource rand, int cx, int cz, LegacyPerlinNoise noise, Cave cave) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int floor = level.getMinY();
-        int ceiling = level.getMaxY();
+        int ceiling = level.getMaxY() + 1;
         BlockState ore = cave.ore();
         BlockState fluid = cave.fluid().orElse(null);
 

@@ -125,7 +125,7 @@ public class ExplosionTom {
         double distance = Math.sqrt(X + Z); // distance calculations used for crater rim stuff
 
         int minY = level.getMinY();
-        int maxY = level.getMaxY();
+        int maxY = level.getMaxY() + 1;
         int y = maxY;
         int terrain = 63;
         double planar = Math.sqrt(x * x + z * z);

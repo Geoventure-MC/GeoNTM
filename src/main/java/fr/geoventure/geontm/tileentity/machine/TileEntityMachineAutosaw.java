@@ -408,7 +408,7 @@ public class TileEntityMachineAutosaw extends TileEntityLoadedBase implements IF
         }
 
         int minY = Math.max(level.getMinY(), hitPos.getY() - FELL_MAX_BASE_DEPTH);
-        int maxY = Math.min(level.getMaxY() - 1, hitPos.getY() + FELL_VERTICAL_RANGE);
+        int maxY = Math.min(level.getMaxY(), hitPos.getY() + FELL_VERTICAL_RANGE);
 
         while (!deque.isEmpty()) {
             BlockPos[] pair = deque.pollFirst();

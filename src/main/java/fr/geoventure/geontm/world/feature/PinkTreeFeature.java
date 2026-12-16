@@ -47,7 +47,7 @@ public class PinkTreeFeature extends LegacyFeature<PinkTreeFeature.Config> {
         BlockPos origin = context.origin();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         boolean done = false;
-        for (int y = level.getMinY(); y < level.getMaxY(); y++) {
+        for (int y = level.getMinY(); y < level.getMaxY() + 1; y++) {
             pos.set(origin.getX(), y, origin.getZ());
             if (c.target().test(level.getBlockState(pos), net.minecraft.core.BlockPos.ZERO, rand)) {
                 level.setBlock(pos, c.state(), 2);

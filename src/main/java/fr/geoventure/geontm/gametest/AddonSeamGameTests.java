@@ -124,11 +124,11 @@ public final class AddonSeamGameTests {
         List<BulletConfig> all = BulletConfigs.all();
         helper.assertTrue(!all.isEmpty(), "no bullet configs are registered");
         for (BulletConfig config : all) {
-            // Geoventure : les munitions des créatures de NTM: Space (MobWeaponsSpace) restent sous ntmspace, hors de
+            // Geoventure : les munitions des créatures de NTM: Space (MobWeaponsSpace) sont sous geontm_space (a602704e2), hors de
             // l'audit des traceurs qui ne regarde que geontm.
             helper.assertTrue(config.id != null && (config.id.getNamespace().equals(Constants.MOD_ID)
-                            || config.id.getNamespace().equals("ntmspace")),
-                    "HBM's string register must put every round in geontm (or ntmspace for the space creatures), found " + config.id);
+                            || config.id.getNamespace().equals("ntmspace") || config.id.getNamespace().equals("geontm_space")),
+                    "HBM's string register must put every round in geontm (or ntmspace / geontm_space for the space creatures), found " + config.id);
         }
         Identifier taken = all.get(0).id;
         int before = all.size();

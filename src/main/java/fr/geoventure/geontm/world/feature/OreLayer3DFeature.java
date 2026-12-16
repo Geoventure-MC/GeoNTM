@@ -115,7 +115,7 @@ public class OreLayer3DFeature extends LegacyFeature<OreLayer3DFeature.Config> {
         int startX = cx + 8;   // the 1.7 +8 decoration offset
         int startZ = cz + 8;
         int floor = level.getMinY();
-        int ceiling = level.getMaxY();
+        int ceiling = level.getMaxY() + 1;
         int height = c.maxY() - c.minY() + 1;
         if (height <= 0) return;
         // 1.7 cacheX[o][y]: noiseX at (y, chunk z + 8 + o), read as nX by z offset and as nZ by x offset

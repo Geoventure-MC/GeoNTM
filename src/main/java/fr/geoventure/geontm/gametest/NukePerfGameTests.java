@@ -117,7 +117,7 @@ public final class NukePerfGameTests {
                 LevelChunk chunk = level.getChunk(x >> 4, z >> 4);
                 for (int dy = -half; dy <= 0; dy++) {
                     int fy = y + dy;
-                    if (fy < level.getMinY() || fy > level.getMaxY()) continue;
+                    if (fy < level.getMinY() || fy > level.getMaxY() + 1) continue;
                     chunk.getSection(chunk.getSectionIndex(fy))
                             .setBlockState(x & 15, fy & 15, z & 15, stone, false);
                     filled++;
@@ -264,7 +264,7 @@ public final class NukePerfGameTests {
 
         // The crater's own bit layout, over the top half of each cube so the heightmap has to move and a
         // solid floor is left behind for it to move to.
-        int maxY = level.getMaxY();
+        int maxY = level.getMaxY() + 1;
         BitSet carveBits = new BitSet();
         BitSet writeBits = new BitSet();
         for (int dx = 0; dx < side; dx++) {
@@ -356,7 +356,7 @@ public final class NukePerfGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos plot = helper.absolutePos(BlockPos.ZERO);
         BlockState stone = Blocks.STONE.defaultBlockState();
-        int maxY = level.getMaxY();
+        int maxY = level.getMaxY() + 1;
 
         // Chunk-aligned and far from the plots, like the other tests here.
         int baseY = plot.getY() + 8;
@@ -540,7 +540,7 @@ public final class NukePerfGameTests {
                 LevelChunk chunk = level.getChunk(x >> 4, z >> 4);
                 for (int dy = -8; dy <= 0; dy++) {
                     int y = centre.getY() + dy;
-                    if (y < level.getMinY() || y > level.getMaxY()) continue;
+                    if (y < level.getMinY() || y > level.getMaxY() + 1) continue;
                     chunk.getSection(chunk.getSectionIndex(y))
                             .setBlockState(x & 15, y & 15, z & 15, dirt, false);
                     filled++;
@@ -1169,7 +1169,7 @@ public final class NukePerfGameTests {
             for (int dz = -half; dz <= half; dz++) {
                 for (int dy = -depth; dy <= depth; dy++) {
                     fill.set(centre.getX() + dx, centre.getY() + dy, centre.getZ() + dz);
-                    if (fill.getY() < level.getMinY() || fill.getY() > level.getMaxY()) continue;
+                    if (fill.getY() < level.getMinY() || fill.getY() > level.getMaxY() + 1) continue;
                     level.setBlock(fill, state, Block.UPDATE_CLIENTS);
                 }
             }
@@ -1232,7 +1232,7 @@ public final class NukePerfGameTests {
         helper.assertTrue(!hit.isEmpty() && structure > hit.size() + 1, "the tank has cells below its top layer");
 
         if (carve) {
-            int maxY = level.getMaxY();
+            int maxY = level.getMaxY() + 1;
             Map<Long, BitSet> perChunk = new HashMap<>();
             for (BlockPos p : hit) {
                 perChunk.computeIfAbsent(ChunkPos.pack(p.getX() >> 4, p.getZ() >> 4),
