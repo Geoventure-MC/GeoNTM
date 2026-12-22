@@ -499,7 +499,15 @@ fun ProcessResources.expandModResources() {
     exclude("fabric.mod.json", "$modId.fabric.mixins.json", "data/$modId/forge/**", "META-INF/mods.toml")
 }
 
-tasks.processResources { expandModResources() }
+tasks.processResources {
+    expandModResources()
+    // 26.3 compiles every shader to SPIR-V: its copies (explicit locations, #include) replace the shared ones.
+    if (stonecutter.eval(mcVersion, ">=26.3")) {
+        val shaders263 = rootProject.file("src/shaders-26.3")
+        exclude { !it.file.toPath().startsWith(shaders263.toPath()) && File(shaders263, it.relativePath.pathString).isFile }
+        from(shaders263)
+    }
+}
 
 tasks.jar {
     from(files(rootProject.file("LICENSE"), rootProject.file("LICENSE.LESSER"), rootProject.file("CREDITS.txt"))) { rename { "${it}_${prop("mod.id")}" } }

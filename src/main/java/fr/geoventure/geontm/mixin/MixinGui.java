@@ -5,7 +5,11 @@ import fr.geoventure.geontm.client.NukeScreenEffects;
 //? if >=1.21.1 {
 import net.minecraft.client.DeltaTracker;
 //?}
-import net.minecraft.client.gui.Gui;
+//? if >=26.3 {
+import net.minecraft.client.gui.Hud;
+//?} else {
+/*import net.minecraft.client.gui.Gui;
+*///?}
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
@@ -18,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * The nuclear HUD shake: wraps {@link Gui#extractRenderState} in a pose push/translate/pop so every HUD
+ * The nuclear HUD shake: wraps {@code extractRenderState} in a pose push/translate/pop so every HUD
  * element wobbles for {@link NukeScreenEffects#SHAKE_DURATION} ms after a nearby detonation. Ported from
  * 1.12.2's {@code ModEventHandlerClient} GUI-shake block (which translated the in-progress overlay pose).
  *
@@ -30,7 +34,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * <p>Why a mixin: vanilla has no HUD hook and Fabric before 26.1 only calls back after the HUD, so on those nodes
  * nothing else can wrap the whole HUD in one pose push and pop; one mixin keeps every node the same.
  */
-@Mixin(Gui.class)
+// 26.3 : le HUD est sorti de Gui, extractRenderState(graphics, deltaTracker) est désormais dans Hud.
+//? if >=26.3 {
+@Mixin(Hud.class)
+//?} else {
+/*@Mixin(Gui.class)
+*///?}
 public class MixinGui {
 
     // Latched at HEAD so the RETURN pop can't desync if the shake window expires mid-frame.
