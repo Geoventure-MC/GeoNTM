@@ -61,7 +61,8 @@ public final class BodyStructures {
     private static final Predicate<Biome> FLAT = b -> b.heightVariation() < 0.1F;
 
     /**
-     * GeoNTM : les astres d'Ad Astra qui reçoivent les structures de NTM: Space. Chaque astre reprend le sel de région
+     * GeoNTM (sans effet depuis la 26.3 : GeoSpace génère lui-même ces structures sur ses astres ; gardé pour les mondes
+     * et identifiants existants) : les astres d'Ad Astra qui reçoivent les structures de NTM: Space. Chaque astre reprend le sel de région
      * (« dimension id » 1.7) et la liste de structures du corps de NTM: Space qui lui correspond (Mun -> Lune, Duna ->
      * Mars, Moho -> Mercure, Dres -> Vénus, Ike et Laythe -> Glacio ; Minmus, autre lune, rejoint la Lune). Ses biomes
      * Ad Astra portent la hauteur 1.7 du biome NTM: Space le plus proche, que lisent les règles de placement.

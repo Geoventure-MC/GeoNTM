@@ -2874,6 +2874,7 @@ public final class ItemIds {
     public static final String ore_meteor_copper = "geontm:ore_meteor_copper";
     public static final String ore_meteor_iron = "geontm:ore_meteor_iron";
     public static final String ore_meteor_rareearth = "geontm:ore_meteor_rareearth";
+    public static final String ore_mun_desh = "geontm:ore_mun_desh";
     public static final String ore_nether_coal = "geontm:ore_nether_coal";
     public static final String ore_nether_cobalt = "geontm:ore_nether_cobalt";
     public static final String ore_nether_fire = "geontm:ore_nether_fire";

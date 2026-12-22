@@ -16,8 +16,7 @@
       "count": 4
     },
     {
-      "ingredient": "ad_astra:calorite_ingot",
-      "count": 4
+      "ingredient": "geontm:ingot_schrabidium"
     }
   ],
   "output_items": [
@@ -46,8 +45,7 @@
       "count": 4
     },
     {
-      "ingredient": "ad_astra:calorite_ingot",
-      "count": 4
+      "ingredient": "geontm:ingot_schrabidium"
     }
   ],
   "blueprint_pools_528": [

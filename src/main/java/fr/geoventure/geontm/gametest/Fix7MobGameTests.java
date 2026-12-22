@@ -43,22 +43,22 @@ public final class Fix7MobGameTests {
             TESTS.function("pt1012_nuclear_creeper_blast", 400, 48, () -> Fix7MobGameTests::nuclearCreeperBlast);
 
     /**
-     * Retour joueur (23/11) : la vache lunaire mourait sur la Lune. Ad Astra étouffe et gèle toute entité hors de ses
+     * Retour joueur (23/11) : la vache lunaire mourait sur la Lune. GeoSpace étouffe et corrode toute entité hors de ses
      * tags d'immunité ; les créatures de NTM: Space, faites pour les astres, y sont ajoutées.
      */
     public static final GameTests.Function SPACE_MOBS_SURVIVE =
-            TESTS.function("space_mobs_survive_ad_astra", 20, () -> Fix7MobGameTests::spaceMobsSurviveAdAstra);
+            TESTS.function("space_mobs_survive_geospace", 20, () -> Fix7MobGameTests::spaceMobsSurviveGeoSpace);
 
     public static void init() {}
 
-    public static void spaceMobsSurviveAdAstra(GameTestHelper helper) {
+    public static void spaceMobsSurviveGeoSpace(GameTestHelper helper) {
         List<EntityType<?>> mobs = List.of(SpaceMobs.MOON_COW.get(), SpaceMobs.TANKBOT.get(), SpaceMobs.WAR_BEHEMOTH.get(),
                 SpaceMobs.SCUTTERFISH.get(), SpaceMobs.SIFTER_EEL.get(), SpaceMobs.SCUTTLECRAB.get(), SpaceMobs.SCRAPFISH.get(),
                 SpaceMobs.DEPTH_SQUID.get(), SpaceMobs.BF_ANGEL.get(), SpaceMobs.SIEGE_UFO.get());
-        for (String tag : List.of("lives_without_oxygen", "can_survive_extreme_cold", "can_survive_extreme_heat")) {
-            TagKey<EntityType<?>> key = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("ad_astra", tag));
+        for (String tag : List.of("suffocation_immune", "corrosion_immune")) {
+            TagKey<EntityType<?>> key = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("geospace", tag));
             for (EntityType<?> type : mobs) {
-                helper.assertTrue(type.builtInRegistryHolder().is(key), EntityType.getKey(type) + " absent de ad_astra:" + tag);
+                helper.assertTrue(type.builtInRegistryHolder().is(key), EntityType.getKey(type) + " absent de geospace:" + tag);
             }
         }
         helper.succeed();

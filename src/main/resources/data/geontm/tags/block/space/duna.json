@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "geospace:duna_rock",
+      "required": false
+    }
+  ]
+}

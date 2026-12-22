@@ -49,8 +49,9 @@ public final class SpaceStructureGameTests {
         SpaceStructures.registerSpawns();
         for (BodyStructures.Body body : BodyStructures.Body.values()) {
             helper.assertTrue(!body.members().isEmpty(), body.id() + " sans structure");
-            BodyStructures.Biome biome = body.biomes().iterator().next();
             boolean found = false;
+            // tous les biomes : certains (canyon de Venus) n'elisent rien, et l'ordre d'une Map.of change a chaque lancement
+            for (BodyStructures.Biome biome : body.biomes())
             for (int cx = 0; cx < 400 && !found; cx++) {
                 for (int cz = 0; cz < 40 && !found; cz++) {
                     var pick = BodyStructures.pick(body, 12345L, cx, cz, biome);

@@ -16,7 +16,7 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Orbites d'Ad Astra (Glacio comprise), faune naturelle de Mars, Vénus et Mercure, classement des écrans habillés. */
+/** Astres de GeoSpace, faune naturelle de Duna, Eve et Moho, classement des écrans habillés. */
 public final class PontsEspaceGameTests {
 
     private PontsEspaceGameTests() {}
@@ -25,20 +25,19 @@ public final class PontsEspaceGameTests {
         return Identifier.parse(s);
     }
 
-    /** L'astre d'une dimension d'orbite et sa surface : les six astres d'Ad Astra, Glacio inclus. */
+    /** L'astre de chaque dimension de GeoSpace, sous le nom que la course à l'espace garde ; le reste est la Terre. */
     public static void orbites(GameTestHelper helper) {
-        for (String astre : new String[] {"moon", "mars", "venus", "mercury", "glacio"}) {
-            helper.assertTrue(astre.equals(PontEspace.astreDOrbite(id("ad_astra:" + astre))), "surface " + astre);
-            helper.assertTrue(astre.equals(PontEspace.astreDOrbite(id("ad_astra:" + astre + "_orbit"))), "orbite " + astre);
-            helper.assertTrue(id("ad_astra:" + astre).equals(PontEspace.surfacePourOrbite(id("ad_astra:" + astre + "_orbit"))),
-                    "surface de l'orbite " + astre);
-            helper.assertTrue(PontEspace.surfacePourOrbite(id("ad_astra:" + astre)) == null, astre + " n'est pas une orbite");
-        }
+        java.util.Map<String, String> astres = java.util.Map.of("mun", "moon", "duna", "mars", "eve", "venus", "moho", "mercury",
+                "thatmo", "glacio", "minmus", "minmus", "ike", "ike", "dres", "dres", "laythe", "laythe", "tekto", "tekto");
+        astres.forEach((dimension, astre) -> {
+            helper.assertTrue(astre.equals(PontEspace.astreDOrbite(id("geospace:" + dimension))), "surface " + dimension);
+            helper.assertTrue(PontEspace.surfacePourOrbite(id("geospace:" + dimension)) == null, dimension + " n'est pas une orbite");
+        });
+        helper.assertTrue("moon".equals(PontEspace.astreDOrbite(id("autre:moon_orbit"))), "orbite d'un autre mod");
+        helper.assertTrue(PontEspace.surfacePourOrbite(id("geospace:orbit")) == null, "l'orbite commune est gérée par GeoSpace");
+        helper.assertTrue("earth".equals(PontEspace.astreDOrbite(id("geospace:orbit"))), "orbite commune");
         helper.assertTrue("earth".equals(PontEspace.astreDOrbite(id("minecraft:overworld"))), "Terre");
-        helper.assertTrue("earth".equals(PontEspace.astreDOrbite(id("ad_astra:earth_orbit"))), "orbite terrestre");
         helper.assertTrue("earth".equals(PontEspace.astreDOrbite(null)), "dimension inconnue : Terre");
-        helper.assertTrue(id("minecraft:overworld").equals(PontEspace.surfacePourOrbite(id("ad_astra:earth_orbit"))), "Terre -> monde principal");
-        helper.assertTrue(id("minecraft:overworld").equals(PontEspace.surfacePourOrbite(id("ad_astra:overworld_orbit"))), "overworld_orbit -> monde principal");
         helper.succeed();
     }
 
@@ -75,8 +74,8 @@ public final class PontsEspaceGameTests {
     }
 
     /**
-     * Matières rares : le minerai de Glacio (starmetal) et celui de Mercure (schrabidium) ne sont dans aucune structure de
-     * génération hors des fichiers {@code espace_*}, et ceux-ci ne visent que des biomes d'Ad Astra, jamais la Terre.
+     * Matières rares : desh (Mun), saturnite (Duna), starmetal (Dres) et schrabidium (Moho) ne sont dans aucune structure de
+     * génération hors des fichiers {@code espace_*}, et ceux-ci ne visent que des biomes de GeoSpace, jamais la Terre.
      */
     public static void mineraisRares(GameTestHelper helper) {
         var ressources = helper.getLevel().getServer().getResourceManager();
@@ -89,7 +88,8 @@ public final class PontsEspaceGameTests {
         fichiers.forEach((id, resource) -> {
             try (var in = resource.open()) {
                 String texte = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
-                boolean rare = texte.contains("geontm:ore_glacio_starmetal") || texte.contains("geontm:ore_schrabidium");
+                boolean rare = texte.contains("geontm:ore_mun_desh") || texte.contains("geontm:ore_mars_saturnite")
+                        || texte.contains("geontm:ore_glacio_starmetal") || texte.contains("geontm:ore_schrabidium");
                 boolean nomme = id.getPath().contains("/espace_");
                 if (rare && !nomme) fuites.add(id.toString());
                 if (rare && nomme) espace[0]++;
@@ -98,31 +98,26 @@ public final class PontsEspaceGameTests {
             }
         });
         helper.assertTrue(fuites.isEmpty(), "minerai rare hors fichiers espace_* : " + fuites);
-        helper.assertTrue(espace[0] == 2, "starmetal et schrabidium : une génération chacun, vu " + espace[0]);
+        helper.assertTrue(espace[0] == 4, "desh, saturnite, starmetal et schrabidium : une génération chacun, vu " + espace[0]);
         int[] modificateurs = {0};
-        // Forge 1.20.1 : un modificateur par biome d'Ad Astra (3) ; NeoForge : un par planète, sur l'étiquette
-        // geontm:space/<planète> qui ne liste que des biomes d'Ad Astra (2).
+        // Un modificateur par astre, sur l'étiquette geontm:space/<astre> qui ne liste que des biomes de GeoSpace.
         java.util.Map<Identifier, net.minecraft.server.packs.resources.Resource> modifs = new java.util.HashMap<>();
         for (String dossier : new String[] {"forge/biome_modifier", "neoforge/biome_modifier"}) {
             modifs.putAll(ressources.listResources(dossier, id -> id.getPath().contains("/espace_") && id.getPath().endsWith(".json")));
         }
-        boolean[] parEtiquette = {false};
         modifs.forEach((id, resource) -> {
                     try (Reader reader = resource.openAsReader()) {
                         JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
                         JsonElement biomes = json.get("biomes");
                         boolean etiquette = biomes != null && biomes.isJsonPrimitive() && biomes.getAsString().startsWith("#geontm:space/");
-                        parEtiquette[0] |= etiquette;
-                        helper.assertTrue(biomes != null && biomes.isJsonPrimitive()
-                                && (biomes.getAsString().startsWith("ad_astra:") || etiquette),
-                                id + " vise autre chose qu'un biome d'Ad Astra : " + biomes);
+                        helper.assertTrue(etiquette,
+                                id + " vise autre chose qu'un biome de GeoSpace : " + biomes);
                         modificateurs[0]++;
                     } catch (IOException e) {
                         throw new IllegalStateException(id.toString(), e);
                     }
                 });
-        int attendus = parEtiquette[0] ? 2 : 3;
-        helper.assertTrue(modificateurs[0] == attendus, "Glacio et Mercure : " + attendus + " modificateurs, vu " + modificateurs[0]);
+        helper.assertTrue(modificateurs[0] == 4, "quatre modificateurs attendus, vu " + modificateurs[0]);
         helper.succeed();
     }
 }

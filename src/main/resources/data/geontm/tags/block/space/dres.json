@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "geospace:dres_rock",
+      "required": false
+    },
+    {
+      "id": "geontm:sellafield_slaked",
+      "required": false
+    }
+  ]
+}

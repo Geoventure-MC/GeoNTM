@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "geospace:duna_plains",
+      "required": false
+    },
+    {
+      "id": "geospace:duna_lowlands",
+      "required": false
+    },
+    {
+      "id": "geospace:duna_hills",
+      "required": false
+    },
+    {
+      "id": "geospace:duna_polar",
+      "required": false
+    },
+    {
+      "id": "geospace:duna_polar_hills",
+      "required": false
+    }
+  ]
+}

@@ -23,18 +23,16 @@ SYNONYMES = {'aluminium': 'aluminum'}
 VANILLE = {'iron', 'gold', 'copper', 'coal', 'redstone', 'diamond', 'emerald', 'lapis', 'quartz', 'netherite'}
 TERRE = {'graphite': 'modérateur des réacteurs', 'beryllium': 'réflecteur à neutrons', 'boron': 'barres de contrôle',
          'zirconium': 'gaines de combustible', 'thorium': 'combustible alternatif'}
-# Une ressource unique par planète, absente de la Terre (décision du propriétaire, 20/11). Desh, ostrum et calorite sont
-# ceux d'Ad Astra ; la saturnite de NTM est fusionnée dans l'ostrum (ses identifiants restent enregistrés, sans génération).
-ESPACE = {'desh': 'Lune (Ad Astra)', 'ostrum': 'Mars (Ad Astra, la saturnite y est fusionnée)', 'calorite': 'Vénus (Ad Astra)',
-          'schrabidium': 'Mercure', 'starmetal': 'Glacio'}
+# Une ressource unique par planète, absente de la Terre (décision du propriétaire, 20/11). Astres de
+# GeoSpace depuis la 26.3 (Ad Astra n'existe plus) : l'ostrum redevient la saturnite, la calorite n'a plus d'équivalent.
+ESPACE = {'desh': 'Mun', 'saturnite': 'Duna',
+          'schrabidium': 'Moho et Eve', 'starmetal': 'Dres'}
 NUCLEAIRE = {'u233', 'u235', 'u238', 'pu238', 'pu239', 'pu240', 'pu241', 'pu_mix', 'plutonium', 'th232',
              'uranium_fuel', 'plutonium_fuel', 'thorium_fuel', 'mox_fuel'}
 FORMES = {'ingot': '{}_ingot', 'nugget': '{}_nugget', 'plate': '{}_plate', 'powder': '{}_dust', 'wire': '{}_wire',
           'block': '{}_block', 'ore': '{}_ore', 'rod': '{}_rod'}
 
-AD_ASTRA = {'desh': {'ingot': 'desh_ingot', 'nugget': 'desh_nugget', 'plate': 'desh_plate', 'block': 'desh_block'},
-            'saturnite': {'ingot': 'ostrum_ingot', 'plate': 'ostrum_plate', 'block': 'ostrum_block'}}
-BLOCS_ESPACE = ['ore_glacio_starmetal']
+BLOCS_ESPACE = ['ore_mun_desh', 'ore_mars_saturnite', 'ore_glacio_starmetal']
 
 # --- Machines ------------------------------------------------------------------------------------------------
 MACHINES_GARDER = {
@@ -89,8 +87,6 @@ THEMES = [
 
 
 def geomods_item(mat, forme, registre):
-    if forme in AD_ASTRA.get(mat, {}):
-        return 'ad_astra:' + AD_ASTRA[mat][forme]
     mat = SYNONYMES.get(mat, mat)
     nom = FORMES[forme].format(mat)
     if nom in registre:

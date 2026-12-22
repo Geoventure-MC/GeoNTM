@@ -8,11 +8,11 @@ import fr.geoventure.geontm.entity.mob.glyphid.EntityGlyphidBrawler;
 import java.util.List;
 
 /**
- * Peuplement naturel de Mars, Vénus et Mercure par les aliens (glyphes) de NTM : NTM:Space n'y avait que des
+ * Peuplement naturel de Duna, Eve et Moho par les aliens (glyphes) de NTM : NTM:Space n'y avait que des
  * machines de guerre, retirées le 23/11 (elles se battaient entre elles). Seuls les glyphes de base et le
  * bagarreur apparaissent : ni éclaireur (il bâtit des ruches et terraforme), ni creuseur, ni bombardier (explosions).
- * Les biomes sont les étiquettes {@code #geontm:space/<astre>} (biomes Ad Astra, facultatifs). Apparition de nuit
- * seulement (règle des monstres), comme pour tout monstre ; Mars en reçoit le plus, Mercure le moins.
+ * Les biomes sont les étiquettes {@code #geontm:space/<astre>} (biomes GeoSpace, facultatifs). Apparition de nuit
+ * seulement (règle des monstres), comme pour tout monstre ; Duna en reçoit le plus, Moho le moins.
  */
 public final class PeuplementPlanetes {
 
@@ -26,11 +26,11 @@ public final class PeuplementPlanetes {
     }
 
     public static final List<Faune> FAUNE = List.of(
-            new Faune("mars", "geontm:entity_glyphid", 8, 1, 3),
-            new Faune("mars", "geontm:entity_glyphid_brawler", 3, 1, 2),
-            new Faune("venus", "geontm:entity_glyphid", 5, 1, 2),
-            new Faune("venus", "geontm:entity_glyphid_brawler", 2, 1, 1),
-            new Faune("mercury", "geontm:entity_glyphid", 3, 1, 2));
+            new Faune("duna", "geontm:entity_glyphid", 8, 1, 3),
+            new Faune("duna", "geontm:entity_glyphid_brawler", 3, 1, 2),
+            new Faune("eve", "geontm:entity_glyphid", 5, 1, 2),
+            new Faune("eve", "geontm:entity_glyphid_brawler", 2, 1, 1),
+            new Faune("moho", "geontm:entity_glyphid", 3, 1, 2));
 
     private static boolean declared;
 

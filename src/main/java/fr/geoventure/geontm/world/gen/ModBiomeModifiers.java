@@ -164,22 +164,20 @@ public final class ModBiomeModifiers {
     }
 
     /**
-     * Matières rares, une par planète : desh (Lune), ostrum (Mars) et calorite (Vénus) viennent d'Ad Astra, qui les
-     * génère lui-même ; seuls le starmetal (Glacio) et le schrabidium (Mercure) sont ajoutés ici. La saturnite est
-     * fusionnée dans l'ostrum : le minerai {@code ore_mars_saturnite} reste enregistré mais ne se génère plus.
+     * Matières rares, une par astre de GeoSpace : desh (Mun), saturnite (Duna), starmetal (Dres, et Thatmo), schrabidium
+     * (Moho ; GeoSpace en met aussi sur Eve). Les étiquettes {@code geontm:space/*} (biomes et roches) sont en
+     * « required: false » : sans GeoSpace, le modificateur reste chargé et ne vise rien.
      */
     private static void espace() {
-        // Les étiquettes geontm:space/* listent les biomes d'Ad Astra en « required: false » : sans Ad Astra (26.3,
-        // GeoSpace), le modificateur reste chargé et ne vise rien au lieu de casser le chargement du registre.
-        espace("espace_starmetal", "geontm:ore_glacio_starmetal", "ad_astra:glacio_stone_replaceables", 3, 5,
-                "#" + NS + ":space/glacio");
-        espace("espace_schrabidium", "geontm:ore_schrabidium", "ad_astra:mercury_stone_replaceables", 2, 4,
-                "#" + NS + ":space/mercury");
+        espace("espace_desh", "geontm:ore_mun_desh", "mun", 6, 6);
+        espace("espace_saturnite", "geontm:ore_mars_saturnite", "duna", 5, 5);
+        espace("espace_starmetal", "geontm:ore_glacio_starmetal", "dres", 3, 5);
+        espace("espace_schrabidium", "geontm:ore_schrabidium", "moho", 2, 4);
     }
 
-    private static void espace(String nom, String minerai, String roche, int filons, int taille, String biomes) {
-        String feature = vein(nom, minerai, List.of(), count(filons), taille, 0, 64, Features.tagMatch(roche));
-        addFeatures(NS, nom, biomes, List.of(feature), UNDERGROUND_ORES);
+    private static void espace(String nom, String minerai, String astre, int filons, int taille) {
+        String feature = vein(nom, minerai, List.of(), count(filons), taille, 0, 64, Features.tagMatch(NS + ":space/" + astre));
+        addFeatures(NS, nom, "#" + NS + ":space/" + astre, List.of(feature), UNDERGROUND_ORES);
     }
 
     // Ores

@@ -52,7 +52,7 @@ public final class PontEspace {
     }
 
     /**
-     * Relie les stations orbitales Ad Astra ({@code *_orbit}) à leur astre sous-jacent afin qu'un
+     * Relie les stations orbitales ({@code *_orbit}) à leur astre sous-jacent afin qu'un
      * satellite lancé depuis une station orbitale rejoigne bien l'orbite de cet astre, sans modifier
      * le comportement par défaut des mondes de surface.
      */
@@ -79,7 +79,7 @@ public final class PontEspace {
     }
 
     /**
-     * Dimension de surface d'une dimension d'orbite Ad Astra ({@code ad_astra:glacio_orbit} -> {@code ad_astra:glacio}),
+     * Dimension de surface d'une dimension d'orbite ({@code ad_astra:glacio_orbit} -> {@code ad_astra:glacio}),
      * ou nul si ce n'est pas une orbite. La Terre ({@code earth_orbit}, {@code overworld_orbit}) revient au monde principal.
      */
     public static @Nullable Identifier surfacePourOrbite(Identifier dimension) {
@@ -90,20 +90,23 @@ public final class PontEspace {
         return Identifier.fromNamespaceAndPath(dimension.getNamespace(), body);
     }
 
+    /** Noms des astres dans la course à l'espace (GeoMods, GeoFactions) : ceux d'avant GeoSpace, pour garder les données. */
+    private static final java.util.Map<String, String> ASTRES = java.util.Map.of(
+            "mun", "moon", "duna", "mars", "eve", "venus", "moho", "mercury", "thatmo", "glacio");
+    private static final java.util.Set<String> CONNUS = java.util.Set.of(
+            "moon", "mars", "venus", "mercury", "glacio", "minmus", "ike", "dres", "laythe", "tekto");
+
     /**
-     * Déduit l'astre d'orbite ({@code earth}, {@code moon}, {@code mars}, {@code venus}, {@code mercury}, {@code glacio})
-     * à partir de l'identifiant de dimension ({@code Level.dimension().identifier()}).
+     * L'astre d'une dimension ({@code Level.dimension().identifier()}) : {@code geospace:duna} -> {@code mars}, les astres
+     * sans ancien équivalent gardent leur nom ({@code minmus}, {@code ike}, {@code dres}, {@code laythe}, {@code tekto}),
+     * et tout le reste est la Terre ({@code earth}).
      */
     public static String astreDOrbite(@Nullable Identifier dimension) {
         if (dimension == null) return "earth";
-        String full = dimension.toString().toLowerCase(Locale.ROOT);
         String path = dimension.getPath().toLowerCase(Locale.ROOT);
-        if (path.contains("mercury") || full.contains("mercury")) return "mercury";
-        if (path.contains("venus") || full.contains("venus")) return "venus";
-        if (path.contains("mars") || full.contains("mars")) return "mars";
-        if (path.contains("moon") || full.contains("moon")) return "moon";
-        if (path.contains("glacio") || full.contains("glacio")) return "glacio";
-        return "earth";
+        if (path.endsWith("_orbit")) path = path.substring(0, path.length() - "_orbit".length());
+        String astre = ASTRES.getOrDefault(path, path);
+        return CONNUS.contains(astre) ? astre : "earth";
     }
 
     /** Appelé par les pas de tir juste avant de confier le satellite à la fusée. */

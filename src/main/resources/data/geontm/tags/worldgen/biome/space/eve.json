@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "geospace:eve_mountains",
+      "required": false
+    },
+    {
+      "id": "geospace:eve_plains",
+      "required": false
+    },
+    {
+      "id": "geospace:eve_seismic_plains",
+      "required": false
+    }
+  ]
+}

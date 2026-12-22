@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "geospace:moho_basalt",
+      "required": false
+    },
+    {
+      "id": "geospace:moho_crag",
+      "required": false
+    },
+    {
+      "id": "geospace:moho_lava_sea",
+      "required": false
+    },
+    {
+      "id": "geospace:moho_plateau",
+      "required": false
+    }
+  ]
+}

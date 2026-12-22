@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "geospace:dres_plains",
+      "required": false
+    },
+    {
+      "id": "geospace:dres_canyon",
+      "required": false
+    },
+    {
+      "id": "geospace:thatmo",
+      "required": false
+    }
+  ]
+}

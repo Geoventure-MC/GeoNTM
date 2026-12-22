@@ -39,21 +39,6 @@ public final class PontRadiation {
     private static final int PERIODE = 100;
     private static final Map<String, Double> COMBINAISON =
             Map.of("hazmat_helmet", 0.6D, "hazmat_chestplate", 0.8D, "hazmat_leggings", 0.4D, "hazmat_boots", 0.2D);
-    /** Combinaisons spatiales Ad Astra compatibles protection antiradiation (poids casque .2 / plastron .4 / jambes .3 / bottes .1). */
-    private static final Map<String, Double> COMBINAISONS_AD_ASTRA = Map.ofEntries(
-            Map.entry("space_helmet", 0.8D * HazmatRegistry.helmet),
-            Map.entry("space_suit", 0.8D * HazmatRegistry.chest),
-            Map.entry("space_pants", 0.8D * HazmatRegistry.legs),
-            Map.entry("space_boots", 0.8D * HazmatRegistry.boots),
-            Map.entry("netherite_space_helmet", 1.4D * HazmatRegistry.helmet),
-            Map.entry("netherite_space_suit", 1.4D * HazmatRegistry.chest),
-            Map.entry("netherite_space_pants", 1.4D * HazmatRegistry.legs),
-            Map.entry("netherite_space_boots", 1.4D * HazmatRegistry.boots),
-            Map.entry("jet_suit_helmet", 2.0D * HazmatRegistry.helmet),
-            Map.entry("jet_suit", 2.0D * HazmatRegistry.chest),
-            Map.entry("jet_suit_pants", 2.0D * HazmatRegistry.legs),
-            Map.entry("jet_suit_boots", 2.0D * HazmatRegistry.boots)
-    );
 
     private static Method niveau, relever;
     private static boolean actif, armuresPretes, premierPassage;
@@ -127,13 +112,11 @@ public final class PontRadiation {
         }
     }
 
-    /** Les objets de GeoMods et d'Ad Astra n'existent pas encore quand GeoNTM s'initialise. */
+    /** Les objets de GeoMods n'existent pas encore quand GeoNTM s'initialise. */
     private static void preparerArmures() {
         if (armuresPretes) return;
         armuresPretes = true;
         COMBINAISON.forEach((id, resistance) -> BuiltInRegistries.ITEM.getOptional(Ids.of("geomods", id))
-                .ifPresent(objet -> HazmatRegistry.registerHazmat(objet, resistance)));
-        COMBINAISONS_AD_ASTRA.forEach((id, resistance) -> BuiltInRegistries.ITEM.getOptional(Ids.of("ad_astra", id))
                 .ifPresent(objet -> HazmatRegistry.registerHazmat(objet, resistance)));
     }
 

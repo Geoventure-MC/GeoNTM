@@ -54,18 +54,15 @@ Sur Terre, seules les ressources Geoventure existent, plus ces ajouts :
 Ressources rares : **une ressource unique par planète**, absente de la Terre (aucun minerai généré, aucune recette de fabrication, aucun butin ni
 recyclage). Chacune est exigée par des fabrications de fin de progression ; le détail et les recettes sont dans [obtention.md](perimetre/obtention.md).
 
-| Planète | Ressource | Origine | Exigée par |
+| Astre (GeoSpace) | Ressource | Origine | Exigée par |
 |---|---|---|---|
-| Lune | desh | Ad Astra (`ad_astra:desh_ingot`) | fusée T2, silex, purex, champ de force, fracker, grand radar |
-| Mars | ostrum | Ad Astra (`ad_astra:ostrum_ingot`) ; la saturnite de NTM y est fusionnée | fusée T3, satellite scanneur à rayons, propulseur de missile 15 balefire, barre Watz, dissipateur PWR |
-| Vénus | calorite | Ad Astra (`ad_astra:calorite_ingot`) | fusée T4, jet suit, couverture de fusion, forge à plasma de fusion, propulseur nucléaire |
-| Mercure | schrabidium | GeoNTM (`geontm:ore_schrabidium`, généré sur Mercure) | tungstène magnétisé, batterie au schrabidium, bombe flottante |
-| Glacio | starmetal | GeoNTM (`geontm:ore_glacio_starmetal`, généré sur Glacio) | plaque d'armure lunaire, radgen, jeu de pistons en starmetal |
+| Mun | desh | `geontm:ore_mun_desh` | moteurs kérosène et méthalox, silex, purex, champ de force, fracker, grand radar |
+| Duna | saturnite | `geontm:ore_mars_saturnite` | moteurs hydrogène et balefire, barre Watz, dissipateur PWR, surcadençage |
+| Dres (et Thatmo) | starmetal | `geontm:ore_glacio_starmetal` | plaque d'armure lunaire, radgen, jeu de pistons en starmetal |
+| Moho et Eve | schrabidium | `geontm:ore_schrabidium` (Moho), minerai de GeoSpace (Eve) | tungstène magnétisé, couverture et forge à plasma de fusion, propulseur nucléaire |
 
-La saturnite (`ingot_saturnite`, `plate_saturnite`, `block_saturnite`, `ore_mars_saturnite`) garde ses identifiants enregistrés mais n'est plus générée ni
-fabriquée : les recettes demandent l'ostrum par les tags `c:ingots/ostrum`, `c:plates/ostrum` et `c:storage_blocks/ostrum`, qui acceptent aussi les stocks
-de saturnite, et des recettes sans disposition (ingot, plaque, bloc) convertissent ces stocks en objets Ad Astra. Les fusées T2, T3 et T4 et le jet suit sont des recettes d'Ad Astra
-(desh, ostrum, calorite d'origine) : GeoNTM ne les modifie pas.
+Depuis la 26.3, GeoSpace remplace Ad Astra : l'ostrum redevient la saturnite (les tags `c:*/ostrum` l'acceptent toujours) et la calorite, disparue,
+est remplacée par le schrabidium en quantité réduite. Le premier voyage vers Mun se fait avec un moteur à combustible solide, sans desh.
 
 ## Machines gardées
 

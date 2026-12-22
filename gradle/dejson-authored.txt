@@ -284,6 +284,16 @@ data/geontm/tags/worldgen/biome/space/mars.json
 data/geontm/tags/worldgen/biome/space/mercury.json
 data/geontm/tags/worldgen/biome/space/moon.json
 data/geontm/tags/worldgen/biome/space/venus.json
+# Minerais rares par astre de GeoSpace (ModBiomeModifiers.espace) : biomes et roches facultatifs
+data/geontm/tags/block/space/dres.json
+data/geontm/tags/block/space/duna.json
+data/geontm/tags/block/space/moho.json
+data/geontm/tags/block/space/mun.json
+data/geontm/tags/worldgen/biome/space/dres.json
+data/geontm/tags/worldgen/biome/space/duna.json
+data/geontm/tags/worldgen/biome/space/eve.json
+data/geontm/tags/worldgen/biome/space/moho.json
+data/geontm/tags/worldgen/biome/space/mun.json
 data/geontm/tags/worldgen/structure/space_structures.json
 data/geontm/worldgen/structure/space_dres_rbmk.json
 data/geontm/worldgen/structure/space_duna_comms.json

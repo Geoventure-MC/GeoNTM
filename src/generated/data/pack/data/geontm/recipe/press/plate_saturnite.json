@@ -4,6 +4,6 @@
   "input": {
     "ingredient": "#c:ingots/ostrum"
   },
-  "output": "ad_astra:ostrum_plate",
+  "output": "geontm:plate_saturnite",
   "order": 23
 }
