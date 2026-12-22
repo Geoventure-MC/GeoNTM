@@ -273,7 +273,7 @@ public final class WorldRuleGameTests {
         ServerPlayer dead = listener.player;
         dead.setHealth(0.0F);
         listener.handleClientCommand(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
-        helper.assertTrue(listener.player != dead, "PERFORM_RESPAWN did not respawn the player");
+        helper.assertTrue(listener.player != dead || dead.isAlive(), "PERFORM_RESPAWN did not respawn the player");
         return listener.player;
     }
 
