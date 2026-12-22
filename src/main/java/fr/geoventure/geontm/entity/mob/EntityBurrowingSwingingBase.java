@@ -238,6 +238,10 @@ public abstract class EntityBurrowingSwingingBase extends EntityBurrowingBase {
     public void push(double x, double y, double z) {
     }
 
+    /** Paper servers (Youer) push through this overload instead. */
+    public void push(double x, double y, double z, net.minecraft.world.entity.Entity pusher) {
+    }
+
     @Override
     protected void saveData(DataOut output) {
         super.saveData(output);

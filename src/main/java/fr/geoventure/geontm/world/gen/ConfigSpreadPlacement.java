@@ -165,6 +165,11 @@ public class ConfigSpreadPlacement extends RandomSpreadStructurePlacement {
         return keeps(levelSeed, sourceX, sourceZ);
     }
 
+    /** The same check under Youer's signature (Paper adds the configured salt); never called on NeoForge. */
+    public boolean applyAdditionalChunkRestrictions(int sourceX, int sourceZ, long levelSeed, Integer saltOverride) {
+        return keeps(levelSeed, sourceX, sourceZ);
+    }
+
     /** 26.3 : la classe mère fige le type de retour ; même objet, vu par effacement. */
     @Override
     @SuppressWarnings("unchecked")

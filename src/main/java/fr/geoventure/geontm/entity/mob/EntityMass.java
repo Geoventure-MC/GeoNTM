@@ -65,6 +65,10 @@ public class EntityMass extends CompatPathfinderMob implements Enemy, IResistanc
     @Override public boolean removeWhenFarAway(double distance) { return false; }
     @Override public boolean onClimbable() { return false; }
     @Override public void push(double x, double y, double z) { }
+
+    /** Paper servers (Youer) push through this overload instead. */
+    public void push(double x, double y, double z, net.minecraft.world.entity.Entity pusher) {
+    }
     @Override protected void checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos) { }
 
     @Override

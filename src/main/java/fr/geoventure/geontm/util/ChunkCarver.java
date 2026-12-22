@@ -271,8 +271,34 @@ public final class ChunkCarver {
         Compat.markUnsaved(chunk);
 
         MinecraftServer server = level.getServer();
-        lightEngine.lightChunk(chunk, false)
-                .thenAcceptAsync(ignored -> resend(level, chunkX, chunkZ, chunkPos), server);
+        Runnable resend = () -> resend(level, chunkX, chunkZ, chunkPos);
+        if (STARLIGHT_RELIGHT == null) lightEngine.lightChunk(chunk, false).thenRunAsync(resend, server);
+        else starlightRelight(lightEngine, chunkPos, () -> server.execute(resend));
+    }
+
+    /**
+     * Paper's light engine (Youer) refuses {@code lightChunk} and has its own relight:
+     * {@code int starlight$serverRelightChunks(Collection<ChunkPos>, Consumer<ChunkPos>, IntConsumer)}.
+     */
+    private static final java.lang.reflect.Method STARLIGHT_RELIGHT = starlightRelightMethod();
+
+    private static java.lang.reflect.Method starlightRelightMethod() {
+        try {
+            return ThreadedLevelLightEngine.class.getMethod("starlight$serverRelightChunks",
+                    java.util.Collection.class, java.util.function.Consumer.class, java.util.function.IntConsumer.class);
+        } catch (NoSuchMethodException vanillaEngine) {
+            return null;
+        }
+    }
+
+    private static void starlightRelight(ThreadedLevelLightEngine engine, ChunkPos pos, Runnable done) {
+        java.util.function.Consumer<ChunkPos> each = ignored -> {};
+        java.util.function.IntConsumer finished = ignored -> done.run();
+        try {
+            STARLIGHT_RELIGHT.invoke(engine, List.of(pos), each, finished);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Relight failed for chunk " + pos, e);
+        }
     }
 
     /**

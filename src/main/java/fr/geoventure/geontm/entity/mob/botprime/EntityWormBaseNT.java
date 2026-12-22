@@ -183,6 +183,10 @@ public abstract class EntityWormBaseNT extends CompatPathfinderMob {
     public void push(double x, double y, double z) {
     }
 
+    /** Paper servers (Youer) push through this overload instead. */
+    public void push(double x, double y, double z, net.minecraft.world.entity.Entity pusher) {
+    }
+
     protected boolean isCourseTraversable() {
         return this.canFly || isBuried();
     }
