@@ -7114,7 +7114,7 @@
   "item.geontm.ingot_metal_bar": "Metal Bar",
   "item.geontm.ingot_metal_detector": "Detector",
   "item.geontm.bismuth_tool": "Magnetic Extractor",
-  "item.geontm.memory": "item.null.name",
+  "item.geontm.memory": "Memory",
   "item.geontm.bedrock_ore.grade.base": "%s Bedrock Ore",
   "item.geontm.bedrock_ore.grade.base_roasted": "Roasted %s Bedrock Ore",
   "item.geontm.bedrock_ore.grade.base_washed": "Washed %s Bedrock Ore",

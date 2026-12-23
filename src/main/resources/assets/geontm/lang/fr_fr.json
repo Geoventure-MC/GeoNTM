@@ -6730,7 +6730,7 @@
   "item.geontm.ingot_metal_bar": "Barre de métal",
   "item.geontm.ingot_metal_detector": "Détecteur",
   "item.geontm.bismuth_tool": "Extracteur magnétique",
-  "item.geontm.memory": "item.null.name",
+  "item.geontm.memory": "Mémoire",
   "item.geontm.bedrock_ore.grade.base": "Minerai de bedrock %s",
   "item.geontm.bedrock_ore.grade.base_roasted": "Minerai de bedrock %s grillé",
   "item.geontm.bedrock_ore.grade.base_washed": "Minerai de bedrock %s lavé",

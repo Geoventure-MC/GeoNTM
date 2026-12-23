@@ -35,7 +35,7 @@ public record DuckPayload() implements GeoCorePayload {
     public static void onJoin(ServerPlayer player) {
         if (MobConfig.enableDucks && !GeoNtmPlayerProps.getData(player).hasDucked)
             GeoCoreNetwork.sendToPlayer(player, PlayerInformPayload.CODEC,
-                    PlayerInformPayload.of(ID_DUCK, 30_000, ChatFormatting.RESET, "Press O to Duck!"));
+                    PlayerInformPayload.of(ID_DUCK, 30_000, ChatFormatting.RESET, "Appuyez sur O : un canard vous attend !"));
     }
 
     public static void handle(ServerPlayer player) {

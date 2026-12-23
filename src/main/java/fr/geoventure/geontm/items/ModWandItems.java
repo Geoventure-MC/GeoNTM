@@ -28,7 +28,7 @@ public final class ModWandItems {
                     .tab(GeoNtmTab.CONSUMABLES);
     public static final RegistryObject<ItemWandS> wand_s =
             REG.item("wand_s", ItemWandS::new, p -> p.stacksTo(1))
-                    .transform(Presets.handheld())
+                    .transform(Presets.handheld("geontm:items/wand_save"))
                     .tab(GeoNtmTab.CONSUMABLES);
     public static final RegistryObject<ItemWandD> wand_d =
             REG.item("wand_d", ItemWandD::new, p -> p.stacksTo(1))
