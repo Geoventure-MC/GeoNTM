@@ -117,3 +117,7 @@ release_sweep_items_9	banc	balayage des objets : une tranche se bloque dans Enti
 release_sweep_items_10	banc	balayage des objets : une tranche se bloque dans EntityBomber.forceSpawnChunk (chargement de chunk attendu sans fin, ItemBombCaller) sur le banc ; tranche non identifiée, les 12 sont écartées ; non diagnostiqué
 release_sweep_items_11	banc	balayage des objets : une tranche se bloque dans EntityBomber.forceSpawnChunk (chargement de chunk attendu sans fin, ItemBombCaller) sur le banc ; tranche non identifiée, les 12 sont écartées ; non diagnostiqué
 gh283_ore_dye_recipes_take_geontm_dyes	perimetre-retraits	les recettes de béton coloré (geontm:concrete_colored_*) sont dans recipe_removals/perimetre.json (9deaa7e7a) : le test attend la recette concrete + teinture de NTM
+blast_furnace_slots	perimetre-tables	le banc tourne sans GeoMods : la recette de l'acier (geomods:steel_ingot) n'y est pas chargée
+rock_mill_autoswitch	perimetre-tables	le banc tourne sans GeoMods : la recette du gravier de roche (geomods:quartz_dust) n'y est pas chargée
+rock_mill_menu	perimetre-tables	le banc tourne sans GeoMods : la recette des pavés (geomods:quartz_dust) n'y est pas chargée
+pa_detector_super_dense_matter	perimetre-tables	accélérateur de particules retiré du périmètre (table particle_accelerator absente)
