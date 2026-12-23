@@ -1,0 +1,118 @@
+{
+  "entries": [
+    {
+      "item": "geontm:cap_nuka",
+      "min": 1,
+      "max": 4,
+      "weight": 25
+    },
+    {
+      "item": "geontm:syringe_metal_stimpak",
+      "min": 1,
+      "max": 1,
+      "weight": 25
+    },
+    {
+      "item": "geontm:syringe_metal_super",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "geontm:ammo_standard_p9_sp",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_p9_fmj",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_m357_sp",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_m357_fmj",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_m44_sp",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_m44_fmj",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_r556_sp",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_r556_fmj",
+      "min": 8,
+      "max": 12,
+      "weight": 10
+    },
+    {
+      "item": "geontm:ammo_standard_r762_sp",
+      "min": 8,
+      "max": 12,
+      "weight": 7
+    },
+    {
+      "item": "geontm:ammo_standard_r762_fmj",
+      "min": 8,
+      "max": 12,
+      "weight": 7
+    },
+    {
+      "item": "geontm:ammo_standard_g12",
+      "min": 6,
+      "max": 12,
+      "weight": 15
+    },
+    {
+      "item": "geontm:ammo_standard_g12_slug",
+      "min": 6,
+      "max": 12,
+      "weight": 15
+    },
+    {
+      "item": "geontm:ammo_standard_g40_he",
+      "min": 8,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "geontm:ammo_standard_rocket_he",
+      "min": 8,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "geontm:ammo_standard_rocket_micro",
+      "min": 8,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "geontm:ammo_standard_nuke_standard",
+      "min": 1,
+      "max": 1,
+      "weight": 1
+    }
+  ]
+}

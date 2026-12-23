@@ -10,6 +10,7 @@ import fr.geoventure.geontm.saveddata.SatelliteSavedData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import fr.geoventure.geocore.world.Regions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -46,7 +47,7 @@ public class SatelliteHorizons extends Satellite {
         this(false);
     }
 
-    private SatelliteHorizons(boolean used) {
+    protected SatelliteHorizons(boolean used) {
         this.used = used;
     }
 
@@ -108,6 +109,10 @@ public class SatelliteHorizons extends Satellite {
     }
 
     public void theHorizons(ServerLevel level, int x, int z, @Nullable Player player) {
+        Regions.onMain(level, new BlockPos(x, 0, z), () -> fireHorizons(level, x, z, player));
+    }
+
+    protected void fireHorizons(ServerLevel level, int x, int z, @Nullable Player player) {
         if (used) return;
 
         int y = Heights.heightValue(level, x, z);

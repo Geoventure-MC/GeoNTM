@@ -16,12 +16,12 @@ import fr.geoventure.geontm.uninos.graph.GraphSegment;
 import fr.geoventure.geontm.uninos.graph.LevelNodeGraph;
 import fr.geoventure.geontm.uninos.graph.NodeNetwork;
 import fr.geoventure.geontm.uninos.INetworkProvider;
+import fr.geoventure.geontm.uninos.NetInbox;
 import fr.geoventure.geontm.uninos.PortNet;
 import fr.geoventure.geontm.uninos.PortNode;
 import fr.geoventure.geontm.uninos.PortNodes;
 import fr.geoventure.geontm.uninos.networkproviders.FluidNetProvider;
 import fr.geoventure.geocore.fluid.FluidView;
-import fr.geoventure.geocore.platform.Lifecycle;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
@@ -86,7 +86,16 @@ public final class FluidNetwork {
      * adds only its own round.
      */
     public static void init() {
-        Lifecycle.onServerTick(FluidNetwork::onServerTick);
+        NetInbox.install();
+        NetInbox.exclusive(FluidNetwork::onServerTick, FluidNetwork::due, server -> {});
+    }
+
+    /** The early-out of {@link #distributeAll} for every level. */
+    private static boolean due(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels()) {
+            if (FluidGraph.get(level).nodeCount() != 0 || !PortNodes.types(level).isEmpty()) return true;
+        }
+        return false;
     }
 
     private static void onServerTick(MinecraftServer server) {

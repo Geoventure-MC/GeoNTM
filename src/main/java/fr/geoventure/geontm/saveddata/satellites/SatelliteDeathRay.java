@@ -8,6 +8,7 @@ import fr.geoventure.geontm.pont.PontGuerre;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import fr.geoventure.geocore.world.Regions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -37,7 +38,7 @@ public class SatelliteDeathRay extends Satellite {
         this(0L);
     }
 
-    private SatelliteDeathRay(long lastShot) {
+    protected SatelliteDeathRay(long lastShot) {
         this.lastShot = lastShot;
     }
 
@@ -85,24 +86,26 @@ public class SatelliteDeathRay extends Satellite {
     }
 
     public void deathBlast(ServerLevel level, int x, int z, @Nullable Player player) {
-        if (lastShot + CHARGE_TIME < level.getGameTime()) {
-            int y = Heights.heightValue(level, x, z);
-            BlockPos cible = new BlockPos(x, y, z);
-            BlockPos origine = player != null ? player.blockPosition() : cible;
-            PontGuerre.FrappeOrbitale frappe = PontGuerre.autoriserFrappeOrbitale(level, origine, cible, ID_ARME, player);
-            if (frappe == null) return;
+        Regions.onMain(level, new BlockPos(x, 0, z), () -> {
+            if (lastShot + CHARGE_TIME < level.getGameTime()) {
+                int y = Heights.heightValue(level, x, z);
+                BlockPos cible = new BlockPos(x, y, z);
+                BlockPos origine = player != null ? player.blockPosition() : cible;
+                PontGuerre.FrappeOrbitale frappe = PontGuerre.autoriserFrappeOrbitale(level, origine, cible, ID_ARME, player);
+                if (frappe == null) return;
 
-            lastShot = level.getGameTime();
-            this.markDirty();
+                lastShot = level.getGameTime();
+                this.markDirty();
 
-            EntityDeathBlast blast = new EntityDeathBlast(ModNtmEntities.LASER_BLAST.get(), level);
-            blast.frappeLancement = frappe.lancement();
-            blast.frappeId = frappe.frappeId();
-            // 1.7 dropped the entity into an unloaded column as readily as a loaded one; the claim keeps its
-            // sixty-tick timer running there
-            blast.anchorAndLoad(level, x >> 4, z >> 4);
-            blast.setPos(x, y, z);
-            level.addFreshEntity(blast);
-        }
+                EntityDeathBlast blast = new EntityDeathBlast(ModNtmEntities.LASER_BLAST.get(), level);
+                blast.frappeLancement = frappe.lancement();
+                blast.frappeId = frappe.frappeId();
+                // 1.7 dropped the entity into an unloaded column as readily as a loaded one; the claim keeps its
+                // sixty-tick timer running there
+                blast.anchorAndLoad(level, x >> 4, z >> 4);
+                blast.setPos(x, y, z);
+                level.addFreshEntity(blast);
+            }
+        });
     }
 }

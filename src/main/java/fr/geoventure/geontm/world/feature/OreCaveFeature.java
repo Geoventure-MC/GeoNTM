@@ -91,7 +91,7 @@ public class OreCaveFeature extends LegacyFeature<OreCaveFeature.Config> {
     }
 
     /** 1.7 {@code ForgeDirection.VALID_DIRECTIONS} order. */
-    private static final Direction[] DIRECTIONS_17 = {
+    protected static final Direction[] DIRECTIONS_17 = {
             Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
 
     /**
@@ -130,7 +130,7 @@ public class OreCaveFeature extends LegacyFeature<OreCaveFeature.Config> {
         return true;
     }
 
-    private static void generate(WorldGenLevel level, RandomSource rand, int cx, int cz, LegacyPerlinNoise noise, Cave cave) {
+    protected static void generate(WorldGenLevel level, RandomSource rand, int cx, int cz, LegacyPerlinNoise noise, Cave cave) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int floor = level.getMinY();
         int ceiling = level.getMaxY() + 1;

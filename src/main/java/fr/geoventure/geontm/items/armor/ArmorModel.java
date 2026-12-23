@@ -12,7 +12,7 @@ import fr.geoventure.geocore.world.GeoCoreArmorMaterial;
  */
 public class ArmorModel extends CompatArmorItem implements IWornModel {
 
-    private final String model;
+    protected final String model;
 
     public ArmorModel(GeoCoreArmorMaterial material, ArmorSlot slot, Properties properties, String model) {
         super(material, slot, properties);

@@ -2168,6 +2168,11 @@ public final class ItemIds {
     public static final String jetpack_part_thruster_large = "geontm:jetpack_part_thruster_large";
     public static final String jetpack_part_thrusters = "geontm:jetpack_part_thrusters";
     public static final String jetpack_part_wings = "geontm:jetpack_part_wings";
+    public static final String jetpack_part_wings_bomb = "geontm:jetpack_part_wings_bomb";
+    public static final String jetpack_part_wings_hmg = "geontm:jetpack_part_wings_hmg";
+    public static final String jetpack_part_wings_laser = "geontm:jetpack_part_wings_laser";
+    public static final String jetpack_part_wings_lmg = "geontm:jetpack_part_wings_lmg";
+    public static final String jetpack_part_wings_rocket = "geontm:jetpack_part_wings_rocket";
     public static final String jetpack_tank = "geontm:jetpack_tank";
     public static final String jetpack_vector = "geontm:jetpack_vector";
     public static final String journal_bj = "geontm:journal_bj";

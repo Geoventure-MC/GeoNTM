@@ -15,8 +15,8 @@ c/tags/item/tools/mining_tool.json 1
 c/tags/item/tools/ranged_weapon.json 1
 geontm/fallout_transform 1
 geontm/fluid_property 154
-geontm/item_pool 51
-geontm/loot_table/chests 1632
+geontm/item_pool 58
+geontm/loot_table/chests 1856
 geontm/loot_table/entities 25
 geontm/recipe/anvil_construction 191
 geontm/recipe/anvil_smithing 21

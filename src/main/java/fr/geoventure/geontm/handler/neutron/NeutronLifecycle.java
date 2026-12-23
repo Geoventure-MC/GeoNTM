@@ -1,6 +1,6 @@
 package fr.geoventure.geontm.handler.neutron;
 
-import fr.geoventure.geocore.platform.Lifecycle;
+import fr.geoventure.geontm.uninos.NetInbox;
 
 /** Loader-neutral bootstrap for the server-side neutron queue driver. */
 public final class NeutronLifecycle {
@@ -9,6 +9,7 @@ public final class NeutronLifecycle {
     public static void init() {
         if (initialized) return;
         initialized = true;
-        Lifecycle.onServerTick(NeutronHandler::onServerTick);
+        NetInbox.install();
+        NetInbox.exclusive(NeutronHandler::onServerTick, NeutronHandler::due, NeutronHandler::idle);
     }
 }

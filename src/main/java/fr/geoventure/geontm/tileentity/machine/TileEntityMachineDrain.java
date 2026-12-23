@@ -1,6 +1,7 @@
 package fr.geoventure.geontm.tileentity.machine;
 
 import fr.geoventure.geocore.world.Explosions;
+import fr.geoventure.geocore.world.SubLevels;
 import fr.geoventure.geontm.api.fluidmk2.IFluidStandardReceiverMK2;
 import fr.geoventure.geontm.blocks.ModOilBlocks;
 import fr.geoventure.geontm.inventory.fluid.FluidType;
@@ -9,8 +10,10 @@ import fr.geoventure.geontm.inventory.fluid.FluidCombustion;
 import fr.geoventure.geontm.inventory.fluid.tank.FluidTankNTM;
 import fr.geoventure.geontm.inventory.fluid.trait.FluidTrait;
 import fr.geoventure.geontm.inventory.fluid.trait.FluidReleaseType;
+import fr.geoventure.geontm.inventory.fluid.trait.FluidTraitSimple.FT_Gaseous;
 import fr.geoventure.geontm.lib.DirPos;
 import fr.geoventure.geontm.lib.ForgeDirection;
+import fr.geoventure.geontm.particle.helper.GeoNtmEffectNT;
 import fr.geoventure.geontm.tileentity.MachineCore;
 import fr.geoventure.geontm.tileentity.ModBlockEntities;
 import fr.geoventure.geontm.tileentity.TileEntityLoadedBase;
@@ -18,6 +21,7 @@ import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import fr.geoventure.geocore.world.Compat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.ClipContext;
@@ -80,6 +84,32 @@ public class TileEntityMachineDrain extends TileEntityLoadedBase implements IFlu
         }
 
         drain.setChanged();
+    }
+
+    /** The outlet's stream, one effect a tick: a puff for a gaseous fluid, a splash for any other. */
+    public static void clientTick(Level level, BlockPos pos, BlockState state, TileEntityMachineDrain drain) {
+        if (drain.tank.getFill() <= 0) return;
+        Vec3 inWorld = SubLevels.toWorld(level, pos.getX(), pos.getY(), pos.getZ());
+        if (level.getNearestPlayer(inWorld.x, inWorld.y, inWorld.z, 100D, player -> true) == null) return;
+
+        FluidType type = drain.tank.getTankType();
+        GeoNtmEffectNT effect = outletEffect(type);
+        CompoundTag data = new CompoundTag();
+        if (effect == GeoNtmEffectNT.Tower) {
+            data.putFloat("lift", 0.5F);
+            data.putFloat("base", 0.375F);
+            data.putFloat("max", 3F);
+            data.putInt("life", 100 + level.getRandom().nextInt(50));
+        }
+        data.putInt("color", type.getColor(true));
+        ForgeDirection dir = MachineCore.facing(state);
+        effect.summonParticle(level, pos.getX() + 0.5D - dir.offsetX * 2.5D, pos.getY() + 0.5D,
+                pos.getZ() + 0.5D - dir.offsetZ * 2.5D, data);
+    }
+
+    /** 1.7 tests {@code FT_Gaseous} alone, so a cryogenic liquid that is a gas at room temperature splashes. */
+    public static GeoNtmEffectNT outletEffect(FluidType type) {
+        return type.hasTrait(FT_Gaseous.class) ? GeoNtmEffectNT.Tower : GeoNtmEffectNT.Splash;
     }
 
     public void setTankType(FluidType type) {

@@ -1,0 +1,58 @@
+{
+  "entries": [
+    {
+      "item": "geontm:mysteryshovel",
+      "min": 1,
+      "max": 1,
+      "weight": 10
+    },
+    {
+      "item": "geontm:gun_heavy_revolver_lilmac",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "geontm:gun_autoshotgun_sexy",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "geontm:gun_maresleg_broken",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "geontm:item_secret_selenium_steel",
+      "min": 1,
+      "max": 1,
+      "weight": 20
+    },
+    {
+      "item": "geontm:battery_spark",
+      "min": 1,
+      "max": 1,
+      "weight": 10
+    },
+    {
+      "item": "geontm:bottle_sparkle",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "geontm:bottle_rad",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "geontm:ring_starmetal",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    }
+  ]
+}

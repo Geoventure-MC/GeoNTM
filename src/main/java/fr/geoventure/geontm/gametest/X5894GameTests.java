@@ -12,7 +12,7 @@ import fr.geoventure.geontm.items.ModAmmoItems;
 import fr.geoventure.geontm.items.ModArmorItems;
 import fr.geoventure.geontm.items.ModArmorSetBItems;
 import fr.geoventure.geontm.items.ModGunItems;
-import fr.geoventure.geontm.items.armor.JetpackPart.EnumJetpackPart;
+import fr.geoventure.geontm.items.armor.jetpack.JetpackPart.EnumJetpackPart;
 import fr.geoventure.geontm.items.armor.jetpack.JetpackModular;
 import fr.geoventure.geontm.items.armor.jetpack.JetpackModular.JetpackMode;
 import fr.geoventure.geontm.items.weapon.sedna.ItemGunBaseNT;
@@ -149,13 +149,15 @@ public final class X5894GameTests {
 
     public static void modularJetpack(GameTestHelper helper) {
         ItemStack jetpack = new ItemStack(ModArmorItems.jetpack_modular.get());
-        helper.assertTrue(JetpackModular.getMaxFuel(jetpack) == 0 && !JetpackModular.hasThrust(jetpack),
-                "an empty frame holds no fuel");
+        helper.assertTrue(JetpackModular.getMaxFuel(jetpack) == 0
+                && !JetpackModular.supportsMode(jetpack, JetpackMode.TILT_CONTROLS), "an empty frame holds no fuel");
         JetpackModular.togglePart(jetpack, EnumJetpackPart.TANK_KEROSENE, true);
         JetpackModular.togglePart(jetpack, EnumJetpackPart.EXTENSION_TANKS, true);
-        helper.assertTrue(JetpackModular.getMaxFuel(jetpack) == 8_000, "kerosene tank plus extension tanks is 8000 mB");
+        helper.assertTrue(JetpackModular.getMaxFuel(jetpack) == 16_000_000,
+                "kerosene tank plus extension tanks is 16000 mB, kept in µB");
         JetpackModular item = (JetpackModular) jetpack.getItem();
-        helper.assertTrue(item.tryFill(Fluids.KEROSENE, 10_000, jetpack) == 2_000 && JetpackModular.getFuel(jetpack) == 8_000,
+        helper.assertTrue(item.tryFill(Fluids.KEROSENE, 20_000, jetpack) == 4_000
+                        && JetpackModular.getFuel(jetpack) == 16_000_000,
                 "filling stops at the tank size");
         helper.assertTrue(item.tryFill(Fluids.DIESEL, 100, jetpack) == 100, "the tank takes only its own fuel");
 

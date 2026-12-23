@@ -4,6 +4,7 @@ import fr.geoventure.geontm.inventory.ModRadarUtilityMenus;
 import fr.geoventure.geontm.items.ModRadarUtilityItems;
 import fr.geoventure.geontm.tileentity.ModRadarUtilityBlockEntities;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineRadarNT;
+import fr.geoventure.geontm.uninos.NetInbox;
 import fr.geoventure.geocore.platform.Lifecycle;
 
 /**
@@ -25,7 +26,8 @@ public final class ModRadarUtilityContent {
 
         TileEntityMachineRadarNT.registerEntityClasses();
         TileEntityMachineRadarNT.registerConverters();
-        Lifecycle.onServerTick(TileEntityMachineRadarNT::updateSystem);
-        Lifecycle.onServerStopping(server -> TileEntityMachineRadarNT.matchingEntities.clear());
+        NetInbox.install();
+        NetInbox.exclusive(TileEntityMachineRadarNT::updateSystem, TileEntityMachineRadarNT::demanded, TileEntityMachineRadarNT::drop);
+        Lifecycle.onServerStopping(server -> TileEntityMachineRadarNT.onServerStopping());
     }
 }

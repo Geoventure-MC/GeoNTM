@@ -68,6 +68,7 @@ public final class ConfigGameTests {
             {"01_general", "1.92_sableBlockMasses", ""},
             {"01_general", "1.93_deImportBackup", "true"},
             {"01_general", "1.94_mobSetBonuses", "false"},
+            {"01_general", "1.95_tanksAlwaysJoinPipes", "false"},
             {"09_machines", "9.52_foreignExportReserve", "0.0"},
             {"04_dungeons", "4.25_lanternSpawn", "2000"},
             {"04_dungeons", "4.26_blueprintChestGrid", "5000"},

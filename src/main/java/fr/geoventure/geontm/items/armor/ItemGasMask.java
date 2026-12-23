@@ -79,7 +79,7 @@ public class ItemGasMask extends CompatArmorItem implements IGasMask {
         return geontm$use(level, player, hand);
     }
 
-    private InteractionResult geontm$use(Level level, Player player, InteractionHand hand) {
+    protected InteractionResult geontm$use(Level level, Player player, InteractionHand hand) {
         ItemStack mask = player.getItemInHand(hand);
         if (level.isClientSide()) return InteractionResult.SUCCESS;
 

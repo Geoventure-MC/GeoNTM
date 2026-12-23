@@ -29,8 +29,8 @@ import java.util.Random;
  */
 public class RenderSiegeCraft extends CompatEntityRenderer<EntitySiegeCraft, RenderSiegeCraft.State> {
 
-    private static final Identifier WHITE = Ids.of("geontm", "textures/models/misc/white.png");
-    private static final Identifier GLINT = Ids.of("geontm", "textures/misc/glint_siege_craft.png");
+    protected static final Identifier WHITE = Ids.of("geontm", "textures/models/misc/white.png");
+    protected static final Identifier GLINT = Ids.of("geontm", "textures/misc/glint_siege_craft.png");
 
     public RenderSiegeCraft(EntityRendererProvider.Context context) {
         super(context);

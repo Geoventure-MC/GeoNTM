@@ -1,0 +1,58 @@
+{
+  "entries": [
+    {
+      "item": "geontm:machine_press",
+      "min": 1,
+      "max": 1,
+      "weight": 10
+    },
+    {
+      "item": "geontm:anvil_steel",
+      "min": 1,
+      "max": 1,
+      "weight": 10
+    },
+    {
+      "item": "geontm:machine_electric_furnace_off",
+      "min": 1,
+      "max": 1,
+      "weight": 10
+    },
+    {
+      "item": "geontm:machine_soldering_station",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "geontm:machine_diesel",
+      "min": 1,
+      "max": 1,
+      "weight": 5
+    },
+    {
+      "item": "geontm:motor",
+      "min": 1,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "geontm:coil_copper",
+      "min": 4,
+      "max": 16,
+      "weight": 10
+    },
+    {
+      "item": "geontm:circuit_analog",
+      "min": 1,
+      "max": 4,
+      "weight": 10
+    },
+    {
+      "item": "geontm:battery_lead",
+      "min": 1,
+      "max": 1,
+      "weight": 10
+    }
+  ]
+}

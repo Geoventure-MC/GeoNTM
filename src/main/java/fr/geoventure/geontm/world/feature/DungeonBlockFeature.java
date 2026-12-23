@@ -57,7 +57,7 @@ import static fr.geoventure.geontm.world.feature.FeatureCodecs.lazy;
 public abstract class DungeonBlockFeature<C extends FeatureConfiguration> extends LegacyFeature<C> {
 
     /** The {@code WorldgenKeys} that must all be above 0 for the feature to place anything. */
-    private final String[] keys;
+    protected final String[] keys;
 
     protected DungeonBlockFeature(Codec<C> codec, String... keys) {
         super(codec);

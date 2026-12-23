@@ -11,6 +11,7 @@ import fr.geoventure.geontm.client.gun.GunSmokeClient;
 import fr.geoventure.geontm.client.jetpack.JetpackClientBridge;
 import fr.geoventure.geontm.client.jetpack.JetpackClientVisuals;
 import fr.geoventure.geontm.client.jetpack.JetpackHudOverlay;
+import fr.geoventure.geontm.client.jetpack.JetpackModularClient;
 import fr.geoventure.geontm.client.jetpack.JetpackRenderLayer;
 import fr.geoventure.geontm.client.gun.GluonGunClient;
 import fr.geoventure.geontm.client.gun.JadeShotgunClient;
@@ -65,6 +66,8 @@ import fr.geoventure.geontm.inventory.gui.GUICoreStabilizer;
 import fr.geoventure.geontm.inventory.gui.GUICrateTemplate;
 import fr.geoventure.geontm.inventory.gui.GUICrucible;
 import fr.geoventure.geontm.inventory.gui.GUIDiFurnace;
+import fr.geoventure.geontm.inventory.gui.GUIElectrolyserFluid;
+import fr.geoventure.geontm.inventory.gui.GUIElectrolyserMetal;
 import fr.geoventure.geontm.inventory.gui.GUILaunchPad;
 import fr.geoventure.geontm.inventory.gui.GUIMachineArcFurnaceLarge;
 import fr.geoventure.geontm.inventory.gui.GUILaunchpadLambda;
@@ -93,7 +96,6 @@ import fr.geoventure.geontm.inventory.gui.GUICrystallizer;
 import fr.geoventure.geontm.inventory.gui.GUICentrifuge;
 import fr.geoventure.geontm.inventory.gui.GUIMachineCyclotron;
 import fr.geoventure.geontm.inventory.gui.GUIMachineGasCent;
-import fr.geoventure.geontm.inventory.gui.GUIMachineElectrolyser;
 import fr.geoventure.geontm.inventory.gui.GUIMixer;
 import fr.geoventure.geontm.inventory.gui.GUIMachineExposureChamber;
 import fr.geoventure.geontm.inventory.gui.GUICombustionEngine;
@@ -272,8 +274,8 @@ public final class GeoNtmClientRegistrations {
         sink.register(ModMenus.MACHINE_CENTRIFUGE.get(), GUICentrifuge::new);
         sink.register(ModMenus.MACHINE_CYCLOTRON.get(), GUIMachineCyclotron::new);
         sink.register(ModMenus.MACHINE_GAS_CENT.get(), GUIMachineGasCent::new);
-        sink.register(ModMenus.MACHINE_ELECTROLYSER_FLUID.get(), GUIMachineElectrolyser::new);
-        sink.register(ModMenus.MACHINE_ELECTROLYSER_METAL.get(), GUIMachineElectrolyser::new);
+        sink.register(ModMenus.MACHINE_ELECTROLYSER_FLUID.get(), GUIElectrolyserFluid::new);
+        sink.register(ModMenus.MACHINE_ELECTROLYSER_METAL.get(), GUIElectrolyserMetal::new);
         sink.register(ModMenus.MACHINE_SILEX.get(), GUISILEX::new);
         sink.register(ModMenus.MACHINE_FEL.get(), GUIFEL::new);
         sink.register(ModMenus.MACHINE_MINING_LASER.get(), GUIMachineMiningLaser::new);
@@ -398,6 +400,7 @@ public final class GeoNtmClientRegistrations {
         sink.register("armor_hud", ArmorHudOverlay::render);
         ArmorSetClient.registerHud(sink); // final armor sets A: dash bar, HEV health/armour replacement
         sink.register("jetpack_hud", JetpackHudOverlay::render);
+        sink.register("jetpack_modular_hud", JetpackModularClient::renderHud);
         AbilityToolClientRegistrations.registerHud(sink);
         RenderInputClientRegistrations.registerHud(sink); // armour-mod shield bar
         if (System.getenv("GEONTM_JETPACK_SCREENSHOTS") != null && Platform.isDevelopment())
@@ -564,6 +567,7 @@ public final class GeoNtmClientRegistrations {
             return invisibility != null && invisibility.getAmplifier() > 0;
         });
         PlayerRenderHooks.POSE.register("geontm:player", (player, pose, partialTick) -> ModelMan.posing(player));
+        JetpackModularClient.init(); // 1.7 modular jetpack glide tilt and crosshair
         PlayerRenderHooks.MODEL.addPhaseOrdering("geontm:player", Hook.DEFAULT_PHASE);
         PlayerRenderHooks.MODEL.register("geontm:player", parts -> {
             // The source applies gun aimedBow during model setup; keep its arm pose after the glider's
@@ -663,6 +667,7 @@ public final class GeoNtmClientRegistrations {
         TracerRegistry.init();
         CasingParticles.init();
         DisintegrationParticles.init();
+        VanishedEntities.install();
         DebrisParticles.init();
         GunEffectState.setCasingHandler(event -> CasingParticles.spawn(event));
         GunEffectState.setGunCasingHandler(payload -> CasingParticles.spawn(

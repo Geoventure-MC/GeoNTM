@@ -8,6 +8,8 @@ import fr.geoventure.geontm.util.TooltipColours;
 import fr.geoventure.geontm.packet.AnvilCraftPayload;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.handler.radiation.RadiationSystemNT;
+import fr.geoventure.geontm.tileentity.network.RTTYSystem;
+import fr.geoventure.geontm.uninos.NetInbox;
 import fr.geoventure.geocore.registry.RegistryObject;
 import java.util.Set;
 import java.util.TreeSet;
@@ -53,17 +55,14 @@ public final class ForgeInit {
         }
 
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
-            if (event.phase == TickEvent.Phase.START) {
-                fr.geoventure.geontm.tileentity.network.RTTYSystem.updateBroadcastQueue(event.getServer());
-            }
-            if (event.phase == TickEvent.Phase.END) {
-                RadiationSystemNT.tickServer(event.getServer());
-            }
+            if (event.phase == TickEvent.Phase.START) RTTYSystem.publishAtTickStart(event.getServer());
         });
+        NetInbox.install();
+        NetInbox.exclusive(RTTYSystem::publishInWindow, RTTYSystem::due, server -> {});
         MinecraftForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> {
             if (event.getLevel() instanceof ServerLevel level) {
                 RadiationSystemNT.closeWorld(level);
-                fr.geoventure.geontm.tileentity.network.RTTYSystem.clearLevel(level);
+                RTTYSystem.clearLevel(level);
             }
         });
         MinecraftForge.EVENT_BUS.addListener((ChunkEvent.Load event) -> {

@@ -183,6 +183,8 @@ public final class GeoNtmEffectNT {
     public static final GeoNtmEffectNT Casing = geontm("Casing");
     /** A satellite shot down by an ASAT, drawn in the sky of every player in the level. */
     public static final GeoNtmEffectNT ASAT = geontm("asat");
+    /** 1.7 {@code splash}: one {@code ParticleSplash} falling from a drain pipe's outlet. Tag: {@code color}. */
+    public static final GeoNtmEffectNT Splash = geontm("Splash");
 
     private final String name;
 

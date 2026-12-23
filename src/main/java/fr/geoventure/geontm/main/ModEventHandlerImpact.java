@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.main;
 
+import fr.geoventure.geontm.uninos.NetInbox;
 import fr.geoventure.geontm.api.environment.Environment;
 import fr.geoventure.geocore.world.Effects;
 import fr.geoventure.geocore.world.Spawns;
@@ -16,6 +17,7 @@ import fr.geoventure.geontm.saveddata.TomSaveData;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.platform.Lifecycle;
 import fr.geoventure.geocore.world.Compat;
+import fr.geoventure.geocore.world.Simulation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -73,12 +75,34 @@ public final class ModEventHandlerImpact {
             LOADED.clear();
             SENT.clear();
         });
-        Lifecycle.onServerTick(ModEventHandlerImpact::tick);
+        NetInbox.install();
+        NetInbox.exclusive(ModEventHandlerImpact::tick, ModEventHandlerImpact::due, server -> {});
         Spawns.onSpawnCheck(ModEventHandlerImpact::denySpawn);
     }
 
+    /** Dust or fire to age, or a player whose last sent state is stale. */
+    private static boolean due(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels()) {
+            TomSaveData data = TomSaveData.published(level);
+            if (data != null && (data.fire > 0 || data.dust > 0)) return true;
+        }
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (player.level() instanceof ServerLevel level && unsent(player, TomSaveData.published(level), level)) return true;
+        }
+        return false;
+    }
+
+    private static boolean unsent(ServerPlayer player, TomSaveData data, ServerLevel level) {
+        float fire = data == null ? 0F : data.fire;
+        float dust = data == null ? 0F : data.dust;
+        boolean impact = data != null && data.impact;
+        Object[] last = SENT.get(player.getUUID());
+        return last == null || last[0] != level || (float) last[1] != fire || (float) last[2] != dust || (boolean) last[3] != impact;
+    }
+
     private static void tick(MinecraftServer server) {
-        for (ServerLevel level : server.getAllLevels()) worldTick(level);
+        // the world simulation stops under /tick freeze and moves with /tick step, as the levels themselves do
+        if (Simulation.runsNormally(server)) for (ServerLevel level : server.getAllLevels()) worldTick(level);
         sync(server);
     }
 
@@ -164,12 +188,10 @@ public final class ModEventHandlerImpact {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (!(player.level() instanceof ServerLevel level)) continue;
             TomSaveData data = TomSaveData.published(level);
+            if (!unsent(player, data, level)) continue;
             float fire = data == null ? 0F : data.fire;
             float dust = data == null ? 0F : data.dust;
             boolean impact = data != null && data.impact;
-            Object[] last = SENT.get(player.getUUID());
-            if (last != null && last[0] == level && (float) last[1] == fire && (float) last[2] == dust
-                    && (boolean) last[3] == impact) continue;
             SENT.put(player.getUUID(), new Object[] {level, fire, dust, impact});
             GeoCoreNetwork.sendToPlayer(player, ImpactSyncPayload.CODEC, new ImpactSyncPayload(fire, dust, impact));
         }

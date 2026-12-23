@@ -7,8 +7,6 @@ import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
 import fr.geoventure.geontm.blocks.multiblock.BlockMultiblockMachine;
 import fr.geoventure.geontm.blocks.multiblock.MultiblockSurface;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
-import fr.geoventure.geontm.inventory.fluid.FluidType;
-import fr.geoventure.geontm.inventory.fluid.Fluids;
 import fr.geoventure.geontm.tileentity.ModBlockEntities;
 import fr.geoventure.geontm.tileentity.machine.GroundwaterPumps;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachinePumpElectric;
@@ -30,7 +28,7 @@ import java.util.Locale;
 /** The shared 3x3x5 groundwater-pump multiblock. */
 public class MachinePump extends BlockMultiblockMachine implements IEnergyConnectorBlock, IFluidConnectorBlockMK2, ILookOverlay, ITooltipProvider {
 
-    private final boolean steam;
+    protected final boolean steam;
 
     public MachinePump(Properties properties) {
         this(properties, false);
@@ -89,7 +87,7 @@ public class MachinePump extends BlockMultiblockMachine implements IEnergyConnec
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }
 
-    private static int warningColor() {
+    protected static int warningColor() {
         return System.currentTimeMillis() % 1000 < 500 ? 0xff0000 : 0xffff00;
     }
 
@@ -112,13 +110,6 @@ public class MachinePump extends BlockMultiblockMachine implements IEnergyConnec
         visitor.passiveCell(core.west(), MASK_ALL, domains);
         visitor.passiveCell(core.south(), MASK_ALL, domains);
         visitor.passiveCell(core.north(), MASK_ALL, domains);
-    }
-
-    /** The steam pump runs its own working fluid through the ports the electric one uses for water alone. */
-    @Override
-    public boolean acceptsFluid(FluidType type) {
-        if (steam) return type == Fluids.STEAM || type == Fluids.SPENTSTEAM || type == Fluids.WATER;
-        return type == Fluids.WATER;
     }
 
     @Override

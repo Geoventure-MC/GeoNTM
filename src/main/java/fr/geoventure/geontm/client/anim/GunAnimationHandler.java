@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.client.anim;
 
+import fr.geoventure.geontm.client.GunEffectState;
 import fr.geoventure.geontm.items.armor.ArmorTrenchmaster;
 import fr.geoventure.geontm.items.weapon.sedna.GunAnimation;
 import fr.geoventure.geontm.items.weapon.sedna.GunConfig;
@@ -46,6 +47,7 @@ public final class GunAnimationHandler {
         GeoNtmAnimations.setBuildingHand(hand);
         int index = payload.configIndex();
         if (!gun.isValidConfigIndex(index)) return;
+        if (hand == InteractionHand.MAIN_HAND) GunEffectState.recordCue(minecraft.player, cue, index);
         GunConfig config = gun.getConfig(stack, index);
         Receiver[] receivers = config.getReceivers(stack);
         if (receivers == null) return;

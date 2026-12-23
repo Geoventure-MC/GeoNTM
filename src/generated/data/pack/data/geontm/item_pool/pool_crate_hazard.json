@@ -1,0 +1,54 @@
+{
+  "entries": [
+    {
+      "item": "geontm:ingot_uranium",
+      "min": 1,
+      "max": 4,
+      "weight": 8
+    },
+    {
+      "item": "geontm:ingot_neptunium",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "geontm:ingot_uranium_fuel",
+      "min": 1,
+      "max": 4,
+      "weight": 5
+    },
+    {
+      "item": "geontm:billet_uzh",
+      "min": 8,
+      "max": 8,
+      "weight": 5
+    },
+    {
+      "item": "geontm:cell",
+      "min": 1,
+      "max": 4,
+      "weight": 10,
+      "fluid": "DEUTERIUM"
+    },
+    {
+      "item": "geontm:cell",
+      "min": 1,
+      "max": 4,
+      "weight": 10,
+      "fluid": "TRITIUM"
+    },
+    {
+      "item": "geontm:pellet_rtg",
+      "min": 1,
+      "max": 1,
+      "weight": 8
+    },
+    {
+      "item": "geontm:powder_yellowcake",
+      "min": 4,
+      "max": 16,
+      "weight": 10
+    }
+  ]
+}

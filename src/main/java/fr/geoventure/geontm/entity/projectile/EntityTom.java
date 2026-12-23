@@ -21,8 +21,8 @@ import org.jspecify.annotations.Nullable;
 
 public class EntityTom extends EntityThrowableNT {
 
-    private static final long NONE = Long.MIN_VALUE;
-    private long anchorChunk = NONE;
+    protected static final long NONE = Long.MIN_VALUE;
+    protected long anchorChunk = NONE;
     public @Nullable UUID frappeLancement;
     public @Nullable String frappeId;
     private boolean frappeClose;
@@ -70,13 +70,13 @@ public class EntityTom extends EntityThrowableNT {
         moveAnchor(level, chunk);
     }
 
-    private void ensureAnchor() {
+    protected void ensureAnchor() {
         if (level() instanceof ServerLevel server) {
             moveAnchor(server, ChunkPos.pack(getBlockX() >> 4, getBlockZ() >> 4));
         }
     }
 
-    private void moveAnchor(ServerLevel level, long chunk) {
+    protected void moveAnchor(ServerLevel level, long chunk) {
         if (anchorChunk == chunk) return;
         ChunkUtil.addAnchor(level, chunk);
         if (anchorChunk != NONE) ChunkUtil.releaseAnchor(level, anchorChunk);

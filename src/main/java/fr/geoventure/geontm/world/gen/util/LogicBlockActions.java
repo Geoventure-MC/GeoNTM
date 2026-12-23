@@ -26,9 +26,11 @@ import fr.geoventure.geontm.tileentity.bomb.TileEntityCharge;
 import fr.geoventure.geontm.tileentity.machine.TileEntityLockableBase;
 import fr.geoventure.geontm.util.ContaminationUtil;
 import fr.geoventure.geontm.util.MobUtil;
+import fr.geoventure.geontm.util.Shielding;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.registry.Entities;
 import fr.geoventure.geocore.world.Spawns;
+import fr.geoventure.geocore.world.SubLevels;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -89,11 +91,11 @@ public class LogicBlockActions {
         return ItemClayTablet.of(variant);
     }
 
-    private static int heightValue(Level world, int x, int z) {
+    protected static int heightValue(Level world, int x, int z) {
         return world.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
     }
 
-    private static void chat(Player player, String tag, String message) {
+    protected static void chat(Player player, String tag, String message) {
         if (player == null) return;
         player.sendSystemMessage(Component.literal(tag).withStyle(ChatFormatting.LIGHT_PURPLE)
                 .append(Component.literal(message).withStyle(ChatFormatting.RESET)));
@@ -136,7 +138,7 @@ public class LogicBlockActions {
         }
     };
 
-    private static void collapseRoof(TileEntityLogicBlock tile, int r) {
+    protected static void collapseRoof(TileEntityLogicBlock tile, int r) {
         ServerLevel world = (ServerLevel) tile.getLevel();
         BlockPos pos = tile.getBlockPos();
         if (tile.phase == 0) return;
@@ -191,7 +193,7 @@ public class LogicBlockActions {
         }
     };
 
-    private static void mobs(TileEntityLogicBlock tile, EntityType<? extends Mob> type, Consumer<Mob> dress) {
+    protected static void mobs(TileEntityLogicBlock tile, EntityType<? extends Mob> type, Consumer<Mob> dress) {
         ServerLevel world = (ServerLevel) tile.getLevel();
         BlockPos pos = tile.getBlockPos();
         if (tile.phase == 1) {
@@ -207,7 +209,7 @@ public class LogicBlockActions {
         }
     }
 
-    private static EntityAIFireGun gunTask(Mob mob, double maxRange, float inaccuracy) {
+    protected static EntityAIFireGun gunTask(Mob mob, double maxRange, float inaccuracy) {
         EntityAIFireGun gunTask = new EntityAIFireGun(mob);
         gunTask.minWait = 4;
         gunTask.maxWait = 5;
@@ -296,19 +298,9 @@ public class LogicBlockActions {
                 Math.max(minX, maxX) + 2, y + 3, Math.max(minZ, maxZ) + 2);
 
         for (LivingEntity e : world.getEntitiesOfClass(LivingEntity.class, bb)) {
-            Vec3 vec = new Vec3(e.getX() - (x + 0.5), (e.getY() + e.getEyeHeight()) - (y + 0.5), e.getZ() - (z + 0.5));
-            double len = vec.length();
-            vec = vec.normalize();
-            len = Math.max(len, 1D);
-
-            float res = 0;
-            for (int i = 1; i < len; i++) {
-                int ix = (int) Math.floor(x + 0.5 + vec.x * i);
-                int iy = (int) Math.floor(y + 0.5 + vec.y * i);
-                int iz = (int) Math.floor(z + 0.5 + vec.z * i);
-                res += world.getBlockState(new BlockPos(ix, iy, iz)).getBlock().getExplosionResistance();
-            }
-            if (res < 1) res = 1;
+            Vec3 eye = SubLevels.toWorld(world, e.getX(), e.getY() + e.getEyeHeight(), e.getZ());
+            double len = Math.max(eye.distanceTo(Vec3.atCenterOf(pos)), 1D);
+            float res = Math.max(Shielding.between(world, Vec3.atCenterOf(pos), eye), 1F);
 
             float eRads = 100F;
             eRads /= res;
@@ -407,7 +399,7 @@ public class LogicBlockActions {
     };
 
     /** 1.7 {@code InventoryPlayer.hasItem}: any slot holding the item, whatever its data. */
-    private static boolean hasItem(Player player, Item item) {
+    protected static boolean hasItem(Player player, Item item) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             if (player.getInventory().getItem(i).is(item)) return true;
         }

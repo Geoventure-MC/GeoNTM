@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:crystal_gold",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:coin_token",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:key_red_cracked",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:gem_alexandrite",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:item_secret_selenium_steel",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:item_secret_aberrator",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

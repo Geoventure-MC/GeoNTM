@@ -104,7 +104,7 @@ public class ImpactAftermathFeature extends LegacyFeature<ImpactAftermathFeature
         }
     }
 
-    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
+    protected static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     static boolean isTree(BlockState state) {
         return state.is(BlockTags.LOGS) || Vegetation.isLeaves(state);

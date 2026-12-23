@@ -5,7 +5,7 @@ import fr.geoventure.geontm.wiaj.WorldInAJar;
 
 public class ActionWait implements IJarAction {
 
-    private int ticks;
+    protected int ticks;
 
     public ActionWait(int ticks) {
         this.ticks = ticks;

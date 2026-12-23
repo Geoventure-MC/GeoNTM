@@ -34,7 +34,7 @@ import net.minecraft.resources.Identifier;
 @JeiPlugin
 public class GeoNtmJeiPluginForgelike implements IModPlugin {
 
-    private static final Identifier UID = fr.geoventure.geocore.Ids.of(Constants.MOD_ID, "jei_plugin");
+    protected static final Identifier UID = fr.geoventure.geocore.Ids.of(Constants.MOD_ID, "jei_plugin");
 
     @Override
     public Identifier getPluginUid() {

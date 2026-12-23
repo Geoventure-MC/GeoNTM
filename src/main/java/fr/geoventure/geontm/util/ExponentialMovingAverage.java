@@ -9,8 +9,8 @@ package fr.geoventure.geontm.util;
  */
 public class ExponentialMovingAverage {
 
-    private final double alpha;
-    private double ema = -1;
+    protected final double alpha;
+    protected double ema = -1;
 
     public ExponentialMovingAverage(double alpha) {
         this.alpha = alpha;

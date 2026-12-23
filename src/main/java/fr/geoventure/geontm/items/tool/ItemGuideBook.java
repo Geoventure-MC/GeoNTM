@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
  */
 public class ItemGuideBook extends CompatItem implements LegacyMeta {
 
-    private final BookType type;
+    protected final BookType type;
 
     public ItemGuideBook(Properties properties, BookType type) {
         super(properties);
@@ -87,8 +87,8 @@ public class ItemGuideBook extends CompatItem implements LegacyMeta {
         }
     }
 
-    private static final String BOOK = "geontm:textures/gui/book/";
-    private static final String ITEMS = "geontm:textures/items/";
+    protected static final String BOOK = "geontm:textures/gui/book/";
+    protected static final String ITEMS = "geontm:textures/items/";
 
     public static List<GuidePage> statFacTest() {
         List<GuidePage> pages = new ArrayList<>();

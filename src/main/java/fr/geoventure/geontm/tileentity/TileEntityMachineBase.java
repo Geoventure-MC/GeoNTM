@@ -20,7 +20,7 @@ import fr.geoventure.geocore.data.DataOut;
  */
 public abstract class TileEntityMachineBase extends TileEntityInventoryBase {
 
-    private String customName;
+    protected String customName;
 
     public TileEntityMachineBase(BlockEntityType<?> type, BlockPos pos, BlockState state, int slotCount) {
         super(type, pos, state, slotCount);

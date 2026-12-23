@@ -15,8 +15,8 @@ import net.minecraft.core.HolderLookup;
 /**
  * 1.7 {@code ItemPool.initialize()}: the pools of {@code ItemPoolsLegacy}, {@code ItemPoolsComponent},
  * {@code ItemPoolsSingle}, {@code ItemPoolsRedRoom}, {@code ItemPoolsSatellite}, {@code ItemPoolsPile},
- * {@code ItemPoolsC130} and {@code ItemPoolsVendingMachine} in that order, each pool's entries in 1.7's order, written as
- * {@code data/geontm/item_pool/<pool>.json} for {@link ItemPool}. A 1.7 (item, metadata) pair is the port's split item id
+ * {@code ItemPoolsC130}, {@code ItemPoolsVendingMachine} and {@code ItemPoolsCrate} in that order, each pool's entries
+ * in 1.7's order, written as {@code data/geontm/item_pool/<pool>.json} for {@link ItemPool}. A 1.7 (item, metadata) pair is the port's split item id
  * (the 1.7 expression is noted where it was not a plain item); a metadata fluid container names its fluid, and an
  * {@code ItemStack} built in code is the port item with the components that build states.
  */
@@ -668,6 +668,81 @@ public final class ItemPoolSource extends DataSource<PoolFile> {
                 weighted("geontm:canned_conserve_tube", 1, 1, 5), // canned_conserve, EnumFoodType.TUBE
                 weighted("geontm:twinkie", 1, 1, 10),
                 weighted("geontm:chocolate", 1, 1, 10));
+
+        // 1.7 ItemPoolsCrate
+        pool(POOL_CRATE_SUPPLY,
+                weighted("geontm:syringe_metal_stimpak", 1, 1, 10),
+                weighted("geontm:syringe_antidote", 1, 1, 5),
+                weighted("geontm:grenade_universal", grenade(4, "frag", "he", "s3", "frag_sleeve"), 1, 1, 8), // ItemGrenadeUniversal.make(EnumGrenadeShell.FRAG, EnumGrenadeFilling.HE, EnumGrenadeFuze.S3, EnumGrenadeExtra.FRAG_SLEEVE)
+                weighted("geontm:grenade_universal", grenade(4, "stick", "he", "impact"), 1, 1, 6), // ItemGrenadeUniversal.make(EnumGrenadeShell.STICK, EnumGrenadeFilling.HE, EnumGrenadeFuze.IMPACT)
+                weighted("geontm:grenade_universal", grenade(4, "frag", "inc", "s7"), 1, 1, 4), // ItemGrenadeUniversal.make(EnumGrenadeShell.FRAG, EnumGrenadeFilling.INC, EnumGrenadeFuze.S7)
+                weighted("geontm:ammo_container", 1, 1, 2));
+        pool(POOL_CRATE_WEAPON,
+                weighted("geontm:gun_light_revolver", 1, 1, 10),
+                weighted("geontm:gun_maresleg", 1, 1, 7),
+                weighted("geontm:gun_heavy_revolver", 1, 1, 5),
+                weighted("geontm:gun_greasegun", 1, 1, 5),
+                weighted("geontm:gun_liberator", 1, 1, 2),
+                weighted("geontm:gun_flaregun", 1, 1, 8),
+                weighted("geontm:gun_panzerschreck", 1, 1, 1),
+                weighted("geontm:gun_fliegerfaust", 1, 1, 2));
+        pool(POOL_CRATE_HAZARD,
+                weighted("geontm:ingot_uranium", 1, 4, 8),
+                weighted("geontm:ingot_neptunium", 1, 1, 2),
+                weighted("geontm:ingot_uranium_fuel", 1, 4, 5),
+                weighted("geontm:billet_uzh", 8, 8, 5),
+                filled("geontm:cell", "DEUTERIUM", 1, 4, 10), // cell_deuterium, 0
+                filled("geontm:cell", "TRITIUM", 1, 4, 10), // cell_tritium, 0
+                weighted("geontm:pellet_rtg", 1, 1, 8),
+                weighted("geontm:powder_yellowcake", 4, 16, 10));
+        pool(POOL_CRATE_MACHINE,
+                weighted("geontm:machine_press", 1, 1, 10),
+                weighted("geontm:anvil_steel", 1, 1, 10),
+                weighted("geontm:machine_electric_furnace_off", 1, 1, 10),
+                weighted("geontm:machine_soldering_station", 1, 1, 3),
+                weighted("geontm:machine_diesel", 1, 1, 5),
+                weighted("geontm:motor", 1, 8, 5),
+                weighted("geontm:coil_copper", 4, 16, 10),
+                weighted("geontm:circuit_analog", 1, 4, 10), // circuit, EnumCircuitType.ANALOG
+                weighted("geontm:battery_lead", 1, 1, 10)); // battery_pack, EnumBatteryPack.BATTERY_LEAD
+        pool(POOL_CRATE_RED,
+                weighted("geontm:mysteryshovel", 1, 1, 10),
+                weighted("geontm:gun_heavy_revolver_lilmac", 1, 1, 5),
+                weighted("geontm:gun_autoshotgun_sexy", 1, 1, 5),
+                weighted("geontm:gun_maresleg_broken", 1, 1, 5),
+                weighted("geontm:item_secret_selenium_steel", 1, 1, 20), // item_secret, EnumSecretType.SELENIUM_STEEL
+                weighted("geontm:battery_spark", 1, 1, 10),
+                weighted("geontm:bottle_sparkle", 1, 1, 5),
+                weighted("geontm:bottle_rad", 1, 1, 5),
+                weighted("geontm:ring_starmetal", 1, 1, 5));
+        pool(POOL_CRATE_JUNGLE,
+                weighted("minecraft:gold_ingot", 1, 1, 25),
+                weighted("geontm:crystal_gold", 1, 1, 25),
+                weighted("geontm:coin_token", 1, 1, 20),
+                weighted("geontm:key_red_cracked", 1, 1, 10),
+                weighted("geontm:gem_alexandrite", 1, 1, 2),
+                weighted("geontm:item_secret_selenium_steel", 1, 1, 1), // item_secret, EnumSecretType.SELENIUM_STEEL
+                weighted("geontm:item_secret_aberrator", 1, 1, 1)); // item_secret, EnumSecretType.ABERRATOR
+        pool(POOL_CRATE_AMMO,
+                weighted("geontm:cap_nuka", 1, 4, 25),
+                weighted("geontm:syringe_metal_stimpak", 1, 1, 25),
+                weighted("geontm:syringe_metal_super", 1, 1, 5),
+                weighted("geontm:ammo_standard_p9_sp", 8, 12, 10), // ammo_standard, EnumAmmo.P9_SP
+                weighted("geontm:ammo_standard_p9_fmj", 8, 12, 10), // ammo_standard, EnumAmmo.P9_FMJ
+                weighted("geontm:ammo_standard_m357_sp", 8, 12, 10), // ammo_standard, EnumAmmo.M357_SP
+                weighted("geontm:ammo_standard_m357_fmj", 8, 12, 10), // ammo_standard, EnumAmmo.M357_FMJ
+                weighted("geontm:ammo_standard_m44_sp", 8, 12, 10), // ammo_standard, EnumAmmo.M44_SP
+                weighted("geontm:ammo_standard_m44_fmj", 8, 12, 10), // ammo_standard, EnumAmmo.M44_FMJ
+                weighted("geontm:ammo_standard_r556_sp", 8, 12, 10), // ammo_standard, EnumAmmo.R556_SP
+                weighted("geontm:ammo_standard_r556_fmj", 8, 12, 10), // ammo_standard, EnumAmmo.R556_FMJ
+                weighted("geontm:ammo_standard_r762_sp", 8, 12, 7), // ammo_standard, EnumAmmo.R762_SP
+                weighted("geontm:ammo_standard_r762_fmj", 8, 12, 7), // ammo_standard, EnumAmmo.R762_FMJ
+                weighted("geontm:ammo_standard_g12", 6, 12, 15), // ammo_standard, EnumAmmo.G12
+                weighted("geontm:ammo_standard_g12_slug", 6, 12, 15), // ammo_standard, EnumAmmo.G12_SLUG
+                weighted("geontm:ammo_standard_g40_he", 8, 12, 5), // ammo_standard, EnumAmmo.G40_HE
+                weighted("geontm:ammo_standard_rocket_he", 8, 12, 5), // ammo_standard, EnumAmmo.ROCKET_HE
+                weighted("geontm:ammo_standard_rocket_micro", 8, 12, 5), // ammo_standard, EnumAmmo.ROCKET_MICRO
+                weighted("geontm:ammo_standard_nuke_standard", 1, 1, 1)); // ammo_standard, EnumAmmo.NUKE_STANDARD
 
         // 1.7 SiloComponent.launchKey, a bare WeightedRandomChestContent[] rather than a pool
         pool(POOL_LAUNCH_KEY,

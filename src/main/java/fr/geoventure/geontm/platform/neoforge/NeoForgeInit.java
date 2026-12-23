@@ -9,6 +9,8 @@ import fr.geoventure.geocore.registry.RegistryObject;
 import fr.geoventure.geontm.hazard.HazardSystem;
 import fr.geoventure.geontm.util.TooltipColours;
 import fr.geoventure.geontm.handler.radiation.RadiationSystemNT;
+import fr.geoventure.geontm.tileentity.network.RTTYSystem;
+import fr.geoventure.geontm.uninos.NetInbox;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
@@ -50,16 +52,13 @@ public class NeoForgeInit {
         }
 
         // Power/network engine driver: tick the nodespace each server tick, clear it on level unload.
-        // The radiation engine ticks on the same hook (both are server-thread, end-of-tick).
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Pre event) ->
-                fr.geoventure.geontm.tileentity.network.RTTYSystem.updateBroadcastQueue(event.getServer()));
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
-            RadiationSystemNT.tickServer(event.getServer());
-        });
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Pre event) -> RTTYSystem.publishAtTickStart(event.getServer()));
+        NetInbox.install();
+        NetInbox.exclusive(RTTYSystem::publishInWindow, RTTYSystem::due, server -> {});
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> {
             if (event.getLevel() instanceof ServerLevel level) {
                 RadiationSystemNT.closeWorld(level);
-                fr.geoventure.geontm.tileentity.network.RTTYSystem.clearLevel(level);
+                RTTYSystem.clearLevel(level);
             }
         });
 
@@ -89,7 +88,7 @@ public class NeoForgeInit {
         });
     }
 
-    private void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
+    protected void onBuildTabContents(BuildCreativeModeTabContentsEvent event) {
         ModTabs.accept(event.getTabKey(), event::accept);
     }
 }

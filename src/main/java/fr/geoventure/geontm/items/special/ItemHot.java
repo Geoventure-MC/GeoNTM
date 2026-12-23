@@ -17,7 +17,7 @@ import java.util.List;
 /** The legacy heat countdown carried by forged items such as chainsteel. */
 public class ItemHot extends CompatItem {
 
-    private static final GeoCoreComponent<Integer> HEAT =
+    protected static final GeoCoreComponent<Integer> HEAT =
             GeoCoreComponent.integer(Constants.MOD_ID, "heat");
 
     /**

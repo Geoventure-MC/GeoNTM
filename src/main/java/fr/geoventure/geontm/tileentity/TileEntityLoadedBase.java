@@ -2,6 +2,7 @@ package fr.geoventure.geontm.tileentity;
 
 import fr.geoventure.geocore.world.Protection;
 import io.netty.buffer.ByteBuf;
+import fr.geoventure.geontm.config.GeneralConfig;
 import fr.geoventure.geontm.util.Owners;
 import java.util.Arrays;
 import java.util.UUID;
@@ -16,6 +17,7 @@ import fr.geoventure.geontm.api.fluidmk2.IFluidUserMK2;
 import fr.geoventure.geontm.inventory.fluid.tank.FluidTankNTM;
 import fr.geoventure.geontm.tileentity.TilePort.PortDef;
 import fr.geoventure.geontm.uninos.PortNodes;
+import fr.geoventure.geontm.uninos.graph.LevelNodeGraph;
 import fr.geoventure.geontm.uninos.networkproviders.FluidNetProvider;
 import fr.geoventure.geontm.uninos.networkproviders.PowerNetProvider;
 import fr.geoventure.geontm.api.tile.ILoadedTile;
@@ -23,6 +25,8 @@ import fr.geoventure.geontm.lib.DirPos;
 import fr.geoventure.geontm.lib.Library;
 import fr.geoventure.geontm.util.EnergyPush;
 import fr.geoventure.geontm.packet.BlockEntitySyncPayload;
+import fr.geoventure.geontm.packet.GeoNtmPackets;
+import fr.geoventure.geontm.packet.PendingBlockEntitySync;
 import fr.geoventure.geocore.net.GeoCoreBuffers;
 import fr.geoventure.geocore.net.GeoCoreSync;
 import io.netty.buffer.Unpooled;
@@ -62,8 +66,8 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
 
     public boolean isLoaded = true;
     public boolean muffled = false;
-    private @Nullable UUID placerId;
-    private Protection.Source placerSource = Protection.Source.NONE;
+    protected @Nullable UUID placerId;
+    protected Protection.Source placerSource = Protection.Source.NONE;
     /** Dernier joueur qui a ouvert l'interface ou ordonné un lancement (pas de tir de satellites), et le temps de jeu de ce geste. */
     private @Nullable UUID operatorId;
     private long operatorTick;
@@ -71,7 +75,7 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
     /** Set by subclasses when a synced field changes; gates {@link #networkPackMK2()}. */
     protected boolean hasDataChanged = true;
     /** FNV-1a hash of the last buf payload sent, so identical packets aren't re-broadcast. */
-    private long lastPackedBufHash = 0L;
+    protected long lastPackedBufHash = 0L;
 
     public TileEntityLoadedBase(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -100,6 +104,14 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
     public void setupFluidPorts(PortDef[] ports) {
         if (fluidInPorts == null && this instanceof IFluidStandardReceiverMK2 receiver) this.setupFluidInPorts(receiver.getReceivingTanks(), PortDef.combine(ports));
         if (fluidOutPorts == null && this instanceof IFluidStandardSenderMK2 sender) this.setupFluidOutPorts(sender.getSendingTanks(), PortDef.combine(ports));
+    }
+
+    /** {@link #setupFluidPorts} of a tank: only one in {@code buffer} mode joins the pipes on its ports, like a pipe block. */
+    protected void setupStoragePorts(PortDef[] ports, boolean buffer) {
+        setupFluidPorts(ports);
+        boolean joins = buffer || GeneralConfig.tanksAlwaysJoinPipes;
+        if (fluidInPorts != null) for (TilePort port : fluidInPorts) port.setPassthrough(joins);
+        if (fluidOutPorts != null) for (TilePort port : fluidOutPorts) port.setPassthrough(joins);
     }
 
     public void setupFluidInPorts(FluidTankNTM[] tanks, PortDef ports) {
@@ -157,8 +169,8 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
     }
 
     /** A port connection with no foreign energy block is asked again only after this long. */
-    private static final int FOREIGN_RETRY_TICKS = 20;
-    private long @Nullable [] foreignRetry;
+    protected static final int FOREIGN_RETRY_TICKS = 20;
+    protected long @Nullable [] foreignRetry;
 
     public void provideFluid(FluidTankNTM[] tanks) { provideFluid(tanks, this.fluidOutPorts); }
     public void provideFluid(FluidTankNTM[] tanks, TilePort[] ports) {
@@ -202,13 +214,18 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
         fluidOutPorts = null;
     }
 
-    private void disablePorts(TilePort[] ports) {
+    protected void disablePorts(TilePort[] ports) {
         if (ports != null && level != null) for (TilePort port : ports) if (port != null) port.disableIfPresent(level);
     }
 
     @Override
     public void clearRemoved() {
         super.clearRemoved();
+        if (level != null && level.isClientSide()) {
+            // a payload sent in the placement tick, or before the chunk, overtakes the block entity it is for
+            byte[] held = PendingBlockEntitySync.take(level, worldPosition, getType());
+            if (held != null) GeoNtmPackets.applySync(level, worldPosition, this, held);
+        }
         // A delegate answers with its core's tanks, which the core owns.
         if (this instanceof IFluidUserMK2 user && !(this instanceof PortNodes.Delegate)) {
             for (var tank : user.getAllTanks()) tank.bindOwner(this);
@@ -226,7 +243,7 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
         setChanged();
     }
 
-    private static final int SAVE_INTERVAL = 100;
+    protected static final int SAVE_INTERVAL = 100;
 
     public void dataChanged() {
         this.hasDataChanged = true;
@@ -343,7 +360,7 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
         lastPackedBufHash = hash;
 
         GeoCoreSync.publish(serverLevel, worldPosition, BlockEntitySyncPayload.CODEC,
-                new BlockEntitySyncPayload(worldPosition, data));
+                new BlockEntitySyncPayload(worldPosition, getType(), data));
     }
 
     /**
@@ -359,13 +376,16 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
 
         byte[] data = compilePayload();
         GeoCoreSync.publish(serverLevel, worldPosition, BlockEntitySyncPayload.CODEC,
-                new BlockEntitySyncPayload(worldPosition, data));
+                new BlockEntitySyncPayload(worldPosition, getType(), data));
         hasDataChanged = false;
     }
 
     @Override
     public void setRemoved() {
         releaseSync();
+        // machine nodes outlive a chunk unload, like any cell, and go with the block
+        if (level instanceof ServerLevel server && LevelNodeGraph.holdsMachine(server, worldPosition.asLong())
+                && LevelNodeGraph.blockWentWithIt(this)) LevelNodeGraph.detachMachines(server, worldPosition.asLong());
         // also a chunk unload: 1.7 dropped the port nodes in onChunkUnload and invalidate alike
         releasePorts(powerPorts);
         releasePorts(fluidInPorts);
@@ -373,7 +393,7 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
         super.setRemoved();
     }
 
-    private void releasePorts(TilePort[] ports) {
+    protected void releasePorts(TilePort[] ports) {
         if (ports != null && level != null) for (TilePort port : ports) if (port != null) port.release(level, this);
     }
 
@@ -385,7 +405,7 @@ public class TileEntityLoadedBase extends CompatBlockEntity implements ILoadedTi
     protected void writeMuffled(ByteBuf output) { output.writeBoolean(muffled); }
     protected void readMuffled(ByteBuf input) { muffled = input.readBoolean(); }
 
-    private byte[] compilePayload() {
+    protected byte[] compilePayload() {
         var buf = GeoCoreBuffers.wrap(Unpooled.buffer(), level);
         try {
             serialize(buf);

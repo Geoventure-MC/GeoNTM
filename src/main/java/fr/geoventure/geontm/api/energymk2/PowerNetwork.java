@@ -13,6 +13,9 @@ import fr.geoventure.geontm.uninos.graph.EndpointRegistry;
 import fr.geoventure.geontm.uninos.graph.GraphNode;
 import fr.geoventure.geontm.uninos.graph.LevelNodeGraph;
 import fr.geoventure.geontm.uninos.graph.NodeNetwork;
+import fr.geoventure.geontm.api.fluidmk2.FluidGraph;
+import fr.geoventure.geontm.uninos.NetInbox;
+import fr.geoventure.geontm.uninos.PneumaticGraph;
 import fr.geoventure.geontm.uninos.PortNet;
 import fr.geoventure.geontm.uninos.PortNode;
 import fr.geoventure.geontm.uninos.PortNodes;
@@ -22,7 +25,6 @@ import fr.geoventure.geocore.world.ChunkPromotions;
 import fr.geoventure.geocore.world.EnergyCompat;
 import fr.geoventure.geocore.world.EnergyExposure;
 import fr.geoventure.geocore.world.EnergyView;
-import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,6 +38,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * One round of energy over the node graph: find the machines at the net's edge faces, serve them by
@@ -62,8 +65,8 @@ public final class PowerNetwork {
      * A net gets a bridge the first time something asks for its FE face, and only then: a world with no
      * foreign mod in it never allocates one, and {@link #distribute} skips the whole re-entrancy dance.
      */
-    private static final Reference2ObjectOpenHashMap<NodeNetwork<CableData>, ForeignEnergyBridge> BRIDGES =
-            new Reference2ObjectOpenHashMap<>();
+    private static final ConcurrentHashMap<NodeNetwork<CableData>, ForeignEnergyBridge> BRIDGES =
+            new ConcurrentHashMap<>();
 
     /**
      * A face answers PRESENT on anything that could ever be an endpoint, not on what it holds this
@@ -82,6 +85,7 @@ public final class PowerNetwork {
     private PowerNetwork() {}
 
     public static void init() {
+        NetInbox.install();
         EndpointRegistry.init();
         MachineEnergyExposure.init();
         EnergyExposure.expose(PowerEnergySource.INSTANCE,
@@ -93,7 +97,15 @@ public final class PowerNetwork {
             EndpointRegistry.clearLevel(level);
             PortNodes.clearLevel(level);
         });
-        Lifecycle.onServerTick(PowerNetwork::onServerTick);
+        Lifecycle.onBeforeLevelTicks(server -> {
+            for (ServerLevel level : server.getAllLevels()) {
+                PowerGraph.get(level);
+                FluidGraph.get(level);
+                PneumaticGraph.get(level);
+                LevelNodeGraph.preloadKnown(level);
+            }
+        });
+        NetInbox.exclusive(PowerNetwork::onServerTick, PowerNetwork::due, server -> {});
     }
 
     /** The FE face of the net a conductor belongs to, minted on demand. */
@@ -111,6 +123,15 @@ public final class PowerNetwork {
         ForeignEnergyBridge drained = BRIDGES.remove(drain);
         if (drained == null) return;
         BRIDGES.computeIfAbsent(keep, k -> new ForeignEnergyBridge()).absorb(drained);
+    }
+
+    /** The early-out of {@link #distributeAll} for every level, and no bridge left to settle. */
+    private static boolean due(MinecraftServer server) {
+        if (!BRIDGES.isEmpty()) return true;
+        for (ServerLevel level : server.getAllLevels()) {
+            if (PowerGraph.get(level).nodeCount() != 0 || !PortNodes.nodes(level, PowerNetProvider.THE_PROVIDER).isEmpty()) return true;
+        }
+        return false;
     }
 
     private static void onServerTick(MinecraftServer server) {

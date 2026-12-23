@@ -47,7 +47,7 @@ public class CrustColumnFeature extends LegacyFeature<CrustColumnFeature.Config>
         return scan(level, level.getRandom(), top, state, FeatureCodecs.block(Blocks.NETHERRACK), 5);
     }
 
-    private static int scan(WorldGenLevel level, RandomSource rand, BlockPos top, BlockState state, RuleTest host, int depth) {
+    protected static int scan(WorldGenLevel level, RandomSource rand, BlockPos top, BlockState state, RuleTest host, int depth) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int placed = 0;
         for (int y = top.getY() - depth; y <= top.getY(); y++) {

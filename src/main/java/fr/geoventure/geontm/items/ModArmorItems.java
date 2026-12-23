@@ -27,8 +27,8 @@ import fr.geoventure.geontm.items.armor.JetpackBreak;
 import fr.geoventure.geontm.items.armor.JetpackVectorized;
 import fr.geoventure.geontm.items.armor.JetpackBooster;
 import fr.geoventure.geontm.items.armor.JetpackGlider;
-import fr.geoventure.geontm.items.armor.JetpackPart;
-import fr.geoventure.geontm.items.armor.JetpackPart.EnumJetpackPart;
+import fr.geoventure.geontm.items.armor.jetpack.JetpackPart;
+import fr.geoventure.geontm.items.armor.jetpack.JetpackPart.EnumJetpackPart;
 import fr.geoventure.geontm.items.armor.jetpack.JetpackModular;
 import fr.geoventure.geontm.items.armor.IArmorDisableModel.EnumPlayerPart;
 import fr.geoventure.geontm.sound.ModSounds;
@@ -228,8 +228,8 @@ public final class ModArmorItems {
                     JetpackModular::new, p -> p.stacksTo(1)).tab(GeoNtmTab.CONTROL)
             .andThen(h -> ItemRendererDeclarations.model(h.path(), "jetpack_modular", "machine"));
     public static final ItemFamily<EnumJetpackPart, JetpackPart> jetpack_part = ItemFamily.of(EnumJetpackPart.class,
-            e -> REG.item("jetpack_part_" + e.id(), p -> new JetpackPart(p, e), p -> p)
-                    .transform(Presets.sprite()).tab(GeoNtmTab.CONTROL));
+            e -> REG.item("jetpack_part_" + e.id(), p -> new JetpackPart(p, e), p -> p).tab(GeoNtmTab.CONTROL)
+                    .andThen(h -> ItemRendererDeclarations.model(h.path(), "jetpack_part", "machine")));
 
     public static Item jetpack_part(EnumJetpackPart part) {
         return jetpack_part.get(part);

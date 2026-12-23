@@ -13,6 +13,7 @@ import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geocore.world.Raycasts;
+import fr.geoventure.geocore.world.SubLevels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -90,7 +91,7 @@ public final class EntityRubble extends CompatFallingEntity {
                 ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE);
         Vec3 entityEnd = blockHit.getType() == HitResult.Type.MISS
-                ? to : blockHit.getLocation();
+                ? to : SubLevels.toWorld(level(), blockHit.getLocation());
 
         if (!level().isClientSide() && level() instanceof ServerLevel server) {
             Entity entity = Raycasts.sweepEntities(level(), this, from, entityEnd, 0.3D, ignored -> true)

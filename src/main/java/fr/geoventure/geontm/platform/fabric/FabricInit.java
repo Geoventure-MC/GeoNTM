@@ -8,9 +8,12 @@ import fr.geoventure.geontm.creativetabs.ModTabs;
 import fr.geoventure.geontm.items.ModFuelItems;
 import fr.geoventure.geontm.packet.AnvilCraftPayload;
 import fr.geoventure.geontm.handler.radiation.RadiationSystemNT;
+import fr.geoventure.geontm.tileentity.network.RTTYSystem;
+import fr.geoventure.geontm.uninos.NetInbox;
 import fr.geoventure.geocore.platform.ModEntry;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import fr.geoventure.geontm.packet.BlockEntitySyncPayload;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.packet.EntityPropsSyncPayload;
@@ -28,7 +31,7 @@ import net.minecraft.resources.ResourceKey;
  ^/
 public class FabricInit implements ModEntry {
 
-    private final fr.geoventure.geontm.GeoNtmEntry common = new fr.geoventure.geontm.GeoNtmEntry();
+    protected final fr.geoventure.geontm.GeoNtmEntry common = new fr.geoventure.geontm.GeoNtmEntry();
 
     @Override
     public void declare() {
@@ -60,15 +63,12 @@ public class FabricInit implements ModEntry {
                 Tabs.modifyEntries(tabKey, output -> ModTabs.accept(tabKey, output::accept)));
 
         // Power/network engine driver: tick the nodespace each server tick, clear it on level unload.
-        // The radiation engine ticks on the same hook.
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.START_SERVER_TICK.register(
-                fr.geoventure.geontm.tileentity.network.RTTYSystem::updateBroadcastQueue);
-        fr.geoventure.geocore.platform.Lifecycle.onServerTick(server -> {
-            RadiationSystemNT.tickServer(server);
-        });
+        ServerTickEvents.START_SERVER_TICK.register(RTTYSystem::publishAtTickStart);
+        NetInbox.install();
+        NetInbox.exclusive(RTTYSystem::publishInWindow, RTTYSystem::due, server -> {});
         fr.geoventure.geocore.platform.Lifecycle.onLevelUnload((server, level) -> {
             RadiationSystemNT.closeWorld(level);
-            fr.geoventure.geontm.tileentity.network.RTTYSystem.clearLevel(level);
+            RTTYSystem.clearLevel(level);
         });
 
         // Radiation chunk lifecycle: (re)build pockets on load, persist on unload. Unload is 2-arg on

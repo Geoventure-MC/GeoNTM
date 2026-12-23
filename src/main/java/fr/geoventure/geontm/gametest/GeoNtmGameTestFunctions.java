@@ -479,6 +479,8 @@ public final class GeoNtmGameTestFunctions {
             TESTS.function("steam_pump_conversion", 40, 8, () -> PumpGameTests::steamConversion);
     public static final GameTests.Function STEAM_PUMP_RECIPE =
             TESTS.function("steam_pump_recipe", 40, () -> PumpGameTests::steamRecipe);
+    public static final GameTests.Function GH305_PUMP_CONNECTS_ANY_FLUID =
+            TESTS.function("gh305_pump_connects_any_fluid", 40, 8, () -> PumpGameTests::anyFluidConnects);
     public static final GameTests.Function STEAM_PUMP_NETWORK_REACH =
             TESTS.function("steam_pump_network_reach", 40, 8,
                     () -> PumpGameTests::steamNetworkReach);
@@ -513,6 +515,8 @@ public final class GeoNtmGameTestFunctions {
     public static final GameTests.Function MACHINE_DRAIN_LAYOUT_PORTS =
             TESTS.function("machine_drain_layout_ports", 100, 8,
                     () -> FluidValveDrainGameTests::drainLayoutAndPorts);
+    public static final GameTests.Function GH299_DRAIN_OUTLET_EFFECTS =
+            TESTS.function("gh299_drain_outlet_effects", 20, () -> FluidValveDrainGameTests::drainOutletEffects);
     public static final GameTests.Function MACHINE_DRAIN_SPILL_RATE =
             TESTS.function("machine_drain_spill_rate", 100, 8,
                     () -> FluidValveDrainGameTests::drainSpillRate);
@@ -1504,6 +1508,10 @@ public final class GeoNtmGameTestFunctions {
 
     public static final GameTests.Function CONVEYOR_ROUTE_VERTICAL_THEN_TURN =
             TESTS.function("conveyor_route_vertical_then_turn", 40, 16, () -> ConveyorRouteGameTests::verticalThenTurn);
+    public static final GameTests.Function RAIL_CAR_COUPLED_TRAIN_MOVES_TOGETHER =
+            TESTS.function("rail_car_coupled_train_moves_together", 100, 40, () -> RailCarCouplingGameTests::coupledTrainMovesTogether);
+    public static final GameTests.Function RAIL_CAR_DERAIL_DECOUPLES =
+            TESTS.function("rail_car_derail_decouples", 40, 40, () -> RailCarCouplingGameTests::derailedCarDecouplesNeighbours);
 
     public static final GameTests.Function RC_LOGI_BOXER_SURVIVES =
             TESTS.function("rc_logi_boxer_survives", 20, () -> RcLogiGameTests::boxerSurvives);
@@ -2897,9 +2905,9 @@ public final class GeoNtmGameTestFunctions {
         // 20 base recipes; +12 ICF parts (plsm.icf*) and plsm.schrabhammer make 33 of
         // the original's 34; plsm.gerald (the construction satellite) completes them; the 35th is
         // ass.fensusan (the REDD); the nine expensive-mode parts and the CMB tubes make 45;
-        // plsm.bhole and plsm.sparksing (the singularities) make 47.
-        helper.assertTrue(recipes.recipeOrderedList.size() == 47,
-                "Expected 47 plasma-forge recipes, found " + recipes.recipeOrderedList.size());
+        // plsm.bhole and plsm.sparksing (the singularities) make 47; the four DFC cores make 51.
+        helper.assertTrue(recipes.recipeOrderedList.size() == 51,
+                "Expected 51 plasma-forge recipes, found " + recipes.recipeOrderedList.size());
         helper.assertTrue(recipes.autoSwitchGroups.getOrDefault("autoswitch.weldPlates", List.of()).size() == 11,
                 "Expected 11 welded-plate variants in the auto-switch group");
 

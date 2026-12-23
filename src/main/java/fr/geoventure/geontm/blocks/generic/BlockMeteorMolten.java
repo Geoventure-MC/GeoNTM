@@ -3,6 +3,7 @@ package fr.geoventure.geontm.blocks.generic;
 import fr.geoventure.geontm.blocks.ModBlocks;
 import fr.geoventure.geocore.world.CompatBlock;
 import fr.geoventure.geocore.world.Effects;
+import fr.geoventure.geocore.world.Regions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -53,9 +54,9 @@ public class BlockMeteorMolten extends CompatBlock {
     @Override
     protected void onPlayerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (level instanceof ServerLevel server) {
-            server.getServer().execute(() -> {
+            server.getServer().execute(() -> Regions.onOwner(server, pos, () -> {
                 if (server.getBlockState(pos).isAir()) server.setBlockAndUpdate(pos, Blocks.LAVA.defaultBlockState());
-            });
+            }));
         }
     }
 }

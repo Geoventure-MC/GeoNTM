@@ -121,3 +121,5 @@ blast_furnace_slots	perimetre-tables	le banc tourne sans GeoMods : la recette de
 rock_mill_autoswitch	perimetre-tables	le banc tourne sans GeoMods : la recette du gravier de roche (geomods:quartz_dust) n'y est pas chargée
 rock_mill_menu	perimetre-tables	le banc tourne sans GeoMods : la recette des pavés (geomods:quartz_dust) n'y est pas chargée
 pa_detector_super_dense_matter	perimetre-tables	accélérateur de particules retiré du périmètre (table particle_accelerator absente)
+gh288_red_key_ritual	perimetre-tables	recettes du piédestal retirées du périmètre Geoventure (table pedestal absente)
+x5896_anvil_one_plate_row_per_ingot	perimetre-tables	les plaques de fer, d'acier et de titane sont celles de GeoMods (geomods:iron_plate, etc.)

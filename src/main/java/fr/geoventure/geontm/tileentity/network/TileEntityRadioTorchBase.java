@@ -7,6 +7,7 @@ import fr.geoventure.geontm.tileentity.TileEntityLoadedBase;
 import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import fr.geoventure.geocore.data.Tags;
+import fr.geoventure.geocore.world.SubLevels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Shared persisted and synchronized configuration for sender and receiver torches. */
@@ -92,16 +94,13 @@ public abstract class TileEntityRadioTorchBase extends TileEntityLoadedBase
         setChanged();
     }
 
-    private static String limited(String value, int maxLength) {
+    protected static String limited(String value, int maxLength) {
         return value.length() <= maxLength ? value : value.substring(0, maxLength);
     }
 
     @Override
     public boolean hasPermission(Player player) {
-        double dx = worldPosition.getX() - player.getX();
-        double dy = worldPosition.getY() - player.getY();
-        double dz = worldPosition.getZ() - player.getZ();
-        return dx * dx + dy * dy + dz * dz < 16D * 16D;
+        return SubLevels.distanceSq(level, player.position(), Vec3.atLowerCornerOf(worldPosition)) < 16D * 16D;
     }
 
     @Override

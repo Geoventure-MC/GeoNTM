@@ -76,6 +76,8 @@ import fr.geoventure.geontm.entity.ModMobSpawns;
 import fr.geoventure.geontm.entity.ModNtmEntities;
 import fr.geoventure.geontm.entity.ModRBMKEntities;
 import fr.geoventure.geontm.entity.missile.ModMissileEntities;
+import fr.geoventure.geontm.entity.train.EntityRailCarBase;
+import fr.geoventure.geontm.explosion.ExclusiveWork;
 import fr.geoventure.geontm.extprop.GeoNtmPlayerProps;
 import fr.geoventure.geontm.handler.BossSpawnHandler;
 import fr.geoventure.geontm.handler.ImpactSky;
@@ -382,12 +384,14 @@ public final class MainRegistry {
         ModEventHandlerHooks.init();    // food eaten, block break, sleep, potential spawns
         Owners.init();                  // placer UUID on placed block entities
         ImpactSky.register();         // Tom impact sky darkening (1.7 WorldProviderNTM)
+        RadiationWalls.init(); // the geontm:radiation_resistant tag as radiation walls; ticks the radiation before the fog reads it
         RadiationFog.init(); // 1.7 radFog, read from the chunk radiation
-        RadiationWalls.init(); // the geontm:radiation_resistant tag as radiation walls
         ChunkLoadingManager.init();   // forced-chunk bookkeeping + restart reconciliation
+        ExclusiveWork.install();
         Lifecycle.onLevelUnload((server, level) -> JetpackHandler.clear(level));
         Lifecycle.onServerTick(server ->
                 server.getAllLevels().forEach(JetpackHandler::cleanup));
+        EntityRailCarBase.init(); // trains move at tick end, after ExclusiveWork's deferred couplings
         // ntm-next entity port: item pools resolve their registry ids once the server holds registries; the
         // TOM impact gate is republished for off-thread worldgen readers; per-server caches clear on stop.
         Lifecycle.onServerStarted(server -> {

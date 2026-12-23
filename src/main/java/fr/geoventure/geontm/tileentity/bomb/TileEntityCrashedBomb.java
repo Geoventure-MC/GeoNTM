@@ -4,6 +4,7 @@ import fr.geoventure.geontm.util.ContaminationUtil;
 import fr.geoventure.geontm.util.ContaminationUtil.ContaminationType;
 import fr.geoventure.geontm.util.ContaminationUtil.HazardType;
 import fr.geoventure.geocore.data.CompatBlockEntity;
+import fr.geoventure.geocore.world.SubLevels;
 import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,8 @@ public class TileEntityCrashedBomb extends CompatBlockEntity {
         List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(cx, cy, cz, cx, cy, cz).inflate(range, range, range));
         for (LivingEntity entity : list) {
-            double dist = Math.sqrt(worldPosition.distToCenterSqr(entity.getX(), entity.getY() + entity.getBbHeight() / 2, entity.getZ()));
+            double dist = Math.sqrt(SubLevels.distanceSq(level, cx, cy, cz,
+                    entity.getX(), entity.getY() + entity.getBbHeight() / 2, entity.getZ()));
             if (dist > range) continue;
             float intensity = (float) (1D - dist / range);
             effect.accept(entity, intensity);

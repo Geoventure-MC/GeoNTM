@@ -3,6 +3,7 @@ package fr.geoventure.geontm.client.particle;
 import net.minecraft.world.entity.EntityTypes;
 
 import fr.geoventure.geontm.Constants;
+import fr.geoventure.geontm.client.VanishedEntities;
 import fr.geoventure.geontm.client.model.WavefrontObj;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,9 +18,7 @@ import fr.geoventure.geocore.render.Renderers;
 import fr.geoventure.geocore.render.Vertexes;
 import fr.geoventure.geocore.render.WorldEffects;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -62,7 +61,6 @@ public final class DisintegrationParticles {
     private static Gem.Model<SkeletonPiece> declaration;
     private static final List<SkeletonPiece> SKELETONS = new ArrayList<>();
     private static final List<Giblet> GIBLETS = new ArrayList<>();
-    private static final Map<Integer, Vanish> VANISHED = new HashMap<>();
     private static boolean initialized;
 
     private DisintegrationParticles() {}
@@ -81,7 +79,7 @@ public final class DisintegrationParticles {
             int entityId, float brightness, boolean gib) {
         Entity entity = level.getEntity(entityId);
         if (!(entity instanceof LivingEntity living)) return;
-        vanish(living);
+        VanishedEntities.vanish(living.getId());
         Bone[] bones = bones(living);
         if (bones == null) return;
         boolean vanillaSkeleton = living.getType() == EntityTypes.SKELETON;
@@ -95,7 +93,7 @@ public final class DisintegrationParticles {
             int entityId, int gibType, int countDivisor) {
         Entity entity = level.getEntity(entityId);
         if (!(entity instanceof LivingEntity living) || living.getType() == EntityTypes.OCELOT) return;
-        vanish(living);
+        VanishedEntities.vanish(living.getId());
         int count = (int) ((int) (living.getBbWidth() / 0.25F) * 1.5D * (int) (living.getBbHeight() / 0.25F));
         if (countDivisor > 0) count = (int) Math.ceil(count / (double) countDivisor);
         boolean launch = rand.nextInt(15) == 0;
@@ -118,13 +116,6 @@ public final class DisintegrationParticles {
         return rows;
     }
 
-    /** Hides the source entity for the same two-second client presentation window as ClientProxy. */
-    public static void vanish(LivingEntity entity) {
-        int id = entity.getId();
-        VANISHED.putIfAbsent(id, new Vanish(entity, entity.isInvisible(), System.currentTimeMillis() + 2_000L));
-        entity.setInvisible(true);
-    }
-
     private static void tick() {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
@@ -139,11 +130,6 @@ public final class DisintegrationParticles {
             GIBLETS.get(i).tick(level);
             if (GIBLETS.get(i).expired()) GIBLETS.remove(i);
         }
-        VANISHED.values().removeIf(vanish -> {
-            if (vanish.until > System.currentTimeMillis()) return false;
-            if (level.getEntity(vanish.entity.getId()) == vanish.entity) vanish.entity.setInvisible(vanish.wasInvisible);
-            return true;
-        });
     }
 
     private static void submit(CameraInfo camera) {
@@ -189,8 +175,6 @@ public final class DisintegrationParticles {
     private static void clear() {
         SKELETONS.clear();
         GIBLETS.clear();
-        for (Vanish vanish : VANISHED.values()) vanish.entity.setInvisible(vanish.wasInvisible);
-        VANISHED.clear();
     }
 
     private static Bone[] bones(LivingEntity entity) {
@@ -244,8 +228,6 @@ public final class DisintegrationParticles {
 
     private enum Part { SKULL, TORSO, LIMB, VILLAGER_SKULL }
     private record Bone(Part part, float yaw, float pitch, double x, double y, double z) {}
-    private record Vanish(LivingEntity entity, boolean wasInvisible, long until) {}
-
     private static final class SkeletonPiece {
         private double x, y, z, xo, yo, zo, xd, yd, zd;
         private float yaw, pitch, oYaw, oPitch, momentumYaw, momentumPitch;

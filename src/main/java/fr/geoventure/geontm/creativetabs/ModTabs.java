@@ -129,6 +129,16 @@ public final class ModTabs {
         ORDER.computeIfAbsent(tab, ignored -> new EntryOrder<>()).insertBefore(anchor, List.of(entries));
     }
 
+    /** As {@link #insertAfter}, for entries that may list no stack (a runtime-gated supplier); the anchor must exist. */
+    public static void insertAfterOptional(GeoNtmTab tab, String anchor, String... entries) {
+        ORDER.computeIfAbsent(tab, ignored -> new EntryOrder<>()).insertAfterOptional(anchor, List.of(entries));
+    }
+
+    /** As {@link #insertBefore}, for entries that may list no stack (a runtime-gated supplier); the anchor must exist. */
+    public static void insertBeforeOptional(GeoNtmTab tab, String anchor, String... entries) {
+        ORDER.computeIfAbsent(tab, ignored -> new EntryOrder<>()).insertBeforeOptional(anchor, List.of(entries));
+    }
+
     /** Moves existing entries to the front of a tab, retaining every component-bearing variant. */
     public static void insertFirst(GeoNtmTab tab, String... entries) {
         ORDER.computeIfAbsent(tab, ignored -> new EntryOrder<>()).insertFirst(List.of(entries));

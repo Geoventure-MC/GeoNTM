@@ -51,6 +51,8 @@ public final class GeoNtmKeybindsClient {
     public static KeyMappings.Mapping toggleJetpackKey;
     public static KeyMappings.Mapping toggleHeadKey;
     public static KeyMappings.Mapping cycleJetpackKey;
+    public static KeyMappings.Mapping jetpackThrottleUpKey;
+    public static KeyMappings.Mapping jetpackThrottleDownKey;
     /** 1.7 {@code calculatorKey} (N): opens {@link GUIScreenCalculator} from the world. */
     public static KeyMappings.Mapping calculatorKey;
 
@@ -81,6 +83,8 @@ public final class GeoNtmKeybindsClient {
         toggleHeadKey = KeyMappings.register(CATEGORY, "key.geontm.toggleHUD", InputConstants.KEY_V, CATEGORY);
         // port: 1.7 binds F, vanilla's swap-hands key here; H is shared with hover, which only the glider jetpack uses
         cycleJetpackKey = KeyMappings.register(CATEGORY, "key.geontm.cycleJetpack", InputConstants.KEY_H, CATEGORY);
+        jetpackThrottleUpKey = KeyMappings.register(CATEGORY, "key.geontm.throttleUp", InputConstants.KEY_UP, CATEGORY);
+        jetpackThrottleDownKey = KeyMappings.register(CATEGORY, "key.geontm.throttleDown", InputConstants.KEY_DOWN, CATEGORY);
         calculatorKey = KeyMappings.register(CATEGORY, "key.geontm.calculator", InputConstants.KEY_N, CATEGORY);
 
         MouseInput.onButton(GeoNtmKeybindsClient::onMouseButton);
@@ -132,6 +136,10 @@ public final class GeoNtmKeybindsClient {
         lastToggleJetpack = toggleJetpack;
         lastToggleHead = toggleHead;
         report(EnumKeybind.CYCLE_JETPACK, mc.gui.screen() == null && cycleJetpackKey.isHeld());
+        report(EnumKeybind.THROTTLE_UP_JETPACK, mc.gui.screen() == null && jetpackThrottleUpKey.isHeld());
+        report(EnumKeybind.THROTTLE_DOWN_JETPACK, mc.gui.screen() == null && jetpackThrottleDownKey.isHeld());
+        // 1.7 binds the jetpack guns to the left mouse button without a Controls entry: the attack key
+        report(EnumKeybind.GUN_JETPACK, mc.gui.screen() == null && KeyMappings.isHeld(mc.options.keyAttack));
 
         boolean holdingGun = holdingGun(player);
         // A screen is open: report everything released, so opening the inventory mid-burst stops it.
@@ -149,7 +157,8 @@ public final class GeoNtmKeybindsClient {
         // a mouse button with Use or Pick Block never receives state at all (see KeyMappings.Mapping).
         report(EnumKeybind.GUN_SECONDARY, !suppressed && gunSecondaryKey.isHeld());
         report(EnumKeybind.GUN_TERTIARY, !suppressed && gunTertiaryKey.isHeld());
-        report(EnumKeybind.RELOAD, !suppressed && reloadKey.isHeld());
+        // the modular jetpack reloads its wing pods with this key too, gun or not
+        report(EnumKeybind.RELOAD, mc.gui.screen() == null && reloadKey.isHeld());
 
         if (holdingGun && mc.gui.screen() == null) {
             suppressAttack(mc);

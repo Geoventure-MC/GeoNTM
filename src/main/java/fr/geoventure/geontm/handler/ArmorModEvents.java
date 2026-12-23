@@ -4,6 +4,7 @@ import net.minecraft.world.entity.EntityTypes;
 
 import fr.geoventure.geocore.hook.Hook;
 import java.util.function.BiConsumer;
+import com.google.common.collect.MapMaker;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.entity.EntityHbmProps;
 import fr.geoventure.geontm.entity.mob.EntityCyberCrab;
@@ -41,7 +42,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -150,8 +150,8 @@ public final class ArmorModEvents {
     }
 
     /** Modifier ids this handler has put on each entity, so unmodded entities cost no attribute work. */
-    private static final Map<LivingEntity, Set<String>> APPLIED = new WeakHashMap<>();
-    private static final Map<LivingEntity, Boolean> SEEN = new WeakHashMap<>();
+    private static final Map<LivingEntity, Set<String>> APPLIED = new MapMaker().weakKeys().makeMap();
+    private static final Map<LivingEntity, Boolean> SEEN = new MapMaker().weakKeys().makeMap();
     private static final String[] NAMES = {ItemArmorMod.Modifier.MAX_HEALTH, ItemArmorMod.Modifier.KNOCKBACK_RESISTANCE,
             ItemArmorMod.Modifier.ATTACK_DAMAGE, ItemArmorMod.Modifier.MOVEMENT_SPEED};
 
@@ -252,7 +252,7 @@ public final class ArmorModEvents {
     // Sounds
 
     public static final int PLINK_COOLDOWN_TICKS = 10;
-    private static final Map<LivingEntity, Long> PLINK = new WeakHashMap<>();
+    private static final Map<LivingEntity, Long> PLINK = new MapMaker().weakKeys().makeMap();
 
     /** Remaining time in the same sound throttle used by actual armor interception. */
     public static int plinkCooldown(Player player) {

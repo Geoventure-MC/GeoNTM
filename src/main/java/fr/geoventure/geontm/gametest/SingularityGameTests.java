@@ -18,6 +18,7 @@ import fr.geoventure.geontm.items.ModArmorItems;
 import fr.geoventure.geontm.items.ModBombItems;
 import fr.geoventure.geontm.api.fluidmk2.IFillableItem;
 import fr.geoventure.geontm.inventory.fluid.Fluids;
+import fr.geoventure.geontm.inventory.recipes.PlasmaForgeRecipes;
 import fr.geoventure.geontm.items.ModelState;
 import fr.geoventure.geontm.items.special.CellVariants;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineCyclotron;
@@ -94,10 +95,14 @@ public final class SingularityGameTests {
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Ids.of(Constants.MOD_ID, id)),
                     "missing singularity dependency item " + id);
         }
-        for (String id : new String[] {"pellet_antimatter", "dns_plate", "ams_core_sing", "missile_bhole"}) {
+        for (String id : new String[] {"pellet_antimatter", "dns_plate", "missile_bhole"}) {
             helper.assertTrue(Recipes.hasRecipe(helper.getLevel(), Constants.MOD_ID, id),
                     "missing production recipe " + id);
         }
+        // 1.7 makes the singularity core in the plasma forge, not on a crafting grid
+        helper.assertTrue(!Recipes.hasRecipe(helper.getLevel(), Constants.MOD_ID, "ams_core_sing")
+                        && PlasmaForgeRecipes.INSTANCE.getRecipe("plsm.dfccoresing") != null,
+                "ams_core_sing must come from the plasma forge (plsm.dfccoresing), not a crafting grid");
         helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(Ids.of(Constants.MOD_ID, "entity_black_hole"))
                         && BuiltInRegistries.ENTITY_TYPE.containsKey(Ids.of(Constants.MOD_ID, "entity_vortex"))
                         && BuiltInRegistries.ENTITY_TYPE.containsKey(Ids.of(Constants.MOD_ID, "entity_raging_vortex"))

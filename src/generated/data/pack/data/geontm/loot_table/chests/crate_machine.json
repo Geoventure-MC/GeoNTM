@@ -1,0 +1,86 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "geontm:machine_press",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:anvil_steel",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:machine_electric_furnace_off",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:machine_soldering_station",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:machine_diesel",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:motor",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:coil_copper",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 16
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:circuit_analog",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "geontm:battery_lead",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

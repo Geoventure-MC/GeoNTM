@@ -17,6 +17,8 @@ import fr.geoventure.geontm.inventory.container.ContainerMachineChemicalFactory;
 import fr.geoventure.geontm.inventory.container.ContainerCentrifuge;
 import fr.geoventure.geontm.inventory.container.ContainerMachineCyclotron;
 import fr.geoventure.geontm.inventory.container.ContainerMachineElectrolyser;
+import fr.geoventure.geontm.inventory.gui.GUIElectrolyserFluid;
+import fr.geoventure.geontm.inventory.gui.GUIElectrolyserMetal;
 import fr.geoventure.geontm.inventory.gui.GUIFusionBreeder;
 import fr.geoventure.geontm.inventory.gui.GUIAnvil;
 import fr.geoventure.geontm.inventory.gui.GUIDiFurnace;
@@ -28,7 +30,6 @@ import fr.geoventure.geontm.inventory.container.ContainerMachineAmmoPress;
 import fr.geoventure.geontm.inventory.container.ContainerMachinePrecAss;
 import fr.geoventure.geontm.inventory.gui.GUICentrifuge;
 import fr.geoventure.geontm.inventory.gui.GUIMachineCyclotron;
-import fr.geoventure.geontm.inventory.gui.GUIMachineElectrolyser;
 import fr.geoventure.geontm.inventory.gui.GUIMachineExposureChamber;
 import fr.geoventure.geontm.inventory.gui.GUIMachineGasCent;
 import fr.geoventure.geontm.inventory.gui.GUIMachineRotaryFurnace;
@@ -500,32 +501,31 @@ public final class GeoNtmRecipeViewer implements ViewerPlugin {
 
     @Override
     public void clickAreas(ClickAreas reg) {
-        reg.add(GUIMixer.class, 62, 36, 52, 44,
+        // An area must not cover a slot: the viewer takes every click in it. 1.7's NEI rects need NEI's (5, 11) added.
+        reg.add(GUIMixer.class, 71, 31, 52, 44,
                 GeoNtmJeiRecipeTypes.MIXER);
         reg.add(GUIMachineExposureChamber.class, 36, 40, 40, 8,
                 GeoNtmJeiRecipeTypes.EXPOSURE_CHAMBER);
         reg.add(GUICentrifuge.class, 35, 9, 106, 40,
                 GeoNtmJeiRecipeTypes.CENTRIFUGE);
-        // 1.7.10's NEI rect (43, 16, 34 x 34): the earlier 134 x 54 area covered all nine slots.
         reg.add(GUIMachineCyclotron.class, 43, 16, 34, 34,
                 GeoNtmJeiRecipeTypes.CYCLOTRON);
-        // The arrow between the two slot rows, as in 1.12.2 (75, 35, 7 x 8): a 36 x 45 area here covered all
-        // four slots, and JEI took every click on them, so nothing could be put into the source by hand.
+        // 1.7 has no rect here: the arrow between the two slot rows, as in 1.12.2. The source's lower row starts higher.
         reg.add(GUIPADetector.class, 75, 35, 7, 8,
                 GeoNtmJeiRecipeTypes.PARTICLE_ACCELERATOR);
-        reg.add(GUIPASource.class, 75, 35, 7, 8,
+        reg.add(GUIPASource.class, 75, 35, 7, 7,
                 GeoNtmJeiRecipeTypes.PARTICLE_ACCELERATOR);
         reg.add(GUIMachineGasCent.class, 70, 36, 36, 12,
                 GeoNtmJeiRecipeTypes.GAS_CENTRIFUGE);
-        reg.add(GUIMachineElectrolyser.class, 62, 26, 12, 40,
+        reg.add(GUIElectrolyserFluid.class, 62, 26, 12, 40,
                 GeoNtmJeiRecipeTypes.ELECTROLYSIS_FLUID);
-        reg.add(GUIMachineElectrolyser.class, 7, 46, 22, 25,
+        reg.add(GUIElectrolyserMetal.class, 7, 46, 22, 25,
                 GeoNtmJeiRecipeTypes.ELECTROLYSIS_METAL);
         reg.add(GUIFusionBreeder.class, 67, 49, 42, 9,
                 GeoNtmJeiRecipeTypes.FUSION_BREEDER);
         reg.add(GUIMachineArcWelder.class, 72, 38, 32, 13,
                 GeoNtmJeiRecipeTypes.ARC_WELDER);
-        reg.add(GUIMachineRotaryFurnace.class, 58, 19, 32, 10,
+        reg.add(GUIMachineRotaryFurnace.class, 63, 30, 32, 10,
                 GeoNtmJeiRecipeTypes.ROTARY_FURNACE);
         reg.add(GUIMachineArcFurnaceLarge.class, 17, 36, 7, 70,
                 GeoNtmJeiRecipeTypes.ARC_FURNACE_SOLID);
@@ -533,7 +533,6 @@ public final class GeoNtmRecipeViewer implements ViewerPlugin {
                 GeoNtmJeiRecipeTypes.ARC_FURNACE_FLUID);
         reg.add(GUIDiFurnace.class, 102, 36, 21, 14,
                 GeoNtmJeiRecipeTypes.ALLOY);
-        // 1.7 NEI rects, offset by NEI's (5, 11) recipe origin
         reg.add(GUISILEX.class, 44, 71, 60, 50, GeoNtmJeiRecipeTypes.SILEX);
         reg.add(GUIBook.class, 89, 34, 24, 18, GeoNtmJeiRecipeTypes.BOOK);
         reg.add(GUIFurnaceCombination.class, 54, 55, 18, 18, GeoNtmJeiRecipeTypes.COMBINATION);

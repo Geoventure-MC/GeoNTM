@@ -9,6 +9,7 @@ import fr.geoventure.geocore.data.CompatEntity;
 import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import fr.geoventure.geocore.data.SynchedData;
+import fr.geoventure.geocore.world.SubLevels;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -102,7 +103,7 @@ public final class EntityB92Beam extends CompatEntity {
         HitResult hit = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, this));
         if (hit.getType() == HitResult.Type.MISS) hit = null;
-        if (hit != null) to = hit.getLocation();
+        if (hit != null) to = SubLevels.toWorld(level(), hit.getLocation());
 
         Entity entity = null;
         double nearest = 0D;

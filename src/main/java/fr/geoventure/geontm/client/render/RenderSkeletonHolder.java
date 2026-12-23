@@ -30,8 +30,8 @@ public class RenderSkeletonHolder extends GemBER<TileEntitySkeletonHolder, Rende
         FramedItem.Arm arm = FramedItem.Arm.SPRITE;
     }
 
-    private final WavefrontObj model = WavefrontObj.load(Ids.of("geontm", "models/blocks/skeleton_holder.obj"));
-    private final Surface skin = Surface.cutoutCull("geontm:textures/particle/skeleton.png");
+    protected final WavefrontObj model = WavefrontObj.load(Ids.of("geontm", "models/blocks/skeleton_holder.obj"));
+    protected final Surface skin = Surface.cutoutCull("geontm:textures/particle/skeleton.png");
 
     @Override
     protected void setup(Gem.Model<State> declaration) {
