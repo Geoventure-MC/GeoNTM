@@ -277,35 +277,35 @@ public final class RadioTelexScreen extends CompatContainerScreen<RadioTelexMenu
 
     @Override
     protected boolean keyPressed(KeyInput event) {
-        if (txFrequency != null && txFrequency.isFocused() && event.key() != 256 && event.key() != 258) {
+        if (txFrequency != null && txFrequency.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) {
             event.keyPressed(txFrequency);
             return true;
         }
-        if (rxFrequency != null && rxFrequency.isFocused() && event.key() != 256 && event.key() != 258) {
+        if (rxFrequency != null && rxFrequency.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) {
             event.keyPressed(rxFrequency);
             return true;
         }
 
         if (textFocus) {
-            if (event.key() == 256) {
+            if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
                 // Legacy behavior: Escape leaves terminal-line editing, but does not close the GUI.
                 textFocus = false;
                 setLineFocus();
                 return true;
             }
-            if (event.key() == 258) return false;
-            if (event.key() == 265) {
+            if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_TAB) return false;
+            if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_UP) {
                 cursorPos = Math.max(0, cursorPos - 1);
                 setLineFocus();
                 return true;
             }
-            if (event.key() == 264) {
+            if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_DOWN) {
                 cursorPos = Math.min(TileEntityRadioTelex.LINE_COUNT - 1, cursorPos + 1);
                 setLineFocus();
                 return true;
             }
 
-            if (event.key() == 259) {
+            if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_BACKSPACE) {
                 EditBox active = txLines[cursorPos];
                 String value = active.getValue();
                 if (!value.isEmpty()) active.setValue(value.substring(0, value.length() - 1));

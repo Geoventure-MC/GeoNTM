@@ -136,7 +136,7 @@ public class GUIFusionKlystron extends CompatContainerScreen<ContainerFusionKlys
     protected boolean keyPressed(KeyInput event) {
         // While the field has focus let it consume typing - including the inventory key ('e'), which
         // AbstractContainerScreen would otherwise take as "close the menu" mid-number. Escape still closes.
-        if (this.field != null && this.field.isFocused() && event.key() != 256 && event.key() != 258) {
+        if (this.field != null && this.field.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) {
             event.keyPressed(this.field);
             return true;
         }

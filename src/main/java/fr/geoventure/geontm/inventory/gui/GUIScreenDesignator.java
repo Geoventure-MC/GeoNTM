@@ -76,7 +76,7 @@ public final class GUIScreenDesignator extends CompatScreen {
 
     @Override
     protected boolean mouseClickedCompat(MouseInput event, boolean doubleClick) {
-        if (event.button() != 0) return false;
+        if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return false;
         for (Button button : buttons()) {
             if (event.x() >= button.x && event.x() < button.x + 18
                     && event.y() >= button.y && event.y() < button.y + 18) {
@@ -90,7 +90,7 @@ public final class GUIScreenDesignator extends CompatScreen {
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
         Minecraft mc = Minecraft.getInstance();
-        if (event.key() == 256 || event.matches(mc.options.keyInventory)) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE || event.matches(mc.options.keyInventory)) {
             mc.gui.setScreen(null);
             return true;
         }

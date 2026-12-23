@@ -77,7 +77,7 @@ public class GUINukeFstbmb extends CompatContainerScreen<ContainerNukeFstbmb> {
     @Override
     protected boolean keyPressed(KeyInput event) {
         // A focused field must consume the inventory key too, just as the old keyTyped path did.
-        if (event.key() != 256 && event.key() != 258 && timer != null && timer.isFocused()) {
+        if (event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB && timer != null && timer.isFocused()) {
             event.keyPressed(timer);
             return true;
         }

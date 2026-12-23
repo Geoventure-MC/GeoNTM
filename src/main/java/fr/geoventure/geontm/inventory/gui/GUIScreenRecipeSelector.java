@@ -222,7 +222,7 @@ public class GUIScreenRecipeSelector extends CompatScreen {
 
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
-        if (event.key() == 257 || event.key() == 335) { // ENTER / numpad enter toggles search focus
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER) { // ENTER / numpad enter toggles search focus
             this.setFocused(this.search.isFocused() ? null : this.search);
             return true;
         }

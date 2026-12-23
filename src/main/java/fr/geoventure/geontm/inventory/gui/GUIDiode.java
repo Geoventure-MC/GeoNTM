@@ -71,11 +71,11 @@ public final class GUIDiode extends CompatScreen {
 
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
-        if (textThroughput != null && textThroughput.isFocused() && event.key() != 256) {
+        if (textThroughput != null && textThroughput.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
             event.keyPressed(textThroughput);
             return true;
         }
-        if (event.key() != 256 && this.minecraft != null && event.matches(this.minecraft.options.keyInventory)) {
+        if (event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && this.minecraft != null && event.matches(this.minecraft.options.keyInventory)) {
             onClose();
             return true;
         }

@@ -279,7 +279,7 @@ public final class GuiQMAW extends CompatScreen {
 
     @Override
     protected boolean mouseClickedCompat(MouseInput event, boolean doubleClick) {
-        if (event.button() != 0) return false;
+        if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return false;
         if (over(left + 3, top + 3, 18, 18, event.x(), event.y())) {
             back();
             return true;
@@ -315,7 +315,7 @@ public final class GuiQMAW extends CompatScreen {
 
     @Override
     protected boolean mouseReleasedCompat(MouseInput event) {
-        if (event.button() == 0 && dragging) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && dragging) {
             dragging = false;
             return true;
         }
@@ -371,16 +371,16 @@ public final class GuiQMAW extends CompatScreen {
 
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
-        if (event.key() == 263) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_LEFT) {
             back();
             return !backHistory.isEmpty();
         }
-        if (event.key() == 262) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT) {
             forward();
             return !forwardHistory.isEmpty();
         }
         Minecraft mc = Minecraft.getInstance();
-        if (event.key() == 256 || event.matches(mc.options.keyInventory)) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE || event.matches(mc.options.keyInventory)) {
             mc.gui.setScreen(null);
             return true;
         }

@@ -38,7 +38,7 @@ public final class GUIScreenCalculator extends CompatScreen {
     private static final int MAX_HISTORY = 6;
     private static final int QMAW_ENTRY_Y_SPACING = 7;
     private static final int BORDER_COLOR = 0xFF2d2d2d, FILL_COLOR = 0xFF3d3d3d, SELECT_COLOR = 0xFF111111;
-    private static final int MOUSE_LEFT = 0, MOUSE_MIDDLE = 2;
+    private static final int MOUSE_LEFT = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, MOUSE_MIDDLE = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE;
     /** A typed character rather than a key. */
     private static final int CHAR = -1;
 

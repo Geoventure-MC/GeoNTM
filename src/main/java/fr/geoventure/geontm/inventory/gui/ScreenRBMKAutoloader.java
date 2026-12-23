@@ -32,7 +32,7 @@ public final class ScreenRBMKAutoloader extends RBMKContainerScreen<ContainerRBM
 
     @Override protected boolean mouseClicked(MouseInput event, boolean doubleClick) {
         BlockEntityRBMKAutoloader loader = menu.loader();
-        if (loader == null || event.button() != 0) return false;
+        if (loader == null || event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return false;
         double x = event.x(), y = event.y();
         String key = null;
         if (leftPos + 74 <= x && leftPos + 74 + 12 > x && topPos + 36 < y && topPos + 36 + 12 >= y) key = "minus";

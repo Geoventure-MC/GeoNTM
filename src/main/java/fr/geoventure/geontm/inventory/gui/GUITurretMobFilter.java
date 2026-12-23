@@ -212,11 +212,11 @@ public final class GUITurretMobFilter extends CompatScreen {
 
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
-        if (search != null && search.isFocused() && event.key() != 256 && event.key() != 258) {
+        if (search != null && search.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) {
             event.keyPressed(search);
             return true;
         }
-        if (event.key() != 256 && this.minecraft != null && event.matches(this.minecraft.options.keyInventory)) {
+        if (event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && this.minecraft != null && event.matches(this.minecraft.options.keyInventory)) {
             onClose();
             return true;
         }

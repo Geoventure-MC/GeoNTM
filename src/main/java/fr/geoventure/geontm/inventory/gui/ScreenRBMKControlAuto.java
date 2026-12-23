@@ -83,7 +83,7 @@ public final class ScreenRBMKControlAuto extends RBMKContainerScreen<MenuRBMKCon
     }
 
     @Override protected boolean mouseClicked(MouseInput event, boolean doubleClick) {
-        if (event.button() != 0) return false;
+        if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return false;
         if (region(28, 70, 30, 10, (int) event.x(), (int) event.y())) {
             GuiUtil.playClickSound();
             saveParameters();

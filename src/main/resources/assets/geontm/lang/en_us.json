@@ -7284,5 +7284,16 @@
   "item.geontm.scuttertail": "Scuttertail",
   "item.geontm.core_angel": "Angelic Core",
   "item.geontm.spawn_angel": "Spawn Radioactive Angel",
-  "chat.geospace.angel.flicker": "Stars are starting to flicker..."
+  "chat.geospace.angel.flicker": "Stars are starting to flicker...",
+  "container.machineCondenser": "Condenser",
+  "container.rbmk": "RBMK",
+  "container.rbmk_console": "RBMK Console",
+  "container.rbmk_control": "RBMK Control Rods",
+  "container.rbmk_control_auto": "RBMK Automatic Control Rods",
+  "container.rbmk_crane_console": "RBMK Crane Console",
+  "container.rbmk_rod": "RBMK Fuel Rods",
+  "container.rbmk_steam_inlet": "RBMK Steam Inlet",
+  "container.rbmk_steam_outlet": "RBMK Steam Outlet",
+  "container.rbmk_storage": "RBMK Storage",
+  "container.sawmill": "Stirling Sawmill"
 }

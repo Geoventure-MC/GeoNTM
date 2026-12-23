@@ -201,7 +201,7 @@ public class GUIMachineAmmoPress extends CompatContainerScreen<ContainerMachineA
     @Override
     protected boolean keyPressed(KeyInput event) {
         // AbstractContainerScreen otherwise treats the inventory key as "close" before a focused field sees it.
-        if (search != null && search.isFocused() && event.key() != 256 && event.key() != 258) {
+        if (search != null && search.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) {
             event.keyPressed(search);
             return true;
         }

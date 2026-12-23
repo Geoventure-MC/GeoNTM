@@ -190,11 +190,11 @@ public class GUIPneumoStorageAccess extends PneumaticScreenBase<ContainerPneumoS
         }
 
         // a grid slot is not an inventory slot: the click names a type to the terminal
-        if (event.button() <= 1) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT || event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) {
             for (int i = 0; i < ContainerPneumoStorageAccess.GRID_SIZE; i++) {
                 Slot slot = menu.slots.get(i);
                 if (!(slot instanceof SlotPneumo pneumo) || !hover(slot.x, slot.y, 16, 16, x, y)) continue;
-                gridClick(pneumo, event.button() == 1, event.hasShiftDown());
+                gridClick(pneumo, event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT, event.hasShiftDown());
                 return true;
             }
         }

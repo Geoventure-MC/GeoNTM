@@ -97,15 +97,15 @@ public class GUIScreenFluid extends CompatScreen {
 
             if (inSlot(k, i, j)) {
                 CompoundTag data = new CompoundTag();
-                if (event.button() == 0) {
+                if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
                     click();
                     this.primary = this.searchArray[k];
                     Fluids.write(data, "primary", this.primary);
-                } else if (event.button() == 1) {
+                } else if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) {
                     click();
                     this.secondary = this.searchArray[k];
                     Fluids.write(data, "secondary", this.secondary);
-                } else if (event.button() == 2) {
+                } else if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE) {
                     click();
                     FluidType fluid = this.searchArray[k];
                     if (this.bookmarks.add(fluid)) this.bookmarks.remove(fluid);
@@ -175,7 +175,7 @@ public class GUIScreenFluid extends CompatScreen {
 
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
-        if (event.key() == 256) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
             Minecraft.getInstance().gui.setScreen(null);
             return true;
         }

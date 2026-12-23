@@ -132,7 +132,7 @@ public class GUIOilburner extends CompatContainerScreen<ContainerOilburner> impl
 
     @Override
     protected boolean mouseReleased(MouseInput event) {
-        if (this.usingSlider && (event.button() == 0 || event.button() == 1)) this.usingSlider = false;
+        if (this.usingSlider && (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT || event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT)) this.usingSlider = false;
         return false;
     }
 

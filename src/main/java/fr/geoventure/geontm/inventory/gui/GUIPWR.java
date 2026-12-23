@@ -231,7 +231,7 @@ public class GUIPWR extends CompatContainerScreen<ContainerPWR> {
     @Override
     protected boolean keyPressed(KeyInput event) {
         // A focused field must consume the inventory key too, just as the old keyTyped path did.
-        if (event.key() != 256 && event.key() != 258 && field != null && field.isFocused()) {
+        if (event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB && field != null && field.isFocused()) {
             event.keyPressed(field);
             return true;
         }

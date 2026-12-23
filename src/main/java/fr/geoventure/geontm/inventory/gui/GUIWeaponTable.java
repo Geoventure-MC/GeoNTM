@@ -98,11 +98,11 @@ public final class GUIWeaponTable extends CompatContainerScreen<ContainerWeaponT
     @Override
     protected boolean mouseClicked(MouseInput event, boolean doubleClick) {
         int x = (int) event.x(), y = (int) event.y();
-        if (event.button() == 0 && isHovering(PREVIEW_X, PREVIEW_Y + 1, PREVIEW_W, PREVIEW_H - 1, x, y)) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && isHovering(PREVIEW_X, PREVIEW_Y + 1, PREVIEW_W, PREVIEW_H - 1, x, y)) {
             updateRotation(x, y);
             return true;
         }
-        if (event.button() == 0 && isHovering(CONFIG_X, CONFIG_Y, CONFIG_W, CONFIG_H, x, y)) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && isHovering(CONFIG_X, CONFIG_Y, CONFIG_W, CONFIG_H, x, y)) {
             ItemStack gun = menu.previewStack();
             if (gun.getItem() instanceof ItemGunBaseNT weapon && weapon.getConfigCount() > 1
                     && Minecraft.getInstance().gameMode != null) {

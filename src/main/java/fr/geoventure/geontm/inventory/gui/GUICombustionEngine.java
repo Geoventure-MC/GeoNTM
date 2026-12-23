@@ -149,7 +149,7 @@ public class GUICombustionEngine extends CompatContainerScreen<ContainerCombusti
     @Override
     protected boolean mouseReleased(MouseInput event) {
         // 1.7 mouseMovedOrUp: any left/right release drops the lock.
-        if (this.isMouseLocked && (event.button() == 0 || event.button() == 1)) {
+        if (this.isMouseLocked && (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT || event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT)) {
             this.isMouseLocked = false;
         }
         return false;

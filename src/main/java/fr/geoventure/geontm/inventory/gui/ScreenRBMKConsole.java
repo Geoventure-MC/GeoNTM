@@ -169,8 +169,8 @@ public final class ScreenRBMKConsole extends RBMKContainerScreen<MenuRBMKConsole
         if (console != null && region(61, 70, 10, 10, x, y)) { select(console, column -> column.type == RBMKColumnType.CONTROL); GuiUtil.playClickSound(1.5F); return true; }
         if (console != null && region(70, 82, 12, 12, x, y)) { send("compressor", selected(console, RBMKColumnType.BOILER, false)); GuiUtil.playClickSound(); return true; }
         if (console != null) for (int i = 0; i < 5; i++) if (region(6 + i * 11, 70, 10, 10, x, y)) {
-            if (event.button() == 0) { int color = i; select(console, column -> column.type == RBMKColumnType.CONTROL && ((RBMKColumn.ControlColumn) column).color == color); }
-            else if (event.button() == 1) { CompoundTag data = action("color"); data.putInt("color", i); data.putIntArray("cols", selected(console, RBMKColumnType.CONTROL, false)); send(data); }
+            if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) { int color = i; select(console, column -> column.type == RBMKColumnType.CONTROL && ((RBMKColumn.ControlColumn) column).color == color); }
+            else if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) { CompoundTag data = action("color"); data.putInt("color", i); data.putIntArray("cols", selected(console, RBMKColumnType.CONTROL, false)); send(data); }
             GuiUtil.playClickSound(0.8F + i * 0.1F);
             return true;
         }

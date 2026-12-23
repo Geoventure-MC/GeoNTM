@@ -333,7 +333,7 @@ public class GUIAnvil extends CompatContainerScreen<ContainerAnvil> {
     protected boolean keyPressed(KeyInput event) {
         // While the search box has focus, let it consume typing (incl. the inventory key, e.g. 'e') so the
         // default AbstractContainerScreen behaviour of closing the menu on the inventory key doesn't fire.
-        if (this.search != null && this.search.isFocused() && event.key() != 256 && event.key() != 258 /* ESC/TAB pass through */) {
+        if (this.search != null && this.search.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB /* ESC/TAB pass through */) {
             event.keyPressed(this.search);
             return true;
         }

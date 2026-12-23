@@ -54,7 +54,7 @@ public final class ScreenRBMKControl extends RBMKContainerScreen<MenuRBMKControl
     }
 
     @Override protected boolean mouseClicked(MouseInput event, boolean doubleClick) {
-        if (event.button() != 0) return false;
+        if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return false;
         BlockEntityRBMKControlManual control = menu.blockEntity();
         if (control == null) return false;
         for (int i = 0; i < 5; i++) {

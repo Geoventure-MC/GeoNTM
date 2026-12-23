@@ -210,7 +210,7 @@ public class GUIMachineTurbineGas extends CompatContainerScreen<ContainerMachine
 
     @Override
     protected boolean mouseReleased(MouseInput event) {
-        if (sliderLocked && (event.button() == 0 || event.button() == 1)) sliderLocked = false;
+        if (sliderLocked && (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT || event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT)) sliderLocked = false;
         return false;
     }
 

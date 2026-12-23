@@ -80,7 +80,7 @@ public final class ScreenRBMKTerminal extends CompatScreen {
 
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
-        if (event.key() == 257 || event.key() == 335) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER) {
             CompoundTag data = new CompoundTag();
             data.putString("cmd", line.getValue());
             GeoCoreNetwork.sendToServer(ControlEventPayload.CODEC,

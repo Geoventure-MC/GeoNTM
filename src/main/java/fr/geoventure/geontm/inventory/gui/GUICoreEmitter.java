@@ -138,7 +138,7 @@ public class GUICoreEmitter extends GUIDFCBase<ContainerCoreEmitter> {
 
     @Override
     protected boolean keyPressed(KeyInput event) {
-        if (this.field != null && this.field.isFocused() && event.key() != 256 && event.key() != 258) {
+        if (this.field != null && this.field.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) {
             event.keyPressed(this.field);
             return true;
         }

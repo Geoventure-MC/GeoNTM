@@ -89,7 +89,7 @@ public class GUIScreenSnowglobe extends CompatScreen {
     @Override
     protected boolean keyPressedCompat(KeyInput event) {
         Minecraft mc = Minecraft.getInstance();
-        if (event.key() == 256 || event.matches(mc.options.keyInventory)) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE || event.matches(mc.options.keyInventory)) {
             mc.gui.setScreen(null);
             return true;
         }

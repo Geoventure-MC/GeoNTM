@@ -174,7 +174,7 @@ public class GUIPADipole extends GUIPABase<ContainerPADipole> {
 
     @Override
     protected boolean keyPressed(KeyInput event) {
-        if (this.threshold != null && this.threshold.isFocused() && event.key() != 256 && event.key() != 258) {
+        if (this.threshold != null && this.threshold.isFocused() && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) {
             event.keyPressed(this.threshold);
             return true;
         }

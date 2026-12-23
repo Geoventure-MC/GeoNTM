@@ -47,7 +47,7 @@ public final class ScreenRBMKBoiler extends RBMKContainerScreen<MenuRBMKBoiler> 
     }
 
     @Override protected boolean mouseClicked(MouseInput event, boolean doubleClick) {
-        if (event.button() != 0 || !region(33, 21, 20, 64, (int) event.x(), (int) event.y())) return false;
+        if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT || !region(33, 21, 20, 64, (int) event.x(), (int) event.y())) return false;
         BlockEntityRBMKBoiler boiler = menu.blockEntity();
         if (boiler == null) return false;
         GuiUtil.playClickSound();
