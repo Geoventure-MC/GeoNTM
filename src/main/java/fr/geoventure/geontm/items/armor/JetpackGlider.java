@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.fluidmk2.IFillableItem;
 import fr.geoventure.geontm.handler.JetpackHandler;
 import fr.geoventure.geontm.handler.ArmorModHandler;
@@ -52,7 +53,7 @@ public class JetpackGlider extends ItemArmorMod implements IFillableItem {
                                          List<Component> tooltip, TooltipFlag flag) {
         FluidTankNTM tank = getTank(stack);
         FluidType type = tank.getTankType();
-        tooltip.add(Component.translatable("geontm.txt.fuel_type", String.valueOf(type == Fluids.NONE ? "None" : type.getDisplayNameString()))
+        tooltip.add(Component.translatable("geontm.txt.fuel_type", String.valueOf(type == Fluids.NONE ? Txt.s("geontm.txt.none_2") : type.getDisplayNameString()))
                 .withStyle(ChatFormatting.RED));
         tooltip.add(Component.translatable("geontm.txt.fuel_speed", String.valueOf(JetpackHandler.getSpeed(type == Fluids.NONE ? null : type)))
                 .withStyle(ChatFormatting.RED));

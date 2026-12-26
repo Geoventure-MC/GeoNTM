@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.inventory.container.RadioTelexMenu;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTelex;
@@ -185,27 +186,27 @@ public final class RadioTelexScreen extends CompatContainerScreen<RadioTelexMenu
 
     @Override
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (over(mouseX, mouseY, 7, 85, 18, 18)) tooltip(graphics, "BELL",
-                "Plays a bell when this character is received", ChatFormatting.GOLD, mouseX, mouseY);
-        if (over(mouseX, mouseY, 27, 85, 18, 18)) tooltip(graphics, "PRINT",
-                "Forces recipient to print message after transmission ends", ChatFormatting.GOLD, mouseX, mouseY);
-        if (over(mouseX, mouseY, 47, 85, 18, 18)) tooltip(graphics, "CLEAR SCREEN",
-                "Wipes message buffer when this character is received", ChatFormatting.GOLD, mouseX, mouseY);
-        if (over(mouseX, mouseY, 67, 85, 18, 18)) tooltip(graphics, "FORMAT",
-                "Inserts format character for message formatting", ChatFormatting.GOLD, mouseX, mouseY);
-        if (over(mouseX, mouseY, 87, 85, 18, 18)) tooltip(graphics, "PAUSE",
-                "Pauses message transmission for one second", ChatFormatting.GOLD, mouseX, mouseY);
+        if (over(mouseX, mouseY, 7, 85, 18, 18)) tooltip(graphics, Txt.s("geontm.txt.bell"),
+                Txt.s("geontm.txt.plays_a_bell_when_this_character_is_received"), ChatFormatting.GOLD, mouseX, mouseY);
+        if (over(mouseX, mouseY, 27, 85, 18, 18)) tooltip(graphics, Txt.s("geontm.txt.print"),
+                Txt.s("geontm.txt.forces_recipient_to_print_message_after_tran"), ChatFormatting.GOLD, mouseX, mouseY);
+        if (over(mouseX, mouseY, 47, 85, 18, 18)) tooltip(graphics, Txt.s("geontm.txt.clear_screen"),
+                Txt.s("geontm.txt.wipes_message_buffer_when_this_character_is"), ChatFormatting.GOLD, mouseX, mouseY);
+        if (over(mouseX, mouseY, 67, 85, 18, 18)) tooltip(graphics, Txt.s("geontm.txt.format"),
+                Txt.s("geontm.txt.inserts_format_character_for_message_formatt"), ChatFormatting.GOLD, mouseX, mouseY);
+        if (over(mouseX, mouseY, 87, 85, 18, 18)) tooltip(graphics, Txt.s("geontm.txt.pause"),
+                Txt.s("geontm.txt.pauses_message_transmission_for_one_second"), ChatFormatting.GOLD, mouseX, mouseY);
 
         if (over(mouseX, mouseY, 127, 105, 18, 18) || over(mouseX, mouseY, 127, 219, 18, 18))
-            tooltip(graphics, "SAVE ID", null, ChatFormatting.GREEN, mouseX, mouseY);
+            tooltip(graphics, Txt.s("geontm.txt.save_id"), null, ChatFormatting.GREEN, mouseX, mouseY);
         if (over(mouseX, mouseY, 147, 105, 18, 18))
-            tooltip(graphics, "SEND MESSAGE", null, ChatFormatting.YELLOW, mouseX, mouseY);
+            tooltip(graphics, Txt.s("geontm.txt.send_message"), null, ChatFormatting.YELLOW, mouseX, mouseY);
         if (over(mouseX, mouseY, 167, 105, 18, 18))
-            tooltip(graphics, "DELETE MESSAGE BUFFER", null, ChatFormatting.RED, mouseX, mouseY);
+            tooltip(graphics, Txt.s("geontm.txt.delete_message_buffer"), null, ChatFormatting.RED, mouseX, mouseY);
         if (over(mouseX, mouseY, 147, 219, 18, 18))
-            tooltip(graphics, "PRINT MESSAGE", null, ChatFormatting.AQUA, mouseX, mouseY);
+            tooltip(graphics, Txt.s("geontm.txt.print_message"), null, ChatFormatting.AQUA, mouseX, mouseY);
         if (over(mouseX, mouseY, 167, 219, 18, 18))
-            tooltip(graphics, "CLEAR SCREEN", null, ChatFormatting.RED, mouseX, mouseY);
+            tooltip(graphics, Txt.s("geontm.txt.clear_screen"), null, ChatFormatting.RED, mouseX, mouseY);
     }
 
     private void tooltip(GuiGraphicsExtractor graphics, String title, @Nullable String description,

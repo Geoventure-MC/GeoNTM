@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.Armors;
 import fr.geoventure.geocore.world.CompatTooltipContext;
@@ -26,14 +27,14 @@ public class ItemModObsidian extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.DARK_PURPLE, "Makes dropped armor indestructible"));
+        tooltip.add(coloured(ChatFormatting.DARK_PURPLE, Txt.s("geontm.txt.makes_dropped_armor_indestructible")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, " (Item indestructible)"));
+        tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, Txt.s("geontm.txt.item_indestructible")));
     }
 
     /** Marks a dropped armor piece with obsidian skin invulnerable. Server item-entity tick. */

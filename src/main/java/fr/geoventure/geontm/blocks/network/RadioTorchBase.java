@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geocore.registry.TickingBlock;
@@ -125,9 +126,9 @@ public abstract class RadioTorchBase extends CompatBlock implements TickingBlock
 
         List<String> lines = new ArrayList<>();
         if (radio.channel != null && !radio.channel.isEmpty()) {
-            lines.add("&[5636095&]Freq: " + radio.channel);
+            lines.add(Txt.s("geontm.txt.5636095_freq") + radio.channel);
         }
-        lines.add("&[16733525&]Signal: " + radio.lastState);
+        lines.add(Txt.s("geontm.txt.16733525_signal") + radio.lastState);
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, lines);
     }
 

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.block;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.CompatBlockItem;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import net.minecraft.network.chat.Component;
@@ -31,6 +32,6 @@ public class ItemGlyphBlock extends CompatBlockItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        if (glyph >= 0 && glyph < NAMES.length) tooltip.add(Component.literal(NAMES[glyph]));
+        if (glyph >= 0 && glyph < NAMES.length) tooltip.add(Txt.nom(NAMES[glyph]));
     }
 }

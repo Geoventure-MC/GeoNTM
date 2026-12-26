@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.special.ItemHolotapeImage;
 import fr.geoventure.geontm.items.special.ItemHolotapeImage.EnumHoloImage;
 import fr.geoventure.geontm.sound.ModSounds;
@@ -55,7 +56,7 @@ public class GUIScreenHolotape extends CompatScreen {
         int nextLevel = (int) top + 30;
 
         if (this.holo.getText() != null) {
-            for (String text : autoBreak(this.holo.getText(), 275)) {
+            for (String text : autoBreak(Txt.noms(this.holo.getText()), 275)) {
                 GuiDraw.text(g, font, text, (int) (left + sizeX / 2 - font.width(text) / 2), nextLevel, 0xFF009900, true);
                 nextLevel += 10;
             }

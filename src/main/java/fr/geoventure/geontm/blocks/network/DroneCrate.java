@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorMK2;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
@@ -63,7 +64,7 @@ public class DroneCrate extends CompatBlock implements TickingBlock, ILookOverla
     public ILookOverlay.Data getLookOverlay(Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof TileEntityDroneCrate tile) || tile.next == null) return null;
         List<String> text = new ArrayList<>();
-        text.add("Next waypoint: " + tile.next.getX() + " / " + tile.next.getY() + " / " + tile.next.getZ());
+        text.add(Txt.s("geontm.txt.next_waypoint") + tile.next.getX() + " / " + tile.next.getY() + " / " + tile.next.getZ());
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }
 

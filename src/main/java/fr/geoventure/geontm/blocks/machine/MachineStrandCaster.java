@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
 import fr.geoventure.geontm.api.block.ICrucibleAcceptor;
 import fr.geoventure.geontm.api.block.IToolable;
@@ -146,15 +147,15 @@ public class MachineStrandCaster extends BlockMultiblockMachine
         if (!(MultiblockSurface.coreEntity(level, pos) instanceof TileEntityMachineStrandCaster caster)) return null;
         List<String> text = new ArrayList<>();
         ItemMold.Mold mold = caster.getInstalledMold();
-        if (mold == null) text.add("§cNo mold installed");
+        if (mold == null) text.add(Txt.s("geontm.txt.no_mold_installed"));
         else {
             text.add("§e" + mold.getTitle());
             if (caster.type != null && caster.amount > 0) {
-                text.add("&[" + caster.type.moltenColor + "&]" + caster.type.getDisplayName()
+                text.add("&[" + caster.type.moltenColor + "&]" + caster.type.getLocalizedName().getString()
                         + ": " + caster.amount + " / " + caster.getCapacity());
             }
         }
-        return new ILookOverlay.Data("Strand Caster", 0xFF4000, 0x401000, text);
+        return new ILookOverlay.Data(Txt.s("geontm.txt.strand_caster"), 0xFF4000, 0x401000, text);
     }
 
     /** 1.7: the two courses of runout table above the strand. */

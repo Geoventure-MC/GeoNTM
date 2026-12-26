@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerMachineArcFurnaceLarge;
 import fr.geoventure.geontm.inventory.material.Mats;
 import fr.geoventure.geontm.packet.ControlEventPayload;
@@ -89,7 +90,7 @@ public class GUIMachineArcFurnaceLarge extends CompatContainerScreen<ContainerMa
         if (GuiUtil.hover(mouseX, mouseY, leftPos + 152, topPos + 36, 16, 70)) {
             boolean shift = KeyMappings.isKeyDown(InputConstants.KEY_LSHIFT);
             List<Component> lines = new ArrayList<>();
-            if (furnace.liquids.isEmpty()) lines.add(Component.literal(ChatFormatting.RED + "Empty"));
+            if (furnace.liquids.isEmpty()) lines.add(Component.literal(ChatFormatting.RED + Txt.s("geontm.txt.empty")));
             for (Mats.MaterialStack material : furnace.liquids) lines.add(material.material.getLocalizedName().copy()
                     .append(": " + Mats.formatAmount(material.amount, shift)).withStyle(ChatFormatting.YELLOW));
             GuiUtil.tooltip(graphics, font, lines, mouseX, mouseY);

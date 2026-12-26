@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerMachineWoodBurner;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineWoodBurner;
 import fr.geoventure.geocore.Ids;
@@ -74,7 +75,7 @@ public class GUIMachineWoodBurner extends CompatContainerScreen<ContainerMachine
         } else if (!te.liquidBurn && GuiUtil.hover(mouseX, mouseY, gl + 16, gt + 17, 8, 54)) {
             GuiUtil.tooltip(graphics, font, GuiUtil.lines((te.burnTime / 20) + "s"), mouseX, mouseY);
         } else if (GuiUtil.hover(mouseX, mouseY, gl + 53, gt + 17, 16, 15)) {
-            GuiUtil.tooltip(graphics, font, GuiUtil.lines(te.isOn ? ChatFormatting.GREEN + "ON" : ChatFormatting.RED + "OFF"), mouseX, mouseY);
+            GuiUtil.tooltip(graphics, font, GuiUtil.lines(te.isOn ? ChatFormatting.GREEN + Txt.s("geontm.txt.on") : ChatFormatting.RED + Txt.s("geontm.txt.off")), mouseX, mouseY);
         }
     }
 

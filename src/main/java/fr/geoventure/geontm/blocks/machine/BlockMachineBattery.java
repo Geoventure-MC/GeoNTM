@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.block.EnergyNetBlockItem;
 import fr.geoventure.geontm.blocks.ModEnergyNetContent;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
@@ -88,9 +89,9 @@ public class BlockMachineBattery extends CompatBlock implements TickingBlock, IL
     public List<Component> persistentInfo(ItemStack stack) {
         long max = maxPower();
         List<Component> list = new ArrayList<>();
-        list.add(EnergyNetBlockItem.gold("Stores up to " + Library.getShortNumber(max) + "HE"));
-        list.add(EnergyNetBlockItem.gold("Charge speed: " + Library.getShortNumber(max / 200) + "HE"));
-        list.add(EnergyNetBlockItem.gold("Discharge speed: " + Library.getShortNumber(max / 600) + "HE"));
+        list.add(EnergyNetBlockItem.gold(Txt.s("geontm.txt.stores_up_to") + Library.getShortNumber(max) + "HE"));
+        list.add(EnergyNetBlockItem.gold(Txt.s("geontm.txt.charge_speed") + Library.getShortNumber(max / 200) + "HE"));
+        list.add(EnergyNetBlockItem.gold(Txt.s("geontm.txt.discharge_speed") + Library.getShortNumber(max / 600) + "HE"));
         long stored = ModEnergyNetContent.BATTERY_POWER.getOr(stack, 0L);
         list.add(Component.literal(Library.getShortNumber(stored) + "/"
                 + Library.getShortNumber(max) + "HE").withStyle(ChatFormatting.YELLOW));

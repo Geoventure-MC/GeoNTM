@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
@@ -54,7 +55,7 @@ public class MachineSolarBoiler extends BlockMultiblockMachine implements IFluid
         text.add("§c<- §r" + boiler.tanks[1].getTankType().getDisplayNameString() + ": "
                 + boiler.tanks[1].getFill() + "/" + boiler.tanks[1].getMaxFill() + "mB");
         if (boiler.display < 1) {
-            text.add("&[" + (BobMathUtil.getBlink() ? 0xff0000 : 0xffff00) + "&]Too cold!");
+            text.add("&[" + (BobMathUtil.getBlink() ? 0xff0000 : 0xffff00) + Txt.s("geontm.txt.too_cold"));
         }
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }

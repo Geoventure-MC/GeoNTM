@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
 import fr.geoventure.geontm.inventory.fluid.Fluids;
 import fr.geoventure.geontm.uninos.graph.LevelNodeGraph;
@@ -128,7 +129,7 @@ public class FluidValve extends CompatBlock
     public ILookOverlay.Data getLookOverlay(Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof TileEntityFluidValve valve)) return null;
         List<String> text = new ArrayList<>();
-        text.add(level.getBlockState(pos).getValue(OPEN) ? "§aOpen" : "§cClosed");
+        text.add(level.getBlockState(pos).getValue(OPEN) ? Txt.s("geontm.txt.open") : Txt.s("geontm.txt.closed"));
         text.add("&[" + valve.getFluidType().getColor() + "&]" + valve.getFluidType().getDisplayNameString());
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }

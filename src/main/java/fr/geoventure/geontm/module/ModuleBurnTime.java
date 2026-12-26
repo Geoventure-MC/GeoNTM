@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.module;
 
+import fr.geoventure.geontm.util.Txt;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonWriter;
 import fr.geoventure.geontm.api.data.MachinePartDataMaps;
@@ -154,7 +155,7 @@ public class ModuleBurnTime {
 
     public List<String> getTimeDesc() {
         List<String> list = new ArrayList<>();
-        list.add("§6Burn time bonuses:");
+        list.add(Txt.s("geontm.txt.burn_time_bonuses"));
         for (int i = 0; i < CLASS_NAMES.length; i++) addIf(list, CLASS_NAMES[i], modTime[i]);
         if (list.size() == 1) list.clear();
         return list;
@@ -162,14 +163,14 @@ public class ModuleBurnTime {
 
     public List<String> getHeatDesc() {
         List<String> list = new ArrayList<>();
-        list.add("§cBurn heat bonuses:");
+        list.add(Txt.s("geontm.txt.burn_heat_bonuses"));
         for (int i = 0; i < CLASS_NAMES.length; i++) addIf(list, CLASS_NAMES[i], modHeat[i]);
         if (list.size() == 1) list.clear();
         return list;
     }
 
     protected static void addIf(List<String> list, String name, double mod) {
-        if (mod != 1.0D) list.add("§e- " + name + ": " + getPercent(mod));
+        if (mod != 1.0D) list.add("§e- " + Txt.noms(name) + ": " + getPercent(mod));
     }
 
     protected static String getPercent(double mod) {

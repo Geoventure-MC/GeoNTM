@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.extprop.GeoNtmPlayerProps;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
@@ -34,15 +35,15 @@ public class ItemModLodestone extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.DARK_GRAY, "Attracts nearby items"));
-        tooltip.add(coloured(ChatFormatting.DARK_GRAY, "Item attraction range: " + range));
+        tooltip.add(coloured(ChatFormatting.DARK_GRAY, Txt.s("geontm.txt.attracts_nearby_items")));
+        tooltip.add(coloured(ChatFormatting.DARK_GRAY, Txt.s("geontm.txt.item_attraction_range") + range));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.DARK_GRAY, stack, " (Magnetic range: " + range + ")"));
+        tooltip.add(modLine(ChatFormatting.DARK_GRAY, stack, Txt.s("geontm.txt.magnetic_range") + range + ")"));
     }
 
     @Override

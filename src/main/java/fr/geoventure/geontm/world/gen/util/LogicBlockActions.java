@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.world.gen.util;
 
+import fr.geoventure.geontm.util.Txt;
 import net.minecraft.world.entity.EntityTypes;
 
 import fr.geoventure.geontm.blocks.ModBlocks;
@@ -97,8 +98,8 @@ public class LogicBlockActions {
 
     protected static void chat(Player player, String tag, String message) {
         if (player == null) return;
-        player.sendSystemMessage(Component.literal(tag).withStyle(ChatFormatting.LIGHT_PURPLE)
-                .append(Component.literal(message).withStyle(ChatFormatting.RESET)));
+        player.sendSystemMessage(Txt.nom(tag).withStyle(ChatFormatting.LIGHT_PURPLE)
+                .append(Txt.nom(message).withStyle(ChatFormatting.RESET)));
     }
 
     public static Consumer<TileEntityLogicBlock> PHASE_ABERRATOR = (tile) -> {

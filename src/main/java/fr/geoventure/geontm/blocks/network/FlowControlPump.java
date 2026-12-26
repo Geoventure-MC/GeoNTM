@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
@@ -102,9 +103,9 @@ public class FlowControlPump extends BlockMultiblockMachine implements IFluidCon
         List<String> text = new ArrayList<>();
         text.add(ChatFormatting.GREEN + "-> " + ChatFormatting.RESET + pump.tank[0].getTankType().getDisplayNameString()
                 + " (" + pump.tank[0].getPressure() + " PU): " + BobMathUtil.format(pump.bufferSize) + "mB/t" + ChatFormatting.RED + " ->");
-        text.add("Priority: " + ChatFormatting.YELLOW + pump.priority.name());
-        if (pump.redstone) text.add(ChatFormatting.RED + "Disabled by redstone");
-        if (pump.tank[0].getFill() > 0) text.add(BobMathUtil.format(pump.tank[0].getFill()) + "mB buffered");
+        text.add(Txt.s("geontm.txt.priority") + ChatFormatting.YELLOW + Txt.noms(pump.priority.name()));
+        if (pump.redstone) text.add(ChatFormatting.RED + Txt.s("geontm.txt.disabled_by_redstone"));
+        if (pump.tank[0].getFill() > 0) text.add(BobMathUtil.format(pump.tank[0].getFill()) + Txt.s("geontm.txt.mb_buffered"));
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }
 

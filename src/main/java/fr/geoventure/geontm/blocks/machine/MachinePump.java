@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
@@ -71,7 +72,7 @@ public class MachinePump extends BlockMultiblockMachine implements IEnergyConnec
             if (pump.getBlockPos().getY() > GroundwaterPumps.groundHeight) {
                 text.add("&[" + warningColor() + "&]! ! ! ALTITUDE ! ! !");
             }
-            if (!pump.onGround) text.add("&[" + warningColor() + "&]! ! ! NO VALID GROUND ! ! !");
+            if (!pump.onGround) text.add("&[" + warningColor() + Txt.s("geontm.txt.no_valid_ground"));
         } else {
             if (!(MultiblockSurface.coreEntity(level, pos) instanceof TileEntityMachinePumpElectric pump)) return null;
             text.add("§a-> §r" + String.format(Locale.US, "%,d", pump.power) + " / "
@@ -82,7 +83,7 @@ public class MachinePump extends BlockMultiblockMachine implements IEnergyConnec
             if (pump.getBlockPos().getY() > GroundwaterPumps.groundHeight) {
                 text.add("&[" + warningColor() + "&]! ! ! ALTITUDE ! ! !");
             }
-            if (!pump.onGround) text.add("&[" + warningColor() + "&]! ! ! NO VALID GROUND ! ! !");
+            if (!pump.onGround) text.add("&[" + warningColor() + Txt.s("geontm.txt.no_valid_ground"));
         }
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }

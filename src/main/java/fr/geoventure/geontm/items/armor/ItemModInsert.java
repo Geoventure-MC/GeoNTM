@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.items.ModArmorModules;
@@ -41,12 +42,12 @@ public final class ItemModInsert extends ItemArmorMod {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         if (damageMod != 1F) tooltip.add(line(ChatFormatting.RED, (damageMod < 1F ? "-" : "+")
-                + Math.abs(Math.round((1F - damageMod) * 100)) + "% damage"));
+                + Math.abs(Math.round((1F - damageMod) * 100)) + Txt.s("geontm.txt.pct_damage")));
         if (projectileMod != 1F) tooltip.add(line(ChatFormatting.YELLOW,
-                "-" + Math.round((1F - projectileMod) * 100) + "% projectile damage"));
+                "-" + Math.round((1F - projectileMod) * 100) + Txt.s("geontm.txt.pct_projectile_damage")));
         if (explosionMod != 1F) tooltip.add(line(ChatFormatting.YELLOW,
-                "-" + Math.round((1F - explosionMod) * 100) + "% explosion damage"));
-        if (speed != 1F) tooltip.add(line(ChatFormatting.BLUE, "-" + Math.round((1F - speed) * 100) + "% speed"));
+                "-" + Math.round((1F - explosionMod) * 100) + Txt.s("geontm.txt.pct_explosion_damage")));
+        if (speed != 1F) tooltip.add(line(ChatFormatting.BLUE, "-" + Math.round((1F - speed) * 100) + Txt.s("geontm.txt.pct_speed")));
         if (isPolonium()) tooltip.add(line(ChatFormatting.DARK_RED, "+2000 RAD/s"));
         tooltip.add(Component.literal((stack.getMaxDamage() - stack.getDamageValue()) + "/" + stack.getMaxDamage() + "HP"));
         tooltip.add(Component.empty());
@@ -102,7 +103,7 @@ public final class ItemModInsert extends ItemArmorMod {
         if (projectileMod != 1F) descriptions.add("-" + Math.round((1F - projectileMod) * 100) + "% proj");
         if (explosionMod != 1F) descriptions.add("-" + Math.round((1F - explosionMod) * 100) + "% exp");
         // 1.7 gates the speed entry on explosionMod, not speed
-        if (explosionMod != 1F) descriptions.add("-" + Math.round((1F - speed) * 100) + "% speed");
+        if (explosionMod != 1F) descriptions.add("-" + Math.round((1F - speed) * 100) + Txt.s("geontm.txt.pct_speed"));
         if (isPolonium()) descriptions.add("+2000 RAD/s");
         String details = String.join(" / ", descriptions);
         tooltip.add(Component.literal("  ").append(stack.getHoverName().copy().withStyle(ChatFormatting.DARK_PURPLE))

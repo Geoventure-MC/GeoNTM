@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.ArmorSlot;
 import fr.geoventure.geocore.world.Attributes;
@@ -21,7 +22,7 @@ public class ItemModIron extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.WHITE, "+0.5 knockback resistance"));
+        tooltip.add(coloured(ChatFormatting.WHITE, Txt.s("geontm.txt.0_5_knockback_resistance")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
@@ -29,7 +30,7 @@ public class ItemModIron extends ItemArmorMod {
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
         // Upstream's installed line spells it "resistence".
-        tooltip.add(modLine(ChatFormatting.WHITE, stack, " (+0.5 knockback resistence)"));
+        tooltip.add(modLine(ChatFormatting.WHITE, stack, Txt.s("geontm.txt.0_5_knockback_resistence")));
     }
 
     @Override

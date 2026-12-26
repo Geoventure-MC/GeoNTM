@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.DamageEvents;
@@ -31,15 +32,15 @@ public class ItemModInk extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.LIGHT_PURPLE, "10% chance to nullify damage"));
-        tooltip.add(coloured(ChatFormatting.LIGHT_PURPLE, "Flowers!"));
+        tooltip.add(coloured(ChatFormatting.LIGHT_PURPLE, Txt.s("geontm.txt.10pct_chance_to_nullify_damage_2")));
+        tooltip.add(coloured(ChatFormatting.LIGHT_PURPLE, Txt.s("geontm.txt.flowers")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.LIGHT_PURPLE, stack, " (10% chance to nullify damage)"));
+        tooltip.add(modLine(ChatFormatting.LIGHT_PURPLE, stack, Txt.s("geontm.txt.10pct_chance_to_nullify_damage")));
     }
 
     @Override

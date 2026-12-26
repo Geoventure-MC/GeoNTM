@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.generic.BlockBobble.BobbleType;
 import fr.geoventure.geontm.sound.ModSounds;
 import fr.geoventure.geontm.tileentity.deco.TileEntityBobble;
@@ -43,9 +44,9 @@ public class GUIScreenBobble extends CompatScreen {
     protected GUIScreenBobble(String name, @Nullable String contribution,
                             @Nullable String inscription, boolean mellow) {
         super(Component.translatable("geontm.txt.bobblehead"));
-        this.name = name;
-        this.contribution = contribution;
-        this.inscription = inscription;
+        this.name = Txt.noms(name);
+        this.contribution = Txt.noms(contribution);
+        this.inscription = Txt.noms(inscription);
         this.mellow = mellow;
     }
 
@@ -65,7 +66,7 @@ public class GUIScreenBobble extends CompatScreen {
         GuiDraw.fill(graphics, left, top, left + sizeX, top + sizeY, 0xCC003300);
 
         int nextLevel = top + 10;
-        centered(graphics, "Nuclear Tech Commemorative Bobblehead", left, sizeX, nextLevel, 0x00ff00);
+        centered(graphics, Txt.s("geontm.txt.nuclear_tech_commemorative_bobblehead"), left, sizeX, nextLevel, 0x00ff00);
         nextLevel += 10;
 
         String bobbleName = name;
@@ -74,7 +75,7 @@ public class GUIScreenBobble extends CompatScreen {
         nextLevel += 20;
 
         if (contribution != null) {
-            centered(graphics, "Has contributed", left, sizeX, nextLevel, 0x00ff00);
+            centered(graphics, Txt.s("geontm.txt.has_contributed"), left, sizeX, nextLevel, 0x00ff00);
             nextLevel += 10;
             for (String text : contribution.split("\\$")) {
                 centered(graphics, text, left, sizeX, nextLevel, 0x009900);
@@ -84,7 +85,7 @@ public class GUIScreenBobble extends CompatScreen {
         }
 
         if (inscription != null) {
-            centered(graphics, "On the bottom is the following inscription:", left, sizeX, nextLevel, 0x00ff00);
+            centered(graphics, Txt.s("geontm.txt.on_the_bottom_is_the_following_inscription"), left, sizeX, nextLevel, 0x00ff00);
             nextLevel += 10;
             for (String text : inscription.split("\\$")) {
                 centered(graphics, text, left, sizeX, nextLevel, 0x009900);

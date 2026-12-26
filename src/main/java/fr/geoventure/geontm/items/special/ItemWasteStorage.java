@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.special;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.ModStorageDrumItems;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import net.minecraft.ChatFormatting;
@@ -109,6 +110,6 @@ public final class ItemWasteStorage extends ItemNuclearWaste {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal(variantName(stack)).withStyle(ChatFormatting.ITALIC));
+        tooltip.add(Txt.nom(variantName(stack)).withStyle(ChatFormatting.ITALIC));
     }
 }

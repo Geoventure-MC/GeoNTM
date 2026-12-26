@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import java.util.function.Consumer;
 import fr.geoventure.geontm.api.environment.Environment;
 import fr.geoventure.geontm.api.fluidmk2.IFillableItem;
@@ -127,8 +128,8 @@ public class ItemInfiniteFluid extends CompatItem implements IInfiniteFluidItem,
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         FluidType mine = infiniteType();
-        String rate = chance <= 1 ? amount + " mB/t" : amount + " mB every " + chance + " ticks";
-        tooltip.add(Component.literal((mine == null ? "Any fluid" : mine.getDisplayNameString()) + ", " + rate).withStyle(ChatFormatting.GRAY));
+        String rate = chance <= 1 ? amount + " mB/t" : amount + Txt.s("geontm.txt.mb_every") + chance + " ticks";
+        tooltip.add(Component.literal((mine == null ? Txt.s("geontm.txt.any_fluid") : mine.getDisplayNameString()) + ", " + rate).withStyle(ChatFormatting.GRAY));
         describeTableCondition(stack, tooltip::add);
     }
 

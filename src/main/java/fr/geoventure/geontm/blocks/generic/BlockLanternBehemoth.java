@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.generic;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geontm.extprop.GeoNtmPlayerProps;
 import fr.geoventure.geontm.blocks.multiblock.BlockMultiblockMachine;
@@ -148,7 +149,7 @@ public class BlockLanternBehemoth extends BlockMultiblockMachine implements IToo
         TileEntityLanternBehemoth lantern = lanternAt(level, pos);
         if (lantern == null || !lantern.isDamaged()) return null;
         List<String> text = new ArrayList<>();
-        text.add(ChatFormatting.GOLD + "Repair with:");
+        text.add(ChatFormatting.GOLD + Txt.s("geontm.txt.repair_with"));
         for (AStack stack : lantern.getRepairMaterials()) {
             try {
                 ItemStack display = stack.getCyclingDisplayStack();

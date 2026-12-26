@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchLogic;
 import net.minecraft.core.BlockPos;
@@ -34,9 +35,9 @@ public final class RadioTorchLogic extends RadioTorchBase {
 
         List<String> lines = new ArrayList<>();
         if (logic.channel != null && !logic.channel.isEmpty()) {
-            lines.add("&[5636095&]Freq: " + logic.channel);
+            lines.add(Txt.s("geontm.txt.5636095_freq") + logic.channel);
         }
-        lines.add("&[16733525&]Signal: " + logic.lastState);
+        lines.add(Txt.s("geontm.txt.16733525_signal") + logic.lastState);
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, lines);
     }
 }

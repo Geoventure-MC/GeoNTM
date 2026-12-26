@@ -176,8 +176,8 @@ public abstract class BlockTNTBase extends CompatBlock implements IToolable, IBl
         if (!level.isClientSide()) {
             boolean armed = !state.getValue(ARMED);
             level.setBlock(pos, state.setValue(ARMED, armed), Block.UPDATE_ALL);
-            player.sendSystemMessage(Component.literal(armed
-                    ? "[ Ignite On Break: Enabled ]" : "[ Ignite On Break: Disabled ]")
+            player.sendSystemMessage(Component.translatable(armed
+                    ? "geontm.txt.ignite_on_break_enabled" : "geontm.txt.ignite_on_break_disabled")
                     .withStyle(armed ? ChatFormatting.RED : ChatFormatting.GOLD));
         }
         return true;

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.generic;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geocore.client.Links;
 import fr.geoventure.geocore.world.CompatBlock;
@@ -72,6 +73,6 @@ public class Guide extends CompatBlock implements ILookOverlay {
     @Override
     public Data getLookOverlay(Level level, BlockPos pos, Player player) {
         // 1.7 printHook: green over dark green, no further lines.
-        return new Data("Click to open wiki", 0x00FF00, 0x006000, List.of());
+        return new Data(Txt.s("geontm.txt.click_to_open_wiki"), 0x00FF00, 0x006000, List.of());
     }
 }

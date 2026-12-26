@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine.pile;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geontm.lib.ForgeDirection;
@@ -146,7 +147,7 @@ public class BlockPile extends CompatBlock implements TickingBlock, IToolable, I
      */
     public static void sendError(Level level, BlockPos pos, String message, Player player) {
         if (level.isClientSide()) return;
-        player.sendSystemMessage(Component.literal(message + " ["
+        player.sendSystemMessage(Txt.nom(message).append(" ["
                 + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + "]").withStyle(ChatFormatting.RED));
     }
 
@@ -157,14 +158,14 @@ public class BlockPile extends CompatBlock implements TickingBlock, IToolable, I
 
         List<String> text = new ArrayList<>();
         switch (state.getValue(META)) {
-            case META_FUEL_IN -> text.add("Fuel Loading Port");
-            case META_FUEL_OUT -> text.add("Fuel Ejection Port");
-            case META_AIR_IN -> text.add("Air Inlet");
-            case META_AIR_OUT -> text.add("Air Outlet");
-            case META_CONTROL -> text.add("Control Rod Channel");
+            case META_FUEL_IN -> text.add(Txt.s("geontm.txt.fuel_loading_port"));
+            case META_FUEL_OUT -> text.add(Txt.s("geontm.txt.fuel_ejection_port"));
+            case META_AIR_IN -> text.add(Txt.s("geontm.txt.air_inlet"));
+            case META_AIR_OUT -> text.add(Txt.s("geontm.txt.air_outlet"));
+            case META_CONTROL -> text.add(Txt.s("geontm.txt.control_rod_channel"));
             case META_CORE -> {
                 if (level.getBlockEntity(pos) instanceof TileEntityPileCore core) {
-                    text.add("Max Temp: " + Math.round(core.highestHeat) + " / "
+                    text.add(Txt.s("geontm.txt.max_temp") + Math.round(core.highestHeat) + " / "
                             + TileEntityPileCore.MAX_HEAT + "°C");
                 }
             }

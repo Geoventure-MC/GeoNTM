@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.advancement.GeoNtmCriteria;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.particle.helper.GeoNtmEffectNT;
@@ -44,9 +45,9 @@ public class ItemModKnife extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.RED, "Pain."));
+        tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.pain")));
         tooltip.add(Component.empty());
-        tooltip.add(coloured(ChatFormatting.RED, "Hurts, doesn't it?"));
+        tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.hurts_doesn_t_it")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }

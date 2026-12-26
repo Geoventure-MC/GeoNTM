@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.handler.jei;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.recipes.BreederRecipes;
 import fr.geoventure.geontm.blocks.ModNuclearMiscBlocks;
 import fr.geoventure.geocore.viewer.ViewerType;
@@ -43,7 +44,7 @@ public final class BreederRecipeHandler extends JEIUniversalHandler<BreederRecip
     @Override
     public void draw(Entry recipe, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
         super.draw(recipe, graphics, mouseX, mouseY);
-        String flux = "Flux: " + recipe.flux();
+        String flux = Txt.s("geontm.txt.flux_3") + recipe.flux();
         text(graphics, flux, 160 - textWidth(flux), 55);
     }
 }

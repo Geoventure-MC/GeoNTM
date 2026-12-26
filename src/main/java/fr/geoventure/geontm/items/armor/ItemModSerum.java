@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.Effects;
@@ -22,14 +23,14 @@ public class ItemModSerum extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.GREEN, "Cures poison and gives strength"));
+        tooltip.add(coloured(ChatFormatting.GREEN, Txt.s("geontm.txt.cures_poison_and_gives_strength")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.BLUE, stack, " (replaces poison with strength)"));
+        tooltip.add(modLine(ChatFormatting.BLUE, stack, Txt.s("geontm.txt.replaces_poison_with_strength")));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.qmaw;
 
+import fr.geoventure.geontm.util.Txt;
 import net.minecraft.client.resources.language.LanguageManager;
 import net.minecraft.world.item.ItemStack;
 
@@ -29,7 +30,7 @@ public final class QuickManualAndWiki {
     public String getTitle(LanguageManager lang) {
         String localizedTitle = title.get(lang.getSelected());
         if (localizedTitle == null) localizedTitle = title.get(QMAWLoader.EN_US);
-        if (localizedTitle == null) localizedTitle = "Missing Localization!";
+        if (localizedTitle == null) localizedTitle = Txt.s("geontm.txt.missing_localization");
         return localizedTitle;
     }
 

@@ -107,11 +107,11 @@ public class ItemRebarPlacer extends CompatItem {
         return InteractionResult.SUCCESS;
     }
 
-    protected static void chat(Player player, String message, ChatFormatting color) {
+    protected static void chat(Player player, Component message, ChatFormatting color) {
         player.sendSystemMessage(Component.literal("[").withStyle(ChatFormatting.DARK_AQUA)
                 .append(Component.translatable("item.geontm.rebar_placer").withStyle(ChatFormatting.DARK_AQUA))
                 .append(Component.literal("] ").withStyle(ChatFormatting.DARK_AQUA))
-                .append(Component.literal(message).withStyle(color)));
+                .append(message.copy().withStyle(color)));
     }
 
     /** 1.7 {@code InventoryUtil.countAStackMatches(player, rebar, true)}: rebar in the main inventory. */
@@ -149,7 +149,7 @@ public class ItemRebarPlacer extends CompatItem {
         ItemStack theConk = loaded(stack);
 
         if (theConk.isEmpty() || !isValidConk(theConk)) {
-            chat(player, "No valid concrete type set!", ChatFormatting.RED);
+            chat(player, Component.translatable("geontm.txt.no_valid_concrete_type_set"), ChatFormatting.RED);
             return InteractionResult.SUCCESS;
         }
 
@@ -161,7 +161,7 @@ public class ItemRebarPlacer extends CompatItem {
         } else {
             int rebarLeft = countRebar(player);
             if (rebarLeft <= 0) {
-                chat(player, "Out of rebar!", ChatFormatting.RED);
+                chat(player, Component.translatable("geontm.txt.out_of_rebar"), ChatFormatting.RED);
                 ModDungeonItems.REBAR_POS.remove(stack);
                 return InteractionResult.SUCCESS;
             }
@@ -190,7 +190,7 @@ public class ItemRebarPlacer extends CompatItem {
             }
 
             consumeRebar(player, rebarUsed);
-            chat(player, "Placed " + rebarUsed + " rebar!", ChatFormatting.GREEN);
+            chat(player, Component.translatable("geontm.txt.placed_rebar", String.valueOf(rebarUsed)), ChatFormatting.GREEN);
             ModDungeonItems.REBAR_POS.remove(stack);
             player.inventoryMenu.broadcastChanges();
         }

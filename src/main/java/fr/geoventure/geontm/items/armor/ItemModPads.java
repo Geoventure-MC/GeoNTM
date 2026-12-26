@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.DamageEvents;
@@ -44,17 +45,17 @@ public class ItemModPads extends ItemArmorMod {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         if (damageMod != 1F)
-            tooltip.add(coloured(ChatFormatting.RED, "-" + Math.round((1F - damageMod) * 100) + "% fall damage"));
+            tooltip.add(coloured(ChatFormatting.RED, "-" + Math.round((1F - damageMod) * 100) + Txt.s("geontm.txt.pct_fall_damage")));
         if (charging)
-            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, "Passively charges electric armor when walking"));
+            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, Txt.s("geontm.txt.passively_charges_electric_armor_when_walkin")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        String pct = "-" + Math.round((1F - damageMod) * 100) + "% fall dmg";
-        tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, charging ? " (" + pct + " / passive charge)" : " (" + pct + ")"));
+        String pct = "-" + Math.round((1F - damageMod) * 100) + Txt.s("geontm.txt.pct_fall_dmg");
+        tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, charging ? " (" + pct + Txt.s("geontm.txt.passive_charge") : " (" + pct + ")"));
     }
 
     @Override

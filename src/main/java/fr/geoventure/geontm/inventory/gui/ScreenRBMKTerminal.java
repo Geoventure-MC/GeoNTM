@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.tileentity.machine.rbmk.BlockEntityRBMKTerminal;
 import fr.geoventure.geocore.gui.CompatScreen;
@@ -58,12 +59,12 @@ public final class ScreenRBMKTerminal extends CompatScreen {
             return;
         }
         String[] legend = {
-                "[Esc] - Quit",
-                "chan <channel> - Set selected channel",
-                "send <cmd> - Send single signal over selected channel",
-                "start <cmd> - Continuously send signal over selected channel",
-                "stop - Stop continuous sending",
-                "clear - Delete command history"};
+                Txt.s("geontm.txt.esc_quit"),
+                Txt.s("geontm.txt.chan_channel_set_selected_channel"),
+                Txt.s("geontm.txt.send_cmd_send_single_signal_over_selected_ch"),
+                Txt.s("geontm.txt.start_cmd_continuously_send_signal_over_sele"),
+                Txt.s("geontm.txt.stop_stop_continuous_sending"),
+                Txt.s("geontm.txt.clear_delete_command_history")};
         GuiDraw.pushMatrix(graphics);
         GuiDraw.scale(graphics, 0.5F, 0.5F);
         for (int i = 0; i < legend.length; i++) {

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
@@ -321,10 +322,10 @@ public class GUIAnvil extends CompatContainerScreen<ContainerAnvil> {
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (!isOver(mouseX, mouseY, 88, 53, 18, 18)) return;
         String label = switch (this.state) {
-            case NONE -> "All recipes";
-            case SMITHING -> "Smithing";
-            case CONSTRUCTION -> "Construction";
-            case RECYCLING -> "Recycling";
+            case NONE -> Txt.s("geontm.txt.all_recipes");
+            case SMITHING -> Txt.s("geontm.txt.smithing");
+            case CONSTRUCTION -> Txt.s("geontm.txt.construction");
+            case RECYCLING -> Txt.s("geontm.txt.recycling");
         };
         GuiDraw.tooltip(graphics, this.font, List.of(Component.literal(label)), Optional.empty(), mouseX, mouseY);
     }

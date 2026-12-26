@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.tool;
 
+import fr.geoventure.geontm.util.Txt;
 import com.google.gson.stream.JsonWriter;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.ModCustomMachineBlocks;
@@ -200,16 +201,16 @@ public class ItemCMStructure extends CompatItem implements IItemLookOverlay {
         BlockPos anchor = getAnchor(stack);
 
         if (anchor == null) {
-            text.add("&[" + RED + "&]No Anchor");
+            text.add("&[" + RED + Txt.s("geontm.txt.no_anchor"));
         } else {
             CompoundTag tag = data(stack);
-            text.add("&[" + GOLD + "&]Anchor: " + anchor.getX() + " / " + anchor.getY() + " / " + anchor.getZ());
+            text.add("&[" + GOLD + Txt.s("geontm.txt.anchor") + anchor.getX() + " / " + anchor.getY() + " / " + anchor.getZ());
             if (tag.contains("x1")) {
-                text.add("&[" + YELLOW + "&]Position1: " + Tags.getIntOr(tag, "x1", 0) + " / "
+                text.add("&[" + YELLOW + Txt.s("geontm.txt.position1") + Tags.getIntOr(tag, "x1", 0) + " / "
                         + Tags.getIntOr(tag, "y1", 0) + " / " + Tags.getIntOr(tag, "z1", 0));
             }
             if (tag.contains("x2")) {
-                text.add("&[" + YELLOW + "&]Position2: " + Tags.getIntOr(tag, "x2", 0) + " / "
+                text.add("&[" + YELLOW + Txt.s("geontm.txt.position2") + Tags.getIntOr(tag, "x2", 0) + " / "
                         + Tags.getIntOr(tag, "y2", 0) + " / " + Tags.getIntOr(tag, "z2", 0));
             }
         }

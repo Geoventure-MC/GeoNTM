@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.special;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.fluid.FluidBlock;
 import fr.geoventure.geocore.world.ItemStacks;
 import net.minecraft.core.BlockPos;
@@ -115,6 +116,6 @@ public class ItemChopper extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        for (String line : this.tooltip) tooltip.add(Component.literal(line));
+        for (String line : this.tooltip) tooltip.add(Txt.nom(line));
     }
 }

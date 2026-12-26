@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.world.gen.util;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.energymk2.IEnergyHandlerMK2;
 import fr.geoventure.geontm.blocks.generic.LogicBlock.TileEntityLogicBlock;
 import fr.geoventure.geontm.items.ModItems;
@@ -31,8 +32,8 @@ public class LogicBlockInteractions {
     public static LinkedHashMap<String, Consumer<Object[]>> interactions;
 
     static Component tagged(String tag, String message) {
-        return Component.literal(tag).withStyle(ChatFormatting.LIGHT_PURPLE)
-                .append(Component.literal(message).withStyle(ChatFormatting.RESET));
+        return Txt.nom(tag).withStyle(ChatFormatting.LIGHT_PURPLE)
+                .append(Txt.nom(message).withStyle(ChatFormatting.RESET));
     }
 
     public static Consumer<Object[]> TEST = (array) -> {

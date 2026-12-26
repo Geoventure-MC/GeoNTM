@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.block;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.CompatBlockItem;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import net.minecraft.ChatFormatting;
@@ -24,7 +25,7 @@ public class EnergyNetBlockItem extends CompatBlockItem {
     /** {@code GOLD label + YELLOW value}, the pylon tooltip shape. */
     public static Component pair(String label, String value) {
         return Component.literal(label).withStyle(ChatFormatting.GOLD)
-                .append(Component.literal(value).withStyle(ChatFormatting.YELLOW));
+                .append(Txt.nom(value).withStyle(ChatFormatting.YELLOW));
     }
 
     public static Component gold(String text) {
@@ -33,7 +34,7 @@ public class EnergyNetBlockItem extends CompatBlockItem {
 
     /** The pylon family's two lines: connection type and range. */
     public static Function<ItemStack, List<Component>> pylon(String type, String range) {
-        return stack -> List.of(pair("Connection Type: ", type), pair("Connection Range: ", range));
+        return stack -> List.of(pair(Txt.s("geontm.txt.connection_type"), type), pair(Txt.s("geontm.txt.connection_range"), range));
     }
 
     @Override

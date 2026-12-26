@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.generic;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.CompatBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -39,7 +40,7 @@ public class BlockWriting extends CompatBlock {
             return InteractionResult.SUCCESS;
         } else if (!player.isShiftKeyDown()) {
             for (String line : LINES) {
-                player.sendSystemMessage(Component.literal(line).withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Txt.nom(line).withStyle(ChatFormatting.RED));
             }
             return InteractionResult.SUCCESS;
         }

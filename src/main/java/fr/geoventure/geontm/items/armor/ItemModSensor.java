@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.ModNuclearBlocks;
 import fr.geoventure.geontm.blocks.ModOreBlocks;
 import fr.geoventure.geontm.blocks.ModTerrainBlocks;
@@ -38,15 +39,15 @@ public class ItemModSensor extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.YELLOW, "Beeps near hazardous gasses"));
-        tooltip.add(coloured(ChatFormatting.YELLOW, "Works in the inventory or when applied to armor"));
+        tooltip.add(coloured(ChatFormatting.YELLOW, Txt.s("geontm.txt.beeps_near_hazardous_gasses")));
+        tooltip.add(coloured(ChatFormatting.YELLOW, Txt.s("geontm.txt.works_in_the_inventory_or_when_applied_to_ar")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.YELLOW, stack, " (Detects gasses)"));
+        tooltip.add(modLine(ChatFormatting.YELLOW, stack, Txt.s("geontm.txt.detects_gasses")));
     }
 
     @Override

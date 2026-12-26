@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.data.ReactorDataMaps;
 import fr.geoventure.geontm.config.MachineConfig;
 import fr.geoventure.geontm.items.ModRtgContent;
@@ -115,7 +116,7 @@ public final class ItemRTGPellet extends CompatItem {
     @Override
     protected InteractionResult compatUse(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide()) {
-            player.sendSystemMessage(Component.literal(FACTS[level.getRandom().nextInt(FACTS.length)])
+            player.sendSystemMessage(Txt.nom(FACTS[level.getRandom().nextInt(FACTS.length)])
                     .withStyle(ChatFormatting.YELLOW));
         }
         return compatVanillaUse(level, player, hand);
@@ -146,11 +147,11 @@ public final class ItemRTGPellet extends CompatItem {
                 .format((float) getLifespan(stack) / (float) getMaxLifespan())));
         if (flag.isAdvanced()) {
             tooltip.add(Component.translatable("geontm.txt.extended_info"));
-            tooltip.add(Component.literal(String.format(Locale.US, "%s / %s ticks", getLifespan(stack), getMaxLifespan())));
+            tooltip.add(Component.literal(String.format(Locale.US, Txt.s("geontm.txt.ticks_2"), getLifespan(stack), getMaxLifespan())));
             String[] timeLeft = BobMathUtil.ticksToDate(getLifespan(stack));
             String[] maxLife = BobMathUtil.ticksToDate(getMaxLifespan());
-            tooltip.add(Component.literal(String.format(Locale.US, "Time remaining: %s y, %s d, %s h", (Object[]) timeLeft)));
-            tooltip.add(Component.literal(String.format(Locale.US, "Maximum life: %s y, %s d, %s h", (Object[]) maxLife)));
+            tooltip.add(Component.literal(String.format(Locale.US, Txt.s("geontm.txt.time_remaining_y_d_h"), (Object[]) timeLeft)));
+            tooltip.add(Component.literal(String.format(Locale.US, Txt.s("geontm.txt.maximum_life_y_d_h"), (Object[]) maxLife)));
         }
     }
 }

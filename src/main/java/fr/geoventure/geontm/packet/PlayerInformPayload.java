@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.packet;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.net.GeoCoreCodec;
@@ -100,7 +101,7 @@ public record PlayerInformPayload(int infoId, int millis, String color, List<Str
     public Component message() {
         MutableComponent out = Component.empty();
         for (int i = 0; i < parts.size(); i++) {
-            MutableComponent part = translated.get(i) ? Component.translatable(parts.get(i)) : Component.literal(parts.get(i));
+            MutableComponent part = translated.get(i) ? Component.translatable(parts.get(i)) : Txt.nom(parts.get(i));
             ChatFormatting partFormat = partColors.get(i).isEmpty() ? null : format(partColors.get(i));
             out.append(partFormat != null ? part.withStyle(partFormat) : part);
         }

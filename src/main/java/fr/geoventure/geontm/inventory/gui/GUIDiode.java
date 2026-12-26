@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.energymk2.IEnergyHandlerMK2.ConnectionPriority;
 import fr.geoventure.geontm.tileentity.network.TileEntityNetworkSeparator;
 import fr.geoventure.geontm.packet.ControlEventPayload;
@@ -46,9 +47,9 @@ public final class GUIDiode extends CompatScreen {
 
     @Override
     protected void extractBackgroundCompat(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        GuiDraw.text(g, font, "Throughput:", this.width / 2 - 150, 80, 0xFFA0A0A0, false);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.throughput"), this.width / 2 - 150, 80, 0xFFA0A0A0, false);
         GuiDraw.text(g, font, "(max. 10,000,000,000 HE)", this.width / 2 - 150, 90, 0xFFA0A0A0, false);
-        GuiDraw.text(g, font, "Priority:", this.width / 2 + 20, 80, 0xFFA0A0A0, false);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.priority_2"), this.width / 2 + 20, 80, 0xFFA0A0A0, false);
 
         // The priority button, drawn as a plain vanilla-style box.
         boolean hover = mouseX >= buttonX && mouseX < buttonX + 90 && mouseY >= buttonY && mouseY < buttonY + 20;

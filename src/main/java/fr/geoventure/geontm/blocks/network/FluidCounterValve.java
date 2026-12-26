@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.tileentity.network.TileEntityFluidCounterValve;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
@@ -41,7 +42,7 @@ public class FluidCounterValve extends FluidValve implements ITooltipProvider {
         if (!(level.getBlockEntity(pos) instanceof TileEntityFluidCounterValve valve)) return null;
         List<String> text = new ArrayList<>();
         text.add("&[" + valve.getFluidType().getColor() + "&]" + valve.getFluidType().getDisplayNameString());
-        text.add("Counter: " + valve.getCounter());
+        text.add(Txt.s("geontm.txt.counter") + valve.getCounter());
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }
 }

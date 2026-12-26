@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.CompatItem;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import java.util.Collections;
@@ -42,8 +43,8 @@ public class ItemCassette extends CompatItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("geontm.txt.siren_sound_cassette"));
-        tooltip.add(Component.translatable("geontm.txt.name", String.valueOf(track.getTrackTitle())));
-        tooltip.add(Component.translatable("geontm.txt.type", String.valueOf(track.getType().name())));
+        tooltip.add(Component.translatable("geontm.txt.name", Txt.nom(track.getTrackTitle())));
+        tooltip.add(Component.translatable("geontm.txt.type", Txt.nom(track.getType().name())));
         tooltip.add(Component.translatable("geontm.txt.volume", String.valueOf(track.getVolume())));
     }
 

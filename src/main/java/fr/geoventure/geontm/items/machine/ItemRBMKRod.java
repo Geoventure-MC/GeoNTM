@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.data.ReactorDataMaps;
 import fr.geoventure.geontm.items.ModDataComponents;
 import fr.geoventure.geontm.items.ModRBMKItems;
@@ -161,7 +162,7 @@ public class ItemRBMKRod extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal(fullName).withStyle(ChatFormatting.ITALIC));
+        tooltip.add(Txt.nom(fullName).withStyle(ChatFormatting.ITALIC));
         ReactorDataMaps.RBMKFuel f = stats();
         double selfRate = f.selfRate(), yield = f.yield(), xGen = f.xenonGen(), xBurn = f.xenonBurn(), heat = f.heat(),
                 diffusion = f.diffusion(), meltingPoint = f.meltingPoint();

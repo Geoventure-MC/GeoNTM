@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.redstoneoverradio.IRORInfo;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.inventory.container.RadioControllerMenu;
@@ -63,11 +64,11 @@ public final class RadioControllerScreen extends CompatContainerScreen<RadioCont
     @Override
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (hover(173, 17, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, polling ? "Polling" : "State Change", mouseX, mouseY);
+            tooltip(graphics, polling ? Txt.s("geontm.txt.polling") : Txt.s("geontm.txt.state_change"), mouseX, mouseY);
             return;
         }
         if (hover(209, 17, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, "Save Settings", mouseX, mouseY);
+            tooltip(graphics, Txt.s("geontm.txt.save_settings"), mouseX, mouseY);
             return;
         }
         if (hover(137, 17, 18, 18, mouseX, mouseY)) {

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
@@ -38,9 +39,9 @@ public class GUIWasteDrum extends CompatContainerScreen<ContainerWasteDrum> {
         // 1.7 hard-codes this text and draws it at a fixed spot below the panel.
         if (GuiUtil.hover(mouseX, mouseY, leftPos - 16, topPos + 36, 16, 16)) {
             GuiDraw.tooltip(graphics, font, GuiUtil.lines(
-                    "The drum will cool down hot nuclear",
-                    "waste when submerged in water. More",
-                    "water speeds up the process."), Optional.empty(), leftPos - 8, topPos + 36 + 16);
+                    Txt.s("geontm.txt.the_drum_will_cool_down_hot_nuclear"),
+                    Txt.s("geontm.txt.waste_when_submerged_in_water_more"),
+                    Txt.s("geontm.txt.water_speeds_up_the_process")), Optional.empty(), leftPos - 8, topPos + 36 + 16);
         }
     }
 }

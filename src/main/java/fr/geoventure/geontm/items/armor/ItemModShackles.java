@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.items.ModDataComponents;
 import fr.geoventure.geocore.data.Tags;
@@ -27,18 +28,18 @@ public class ItemModShackles extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.RED, "You will speak when I ask you to."));
-        tooltip.add(coloured(ChatFormatting.RED, "You will eat when I tell you to."));
+        tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.you_will_speak_when_i_ask_you_to")));
+        tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.you_will_eat_when_i_tell_you_to")));
         tooltip.add(Component.translatable("geontm.txt.you_will_die_when_i_allow_you_to").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
         tooltip.add(Component.empty());
-        tooltip.add(coloured(ChatFormatting.GOLD, "∞ revives left"));
+        tooltip.add(coloured(ChatFormatting.GOLD, Txt.s("geontm.txt.revives_left_4")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.GOLD, stack, " (∞ revives left)"));
+        tooltip.add(modLine(ChatFormatting.GOLD, stack, Txt.s("geontm.txt.revives_left_3")));
     }
 
     protected static final String USES = "shackle_revives";

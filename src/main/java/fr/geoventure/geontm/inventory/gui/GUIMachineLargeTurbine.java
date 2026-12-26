@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
@@ -66,7 +67,7 @@ public class GUIMachineLargeTurbine extends CompatContainerScreen<ContainerMachi
         } else if (GuiUtil.hover(mouseX, mouseY, gl + 134, gt + 17, 16, 52)) {
             GuiUtil.tooltip(graphics, this.font, GuiUtil.tankTooltip(te.tanks[1]), mouseX, mouseY);
         } else if (te.tanks[1].getTankType() == Fluids.NONE && GuiUtil.hover(mouseX, mouseY, gl - 16, gt + 36 + 32, 16, 16)) {
-            GuiUtil.tooltip(graphics, this.font, GuiUtil.lines("Error: Invalid fluid!"), gl - 8, gt + 36 + 16 + 32);
+            GuiUtil.tooltip(graphics, this.font, GuiUtil.lines(Txt.s("geontm.txt.error_invalid_fluid")), gl - 8, gt + 36 + 16 + 32);
         } else if (GuiUtil.hover(mouseX, mouseY, gl + 123, gt + 69 - 34, 7, 34)) {
             GuiUtil.tooltip(graphics, this.font, GuiUtil.energyTooltip(te.power, te.getMaxPower()), mouseX, mouseY);
         }

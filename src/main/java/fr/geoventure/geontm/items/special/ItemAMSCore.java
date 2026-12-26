@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.special;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.Library;
 import fr.geoventure.geontm.main.MainRegistry;
 import fr.geoventure.geocore.world.CompatTooltipContext;
@@ -43,8 +44,8 @@ public class ItemAMSCore extends ItemCustomLore {
         tooltip.add(Component.translatable("geontm.txt.dfc_core").withStyle(ChatFormatting.DARK_AQUA));
         tooltip.add(Component.translatable("geontm.txt.power", String.valueOf(Library.getShortNumber(powerBase)))
                 .withStyle(ChatFormatting.AQUA));
-        tooltip.add(percent(" Heat: ", heatBase));
-        tooltip.add(percent(" Fuel: ", fuelBase));
+        tooltip.add(percent(Txt.s("geontm.txt.heat_4"), heatBase));
+        tooltip.add(percent(Txt.s("geontm.txt.fuel_2"), fuelBase));
     }
 
     protected static Component percent(String label, float base) {

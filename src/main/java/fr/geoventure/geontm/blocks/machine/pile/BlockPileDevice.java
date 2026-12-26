@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine.pile;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.fluid.Fluids;
 import fr.geoventure.geontm.capability.ICapabilityBlock;
 import fr.geoventure.geontm.capability.MachineCaps;
@@ -206,18 +207,18 @@ public class BlockPileDevice extends CompatBlock implements TickingBlock,
         BlockEntity tile = level.getBlockEntity(pos);
 
         if (tile instanceof TileEntityPileLoader loader) {
-            text.add("Temp: " + Math.round(loader.channelTemp) + " / " + TileEntityPileCore.MAX_HEAT + "°C");
-            if (!loader.syncStack.isEmpty()) text.add("Loading: " + loader.syncStack.getHoverName().getString());
+            text.add(Txt.s("geontm.txt.temp") + Math.round(loader.channelTemp) + " / " + TileEntityPileCore.MAX_HEAT + "°C");
+            if (!loader.syncStack.isEmpty()) text.add(Txt.s("geontm.txt.loading") + loader.syncStack.getHoverName().getString());
             if (!loader.channelStack.isEmpty()) {
-                text.add("Last rod: " + loader.channelStack.getHoverName().getString());
+                text.add(Txt.s("geontm.txt.last_rod") + loader.channelStack.getHoverName().getString());
                 if (loader.channelDepletion > 0) {
-                    text.add("Depletion: " + Math.round(loader.channelDepletion) + "%");
+                    text.add(Txt.s("geontm.txt.depletion_2") + Math.round(loader.channelDepletion) + "%");
                 }
             }
         }
 
         if (tile instanceof TileEntityPileControl control) {
-            text.add("Extraction level: " + (int) (control.extraction * 100) + "%");
+            text.add(Txt.s("geontm.txt.extraction_level") + (int) (control.extraction * 100) + "%");
         }
 
         if (text.isEmpty()) return null;

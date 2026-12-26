@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.ArmorSlot;
 import fr.geoventure.geocore.world.Attributes;
@@ -35,14 +36,14 @@ public class ItemModWD40 extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(colour(), "Highly reduces damage taken by armor, +2 HP"));
+        tooltip.add(coloured(colour(), Txt.s("geontm.txt.highly_reduces_damage_taken_by_armor_2_hp")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(colour(), stack, " (-80% armor wear / +2 HP)"));
+        tooltip.add(modLine(colour(), stack, Txt.s("geontm.txt.80pct_armor_wear_2_hp")));
     }
 
     @Override

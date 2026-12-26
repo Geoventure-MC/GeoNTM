@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerMachineSiren;
 import fr.geoventure.geontm.items.machine.ItemCassette.TrackType;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineSiren;
@@ -36,9 +37,9 @@ public final class GUIMachineSiren extends CompatContainerScreen<ContainerMachin
         TrackType track = siren.getCurrentType();
         if (track != TrackType.NULL) {
             int color = track.getColor();
-            GuiDraw.text(graphics, font, track.getTrackTitle(), 46, 28, color, false);
-            GuiDraw.text(graphics, font, "Type: " + track.getType().name(), 46, 40, color, false);
-            GuiDraw.text(graphics, font, "Volume: " + track.getVolume(), 46, 52, color, false);
+            GuiDraw.text(graphics, font, Txt.noms(track.getTrackTitle()), 46, 28, color, false);
+            GuiDraw.text(graphics, font, Txt.s("geontm.txt.type_2") + Txt.noms(track.getType().name()), 46, 40, color, false);
+            GuiDraw.text(graphics, font, Txt.s("geontm.txt.volume_2") + track.getVolume(), 46, 52, color, false);
         }
     }
 }

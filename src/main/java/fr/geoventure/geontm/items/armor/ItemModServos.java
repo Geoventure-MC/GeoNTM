@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.ArmorSlot;
 import fr.geoventure.geocore.world.Armors;
@@ -31,11 +32,11 @@ public class ItemModServos extends ItemArmorMod {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         if (!desh) {
-            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, "Chestplate: Haste I / Damage +50%"));
-            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, "Leggings: Speed +25% / Jump II"));
+            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, Txt.s("geontm.txt.chestplate_haste_i_damage_50pct")));
+            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, Txt.s("geontm.txt.leggings_speed_25pct_jump_ii")));
         } else {
-            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, "Chestplate: Haste III / Damage +150%"));
-            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, "Leggings: Speed +50% / Jump III"));
+            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, Txt.s("geontm.txt.chestplate_haste_iii_damage_150pct")));
+            tooltip.add(coloured(ChatFormatting.DARK_PURPLE, Txt.s("geontm.txt.leggings_speed_50pct_jump_iii")));
         }
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
@@ -45,10 +46,10 @@ public class ItemModServos extends ItemArmorMod {
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
         ArmorSlot slot = slotOf(armor);
         if (slot == ArmorSlot.CHESTPLATE) {
-            tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, desh ? " (Haste III / Damage +150%)" : " (Haste I / Damage +50%)"));
+            tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, desh ? Txt.s("geontm.txt.haste_iii_damage_150pct") : Txt.s("geontm.txt.haste_i_damage_50pct")));
         }
         if (slot == ArmorSlot.LEGGINGS) {
-            tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, desh ? " (Speed +50% / Jump III)" : " (Speed +25% / Jump II)"));
+            tooltip.add(modLine(ChatFormatting.DARK_PURPLE, stack, desh ? Txt.s("geontm.txt.speed_50pct_jump_iii") : Txt.s("geontm.txt.speed_25pct_jump_ii")));
         }
     }
 

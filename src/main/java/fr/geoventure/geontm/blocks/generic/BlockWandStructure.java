@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.generic;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.config.ServerConfig;
 import fr.geoventure.geontm.interfaces.IControlReceiver;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
@@ -139,9 +140,9 @@ public class BlockWandStructure extends CompatBlock implements TickingBlock, ILo
 
         List<String> text = new ArrayList<>();
 
-        text.add(ChatFormatting.GRAY + "Name: " + ChatFormatting.RESET + structure.name);
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.name_2") + ChatFormatting.RESET + structure.name);
 
-        text.add(ChatFormatting.GRAY + "Blacklist:");
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.blacklist_2"));
         for (BlockState bm : structure.blacklist) {
             text.add(ChatFormatting.RED + "- " + bm.getBlock().getDescriptionId() + " : " + propertiesOf(bm));
         }

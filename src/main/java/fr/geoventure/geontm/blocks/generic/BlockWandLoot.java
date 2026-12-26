@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.generic;
 
+import fr.geoventure.geontm.util.Txt;
 import net.minecraft.util.RandomSource;
 import fr.geoventure.geontm.config.StructureConfig;
 import fr.geoventure.geontm.Constants;
@@ -113,17 +114,17 @@ public class BlockWandLoot extends CompatBlock implements TickingBlock, ILookOve
         if (!(level.getBlockEntity(pos) instanceof TileEntityWandLoot loot)) return null;
 
         List<String> text = new ArrayList<>();
-        text.add("Will replace with: " + loot.replaceState.getBlock().getDescriptionId());
-        text.add("   meta: " + loot.replaceMeta);
-        text.add("Loot pool: " + loot.poolName);
+        text.add(Txt.s("geontm.txt.will_replace_with") + loot.replaceState.getBlock().getDescriptionId());
+        text.add(Txt.s("geontm.txt.meta") + loot.replaceMeta);
+        text.add(Txt.s("geontm.txt.loot_pool") + loot.poolName);
         if (!loot.replaceState.is(ModDungeonBlocks.deco_loot.get())) {
-            text.add("Minimum items: " + loot.minItems);
-            text.add("Maximum items: " + loot.maxItems);
+            text.add(Txt.s("geontm.txt.minimum_items") + loot.minItems);
+            text.add(Txt.s("geontm.txt.maximum_items") + loot.maxItems);
         }
 
         if (loot.lockCode != 0) {
-            text.add("Container will be locked");
-            text.add("Lockpicking chance:" + loot.lockMod);
+            text.add(Txt.s("geontm.txt.container_will_be_locked"));
+            text.add(Txt.s("geontm.txt.lockpicking_chance") + loot.lockMod);
         }
 
         return new Data(getName().getString(), 0xffff00, 0x404000, text);

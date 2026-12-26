@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.material.MaterialShapes;
 import fr.geoventure.geontm.inventory.material.Mats;
 import fr.geoventure.geontm.inventory.material.NTMMaterial;
@@ -115,7 +116,7 @@ public class ItemMold extends CompatItem {
 
         @Override
         public String getTitle() {
-            return shape.displayName + " x" + amount;
+            return Txt.noms(shape.displayName) + " x" + amount;
         }
     }
 
@@ -206,7 +207,7 @@ public class ItemMold extends CompatItem {
 
         @Override
         public String getTitle() {
-            return prettify(name);
+            return Txt.noms(prettify(name));
         }
     }
 

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.data.ArmorDataMaps;
 import fr.geoventure.geontm.api.item.IGasMask;
 import fr.geoventure.geontm.handler.ArmorModHandler;
@@ -42,13 +43,13 @@ public class ItemModGasmask extends ItemArmorMod implements IGasMask {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.GREEN, "Gas protection"));
+        tooltip.add(coloured(ChatFormatting.GREEN, Txt.s("geontm.txt.gas_protection_2")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
         ArmorUtil.addGasMaskTooltip(stack, tooltip);
         List<HazardClass> haz = getBlacklist(stack);
         if (!haz.isEmpty()) {
-            tooltip.add(coloured(ChatFormatting.RED, "Will never protect against:"));
+            tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.will_never_protect_against")));
             for (HazardClass clazz : haz) {
                 tooltip.add(Component.literal(" -").append(Component.translatable(clazz.lang))
                         .withStyle(ChatFormatting.DARK_RED));
@@ -58,7 +59,7 @@ public class ItemModGasmask extends ItemArmorMod implements IGasMask {
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.GREEN, stack, " (gas protection)"));
+        tooltip.add(modLine(ChatFormatting.GREEN, stack, Txt.s("geontm.txt.gas_protection")));
         ArmorUtil.addGasMaskTooltip(stack, tooltip);
     }
 

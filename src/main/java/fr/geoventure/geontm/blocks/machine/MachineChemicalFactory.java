@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
@@ -71,7 +72,7 @@ public class MachineChemicalFactory extends BlockMultiblockMachine
             DirPos port = io[i];
             if (port.getPos().equals(pos.relative(port.getDir().toDirection()))) {
                 return new ILookOverlay.Data(getName().getString(), 0xFFFF00, 0x404000,
-                        List.of("§e-> §rRecipe field [" + (i + 1) + "]"));
+                        List.of(Txt.s("geontm.txt.recipe_field") + (i + 1) + "]"));
             }
         }
         return null;

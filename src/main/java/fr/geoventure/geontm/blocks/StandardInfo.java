@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks;
 
+import fr.geoventure.geontm.util.Txt;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
@@ -49,7 +50,7 @@ public final class StandardInfo {
 
     /** {@code Hold <LSHIFT> to display more info}, dark grey italic with a yellow key name. */
     public static Component holdShift() {
-        return holdShift("more info");
+        return holdShift(Txt.s("geontm.txt.more_info"));
     }
 
     /** {@code Hold <LSHIFT> to display <what>}. */

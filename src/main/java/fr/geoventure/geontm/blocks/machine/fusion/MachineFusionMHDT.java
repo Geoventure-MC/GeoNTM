@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine.fusion;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
@@ -72,10 +73,10 @@ public class MachineFusionMHDT extends BlockMultiblockMachine implements ILookOv
 
         boolean blink = (System.currentTimeMillis() / 500L) % 2L == 0L;
         if (turbine.plasmaEnergy > 0 && !hasPlasma) {
-            text.add("&[" + (blink ? 0xff8000 : 0xffff00) + "&]! LOW POWER !");
+            text.add("&[" + (blink ? 0xff8000 : 0xffff00) + Txt.s("geontm.txt.low_power"));
         }
         if (!isCool) {
-            text.add("&[" + (blink ? 0xff0000 : 0xffff00) + "&]! ! ! INSUFFICIENT COOLING ! ! !");
+            text.add("&[" + (blink ? 0xff0000 : 0xffff00) + Txt.s("geontm.txt.insufficient_cooling"));
         }
         return new ILookOverlay.Data(this.getName().getString(), 0xffff00, 0x404000, text);
     }

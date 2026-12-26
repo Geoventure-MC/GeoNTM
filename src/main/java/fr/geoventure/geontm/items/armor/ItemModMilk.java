@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.Effects;
@@ -23,14 +24,14 @@ public class ItemModMilk extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.WHITE, "Removes bad potion effects"));
+        tooltip.add(coloured(ChatFormatting.WHITE, Txt.s("geontm.txt.removes_bad_potion_effects_2")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.WHITE, stack, " (Removes bad potion effects)"));
+        tooltip.add(modLine(ChatFormatting.WHITE, stack, Txt.s("geontm.txt.removes_bad_potion_effects")));
     }
 
     @Override

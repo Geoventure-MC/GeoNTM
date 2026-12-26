@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine.storage;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerMassStorage;
 import fr.geoventure.geontm.tileentity.machine.storage.MassStorageType;
 import fr.geoventure.geontm.tileentity.machine.TileEntityLockableBase;
@@ -129,7 +130,7 @@ public class BlockMassStorage extends CarriedBlock implements TickingBlock, ILoo
             int color = ((int) (0xFF - 0xFF * fraction)) << 16 | ((int) (0xFF * fraction) << 8);
             lines.add("&[" + color + "&]" + (charge / 100D) + "%");
         }
-        return new ILookOverlay.Data(full ? type.getHoverName().getString() : "Empty",
+        return new ILookOverlay.Data(full ? type.getHoverName().getString() : Txt.s("geontm.txt.empty"),
                 full ? 0xffff00 : 0x00ffff, full ? 0x404000 : 0x004040, lines);
     }
 

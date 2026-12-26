@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.util;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -122,7 +123,7 @@ public class ArmorRegistry {
     public static void addProtectionInfo(Item item, List<Component> list) {
         if (!hasClasses(item)) return;
         if (!StandardInfo.shiftHeld()) {
-            list.add(StandardInfo.holdShift("protection info"));
+            list.add(StandardInfo.holdShift(Txt.s("geontm.txt.protection_info")));
             return;
         }
         list.add(Component.translatable("hazard.prot").withStyle(ChatFormatting.GOLD));

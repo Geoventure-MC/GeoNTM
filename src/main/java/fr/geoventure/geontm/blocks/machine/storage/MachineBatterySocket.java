@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine.storage;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
@@ -82,7 +83,7 @@ public class MachineBatterySocket extends BlockMultiblockMachine implements IEne
         long max = TileEntityBatterySocket.maxPowerFromStack(socket.syncStack);
         List<String> text = new ArrayList<>();
         if (max <= 0) {
-            text.add("§7Empty");
+            text.add(Txt.s("geontm.txt.empty_2"));
         } else {
             text.add(Library.getShortNumber(power) + "/" + Library.getShortNumber(max) + " HE");
             if (socket.delta == 0) text.add("§e-- §r0HE/s");

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.block.ICrucibleAcceptor;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geocore.world.CompatBlock;
@@ -152,12 +153,12 @@ public class FoundryOutlet extends CompatBlock implements TickingBlock, ICrucibl
         TileEntityFoundryOutlet te = getTE(level, pos);
         if (te == null) return null;
         List<String> text = new ArrayList<>();
-        text.add(te.isClosed() ? "§cClosed" : "§aOpen");
+        text.add(te.isClosed() ? Txt.s("geontm.txt.closed") : Txt.s("geontm.txt.open"));
         if (te.filter != null) {
-            text.add("&[" + te.filter.moltenColor + "&]Filter: " + te.filter.getDisplayName());
+            text.add("&[" + te.filter.moltenColor + Txt.s("geontm.txt.filter") + te.filter.getLocalizedName().getString());
         }
-        if (te.invertFilter) text.add("§eFilter inverted");
-        if (te.invertRedstone) text.add("§2Redstone inverted");
+        if (te.invertFilter) text.add(Txt.s("geontm.txt.filter_inverted"));
+        if (te.invertRedstone) text.add(Txt.s("geontm.txt.redstone_inverted"));
         return new ILookOverlay.Data(this.getName().getString(), 0xFF4000, 0x401000, text);
     }
 

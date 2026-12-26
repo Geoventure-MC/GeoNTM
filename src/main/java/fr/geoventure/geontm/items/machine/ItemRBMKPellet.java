@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.ModDataComponents;
 import fr.geoventure.geontm.items.ModelState;
 import fr.geoventure.geontm.items.special.ItemNuclearWaste;
@@ -64,7 +65,7 @@ public class ItemRBMKPellet extends ItemNuclearWaste implements ModelState {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal(fullName).withStyle(ChatFormatting.ITALIC));
+        tooltip.add(Txt.nom(fullName).withStyle(ChatFormatting.ITALIC));
         tooltip.add(Component.translatable("trait.rbmk.pellet.recycling").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         int meta = rectify(getVariant(stack));
         switch (meta % 5) {

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.special.ItemBookLore;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.data.Tags;
@@ -87,7 +88,7 @@ public class GUIBookLore extends CompatScreen {
         try {
             return String.format(raw, args);
         } catch (IllegalFormatException e) {
-            return "Format error: " + raw;
+            return Txt.s("geontm.txt.format_error") + raw;
         }
     }
 

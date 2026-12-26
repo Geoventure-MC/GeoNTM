@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.util.TeslaZap;
 import fr.geoventure.geocore.world.CompatTooltipContext;
@@ -29,7 +30,7 @@ public class ItemModTesla extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.YELLOW, "Zaps nearby entities (requires full electric set)"));
+        tooltip.add(coloured(ChatFormatting.YELLOW, Txt.s("geontm.txt.zaps_nearby_entities_requires_full_electric")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
@@ -37,7 +38,7 @@ public class ItemModTesla extends ItemArmorMod {
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
         // No leading indent: upstream's line is the bare name.
-        tooltip.add(stack.getHoverName().copy().append(" (zaps nearby entities)").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(stack.getHoverName().copy().append(Txt.s("geontm.txt.zaps_nearby_entities")).withStyle(ChatFormatting.YELLOW));
     }
 
     @Override

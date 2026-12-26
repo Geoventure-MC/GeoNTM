@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.tool;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.CompatItem;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import net.minecraft.ChatFormatting;
@@ -38,7 +39,7 @@ public class ItemDroneLinker extends CompatItem {
     }
 
     protected void say(Player player, String text, ChatFormatting color) {
-        player.sendSystemMessage(prefix().append(Component.literal(text).withStyle(color)));
+        player.sendSystemMessage(prefix().append(Txt.nom(text).withStyle(color)));
     }
 
     @Override

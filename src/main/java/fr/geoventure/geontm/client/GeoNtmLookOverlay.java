@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.client;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.config.ClientConfig;
 import fr.geoventure.geontm.interfaces.IEntityLookOverlay;
 import fr.geoventure.geontm.interfaces.IItemLookOverlay;
@@ -26,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class GeoNtmLookOverlay {
 
-    private static final String DODD_TITLE = "Dump of Ordered Data Diagnostic (DODD)";
+    private static final String DODD_TITLE = "geontm.txt.dump_of_ordered_data_diagnostic_dodd";
 
     private GeoNtmLookOverlay() {}
 
@@ -75,8 +76,8 @@ public final class GeoNtmLookOverlay {
 
         if (data.diagnostic()) {
             // 1.7 keeps this title unlocalized
-            GuiDraw.text(graphics, font, DODD_TITLE, pX + 1, pZ - 19, opaque(0x006000), false);
-            GuiDraw.text(graphics, font, DODD_TITLE, pX, pZ - 20, opaque(0x00FF00), false);
+            GuiDraw.text(graphics, font, Txt.s(DODD_TITLE), pX + 1, pZ - 19, opaque(0x006000), false);
+            GuiDraw.text(graphics, font, Txt.s(DODD_TITLE), pX, pZ - 20, opaque(0x00FF00), false);
         }
         GuiDraw.text(graphics, font, data.title(), pX + 1, pZ - 9, opaque(data.backgroundColor()), false);
         GuiDraw.text(graphics, font, data.title(), pX, pZ - 10, opaque(data.titleColor()), false);

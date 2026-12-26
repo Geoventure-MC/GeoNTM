@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.block;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.tileentity.machine.storage.TemplateCrateLayout;
 import fr.geoventure.geocore.world.Compat;
 import fr.geoventure.geocore.world.CompatBlockItem;
@@ -27,7 +28,7 @@ public class ItemBlockTemplateCrate extends CompatBlockItem {
         ChatFormatting color = percent >= 75 ? ChatFormatting.RED
                 : percent < 25 ? ChatFormatting.GREEN : ChatFormatting.YELLOW;
         lines.add(Component.literal(used + "/" + TemplateCrateLayout.SLOTS
-                + " Slots used (" + percent + "%)").withStyle(color));
+                + Txt.s("geontm.txt.slots_used") + percent + "%)").withStyle(color));
     }
 
     @Override

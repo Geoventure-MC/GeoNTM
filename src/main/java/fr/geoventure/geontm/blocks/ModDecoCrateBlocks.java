@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.dejson.Dejson;
 import fr.geoventure.geocore.dejson.When;
 import fr.geoventure.geocore.dejson.Variant;
@@ -302,10 +303,10 @@ public final class ModDecoCrateBlocks {
     public static final List<RegistryObject<ItemBlockDecoVariant>> plushie_items = variants(
             DecoCrateDeclarations.trinketIds("plushie", BlockPlushie.PlushieType.VALUES), plushie, i -> {
                 BlockPlushie.PlushieType type = BlockPlushie.PlushieType.of(i);
-                return Component.translatable("block.geontm.plushie", type == BlockPlushie.PlushieType.NONE ? "" : type.label);
+                return Component.translatable("block.geontm.plushie", type == BlockPlushie.PlushieType.NONE ? "" : Txt.nom(type.label));
             }, i -> {
                 BlockPlushie.PlushieType type = BlockPlushie.PlushieType.of(i);
-                return type.inscription == null ? List.of() : List.of(Component.literal(type.inscription));
+                return type.inscription == null ? List.of() : List.of(Txt.nom(type.inscription));
             });
     /** Variant-family views over the existing registrations, also joinable by addons. */
     public static final ItemFamily<BlockBobble.BobbleType, ItemBlockDecoVariant> bobblehead_family =

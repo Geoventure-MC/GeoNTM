@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.handler.jei;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.recipes.ParticleAcceleratorRecipes;
 import fr.geoventure.geontm.inventory.recipes.ParticleAcceleratorRecipes.ParticleAcceleratorRecipe;
 import fr.geoventure.geocore.viewer.ViewerType;
@@ -39,6 +40,6 @@ public class ParticleAcceleratorRecipeHandler extends JEIUniversalHandler<Partic
     public void draw(ParticleAcceleratorRecipe recipe, GuiGraphicsExtractor g,
                      double mouseX, double mouseY) {
         super.draw(recipe, g, mouseX, mouseY);
-        text(g, "Momentum: " + String.format(Locale.US, "%,d", recipe.momentum), 8, 52);
+        text(g, Txt.s("geontm.txt.momentum") + String.format(Locale.US, "%,d", recipe.momentum), 8, 52);
     }
 }

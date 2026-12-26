@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.RadioRelayMenu;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.tileentity.network.RTTYSystem;
@@ -72,9 +73,9 @@ public final class GUIScreenRadioTorchRelay extends CompatContainerScreen<RadioR
 
     @Override
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (over(mouseX, mouseY, 137)) tooltip(graphics, concat() ? "Concatenate" : "Calculate", mouseX, mouseY);
-        else if (over(mouseX, mouseY, 173)) tooltip(graphics, polling() ? "Polling" : "State Change", mouseX, mouseY);
-        else if (over(mouseX, mouseY, 209)) tooltip(graphics, "Save Settings", mouseX, mouseY);
+        if (over(mouseX, mouseY, 137)) tooltip(graphics, concat() ? Txt.s("geontm.txt.concatenate") : Txt.s("geontm.txt.calculate"), mouseX, mouseY);
+        else if (over(mouseX, mouseY, 173)) tooltip(graphics, polling() ? Txt.s("geontm.txt.polling") : Txt.s("geontm.txt.state_change"), mouseX, mouseY);
+        else if (over(mouseX, mouseY, 209)) tooltip(graphics, Txt.s("geontm.txt.save_settings"), mouseX, mouseY);
     }
 
     private void tooltip(GuiGraphicsExtractor graphics, String text, int x, int y) {

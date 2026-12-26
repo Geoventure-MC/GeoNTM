@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
@@ -66,7 +67,7 @@ public class HeaterElectric extends BlockMultiblockMachine implements IEnergyCon
 
         List<String> text = new ArrayList<>();
         text.add(String.format("%,d", heater.heatEnergy) + " TU");
-        text.add("§7Setting: " + heater.setting);
+        text.add(Txt.s("geontm.txt.setting") + heater.setting);
         text.add("§a-> §r" + heater.getConsumption() + " HE/t");
         text.add("§c<- §r" + heater.getHeatGen() + " TU/t");
         return new ILookOverlay.Data(this.getName().getString(), 0xffff00, 0x404000, text);

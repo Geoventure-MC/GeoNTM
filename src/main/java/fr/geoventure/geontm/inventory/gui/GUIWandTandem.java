@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.generic.BlockWandTandem.TileEntityWandTandem;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geocore.gui.CompatScreen;
@@ -39,7 +40,7 @@ public final class GUIWandTandem extends CompatScreen {
         textTarget.setValue(jigsaw.target);
         addRenderableWidget(textTarget);
 
-        jointToggle = new GUIStructureWandButton(this.width / 2 + 60, 150, 90, 20, jigsaw.isRollable ? "Rollable" : "Aligned");
+        jointToggle = new GUIStructureWandButton(this.width / 2 + 60, 150, 90, 20, jigsaw.isRollable ? Txt.s("geontm.txt.rollable") : Txt.s("geontm.txt.aligned"));
     }
 
     /** 1.7 {@code drawDefaultBackground} in a world: the dark gradient over the scene. */
@@ -50,9 +51,9 @@ public final class GUIWandTandem extends CompatScreen {
 
     @Override
     protected void extractForegroundCompat(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        GuiDraw.text(g, font, "Target pool:", this.width / 2 - 150, 37, 0xFFA0A0A0, true);
-        GuiDraw.text(g, font, "Target name:", this.width / 2 + 10, 87, 0xFFA0A0A0, true);
-        GuiDraw.text(g, font, "Joint type:", this.width / 2 + 60, 137, 0xFFA0A0A0, true);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.target_pool_2"), this.width / 2 - 150, 37, 0xFFA0A0A0, true);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.target_name_2"), this.width / 2 + 10, 87, 0xFFA0A0A0, true);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.joint_type_2"), this.width / 2 + 60, 137, 0xFFA0A0A0, true);
         jointToggle.draw(g, font, mouseX, mouseY);
     }
 
@@ -60,7 +61,7 @@ public final class GUIWandTandem extends CompatScreen {
     protected boolean mouseClickedAfterWidgets(MouseInput event, boolean doubleClick) {
         if (jointToggle.isOver(event.x(), event.y())) {
             GUIStructureWandButton.click();
-            jointToggle.label = jointToggle.label.equals("Rollable") ? "Aligned" : "Rollable";
+            jointToggle.label = jointToggle.label.equals(Txt.s("geontm.txt.rollable")) ? Txt.s("geontm.txt.aligned") : Txt.s("geontm.txt.rollable");
             return true;
         }
         return false;
@@ -71,7 +72,7 @@ public final class GUIWandTandem extends CompatScreen {
         CompoundTag data = new CompoundTag();
         data.putString("pool", textPool.getValue());
         data.putString("target", textTarget.getValue());
-        data.putBoolean("roll", jointToggle.label.equals("Rollable"));
+        data.putBoolean("roll", jointToggle.label.equals(Txt.s("geontm.txt.rollable")));
 
         GeoCoreNetwork.sendToServer(ControlEventPayload.CODEC, new ControlEventPayload(jigsaw.getBlockPos(), data));
         super.removed();

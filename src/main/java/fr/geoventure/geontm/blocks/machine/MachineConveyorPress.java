@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.ICapabilityBlock;
 import fr.geoventure.geontm.capability.MachineCaps;
 import fr.geoventure.geontm.lib.ForgeDirection;
@@ -153,7 +154,7 @@ public final class MachineConveyorPress extends BlockMultiblockMachine
 
         List<String> text = new ArrayList<>();
         text.add(BobMathUtil.getShortNumber(press.power) + "HE / " + BobMathUtil.getShortNumber(TileEntityConveyorPress.maxPower) + "HE");
-        text.add("Installed stamp: " + (press.syncStack.isEmpty() ? "§cNONE" : press.syncStack.getHoverName().getString()));
+        text.add(Txt.s("geontm.txt.installed_stamp") + (press.syncStack.isEmpty() ? Txt.s("geontm.txt.none_3") : press.syncStack.getHoverName().getString()));
 
         return new ILookOverlay.Data(Component.translatable("block.geontm.machine_conveyor_press").getString(),
                 0xffff00, 0x404000, text);

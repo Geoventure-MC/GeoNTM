@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.blocks.multiblock.BlockMultiblockMachine;
@@ -73,9 +74,9 @@ public class BlockNetworkSeparator extends BlockMultiblockMachine implements IEn
         List<String> text = new ArrayList<>();
         text.add(ChatFormatting.GREEN + "-> " + ChatFormatting.RESET + Library.getShortNumber(sep.deltaTick[19]) + "HE/t" + ChatFormatting.RED + " ->");
         text.add(ChatFormatting.GREEN + "-> " + ChatFormatting.RESET + Library.getShortNumber(sep.deltaSecond) + "HE/s" + ChatFormatting.RED + " ->");
-        text.add("Configured: " + Library.getShortNumber(sep.configuredLimit) + "HE/t");
-        text.add("Priority: " + ChatFormatting.YELLOW + sep.priority.name());
-        if (sep.redstone) text.add(ChatFormatting.RED + "Disabled by redstone");
+        text.add(Txt.s("geontm.txt.configured") + Library.getShortNumber(sep.configuredLimit) + "HE/t");
+        text.add(Txt.s("geontm.txt.priority") + ChatFormatting.YELLOW + Txt.noms(sep.priority.name()));
+        if (sep.redstone) text.add(ChatFormatting.RED + Txt.s("geontm.txt.disabled_by_redstone"));
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }
 

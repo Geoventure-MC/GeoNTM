@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.DamageEvents;
@@ -20,14 +21,14 @@ public class ItemModBandaid extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.RED, "3% chance for full heal when damaged"));
+        tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.3pct_chance_for_full_heal_when_damaged")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(ChatFormatting.RED, stack, " (3% chance for full heal)"));
+        tooltip.add(modLine(ChatFormatting.RED, stack, Txt.s("geontm.txt.3pct_chance_for_full_heal")));
     }
 
     @Override

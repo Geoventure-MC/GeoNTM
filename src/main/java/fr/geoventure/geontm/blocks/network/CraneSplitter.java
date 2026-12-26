@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geontm.api.conveyor.IConveyorBelt;
@@ -177,6 +178,6 @@ public class CraneSplitter extends BlockMultiblockMachine implements IConveyorBe
         if (!(level.getBlockEntity(core) instanceof TileEntityCraneSplitter splitter)) return null;
 
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000,
-                List.of("Splitter ratio: " + splitter.leftRatio + ":" + splitter.rightRatio));
+                List.of(Txt.s("geontm.txt.splitter_ratio") + splitter.leftRatio + ":" + splitter.rightRatio));
     }
 }

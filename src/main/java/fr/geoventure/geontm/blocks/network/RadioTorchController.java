@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geontm.tileentity.network.RadioTargets;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchController;
@@ -35,7 +36,7 @@ public final class RadioTorchController extends RadioTorchBase {
         if (!(level.getBlockEntity(pos) instanceof TileEntityRadioTorchController controller)) return null;
         List<String> lines = new ArrayList<>();
         if (controller.channel != null && !controller.channel.isEmpty()) {
-            lines.add("&[5636095&]Freq: " + controller.channel);
+            lines.add(Txt.s("geontm.txt.5636095_freq") + controller.channel);
         }
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, lines);
     }

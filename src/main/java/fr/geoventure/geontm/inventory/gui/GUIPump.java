@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.energymk2.IEnergyHandlerMK2.ConnectionPriority;
 import fr.geoventure.geontm.tileentity.network.TileEntityFlowControlPump;
 import fr.geoventure.geontm.packet.ControlEventPayload;
@@ -45,11 +46,11 @@ public final class GUIPump extends CompatScreen {
 
     @Override
     protected void extractBackgroundCompat(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        GuiDraw.text(g, font, "Throughput:", this.width / 2 - 150, 80, 0xFFA0A0A0, false);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.throughput"), this.width / 2 - 150, 80, 0xFFA0A0A0, false);
         GuiDraw.text(g, font, "(max. 10,000mB)", this.width / 2 - 150, 90, 0xFFA0A0A0, false);
-        GuiDraw.text(g, font, "Pressure:", this.width / 2 - 50, 80, 0xFFA0A0A0, false);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.pressure"), this.width / 2 - 50, 80, 0xFFA0A0A0, false);
         button(g, this.width / 2 - 50, 100, pressure + " PU", mouseX, mouseY);
-        GuiDraw.text(g, font, "Priority:", this.width / 2 + 50, 80, 0xFFA0A0A0, false);
+        GuiDraw.text(g, font, Txt.s("geontm.txt.priority_2"), this.width / 2 + 50, 80, 0xFFA0A0A0, false);
         button(g, this.width / 2 + 50, 100, priorityName(), mouseX, mouseY);
     }
 

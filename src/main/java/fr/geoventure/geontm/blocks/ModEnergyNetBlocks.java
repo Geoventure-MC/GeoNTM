@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.machine.BlockMachineBattery;
 import fr.geoventure.geontm.creativetabs.GeoNtmTab;
@@ -217,9 +218,9 @@ public final class ModEnergyNetBlocks {
         item(GeoNtmTab.MACHINES, "red_pylon_medium_steel", red_pylon_medium_steel, () -> EnergyNetBlockItem.pylon("Triple", "45m"));
         item(GeoNtmTab.MACHINES, "red_pylon_medium_steel_transformer", red_pylon_medium_steel_transformer, () -> EnergyNetBlockItem.pylon("Triple", "45m"));
         item(GeoNtmTab.MACHINES, "red_pylon_large", red_pylon_large, () -> stack -> List.of(
-                EnergyNetBlockItem.pair("Connection Type: ", "Quadruple"),
-                EnergyNetBlockItem.pair("Connection Range: ", "100m"),
-                EnergyNetBlockItem.gold("This pylon requires a substation!")));
+                EnergyNetBlockItem.pair(Txt.s("geontm.txt.connection_type"), "Quadruple"),
+                EnergyNetBlockItem.pair(Txt.s("geontm.txt.connection_range"), "100m"),
+                EnergyNetBlockItem.gold(Txt.s("geontm.txt.this_pylon_requires_a_substation"))));
         item(GeoNtmTab.MACHINES, "substation", substation, () -> EnergyNetBlockItem.pylon("Quadruple", "20m"));
         item(GeoNtmTab.MACHINES, "red_connector", red_connector, () -> EnergyNetBlockItem.pylon("Single", "10m"));
         item(GeoNtmTab.MACHINES, "red_connector_super", red_connector_super, () -> EnergyNetBlockItem.pylon("Single", "100m"));
@@ -230,7 +231,7 @@ public final class ModEnergyNetBlocks {
         item(GeoNtmTab.MACHINES, "cable_switch", cable_switch);
         item(GeoNtmTab.MACHINES, "cable_detector", cable_detector);
         item(null, "cable_diode", cable_diode,
-                () -> stack -> List.of(EnergyNetBlockItem.gold("Limits throughput and restricts flow direction")));
+                () -> stack -> List.of(EnergyNetBlockItem.gold(Txt.s("geontm.txt.limits_throughput_and_restricts_flow_directi"))));
         item(GeoNtmTab.MACHINES, "network_separator", network_separator);
         item(GeoNtmTab.MACHINES, "machine_detector", machine_detector);
 

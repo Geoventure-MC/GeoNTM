@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.module.ModulePatternMatcher;
 import fr.geoventure.geontm.inventory.container.ContainerPneumoTube;
 import fr.geoventure.geontm.uninos.networkproviders.PneumaticNetwork;
@@ -69,14 +70,14 @@ public class GUIPneumoTube extends PneumaticScreenBase<ContainerPneumoTube> {
         if (!endpointOnly) {
             drawCustomInfoStat(graphics, mouseX, mouseY, 7, 16, 18, 18, GuiUtil.tankTooltip(tube.compair));
             drawCustomInfoStat(graphics, mouseX, mouseY, 7, 52, 18, 18,
-                    (tube.redstone ? (ChatFormatting.GREEN + "ON ") : (ChatFormatting.RED + "OFF ")) + ChatFormatting.RESET + "with Redstone");
-            drawCustomInfoStat(graphics, mouseX, mouseY, 6, 36, 20, 8, "Compressor: " + tube.compair.getPressure() + " PU",
-                    "Max range: " + TileEntityPneumoTube.getRangeFromPressure(tube.compair.getPressure()) + "m");
-            drawCustomInfoStat(graphics, mouseX, mouseY, 151, 16, 18, 18, ChatFormatting.YELLOW + "Receiver order:",
-                    tube.receiveOrder == PneumaticNetwork.RECEIVE_ROBIN ? "Round robin" : "Random");
-            drawCustomInfoStat(graphics, mouseX, mouseY, 151, 52, 18, 18, ChatFormatting.YELLOW + "Provider slot order:",
-                    tube.sendOrder == PneumaticNetwork.SEND_FIRST ? "First to last"
-                            : tube.sendOrder == PneumaticNetwork.SEND_LAST ? "Last to first" : "Random");
+                    (tube.redstone ? (ChatFormatting.GREEN + Txt.s("geontm.txt.on_2")) : (ChatFormatting.RED + Txt.s("geontm.txt.off_2"))) + ChatFormatting.RESET + Txt.s("geontm.txt.with_redstone"));
+            drawCustomInfoStat(graphics, mouseX, mouseY, 6, 36, 20, 8, Txt.s("geontm.txt.compressor") + tube.compair.getPressure() + " PU",
+                    Txt.s("geontm.txt.max_range") + TileEntityPneumoTube.getRangeFromPressure(tube.compair.getPressure()) + "m");
+            drawCustomInfoStat(graphics, mouseX, mouseY, 151, 16, 18, 18, ChatFormatting.YELLOW + Txt.s("geontm.txt.receiver_order"),
+                    tube.receiveOrder == PneumaticNetwork.RECEIVE_ROBIN ? Txt.s("geontm.txt.round_robin") : Txt.s("geontm.txt.random"));
+            drawCustomInfoStat(graphics, mouseX, mouseY, 151, 52, 18, 18, ChatFormatting.YELLOW + Txt.s("geontm.txt.provider_slot_order"),
+                    tube.sendOrder == PneumaticNetwork.SEND_FIRST ? Txt.s("geontm.txt.first_to_last")
+                            : tube.sendOrder == PneumaticNetwork.SEND_LAST ? Txt.s("geontm.txt.last_to_first") : Txt.s("geontm.txt.random"));
         }
 
         if (menu.getCarried().isEmpty()) {

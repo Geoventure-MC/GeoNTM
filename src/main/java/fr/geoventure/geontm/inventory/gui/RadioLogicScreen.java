@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.inventory.container.RadioLogicMenu;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchLogic;
@@ -57,9 +58,9 @@ public final class RadioLogicScreen extends CompatContainerScreen<RadioLogicMenu
         GuiDraw.text(graphics, font, title, (256 - font.width(title)) / 2, 6, 0xFF404040, false);
     }
     @Override protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (over(mouseX, mouseY, 137, 17, 18, 18)) tooltip(graphics, descending ? "Descending Order" : "Ascending Order", mouseX, mouseY);
-        else if (over(mouseX, mouseY, 173, 17, 18, 18)) tooltip(graphics, polling ? "Polling" : "State Change", mouseX, mouseY);
-        else if (over(mouseX, mouseY, 209, 17, 18, 18)) tooltip(graphics, "Save Settings", mouseX, mouseY);
+        if (over(mouseX, mouseY, 137, 17, 18, 18)) tooltip(graphics, descending ? Txt.s("geontm.txt.descending_order") : Txt.s("geontm.txt.ascending_order"), mouseX, mouseY);
+        else if (over(mouseX, mouseY, 173, 17, 18, 18)) tooltip(graphics, polling ? Txt.s("geontm.txt.polling") : Txt.s("geontm.txt.state_change"), mouseX, mouseY);
+        else if (over(mouseX, mouseY, 209, 17, 18, 18)) tooltip(graphics, Txt.s("geontm.txt.save_settings"), mouseX, mouseY);
         else for (int i = 0; i < conditions.length; i++) if (conditionOver(mouseX, mouseY, i)) {
             GuiDraw.tooltip(graphics, font, List.of(Component.translatable("desc.gui.rttyLogic.cond" + conditions[i])), Optional.empty(), mouseX, mouseY); break;
         }

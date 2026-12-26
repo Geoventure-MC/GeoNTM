@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.client.render.RenderInfoSystem;
 import fr.geoventure.geontm.handler.ability.AvailableAbilities;
@@ -173,13 +174,13 @@ public class GUIScreenToolAbility extends CompatScreen {
             tooltipValue = abilitiesHarvest.get(hoverIdxHarvest).ability.getFullName(level);
         } else if (hoverIdxExtraBtn != -1) {
             tooltipValue = Component.literal(switch (hoverIdxExtraBtn) {
-                case 0 -> "Reset all presets";
-                case 1 -> "Delete current preset";
-                case 2 -> "Add new preset";
-                case 3 -> "Select first preset";
-                case 4 -> "Next preset";
-                case 5 -> "Previous preset";
-                default -> "Close window";
+                case 0 -> Txt.s("geontm.txt.reset_all_presets");
+                case 1 -> Txt.s("geontm.txt.delete_current_preset");
+                case 2 -> Txt.s("geontm.txt.add_new_preset");
+                case 3 -> Txt.s("geontm.txt.select_first_preset");
+                case 4 -> Txt.s("geontm.txt.next_preset");
+                case 5 -> Txt.s("geontm.txt.previous_preset");
+                default -> Txt.s("geontm.txt.close_window");
             });
         }
 

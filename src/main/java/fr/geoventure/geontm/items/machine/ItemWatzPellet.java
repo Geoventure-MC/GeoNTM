@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.data.ReactorDataMaps;
 import fr.geoventure.geontm.items.ModDataComponents;
 import fr.geoventure.geontm.items.ModWatzItems;
@@ -122,16 +123,16 @@ public class ItemWatzPellet extends CompatItem {
                 .withStyle(ChatFormatting.GREEN));
 
         if (type.passive() > 0) {
-            tooltip.add(gold("Base fission rate: ", String.valueOf(type.passive())));
+            tooltip.add(gold(Txt.s("geontm.txt.base_fission_rate"), String.valueOf(type.passive())));
             tooltip.add(Component.translatable("geontm.txt.self_igniting").withStyle(ChatFormatting.RED));
         }
-        if (type.heat() > 0) tooltip.add(gold("Heat per flux: ", type.heat() + " TU"));
+        if (type.heat() > 0) tooltip.add(gold(Txt.s("geontm.txt.heat_per_flux"), type.heat() + " TU"));
         if (type.burn().isPresent()) {
-            tooltip.add(gold("Reaction function: ", type.burn().get().getLabelForFuel()));
-            tooltip.add(gold("Fuel type: ", type.burn().get().getDangerFromFuel()));
+            tooltip.add(gold(Txt.s("geontm.txt.reaction_function"), type.burn().get().getLabelForFuel()));
+            tooltip.add(gold(Txt.s("geontm.txt.fuel_type_2"), type.burn().get().getDangerFromFuel()));
         }
-        if (type.heatDiv().isPresent()) tooltip.add(gold("Thermal multiplier: ", type.heatDiv().get().getLabelForFuel() + " TU\u207b\u00b9"));
-        if (type.absorb().isPresent()) tooltip.add(gold("Flux capture: ", type.absorb().get().getLabelForFuel()));
+        if (type.heatDiv().isPresent()) tooltip.add(gold(Txt.s("geontm.txt.thermal_multiplier"), type.heatDiv().get().getLabelForFuel() + " TU\u207b\u00b9"));
+        if (type.absorb().isPresent()) tooltip.add(gold(Txt.s("geontm.txt.flux_capture"), type.absorb().get().getLabelForFuel()));
     }
 
     /** A gold label and a white value: 1.7's {@code GOLD + label + RESET + value}, where RESET means white in a tooltip. */

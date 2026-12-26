@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.redstoneoverradio.IRORValueProvider;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.inventory.container.RadioReaderMenu;
@@ -65,7 +66,7 @@ public final class RadioReaderScreen extends CompatContainerScreen<RadioReaderMe
             }
             GuiDraw.tooltip(graphics, font, lines, Optional.empty(), mouseX, mouseY);
         } else if (mouseX >= leftPos + 173 && mouseX < leftPos + 191 && mouseY >= topPos + 17 && mouseY < topPos + 35) {
-            GuiDraw.tooltip(graphics, font, List.of(Component.literal(polling ? "Polling" : "State Change")), Optional.empty(), mouseX, mouseY);
+            GuiDraw.tooltip(graphics, font, List.of(Component.literal(polling ? Txt.s("geontm.txt.polling") : Txt.s("geontm.txt.state_change"))), Optional.empty(), mouseX, mouseY);
         } else if (mouseX >= leftPos + 209 && mouseX < leftPos + 227 && mouseY >= topPos + 17 && mouseY < topPos + 35) {
             GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.save_settings")), Optional.empty(), mouseX, mouseY);
         }

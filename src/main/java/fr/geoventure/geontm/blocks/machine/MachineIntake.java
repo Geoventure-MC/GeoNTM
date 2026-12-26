@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.ICapabilityBlock;
 import fr.geoventure.geontm.capability.MachineCaps;
 import fr.geoventure.geontm.lib.ForgeDirection;
@@ -52,7 +53,7 @@ public class MachineIntake extends BlockMultiblockMachine implements IEnergyConn
         if (core == null || !(level.getBlockEntity(core) instanceof TileEntityMachineIntake intake)) return null;
 
         List<String> lines = List.of(
-                (intake.isMotorRunning() ? "§a" : "§c") + "Power: "
+                (intake.isMotorRunning() ? "§a" : "§c") + Txt.s("geontm.txt.power_2")
                         + Library.getShortNumber(intake.power) + "HE",
                 "§c<- §r" + intake.compair.getTankType().getDisplayNameString() + ": "
                         + intake.compair.getFill() + "/" + intake.compair.getMaxFill() + "mB");

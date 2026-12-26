@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.special;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.ItemEnumMulti;
 import fr.geoventure.geontm.items.tool.UtilityToolScreens;
 import fr.geoventure.geocore.world.CompatTooltipContext;
@@ -35,7 +36,7 @@ public class ItemHolotapeImage extends ItemEnumMulti {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
         EnumHoloImage holo = (EnumHoloImage) getType(stack);
-        list.add(Component.translatable("geontm.txt.band_color").append(Component.literal(holo.colorName).withStyle(holo.colorCode)));
+        list.add(Component.translatable("geontm.txt.band_color").append(Txt.nom(holo.colorName).withStyle(holo.colorCode)));
         list.add(Component.translatable("geontm.txt.label", String.valueOf(holo.name)));
     }
 

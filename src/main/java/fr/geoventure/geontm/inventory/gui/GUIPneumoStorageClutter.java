@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerPneumoStorageClutter;
 import fr.geoventure.geontm.tileentity.network.pneumatic.TileEntityPneumoStorageClutter;
 import fr.geoventure.geontm.tileentity.network.pneumatic.TileEntityPneumoTube;
@@ -41,8 +42,8 @@ public class GUIPneumoStorageClutter extends PneumaticScreenBase<ContainerPneumo
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         TileEntityPneumoStorageClutter storage = menu.tile();
         if (storage == null) return;
-        drawCustomInfoStat(graphics, mouseX, mouseY, 174, 36, 20, 8, "Compressor: " + storage.compair.getPressure() + " PU",
-                "Max range: " + TileEntityPneumoTube.getRangeFromPressure(storage.compair.getPressure()) + "m");
+        drawCustomInfoStat(graphics, mouseX, mouseY, 174, 36, 20, 8, Txt.s("geontm.txt.compressor") + storage.compair.getPressure() + " PU",
+                Txt.s("geontm.txt.max_range") + TileEntityPneumoTube.getRangeFromPressure(storage.compair.getPressure()) + "m");
     }
 
     @Override

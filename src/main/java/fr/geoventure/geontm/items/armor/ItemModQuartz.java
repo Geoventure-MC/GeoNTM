@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
@@ -28,7 +29,7 @@ public class ItemModQuartz extends ItemArmorMod {
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(Component.literal("  ").append(stack.getHoverName()).append(" (-10 RAD when hit)").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.literal("  ").append(stack.getHoverName()).append(Txt.s("geontm.txt.10_rad_when_hit")).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     @Override

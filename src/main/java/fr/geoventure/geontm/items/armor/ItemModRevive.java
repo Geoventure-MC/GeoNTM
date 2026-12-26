@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import java.util.List;
@@ -27,16 +28,16 @@ public class ItemModRevive extends ItemArmorMod {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         if (!whiskey) {
-            tooltip.add(coloured(ChatFormatting.GOLD, "But how did you survive?"));
-            tooltip.add(coloured(ChatFormatting.RED, "I was drunk."));
+            tooltip.add(coloured(ChatFormatting.GOLD, Txt.s("geontm.txt.but_how_did_you_survive")));
+            tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.i_was_drunk")));
         } else {
             tooltip.add(coloured(ChatFormatting.DARK_GRAY, "Explosive ")
                     .append(coloured(ChatFormatting.RED, "Reactive "))
                     .append(coloured(ChatFormatting.DARK_GRAY, "Plot "))
-                    .append(coloured(ChatFormatting.RED, "Armor")));
+                    .append(coloured(ChatFormatting.RED, Txt.s("geontm.txt.armor"))));
         }
         tooltip.add(Component.empty());
-        tooltip.add(coloured(ChatFormatting.GOLD, (stack.getMaxDamage() - stack.getDamageValue()) + " revives left"));
+        tooltip.add(coloured(ChatFormatting.GOLD, (stack.getMaxDamage() - stack.getDamageValue()) + Txt.s("geontm.txt.revives_left_2")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
@@ -44,6 +45,6 @@ public class ItemModRevive extends ItemArmorMod {
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
         tooltip.add(modLine(ChatFormatting.GOLD, stack,
-                " (" + (stack.getMaxDamage() - stack.getDamageValue()) + " revives left)"));
+                " (" + (stack.getMaxDamage() - stack.getDamageValue()) + Txt.s("geontm.txt.revives_left")));
     }
 }

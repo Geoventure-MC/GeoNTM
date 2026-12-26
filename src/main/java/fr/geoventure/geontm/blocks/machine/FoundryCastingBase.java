@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.block.ICrucibleAcceptor;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geontm.sound.ModSounds;
@@ -152,7 +153,7 @@ public abstract class FoundryCastingBase extends CompatBlock implements TickingB
         List<String> text = new ArrayList<>();
         Mold mold = ItemMold.getMold(cast.syncMold);
         if (mold == null) {
-            text.add("§cNo mold installed");
+            text.add(Txt.s("geontm.txt.no_mold_installed"));
         } else {
             text.add("§e" + mold.getTitle());
             if (cast.type != null && cast.amount > 0) {

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.qmaw;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.sound.ModSounds;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatScreen;
@@ -72,7 +73,7 @@ public final class GuiQMAW extends CompatScreen {
         String language = Minecraft.getInstance().getLanguageManager().getSelected();
         String toParse = page.contents.get(language);
         if (toParse == null) toParse = page.contents.get(QMAWLoader.EN_US);
-        if (toParse == null) toParse = "Missing Localization!";
+        if (toParse == null) toParse = Txt.s("geontm.txt.missing_localization");
         toParse = compose(toParse);
 
         String previous = toParse;

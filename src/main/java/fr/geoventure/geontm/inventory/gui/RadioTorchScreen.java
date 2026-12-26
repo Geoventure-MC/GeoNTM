@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.inventory.container.RadioTorchMenu;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchBase;
@@ -83,11 +84,11 @@ public final class RadioTorchScreen extends CompatContainerScreen<RadioTorchMenu
     @Override
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (hover(137, 17, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, customMap ? "Custom Mapping" : "Redstone Passthrough", mouseX, mouseY);
+            tooltip(graphics, customMap ? Txt.s("geontm.txt.custom_mapping") : Txt.s("geontm.txt.redstone_passthrough"), mouseX, mouseY);
         } else if (hover(173, 17, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, polling ? "Polling" : "State Change", mouseX, mouseY);
+            tooltip(graphics, polling ? Txt.s("geontm.txt.polling") : Txt.s("geontm.txt.state_change"), mouseX, mouseY);
         } else if (hover(209, 17, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, "Save Settings", mouseX, mouseY);
+            tooltip(graphics, Txt.s("geontm.txt.save_settings"), mouseX, mouseY);
         }
     }
 

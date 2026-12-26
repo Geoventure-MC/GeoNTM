@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.client.render.weapon;
 
+import fr.geoventure.geontm.util.Txt;
 import com.mojang.math.Axis;
 import fr.geoventure.geontm.client.model.WavefrontObj;
 import fr.geoventure.geontm.items.weapon.sedna.ItemGunBaseNT;
@@ -118,7 +119,7 @@ public final class FollyWeaponRenderer extends WeaponRenderer {
         if (System.currentTimeMillis() - timeAiming > 5000L && state.bus("LOAD")[0] == 0D) {
             int ammo = ((ItemGunBaseNT) state.stack.getItem()).getConfig(state.stack, 0).getReceivers(state.stack)[0]
                     .getMagazine(state.stack).getAmount(state.stack, player.getInventory());
-            centred(pose, sink, font, Component.literal(ammo > 0 ? "+" : "No ammo"), 0.01F, color);
+            centred(pose, sink, font, Component.literal(ammo > 0 ? "+" : Txt.s("geontm.txt.no_ammo")), 0.01F, color);
         }
         if (splash != null) centred(pose, sink, font, splash, 0.02F, color);
 

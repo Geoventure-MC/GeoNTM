@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.ForeignFluidReceiver;
 import fr.geoventure.geontm.api.fluidmk2.DuctData;
 import fr.geoventure.geontm.api.fluidmk2.FluidGraph;
@@ -345,11 +346,11 @@ public class BlockFluidDuct extends CompatBlock implements TickingBlock, SimpleW
                 FluidGraph.get(level).networkAt(pos.asLong());
         if (net == null) return null;
         List<String> debug = new ArrayList<>();
-        debug.add("Links: " + net.size());
+        debug.add(Txt.s("geontm.txt.links_2") + net.size());
         PortNet<DuctData> last = net.portNet;
-        debug.add("Subscribers: " + (last == null ? 0 : last.receiverEntries.size()));
-        debug.add("Providers: " + (last == null ? 0 : last.providerEntries.size()));
-        debug.add("Transfer: " + net.tracker);
+        debug.add(Txt.s("geontm.txt.subscribers") + (last == null ? 0 : last.receiverEntries.size()));
+        debug.add(Txt.s("geontm.txt.providers_2") + (last == null ? 0 : last.providerEntries.size()));
+        debug.add(Txt.s("geontm.txt.transfer") + net.tracker);
         return debug;
     }
 }

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerNukeCustom;
 import fr.geoventure.geontm.tileentity.bomb.TileEntityNukeCustom;
 import fr.geoventure.geontm.explosion.ExplosionNukeCustom;
@@ -60,49 +61,49 @@ public class GUINukeCustom extends CompatContainerScreen<ContainerNukeCustom> {
 
         if (legacyHover(16, 89, mouseX, mouseY)) {
             tooltip(graphics, mouseX, mouseY,
-                    ChatFormatting.YELLOW + "Conventional Explosives (Level " + bomb.tnt + "/" + Math.min(bomb.tnt, ExplosionNukeCustom.MAX_TNT) + ")",
-                    "Caps at " + ExplosionNukeCustom.MAX_TNT,
-                    "N²-like above level 75",
-                    ChatFormatting.ITALIC + "\"Goes boom\"");
+                    ChatFormatting.YELLOW + Txt.s("geontm.txt.conventional_explosives_level") + bomb.tnt + "/" + Math.min(bomb.tnt, ExplosionNukeCustom.MAX_TNT) + ")",
+                    Txt.s("geontm.txt.caps_at") + ExplosionNukeCustom.MAX_TNT,
+                    Txt.s("geontm.txt.n_like_above_level_75"),
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.goes_boom"));
         } else if (legacyHover(34, 89, mouseX, mouseY)) {
             tooltip(graphics, mouseX, mouseY,
-                    ChatFormatting.YELLOW + "Nuclear (Level " + bomb.nuke + "/" + bomb.getNukeAdj() + ")",
-                    "Requires TNT level 16",
-                    "Caps at " + ExplosionNukeCustom.MAX_NUKE,
-                    "Has fallout",
-                    ChatFormatting.ITALIC + "\"Now I am become death, destroyer of worlds.\"");
+                    ChatFormatting.YELLOW + Txt.s("geontm.txt.nuclear_level") + bomb.nuke + "/" + bomb.getNukeAdj() + ")",
+                    Txt.s("geontm.txt.requires_tnt_level_16"),
+                    Txt.s("geontm.txt.caps_at") + ExplosionNukeCustom.MAX_NUKE,
+                    Txt.s("geontm.txt.has_fallout"),
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.now_i_am_become_death_destroyer_of_worlds"));
         } else if (legacyHover(52, 89, mouseX, mouseY)) {
             tooltip(graphics, mouseX, mouseY,
-                    ChatFormatting.YELLOW + "Thermonuclear (Level " + bomb.hydro + "/" + bomb.getHydroAdj() + ")",
-                    "Requires nuclear level 100",
-                    "Caps at " + ExplosionNukeCustom.MAX_HYDRO,
-                    "Reduces added fallout by salted stage by 75%",
-                    ChatFormatting.ITALIC + "\"And for my next trick, I'll make",
-                    ChatFormatting.ITALIC + "the island of Elugelab disappear!\"");
+                    ChatFormatting.YELLOW + Txt.s("geontm.txt.thermonuclear_level") + bomb.hydro + "/" + bomb.getHydroAdj() + ")",
+                    Txt.s("geontm.txt.requires_nuclear_level_100"),
+                    Txt.s("geontm.txt.caps_at") + ExplosionNukeCustom.MAX_HYDRO,
+                    Txt.s("geontm.txt.reduces_added_fallout_by_salted_stage_by_75p"),
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.and_for_my_next_trick_i_ll_make"),
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.the_island_of_elugelab_disappear"));
         } else if (legacyHover(70, 89, mouseX, mouseY)) {
             tooltip(graphics, mouseX, mouseY,
-                    ChatFormatting.YELLOW + "Antimatter (Level " + bomb.amat + "/" + bomb.getAmatAdj() + ")",
-                    "Requires nuclear level 50",
-                    "Caps at " + ExplosionNukeCustom.MAX_AMAT,
-                    ChatFormatting.ITALIC + "\"Antimatter, Balefire, whatever.\"");
+                    ChatFormatting.YELLOW + Txt.s("geontm.txt.antimatter_level") + bomb.amat + "/" + bomb.getAmatAdj() + ")",
+                    Txt.s("geontm.txt.requires_nuclear_level_50"),
+                    Txt.s("geontm.txt.caps_at") + ExplosionNukeCustom.MAX_AMAT,
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.antimatter_balefire_whatever"));
         } else if (legacyHover(88, 89, mouseX, mouseY)) {
             tooltip(graphics, mouseX, mouseY,
-                    ChatFormatting.YELLOW + "Salted (Level " + bomb.dirty + "/" + Math.min(bomb.dirty, ExplosionNukeCustom.MAX_DIRTY) + ")",
-                    "Extends fallout of nuclear and",
-                    "thermonuclear stages",
-                    "Caps at 100",
-                    ChatFormatting.ITALIC + "\"Not to be confused with tablesalt.\"");
+                    ChatFormatting.YELLOW + Txt.s("geontm.txt.salted_level") + bomb.dirty + "/" + Math.min(bomb.dirty, ExplosionNukeCustom.MAX_DIRTY) + ")",
+                    Txt.s("geontm.txt.extends_fallout_of_nuclear_and"),
+                    Txt.s("geontm.txt.thermonuclear_stages"),
+                    Txt.s("geontm.txt.caps_at_100"),
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.not_to_be_confused_with_tablesalt"));
         } else if (legacyHover(106, 89, mouseX, mouseY)) {
             tooltip(graphics, mouseX, mouseY,
-                    ChatFormatting.YELLOW + "Schrabidium (Level " + bomb.schrab + "/" + bomb.getSchrabAdj() + ")",
-                    "Requires nuclear level 50",
-                    "Caps at " + ExplosionNukeCustom.MAX_SCHRAB,
-                    ChatFormatting.ITALIC + "\"For the hundredth time,",
-                    ChatFormatting.ITALIC + "you can't bypass these caps!\"");
+                    ChatFormatting.YELLOW + Txt.s("geontm.txt.schrabidium_level") + bomb.schrab + "/" + bomb.getSchrabAdj() + ")",
+                    Txt.s("geontm.txt.requires_nuclear_level_50"),
+                    Txt.s("geontm.txt.caps_at") + ExplosionNukeCustom.MAX_SCHRAB,
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.for_the_hundredth_time"),
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.you_can_t_bypass_these_caps"));
         } else if (legacyHover(142, 89, mouseX, mouseY)) {
             tooltip(graphics, mouseX, mouseY,
-                    ChatFormatting.YELLOW + "Ice cream (Level unknown)",
-                    ChatFormatting.ITALIC + "\"Probably not ice cream but the label came off.\"");
+                    ChatFormatting.YELLOW + Txt.s("geontm.txt.ice_cream_level_unknown"),
+                    ChatFormatting.ITALIC + Txt.s("geontm.txt.probably_not_ice_cream_but_the_label_came_of"));
         }
     }
 

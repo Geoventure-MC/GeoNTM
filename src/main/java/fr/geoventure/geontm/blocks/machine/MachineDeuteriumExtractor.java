@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
 import fr.geoventure.geocore.registry.TickingBlock;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
@@ -56,8 +57,8 @@ public class MachineDeuteriumExtractor extends CompatBlock
 
         List<String> text = new ArrayList<>();
         text.add(Library.getShortNumber(extractor.power) + "/" + Library.getShortNumber(extractor.getMaxPower()) + " HE");
-        text.add("§a-> §rWater: " + extractor.tanks[0].getFill() + "/" + extractor.tanks[0].getMaxFill() + "mB");
-        text.add("§c<- §rHeavy water: " + extractor.tanks[1].getFill() + "/" + extractor.tanks[1].getMaxFill() + "mB");
+        text.add(Txt.s("geontm.txt.water") + extractor.tanks[0].getFill() + "/" + extractor.tanks[0].getMaxFill() + "mB");
+        text.add(Txt.s("geontm.txt.heavy_water") + extractor.tanks[1].getFill() + "/" + extractor.tanks[1].getMaxFill() + "mB");
         return new ILookOverlay.Data(this.getName().getString(), 0xffff00, 0x404000, text);
     }
 

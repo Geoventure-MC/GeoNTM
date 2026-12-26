@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.special;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.ModMeleeKitItems;
 import fr.geoventure.geocore.data.ModelData;
 import fr.geoventure.geocore.world.ItemStacks;
@@ -25,7 +26,7 @@ public class ItemKitCustom extends ItemKitNBT {
         ModelData.setColors(stack, color1, color2);
         ItemStacks.setNameAndLore(stack, name, lore == null ? List.of() : List.of(lore.split("[$]")));
         // 1.7 prefixed EnumChatFormatting.RESET: the name is not italic like an anvil rename
-        ItemStacks.setCustomName(stack, Component.literal(name).withStyle(s -> s.withItalic(false)));
+        ItemStacks.setCustomName(stack, Txt.nom(name).withStyle(s -> s.withItalic(false)));
         setContents(stack, contents);
         return stack;
     }

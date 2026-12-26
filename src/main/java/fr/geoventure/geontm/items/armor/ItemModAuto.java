@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.potion.ModEffects;
@@ -25,7 +26,7 @@ public class ItemModAuto extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.BLUE, "Imported from Japsterdam."));
+        tooltip.add(coloured(ChatFormatting.BLUE, Txt.s("geontm.txt.imported_from_japsterdam")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }

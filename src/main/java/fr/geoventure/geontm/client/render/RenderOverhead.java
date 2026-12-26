@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.client.render;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
 import fr.geoventure.geontm.entity.mob.EntityHunterChopper;
 import fr.geoventure.geontm.entity.mob.EntityMaskMan;
@@ -168,7 +169,7 @@ public final class RenderOverhead {
             vy *= mult / sqrt;
             vz *= mult / sqrt;
             double nx = vx / mult, ny = vy / mult, nz = vz / mult;
-            String label = marker.label == null ? "" : marker.label;
+            String label = marker.label == null ? "" : Txt.noms(marker.label);
             if (Math.abs(look.x - nx) + Math.abs(look.y - ny) + Math.abs(look.z - nz) < 0.15) {
                 label += (!label.isEmpty() ? " " : "") + ((int) sqrt) + "m";
             }

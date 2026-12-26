@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.handler.jei;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.viewer.Role;
 import fr.geoventure.geocore.viewer.SlotLayout;
 import fr.geoventure.geontm.blocks.ModCustomMachineBlocks;
@@ -88,7 +89,7 @@ public final class CustomMachineRecipeHandler extends GeoNtmRecipeCategory<Custo
         var font = Minecraft.getInstance().font;
         int side = 83;
         if (recipe.radiationAmount != 0) {
-            String radiation = "Radiation:" + recipe.radiationAmount;
+            String radiation = Txt.s("geontm.txt.radiation") + recipe.radiationAmount;
             GuiDraw.text(g, font, radiation, 160 - font.width(radiation), 63, 0xFF08FF00, false);
         }
         if (recipe.pollutionAmount != 0) {
@@ -96,11 +97,11 @@ public final class CustomMachineRecipeHandler extends GeoNtmRecipeCategory<Custo
             GuiDraw.text(g, font, pollution, 160 - font.width(pollution), 75, 0xFF404040, false);
         }
         if (conf.fluxMode) {
-            String flux = "Flux:" + recipe.flux;
+            String flux = Txt.s("geontm.txt.flux_4") + recipe.flux;
             GuiDraw.text(g, font, flux, side - font.width(flux) / 2, 16, 0xFF08FF00, false);
         }
         if (conf.maxHeat > 0 && recipe.heat > 0) {
-            String heat = "Heat:" + recipe.heat;
+            String heat = Txt.s("geontm.txt.heat_3") + recipe.heat;
             GuiDraw.text(g, font, heat, side - font.width(heat) / 2, 8, 0xFFFF0000, false);
         }
     }

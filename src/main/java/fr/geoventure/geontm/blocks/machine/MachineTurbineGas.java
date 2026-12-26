@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.capability.ICapabilityBlock;
 import fr.geoventure.geontm.capability.MachineCaps;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
@@ -73,7 +74,7 @@ public class MachineTurbineGas extends BlockMultiblockMachine
         }
 
         if (hitCheck(facing, core, 0, -4, 1, pos)) {
-            text.add("§c<- §rPower");
+            text.add(Txt.s("geontm.txt.power_3"));
         }
 
         if (!text.isEmpty()) {

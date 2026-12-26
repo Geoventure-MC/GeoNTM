@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geontm.tileentity.network.TileEntityRadioTorchRelay;
 import fr.geoventure.geocore.world.Compat;
@@ -37,8 +38,8 @@ public final class RadioTorchRelay extends RadioTorchBase {
         if (!(level.getBlockEntity(pos) instanceof TileEntityRadioTorchRelay radio)) return null;
 
         List<String> lines = new ArrayList<>();
-        if (radio.channel != null && !radio.channel.isEmpty()) lines.add("&[5636095&]Freq: " + radio.channel);
-        lines.add("&[16733525&]Signal: " + radio.lastState);
+        if (radio.channel != null && !radio.channel.isEmpty()) lines.add(Txt.s("geontm.txt.5636095_freq") + radio.channel);
+        lines.add(Txt.s("geontm.txt.16733525_signal") + radio.lastState);
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, lines);
     }
 }

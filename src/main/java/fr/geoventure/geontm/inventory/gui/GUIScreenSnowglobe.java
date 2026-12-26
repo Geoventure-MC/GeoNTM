@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.generic.BlockSnowglobe.SnowglobeType;
 import fr.geoventure.geontm.sound.ModSounds;
 import fr.geoventure.geontm.tileentity.deco.TileEntitySnowglobe;
@@ -43,17 +44,17 @@ public class GUIScreenSnowglobe extends CompatScreen {
         GuiDraw.fill(graphics, left, top, left + sizeX, top + sizeY, 0xCC003300);
 
         int nextLevel = top + 10;
-        centered(graphics, "Nuclear Tech Commemorative Snowglobe", left, sizeX, nextLevel, 0x00ff00);
+        centered(graphics, Txt.s("geontm.txt.nuclear_tech_commemorative_snowglobe"), left, sizeX, nextLevel, 0x00ff00);
         nextLevel += 10;
 
         SnowglobeType type = snowglobe.type();
-        centered(graphics, type.label, left, sizeX, nextLevel, 0x009900);
+        centered(graphics, Txt.noms(type.label), left, sizeX, nextLevel, 0x009900);
         nextLevel += 20;
 
         if (type.inscription != null) {
-            centered(graphics, "On the bottom is the following inscription:", left, sizeX, nextLevel, 0x00ff00);
+            centered(graphics, Txt.s("geontm.txt.on_the_bottom_is_the_following_inscription"), left, sizeX, nextLevel, 0x00ff00);
             nextLevel += 10;
-            for (String text : autoBreakWithParagraphs(font, type.inscription, 280)) {
+            for (String text : autoBreakWithParagraphs(font, Txt.noms(type.inscription), 280)) {
                 centered(graphics, text, left, sizeX, nextLevel, 0x009900);
                 nextLevel += 10;
             }

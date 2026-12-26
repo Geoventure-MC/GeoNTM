@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.network;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -43,9 +44,9 @@ public class DroneWaypoint extends DroneWaypointBase implements ILookOverlay {
     public ILookOverlay.Data getLookOverlay(Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof TileEntityDroneWaypoint tile)) return null;
         List<String> text = new ArrayList<>();
-        text.add("Waypoint distance: " + tile.height);
+        text.add(Txt.s("geontm.txt.waypoint_distance") + tile.height);
         if (tile.next != null) {
-            text.add("Next waypoint: " + tile.next.getX() + " / " + tile.next.getY() + " / " + tile.next.getZ());
+            text.add(Txt.s("geontm.txt.next_waypoint") + tile.next.getX() + " / " + tile.next.getY() + " / " + tile.next.getZ());
         }
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }

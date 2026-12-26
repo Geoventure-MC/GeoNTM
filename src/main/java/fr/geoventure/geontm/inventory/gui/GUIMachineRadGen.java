@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerMachineRadGen;
 import fr.geoventure.geontm.tileentity.machine.TileEntityMachineRadGen;
 import fr.geoventure.geocore.Ids;
@@ -52,8 +53,8 @@ public class GUIMachineRadGen extends CompatContainerScreen<ContainerMachineRadG
             int remaining = generator.maxProgress[i] - generator.progress[i];
             GuiDraw.tooltip(graphics, font, List.of(
                     Component.translatable("geontm.txt.slot", String.valueOf(i + 1)),
-                    Component.literal(generator.production[i] + "HE/t for"),
-                    Component.literal(remaining + " ticks (" + remaining * 100 / generator.maxProgress[i] + "%)")),
+                    Component.literal(generator.production[i] + Txt.s("geontm.txt.he_t_for")),
+                    Component.literal(remaining + Txt.s("geontm.txt.ticks") + remaining * 100 / generator.maxProgress[i] + "%)")),
                     Optional.empty(), mouseX, mouseY);
             return;
         }

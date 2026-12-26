@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.CompatItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -17,6 +18,6 @@ public class ItemArcElectrodeBurnt extends CompatItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable("geontm.txt.molten", String.valueOf(type.displayName));
+        return Component.translatable("geontm.txt.molten", Txt.nom(type.displayName));
     }
 }

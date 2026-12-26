@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.handler.jei;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.recipes.CrystallizerRecipes;
 import fr.geoventure.geontm.items.machine.ItemFluidIcon;
 import fr.geoventure.geocore.viewer.ViewerType;
@@ -46,7 +47,7 @@ public class CrystallizerRecipeHandler extends JEIUniversalHandler<CrystallizerR
         super.draw(recipe, g, mouseX, mouseY);
         int productivity = (int) (recipe.productivity * 100);
         if (productivity > 0) {
-            text(g, "Effectiveness: +" + Math.min(productivity, 99) + "% per level", 8, 52);
+            text(g, "Effectiveness: +" + Math.min(productivity, 99) + Txt.s("geontm.txt.pct_per_level"), 8, 52);
         }
     }
 }

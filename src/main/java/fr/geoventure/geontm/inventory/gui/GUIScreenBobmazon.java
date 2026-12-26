@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.BobmazonOfferFactory;
 import fr.geoventure.geontm.handler.BobmazonOfferFactory.Offer;
 import fr.geoventure.geontm.items.ModMeleeKitItems;
@@ -78,9 +79,9 @@ public class GUIScreenBobmazon extends CompatScreen {
         }
 
         if (currentPage != 0)
-            buttons.add(new FolderButton(guiLeft + 25 - 18, guiTop + 26 + (27 * 3), 1, "Previous"));
+            buttons.add(new FolderButton(guiLeft + 25 - 18, guiTop + 26 + (27 * 3), 1, Txt.s("geontm.txt.previous")));
         if (currentPage != getPageCount())
-            buttons.add(new FolderButton(guiLeft + 25 + (27 * 4) + 18 + 41, guiTop + 26 + (27 * 3), 2, "Next"));
+            buttons.add(new FolderButton(guiLeft + 25 + (27 * 4) + 18 + 41, guiTop + 26 + (27 * 3), 2, Txt.s("geontm.txt.next")));
     }
 
     @Override
@@ -134,7 +135,7 @@ public class GUIScreenBobmazon extends CompatScreen {
                 (int) ((x + 20) / scale), (int) ((y - 12) / scale), 0xFF404040, false);
         GuiDraw.popMatrix(graphics);
 
-        String price = offer.cost + " Cap";
+        String price = offer.cost + Txt.s("geontm.txt.cap");
         if (offer.cost != 1) price += "s";
         GuiDraw.text(graphics, font, price, x + 62, y - 3, 0xFF404040, false);
 
@@ -142,7 +143,7 @@ public class GUIScreenBobmazon extends CompatScreen {
         GuiDraw.scale(graphics, 0.5F, 0.5F);
         if (!offer.author.isEmpty())
             GuiDraw.text(graphics, font, "- " + offer.author, (x + 20) * 2, (y + 18) * 2, 0xFF222222, false);
-        GuiDraw.text(graphics, font, offer.comment, (x + 20) * 2, (y + 8) * 2, 0xFF222222, false);
+        GuiDraw.text(graphics, font, Txt.noms(offer.comment), (x + 20) * 2, (y + 8) * 2, 0xFF222222, false);
         GuiDraw.popMatrix(graphics);
 
         GuiDraw.item(graphics, offer.requirement.icon(), x + 1, y + 1);

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.sound.ModDoorSounds;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.items.ModItems;
@@ -47,7 +48,7 @@ public class ItemModDefuser extends ItemArmorMod {
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(Component.literal("  ").append(stack.getHoverName()).append(" (Defuses creepers)")
+        tooltip.add(Component.literal("  ").append(stack.getHoverName()).append(Txt.s("geontm.txt.defuses_creepers"))
                 .withStyle(ChatFormatting.YELLOW));
     }
 

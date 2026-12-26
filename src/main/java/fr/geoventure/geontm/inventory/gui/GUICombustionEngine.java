@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
@@ -110,7 +111,7 @@ public class GUICombustionEngine extends CompatContainerScreen<ContainerCombusti
         }
 
         if (GuiUtil.hover(mouseX, mouseY, gl + 79, gt + 13, 35, 15)) {
-            GuiUtil.tooltip(graphics, this.font, GuiUtil.lines("Ignition"), mouseX, mouseY);
+            GuiUtil.tooltip(graphics, this.font, GuiUtil.lines(Txt.s("geontm.txt.ignition")), mouseX, mouseY);
         }
     }
 

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerLaunchPad;
 import fr.geoventure.geontm.items.ModMissileItems;
 import fr.geoventure.geontm.tileentity.bomb.TileEntityLaunchPadBase;
@@ -123,9 +124,9 @@ public class GUILaunchPad extends CompatContainerScreen<ContainerLaunchPad> {
         int colour;
         switch (pad.state) {
             // Alpha is explicit: a modern ARGB colour of 0x00ff00 has alpha 0 and draws nothing.
-            case TileEntityLaunchPadBase.STATE_LOADING -> { text = "Loading..."; colour = 0xFFFF8000; }
-            case TileEntityLaunchPadBase.STATE_READY -> { text = "Ready"; colour = 0xFF00FF00; }
-            default -> { text = "Not ready"; colour = 0xFFFF0000; }
+            case TileEntityLaunchPadBase.STATE_LOADING -> { text = Txt.s("geontm.txt.loading_2"); colour = 0xFFFF8000; }
+            case TileEntityLaunchPadBase.STATE_READY -> { text = Txt.s("geontm.txt.ready"); colour = 0xFF00FF00; }
+            default -> { text = Txt.s("geontm.txt.not_ready"); colour = 0xFFFF0000; }
         }
         // The readier the pad, the bigger the word: upstream makes the scale part of the signal.
         float scale = switch (pad.state) {

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.weapon;
 
+import fr.geoventure.geontm.util.Txt;
 import java.util.Set;
 
 import fr.geoventure.geontm.api.registry.NamedRegistry;
@@ -438,7 +439,7 @@ public class ItemCustomMissilePart extends CompatItem {
         if (DESCRIBE.invoker().describe(this, tooltip::add)) return;
 
         if (this.title != null) {
-            tooltip.add(Component.literal("\"" + this.title + "\"").withStyle(ChatFormatting.DARK_PURPLE));
+            tooltip.add(Component.literal("\"").append(Txt.nom(this.title)).append("\"").withStyle(ChatFormatting.DARK_PURPLE));
         }
 
         if (this.type != null && this.attributes != null) {
@@ -483,7 +484,7 @@ public class ItemCustomMissilePart extends CompatItem {
                                   .append(" " + this.author).withStyle(ChatFormatting.WHITE));
         }
         if (this.witty != null) {
-            tooltip.add(Component.literal("   \"" + this.witty + "\"")
+            tooltip.add(Component.literal("   \"").append(Txt.nom(this.witty)).append("\"")
                                   .withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
         }
     }

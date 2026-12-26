@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.special;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.Protection;
 import fr.geoventure.geontm.api.energymk2.IBatteryItem;
 import fr.geoventure.geontm.blocks.ModBlocks;
@@ -160,7 +161,7 @@ public class ItemGlitch extends CompatItem implements IBatteryItem {
     }
 
     protected static void say(Player player, String text) {
-        player.sendSystemMessage(Component.literal(text));
+        player.sendSystemMessage(Txt.nom(text));
     }
 
     @Override

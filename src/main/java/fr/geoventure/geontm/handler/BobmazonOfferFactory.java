@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.handler;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.DecoCrateDeclarations;
 import fr.geoventure.geontm.blocks.generic.BlockPlushie;
 import fr.geoventure.geontm.blocks.generic.BlockSnowglobe;
@@ -82,7 +83,7 @@ public final class BobmazonOfferFactory {
     }
 
     private static ItemStack named(ItemStack stack, String name) {
-        if (!stack.isEmpty()) ItemStacks.setCustomName(stack, Component.literal(name));
+        if (!stack.isEmpty()) ItemStacks.setCustomName(stack, Txt.nom(name));
         return stack;
     }
 

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.DamageEvents;
@@ -27,14 +28,14 @@ public class ItemModCharm extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.AQUA, "You feel blessed."));
+        tooltip.add(coloured(ChatFormatting.AQUA, Txt.s("geontm.txt.you_feel_blessed")));
         if (!meteor) {
-            tooltip.add(coloured(ChatFormatting.AQUA, "Diverts meteors away from the player."));
-            tooltip.add(coloured(ChatFormatting.AQUA, "Meteors no longer destroy blocks."));
-            tooltip.add(coloured(ChatFormatting.AQUA, "Halves broadcaster damage"));
+            tooltip.add(coloured(ChatFormatting.AQUA, Txt.s("geontm.txt.diverts_meteors_away_from_the_player")));
+            tooltip.add(coloured(ChatFormatting.AQUA, Txt.s("geontm.txt.meteors_no_longer_destroy_blocks")));
+            tooltip.add(coloured(ChatFormatting.AQUA, Txt.s("geontm.txt.halves_broadcaster_damage")));
         } else {
-            tooltip.add(coloured(ChatFormatting.AQUA, "Disables meteorite spawning."));
-            tooltip.add(coloured(ChatFormatting.AQUA, "Negates broadcaster damage"));
+            tooltip.add(coloured(ChatFormatting.AQUA, Txt.s("geontm.txt.disables_meteorite_spawning")));
+            tooltip.add(coloured(ChatFormatting.AQUA, Txt.s("geontm.txt.negates_broadcaster_damage")));
         }
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }

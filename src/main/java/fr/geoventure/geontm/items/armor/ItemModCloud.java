@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.interfaces.IArmorModDash;
 import fr.geoventure.geocore.world.ArmorSlot;
@@ -22,7 +23,7 @@ public class ItemModCloud extends ItemArmorMod implements IArmorModDash {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(ChatFormatting.WHITE, "Grants horizontal dashes"));
+        tooltip.add(coloured(ChatFormatting.WHITE, Txt.s("geontm.txt.grants_horizontal_dashes")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }

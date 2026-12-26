@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.inventory.container.RadioAutocalMenu;
@@ -51,7 +52,7 @@ public final class RadioAutocalScreen extends CompatContainerScreen<RadioAutocal
             String line = autocal.history[i];
             if (line == null || line.isEmpty()) continue;
             // 1.7 draws each line unscaled at (7, 73 + i*10) (long lines run past the panel, as in 1.7).
-            GuiDraw.text(graphics, font, line, 7, 73 + i * 10, textColor, false);
+            GuiDraw.text(graphics, font, Txt.ligne(line, "Buffer: "), 7, 73 + i * 10, textColor, false);
         }
     }
 
@@ -130,14 +131,28 @@ public final class RadioAutocalScreen extends CompatContainerScreen<RadioAutocal
         }
     }
 
+    /** The documentation in the player's language when the pack has {@code autocal/<language>.md}, else 1.7's text. */
+    private static String documentation() {
+        Minecraft minecraft = Minecraft.getInstance();
+        var translated = minecraft.getResourceManager().getResource(
+                Ids.of("geontm", "autocal/" + minecraft.options.languageCode + ".md"));
+        if (translated.isPresent()) {
+            try (var in = translated.get().open()) {
+                return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            } catch (java.io.IOException exception) {
+                Constants.LOG.warn("Couldn't read the translated AUTOCAL documentation", exception);
+            }
+        }
+        return String.join(System.lineSeparator(), DOCS) + System.lineSeparator();
+    }
+
     private void openDocumentation() {
         try {
             Path folder = uploadFolder();
             Files.createDirectories(folder);
             Path documentation = folder.resolve("documentation_v1.1.md"); // 1.7 file name
             if (!Files.exists(documentation)) {
-                Files.write(documentation, (String.join(System.lineSeparator(), DOCS) + System.lineSeparator())
-                        .getBytes(StandardCharsets.US_ASCII));
+                Files.write(documentation, documentation().getBytes(StandardCharsets.UTF_8));
             }
             Desktop.getDesktop().browse(documentation.toUri());
         } catch (Throwable exception) {

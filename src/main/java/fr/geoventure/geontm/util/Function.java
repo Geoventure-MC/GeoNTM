@@ -99,21 +99,21 @@ public abstract class Function {
         public FunctionLogarithmic(double level) { super(level); this.withOff(1D); }
         @Override public double effonix(double x) { return Math.log10(getX(x)) * level; }
         @Override public String getLabelForFuel() { return "log10(" + getXName(false) + ") * " + String.format(Locale.US, "%,.1f", this.level); }
-        @Override public String getDangerFromFuel() { return ChatFormatting.YELLOW + "MEDIUM / LOGARITHMIC"; }
+        @Override public String getDangerFromFuel() { return ChatFormatting.YELLOW + Txt.s("geontm.txt.medium_logarithmic"); }
     }
 
     public static class FunctionPassive extends FunctionSingleArg {
         public FunctionPassive(double level) { super(level); }
         @Override public double effonix(double x) { return this.level; }
         @Override public String getLabelForFuel() { return String.format(Locale.US, "%,.1f", this.level); }
-        @Override public String getDangerFromFuel() { return ChatFormatting.DARK_GREEN + "SAFE / PASSIVE"; }
+        @Override public String getDangerFromFuel() { return ChatFormatting.DARK_GREEN + Txt.s("geontm.txt.safe_passive"); }
     }
 
     public static class FunctionSqrt extends FunctionSingleArg {
         public FunctionSqrt(double level) { super(level); }
         @Override public double effonix(double x) { return Function.sqrt(getX(x)) * this.level; }
         @Override public String getLabelForFuel() { return "sqrt(" + getXName(false) + ") * " + String.format(Locale.US, "%,.3f", this.level); }
-        @Override public String getDangerFromFuel() { return ChatFormatting.YELLOW + "MEDIUM / SQUARE ROOT"; }
+        @Override public String getDangerFromFuel() { return ChatFormatting.YELLOW + Txt.s("geontm.txt.medium_square_root"); }
     }
 
     public static class FunctionSqrtFalling extends FunctionSqrt {
@@ -127,7 +127,7 @@ public abstract class Function {
         public FunctionLinear(double level) { super(level); }
         @Override public double effonix(double x) { return getX(x) * this.level; }
         @Override public String getLabelForFuel() { return getXName(true) + " * " + String.format(Locale.US, "%,.1f", this.level); }
-        @Override public String getDangerFromFuel() { return ChatFormatting.RED + "DANGEROUS / LINEAR"; }
+        @Override public String getDangerFromFuel() { return ChatFormatting.RED + Txt.s("geontm.txt.dangerous_linear"); }
     }
 
     public static class FunctionQuadratic extends FunctionDoubleArg {
@@ -138,6 +138,6 @@ public abstract class Function {
             return getXName(true) + "\u00b2 * " + String.format(Locale.US, "%,.1f", this.level)
                     + (vOff != 0 ? (" + " + String.format(Locale.US, "%,.1f", vOff)) : "");
         }
-        @Override public String getDangerFromFuel() { return ChatFormatting.RED + "DANGEROUS / QUADRATIC"; }
+        @Override public String getDangerFromFuel() { return ChatFormatting.RED + Txt.s("geontm.txt.dangerous_quadratic"); }
     }
 }

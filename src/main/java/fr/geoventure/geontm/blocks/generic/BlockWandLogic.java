@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.generic;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.api.block.IToolable;
 import fr.geoventure.geontm.blocks.ModDungeonBlocks;
@@ -135,15 +136,15 @@ public class BlockWandLogic extends CompatBlock implements TickingBlock, ILookOv
         if (!(level.getBlockEntity(pos) instanceof TileEntityWandLogic logic)) return null;
 
         List<String> text = new ArrayList<>();
-        text.add("Action: " + logic.actionID);
-        text.add("Condition: " + logic.conditionID);
-        text.add("Interaction: " + (logic.interactionID != null ? logic.interactionID : "None"));
+        text.add(Txt.s("geontm.txt.action") + logic.actionID);
+        text.add(Txt.s("geontm.txt.condition") + logic.conditionID);
+        text.add(Txt.s("geontm.txt.interaction") + (logic.interactionID != null ? logic.interactionID : Txt.s("geontm.txt.none_2")));
 
         String block;
         if (logic.disguise != null && !logic.disguise.isAir()) block = logic.disguise.getBlock().getName().getString();
-        else block = "None";
+        else block = Txt.s("geontm.txt.none_2");
 
-        text.add("Disguise Block: " + block);
+        text.add(Txt.s("geontm.txt.disguise_block") + block);
 
         return new Data(getName().getString(), 0xffff00, 0x404000, text);
     }

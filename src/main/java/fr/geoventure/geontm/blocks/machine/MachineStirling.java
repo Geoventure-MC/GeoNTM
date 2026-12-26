@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.ForgeDirection;
 import fr.geoventure.geontm.blocks.ITooltipProvider;
 import fr.geoventure.geontm.api.energymk2.IEnergyConnectorBlock;
@@ -143,7 +144,7 @@ public class MachineStirling extends BlockMultiblockMachine implements IEnergyCo
             if (percent > 1D) color = 0xff0000;
             text.add("&[" + color + "&]" + ((stirling.heat * 1000 / maxHeat) / 10D) + "%");
             if (stirling.heat > maxHeat) text.add("&[0xff0000&]! ! ! OVERSPEED ! ! !");
-            if (!stirling.hasCog) text.add("&[0xff0000&]Gear missing!");
+            if (!stirling.hasCog) text.add(Txt.s("geontm.txt.0xff0000_gear_missing"));
         }
         return new ILookOverlay.Data(getName().getString(), 0xffff00, 0x404000, text);
     }

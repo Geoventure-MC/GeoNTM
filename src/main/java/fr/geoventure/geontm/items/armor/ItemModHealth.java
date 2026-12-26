@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.ArmorSlot;
 import fr.geoventure.geocore.world.Attributes;
@@ -38,7 +39,7 @@ public class ItemModHealth extends ItemArmorMod {
         tooltip.add(coloured(colour(), "+" + amount() + " health"));
         tooltip.add(Component.empty());
         if (nostalgia) {
-            tooltip.add(coloured(ChatFormatting.DARK_GRAY, "Nostalgia"));
+            tooltip.add(coloured(ChatFormatting.DARK_GRAY, Txt.s("geontm.txt.nostalgia")));
             tooltip.add(Component.empty());
         }
         super.appendCompatHoverText(stack, context, tooltip, flag);

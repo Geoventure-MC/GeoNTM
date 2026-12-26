@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.client.render;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.Constants;
 import fr.geoventure.geontm.blocks.machine.rbmk.RBMKMiniPanelBase;
 import fr.geoventure.geontm.client.model.WavefrontObj;
@@ -62,7 +63,8 @@ public final class RBMKTerminalRenderer extends GemBER<BlockEntityRBMKTerminal, 
 
         state.caret = ScreenRBMKTerminal.editing(terminal);
         for (int i = 0; i < LINES; i++) {
-            String label = i == 0 ? ScreenRBMKTerminal.workingLine(terminal) : terminal.history[i - 1];
+            String label = i == 0 ? ScreenRBMKTerminal.workingLine(terminal) : terminal.history[i - 1] == null ? null
+                    : Txt.ligne(terminal.history[i - 1], "Set channel to ", "Repeating signal on ", "Sent signal on ");
             state.label[i] = label == null ? "" : label;
         }
     }

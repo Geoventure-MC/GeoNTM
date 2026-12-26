@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.DamageEvents;
@@ -35,14 +36,14 @@ public class ItemModBathwater extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(coloured(colour(), "Inflicts poison on the attacker"));
+        tooltip.add(coloured(colour(), Txt.s("geontm.txt.inflicts_poison_on_the_attacker")));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
-        tooltip.add(modLine(colour(), stack, " (Poisons attackers)"));
+        tooltip.add(modLine(colour(), stack, Txt.s("geontm.txt.poisons_attackers")));
     }
 
     @Override

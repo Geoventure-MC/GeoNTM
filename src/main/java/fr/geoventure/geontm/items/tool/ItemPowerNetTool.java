@@ -59,13 +59,13 @@ public class ItemPowerNetTool extends CompatItem {
         NodeNetwork<CableData> net = PowerGraph.get(server).networkAt(pos.asLong());
         if (net != null) {
             String id = Integer.toHexString(net.hashCode());
-            say(player, "Start of diagnostic for network " + id, ChatFormatting.GOLD);
-            say(player, "Links: " + net.size(), ChatFormatting.YELLOW);
+            say(player, Component.translatable("geontm.txt.start_of_diagnostic_for_network", String.valueOf(id)), ChatFormatting.GOLD);
+            say(player, Component.translatable("geontm.txt.links", String.valueOf(net.size())), ChatFormatting.YELLOW);
             PortNet<CableData> last = net.portNet;
-            say(player, "Providers: " + (last == null ? 0 : last.providerEntries.size()), ChatFormatting.YELLOW);
-            say(player, "Receivers: " + (last == null ? 0 : last.receiverEntries.size()), ChatFormatting.YELLOW);
-            say(player, "Last flow: " + BobMathUtil.format(net.tracker) + " HE/t", ChatFormatting.YELLOW);
-            say(player, "End of diagnostic for network " + id, ChatFormatting.GOLD);
+            say(player, Component.translatable("geontm.txt.providers", String.valueOf(last == null ? 0 : last.providerEntries.size())), ChatFormatting.YELLOW);
+            say(player, Component.translatable("geontm.txt.receivers", String.valueOf(last == null ? 0 : last.receiverEntries.size())), ChatFormatting.YELLOW);
+            say(player, Component.translatable("geontm.txt.last_flow_he_t", String.valueOf(BobMathUtil.format(net.tracker))), ChatFormatting.YELLOW);
+            say(player, Component.translatable("geontm.txt.end_of_diagnostic_for_network", String.valueOf(id)), ChatFormatting.GOLD);
             Set<Long> links = new LinkedHashSet<>();
             for (var node : net.nodes) links.add(node.posKey);
             for (var segment : net.segments) for (int i = 0; i < segment.cellCount(); i++) links.add(segment.cellAt(i));
@@ -79,13 +79,13 @@ public class ItemPowerNetTool extends CompatItem {
                         link.getZ() + 0.5, data, radius);
             }
         } else {
-            say(player, "Error: No network found!", ChatFormatting.RED);
+            say(player, Component.translatable("geontm.txt.error_no_network_found"), ChatFormatting.RED);
         }
         return InteractionResult.SUCCESS;
     }
 
-    protected static void say(Player player, String text, ChatFormatting color) {
-        player.sendSystemMessage(Component.literal(text).withStyle(color));
+    protected static void say(Player player, Component text, ChatFormatting color) {
+        player.sendSystemMessage(text.copy().withStyle(color));
     }
 
     @Override

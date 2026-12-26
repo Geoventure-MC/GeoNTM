@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerPneumoStorageExporter;
 import fr.geoventure.geontm.tileentity.network.pneumatic.TileEntityPneumoStorageExporter;
 import fr.geoventure.geocore.Ids;
@@ -53,26 +54,26 @@ public class GUIPneumoStorageExporter extends PneumaticScreenBase<ContainerPneum
         if (exporter == null) return;
 
         drawCustomInfoStat(graphics, mouseX, mouseY, 142, 16, 18, 18,
-                "Request mode: " + ChatFormatting.YELLOW + (exporter.continuousRequest ? "Continuous" : "By request"));
+                Txt.s("geontm.txt.request_mode") + ChatFormatting.YELLOW + (exporter.continuousRequest ? Txt.s("geontm.txt.continuous") : Txt.s("geontm.txt.by_request")));
 
-        drawCustomInfoStat(graphics, mouseX, mouseY, 142, 34, 18, 18, "Request type: " + ChatFormatting.YELLOW + (
-                exporter.requestMode == TileEntityPneumoStorageExporter.MODE_AS_MUCH_AS_POSSIBLE ? "As much as possible"
-                        : exporter.requestMode == TileEntityPneumoStorageExporter.MODE_FULL_STACK ? "Only full stacks"
-                        : "Only full requests"));
+        drawCustomInfoStat(graphics, mouseX, mouseY, 142, 34, 18, 18, Txt.s("geontm.txt.request_type") + ChatFormatting.YELLOW + (
+                exporter.requestMode == TileEntityPneumoStorageExporter.MODE_AS_MUCH_AS_POSSIBLE ? Txt.s("geontm.txt.as_much_as_possible")
+                        : exporter.requestMode == TileEntityPneumoStorageExporter.MODE_FULL_STACK ? Txt.s("geontm.txt.only_full_stacks")
+                        : Txt.s("geontm.txt.only_full_requests")));
 
         if (exporter.rorConfiguredMode) {
             String[] label = new String[10];
-            label[0] = "Filter type: " + ChatFormatting.YELLOW + "RoR configured";
+            label[0] = Txt.s("geontm.txt.filter_type") + ChatFormatting.YELLOW + Txt.s("geontm.txt.ror_configured");
             for (int i = 0; i < 9; i++) {
                 ItemStack filter = exporter.rorFilters[i];
                 boolean hasFilter = !filter.isEmpty() && filter.getCount() > 0;
-                label[i + 1] = "Slot " + (i + 1) + ": " + (!hasFilter ? "None"
+                label[i + 1] = Txt.s("geontm.txt.slot_2") + (i + 1) + ": " + (!hasFilter ? Txt.s("geontm.txt.none_2")
                         : (filter.getHoverName().getString() + " x" + filter.getCount()));
             }
             drawCustomInfoStat(graphics, mouseX, mouseY, 142, 52, 18, 18, label);
         } else {
             drawCustomInfoStat(graphics, mouseX, mouseY, 142, 52, 18, 18,
-                    "Filter type: " + ChatFormatting.YELLOW + "Manually configured");
+                    Txt.s("geontm.txt.filter_type") + ChatFormatting.YELLOW + Txt.s("geontm.txt.manually_configured"));
         }
     }
 

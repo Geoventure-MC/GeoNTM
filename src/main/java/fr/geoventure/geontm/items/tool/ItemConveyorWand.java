@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.tool;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.items.ModDataComponents;
 import fr.geoventure.geontm.interfaces.IItemLookOverlay;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
@@ -95,7 +96,7 @@ public class ItemConveyorWand extends CompatItem implements IItemLookOverlay {
         if (!(state.getBlock() instanceof BlockConveyorBase)) return null;
 
         return new ILookOverlay.Data(state.getBlock().getName().getString(), 0xffff00, 0x404000,
-                List.of("Break whole conveyor line"));
+                List.of(Txt.s("geontm.txt.break_whole_conveyor_line")));
     }
 
     // --- the pending run: 1.7's x/y/z/side/count stack NBT, prefixed inside the persistent-data compound ---

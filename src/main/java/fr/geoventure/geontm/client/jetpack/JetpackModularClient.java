@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.client.jetpack;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.client.GeoNtmKeybindsClient;
 import fr.geoventure.geontm.config.ClientConfig;
 import fr.geoventure.geontm.entity.EntityHbmProps;
@@ -193,15 +194,15 @@ public final class JetpackModularClient {
 
         Vec3 vec = new Vec3(player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo);
 
-        String enabledDisabled = enabled ? "Jetpack Enabled" : "Jetpack Disabled";
+        String enabledDisabled = enabled ? Txt.s("geontm.txt.jetpack_enabled") : Txt.s("geontm.txt.jetpack_disabled");
 
-        String speed = "Speed:";
+        String speed = Txt.s("geontm.txt.speed");
         String vel = ((int) Math.round(vec.length() * 20 * 100)) / 100D + "";
         if (vel.charAt(vel.length() - 3) != '.') vel += "0";
         int velOffset = vel.length() < 5 ? 12 : vel.length() < 6 ? 6 : 0;
         vel += " m/s";
 
-        String availableModes = "Jetpack Modes";
+        String availableModes = Txt.s("geontm.txt.jetpack_modes");
         String cycleKeybind = keyName(GeoNtmKeybindsClient.cycleJetpackKey);
 
         GuiDraw.text(graphics, font, toggleKeybind, x + inset, y + yOff, colorFont, true);

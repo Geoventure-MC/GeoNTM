@@ -117,8 +117,8 @@ public class ItemToolBox extends CompatItem implements ModelState {
         }
 
         if (extraToolboxes > 0) {
-            player.sendSystemMessage(Component.literal(extraToolboxes == 1 ? "You can't toolbox a toolbox... "
-                    : "You can't toolbox a toolbox... (x" + extraToolboxes + ")").withStyle(ChatFormatting.RED));
+            player.sendSystemMessage((extraToolboxes == 1 ? Component.translatable("geontm.txt.you_can_t_toolbox_a_toolbox")
+                    : Component.translatable("geontm.txt.you_can_t_toolbox_a_toolbox_x", String.valueOf(extraToolboxes))).withStyle(ChatFormatting.RED));
         }
 
         // Move stacks around inside the box, mostly shifts rows to other rows and shifts the top row to the hotbar.

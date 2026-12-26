@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.generic;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.interfaces.IControlReceiver;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geontm.items.LegacyMeta;
@@ -121,13 +122,13 @@ public class BlockWandJigsaw extends CompatBlock implements TickingBlock, ILookO
 
         List<String> text = new ArrayList<>();
 
-        text.add(ChatFormatting.GRAY + "Target pool: " + ChatFormatting.RESET + jigsaw.pool);
-        text.add(ChatFormatting.GRAY + "Name: " + ChatFormatting.RESET + jigsaw.name);
-        text.add(ChatFormatting.GRAY + "Target name: " + ChatFormatting.RESET + jigsaw.target);
-        text.add(ChatFormatting.GRAY + "Turns into: " + ChatFormatting.RESET + BuiltInRegistries.BLOCK.getKey(jigsaw.replaceState.getBlock()));
-        text.add(ChatFormatting.GRAY + "   with meta: " + ChatFormatting.RESET + jigsaw.replaceMeta);
-        text.add(ChatFormatting.GRAY + "Selection/Placement priority: " + ChatFormatting.RESET + jigsaw.selectionPriority + "/" + jigsaw.placementPriority);
-        text.add(ChatFormatting.GRAY + "Joint type: " + ChatFormatting.RESET + (jigsaw.isRollable ? "Rollable" : "Aligned"));
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.target_pool") + ChatFormatting.RESET + jigsaw.pool);
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.name_2") + ChatFormatting.RESET + jigsaw.name);
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.target_name") + ChatFormatting.RESET + jigsaw.target);
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.turns_into") + ChatFormatting.RESET + BuiltInRegistries.BLOCK.getKey(jigsaw.replaceState.getBlock()));
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.with_meta") + ChatFormatting.RESET + jigsaw.replaceMeta);
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.selection_placement_priority") + ChatFormatting.RESET + jigsaw.selectionPriority + "/" + jigsaw.placementPriority);
+        text.add(ChatFormatting.GRAY + Txt.s("geontm.txt.joint_type") + ChatFormatting.RESET + (jigsaw.isRollable ? Txt.s("geontm.txt.rollable") : Txt.s("geontm.txt.aligned")));
 
         return new Data(getName().getString(), 0xffff00, 0x404000, text);
     }

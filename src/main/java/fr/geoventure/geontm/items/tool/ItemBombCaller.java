@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.tool;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.entity.logic.BomberPayload;
 import fr.geoventure.geontm.entity.logic.EntityBomber;
 import fr.geoventure.geontm.sound.ModSounds;
@@ -58,7 +59,7 @@ public class ItemBombCaller extends CompatItem {
 
     public ItemBombCaller(Properties properties, Type type) {
         // 1.7 hasEffect: the atomic and later designators glint
-        this(properties, type.payload(), "Type: " + type.label, type.ordinal() >= 4);
+        this(properties, type.payload(), type.label, type.ordinal() >= 4);
     }
 
     /** A designator for {@code payload}; {@code label} is its second tooltip line. */
@@ -81,7 +82,7 @@ public class ItemBombCaller extends CompatItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
         tooltip.add(Component.translatable("geontm.txt.aim_click_to_call_an_airstrike"));
-        tooltip.add(Component.literal(label));
+        tooltip.add(Component.translatable("geontm.txt.type_2").append(Txt.nom(label)));
     }
 
     @Override
@@ -102,7 +103,7 @@ public class ItemBombCaller extends CompatItem {
                 EntityBomber bomber = called.create(server, pos.getX(), pos.getY(), pos.getZ());
                 bomber.addToLevel(); // 1.7: WorldUtil.loadAndSpawnEntityInWorld
             });
-            player.sendSystemMessage(Component.literal(message));
+            player.sendSystemMessage(Txt.nom(message));
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BLEEP.get(),
                     SoundSource.PLAYERS, 1.0F, 1.0F);
         }

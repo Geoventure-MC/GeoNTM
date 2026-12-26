@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.blocks.multiblock.BlockMultiblockMachine;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import net.minecraft.core.BlockPos;
@@ -48,7 +49,7 @@ public class MachineIGenerator extends BlockMultiblockMachine implements ILookOv
 
     @Override
     public ILookOverlay.Data getLookOverlay(Level level, BlockPos pos, Player player) {
-        return new ILookOverlay.Data("Industrial Generator Memorial", 0xff8000, 0x804000,
-                List.of("In memory of all that we have lost"));
+        return new ILookOverlay.Data(Txt.s("geontm.txt.industrial_generator_memorial"), 0xff8000, 0x804000,
+                List.of(Txt.s("geontm.txt.in_memory_of_all_that_we_have_lost")));
     }
 }

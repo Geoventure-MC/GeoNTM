@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.tool;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.CompatSwordItem;
 import fr.geoventure.geocore.world.CompatTooltipContext;
 import fr.geoventure.geocore.world.ToolTier;
@@ -26,6 +27,6 @@ public class ModSword extends CompatSwordItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        for (String line : lore) list.add(Component.literal(line));
+        for (String line : lore) list.add(Txt.nom(line));
     }
 }

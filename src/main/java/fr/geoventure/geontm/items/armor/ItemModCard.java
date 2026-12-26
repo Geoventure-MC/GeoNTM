@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.armor;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.handler.ArmorModEvents;
 import fr.geoventure.geontm.handler.ArmorModHandler;
 import fr.geoventure.geontm.items.ModArmorModItems;
@@ -33,11 +34,11 @@ public class ItemModCard extends ItemArmorMod {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         if (!queen) {
-            tooltip.add(coloured(ChatFormatting.RED, "Top of the line!"));
-            tooltip.add(coloured(ChatFormatting.RED, "Guns now have a 33% chance to not consume ammo."));
+            tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.top_of_the_line")));
+            tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.guns_now_have_a_33pct_chance_to_not_consume")));
         } else {
-            tooltip.add(coloured(ChatFormatting.RED, "Power!"));
-            tooltip.add(coloured(ChatFormatting.RED, "Adds a 33% chance to tank damage with no cap."));
+            tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.power_4")));
+            tooltip.add(coloured(ChatFormatting.RED, Txt.s("geontm.txt.adds_a_33pct_chance_to_tank_damage_with_no_c")));
         }
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);

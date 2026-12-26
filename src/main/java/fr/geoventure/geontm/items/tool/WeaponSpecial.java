@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.items.tool;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.world.Protection;
 import fr.geoventure.geocore.world.Explosions;
 import fr.geoventure.geontm.entity.projectile.EntityRubble;
@@ -227,7 +228,7 @@ public class WeaponSpecial extends CompatSwordItem {
                 }
             }
             case SHIMMER_AXE -> list.add(Component.literal(MainRegistry.polaroidID == 11
-                    ? "shim's toolbox does an e-x-p-a-n-d" : "Timber!"));
+                    ? Txt.s("geontm.txt.shim_s_toolbox_does_an_e_x_p_a_n_d") : Txt.s("geontm.txt.timber")));
             case WRENCH_FLIPPED -> list.add(Component.translatable("geontm.txt.wrench_2_the_wrenchening"));
             case MEMESPOON -> {
                 list.add(Component.translatable("geontm.txt.level_10_shovel").withStyle(ChatFormatting.DARK_GRAY));

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.MenuRBMKControlAuto;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geontm.tileentity.machine.rbmk.BlockEntityRBMKControl;
@@ -60,7 +61,7 @@ public final class ScreenRBMKControlAuto extends RBMKContainerScreen<MenuRBMKCon
         BlockEntityRBMKControlAuto control = menu.blockEntity();
         if (control == null) return;
         if (region(58, 26, 28, 19, mouseX, mouseY)) {
-            String function = switch (control.function) { case LINEAR -> "Linear"; case QUAD_UP -> "Quadratic"; case QUAD_DOWN -> "Inverse Quadratic"; };
+            String function = switch (control.function) { case LINEAR -> Txt.s("geontm.txt.linear"); case QUAD_UP -> Txt.s("geontm.txt.quadratic"); case QUAD_DOWN -> Txt.s("geontm.txt.inverse_quadratic"); };
             tooltip(graphics, List.of(Component.translatable("geontm.txt.function", String.valueOf(function))), mouseX, mouseY);
         } else if (control.isPowered() && region(136, 21, 16, 16, mouseX, mouseY)) {
             tooltip(graphics, List.of(Component.literal(BobMathUtil.getShortNumber(control.power) + " / " + BobMathUtil.getShortNumber(BlockEntityRBMKControl.maxPower) + "HE")), mouseX, mouseY);
@@ -77,7 +78,7 @@ public final class ScreenRBMKControlAuto extends RBMKContainerScreen<MenuRBMKCon
         } else if (region(28, 70, 30, 10, mouseX, mouseY)) {
             tooltip(graphics, List.of(Component.translatable("geontm.txt.save_parameters")), mouseX, mouseY);
         } else for (int i = 0; i < 3; i++) if (region(61, 48 + i * 11, 22, 10, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal(i == 0 ? "Select linear interpolation" : i == 1 ? "Select quadratic interpolation" : "Select inverse quadratic interpolation")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.literal(i == 0 ? Txt.s("geontm.txt.select_linear_interpolation") : i == 1 ? Txt.s("geontm.txt.select_quadratic_interpolation") : Txt.s("geontm.txt.select_inverse_quadratic_interpolation"))), mouseX, mouseY);
             return;
         }
     }

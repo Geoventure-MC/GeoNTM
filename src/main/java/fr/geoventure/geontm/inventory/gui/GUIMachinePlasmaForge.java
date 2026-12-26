@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerMachinePlasmaForge;
 import fr.geoventure.geontm.inventory.fluid.tank.FluidTankNTM;
 import fr.geoventure.geontm.inventory.recipes.PlasmaForgeRecipe;
@@ -179,7 +180,7 @@ public class GUIMachinePlasmaForge extends CompatContainerScreen<ContainerMachin
                                     int mouseX, int mouseY) {
         List<ItemStack> boosters = forge.getBoosterDisplayStacks();
         if (boosters.isEmpty()) return;
-        GuiUtil.cycledStackText(graphics, font, width, height, "Booster Isotope:", boosters, mouseX, mouseY);
+        GuiUtil.cycledStackText(graphics, font, width, height, Txt.s("geontm.txt.booster_isotope"), boosters, mouseX, mouseY);
     }
 
     @Override

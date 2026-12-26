@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.module;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.data.Tags;
 import fr.geoventure.geontm.items.ItemFamily;
 import fr.geoventure.geontm.items.ModEntityItems;
@@ -159,10 +160,10 @@ public final class ModulePatternMatcher {
     }
 
     public static String getLabel(String mode) {
-        if (MODE_EXACT.equals(mode)) return "Item and meta match";
-        if (MODE_WILDCARD.equals(mode)) return "Item matches";
-        if (MODE_BEDROCK.equals(mode)) return "Item and bedrock grade match";
-        return "Ore dict key matches: " + mode;
+        if (MODE_EXACT.equals(mode)) return Txt.s("geontm.txt.item_and_meta_match");
+        if (MODE_WILDCARD.equals(mode)) return Txt.s("geontm.txt.item_matches");
+        if (MODE_BEDROCK.equals(mode)) return Txt.s("geontm.txt.item_and_bedrock_grade_match");
+        return Txt.s("geontm.txt.ore_dict_key_matches") + mode;
     }
 
     private static boolean isBedrockOre(ItemStack stack) {

@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.lib.Library;
 import fr.geoventure.geontm.inventory.container.ContainerPneumoStorageAccess;
 import fr.geoventure.geontm.inventory.container.ContainerPneumoStorageAccess.ClickOp;
@@ -98,7 +99,7 @@ public class GUIPneumoStorageAccess extends PneumaticScreenBase<ContainerPneumoS
     }
 
     protected static String onOff(boolean on) {
-        return on ? ChatFormatting.GREEN + "ON" : ChatFormatting.RED + "OFF";
+        return on ? ChatFormatting.GREEN + Txt.s("geontm.txt.on") : ChatFormatting.RED + Txt.s("geontm.txt.off");
     }
 
     @Override
@@ -148,12 +149,12 @@ public class GUIPneumoStorageAccess extends PneumaticScreenBase<ContainerPneumoS
     @Override
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         extractTotals(graphics);
-        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 7, 18, 18, "Sorting: " + ChatFormatting.YELLOW + "Amount");
-        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 25, 18, 18, "Sorting: " + ChatFormatting.YELLOW + "Item ID");
-        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 43, 18, 18, "Sorting: " + ChatFormatting.YELLOW + "Name");
-        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 61, 18, 18, "Sorting: " + ChatFormatting.YELLOW + "Internal Name");
-        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 79, 18, 18, "Focus search by default: " + onOff(startFocussed));
-        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 97, 18, 18, "Include tooltips in search: " + onOff(detailedSearch));
+        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 7, 18, 18, Txt.s("geontm.txt.sorting") + ChatFormatting.YELLOW + Txt.s("geontm.txt.amount"));
+        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 25, 18, 18, Txt.s("geontm.txt.sorting") + ChatFormatting.YELLOW + Txt.s("geontm.txt.item_id"));
+        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 43, 18, 18, Txt.s("geontm.txt.sorting") + ChatFormatting.YELLOW + Txt.s("geontm.txt.name_4"));
+        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 61, 18, 18, Txt.s("geontm.txt.sorting") + ChatFormatting.YELLOW + Txt.s("geontm.txt.internal_name"));
+        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 79, 18, 18, Txt.s("geontm.txt.focus_search_by_default") + onOff(startFocussed));
+        drawCustomInfoStat(graphics, mouseX, mouseY, 7, 97, 18, 18, Txt.s("geontm.txt.include_tooltips_in_search") + onOff(detailedSearch));
     }
 
     protected int scrollKnobY() {

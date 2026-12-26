@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.blocks.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geontm.interfaces.ILookOverlay;
 import fr.geoventure.geontm.api.fluidmk2.IFluidConnectorBlockMK2;
@@ -60,7 +61,7 @@ public class MachineTeleporter extends CompatBlock implements TickingBlock, ILoo
 
         var target = tele.target;
         if (target == null) {
-            text.add(ChatFormatting.RED + "No destination set!");
+            text.add(ChatFormatting.RED + Txt.s("geontm.txt.no_destination_set"));
         } else {
             text.add((tele.power >= TileEntityMachineTeleporter.consumption ? ChatFormatting.GREEN : ChatFormatting.RED)
                     + String.format(Locale.US, "%,d", tele.power) + " / "
@@ -69,7 +70,7 @@ public class MachineTeleporter extends CompatBlock implements TickingBlock, ILoo
             if (tank != null && !level.dimension().equals(target.dimension())) {
                 text.add(tank.getTankType().getDisplayNameString() + ": " + tank.getFill() + "/" + tank.getMaxFill() + "mB");
             }
-            text.add("Destination: " + target.pos().getX() + " / " + target.pos().getY() + " / " + target.pos().getZ()
+            text.add(Txt.s("geontm.txt.destination") + target.pos().getX() + " / " + target.pos().getY() + " / " + target.pos().getZ()
                     + " (D: " + Ids.keyId(target.dimension()) + ")");
         }
 

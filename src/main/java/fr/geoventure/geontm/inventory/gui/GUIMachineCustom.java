@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.SlotPattern;
 import fr.geoventure.geontm.inventory.container.ContainerMachineCustom;
 import fr.geoventure.geontm.inventory.fluid.tank.FluidTankNTM;
@@ -84,7 +85,7 @@ public final class GUIMachineCustom extends CompatContainerScreen<ContainerMachi
         GuiDraw.text(graphics, font, name, 68 - font.width(name) / 2, 6, 0xFF404040, false);
         GuiDraw.text(graphics, font, playerInventoryTitle, 8, this.imageHeight - 96 + 2, 0xFF404040, false);
         if (custom != null && custom.config != null && custom.config.fluxMode) {
-            GuiDraw.text(graphics, font, "Flux:" + custom.flux, 83, 57, 0xFF08FF00, false);
+            GuiDraw.text(graphics, font, Txt.s("geontm.txt.flux_4") + custom.flux, 83, 57, 0xFF08FF00, false);
         }
     }
 

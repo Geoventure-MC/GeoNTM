@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.tileentity.machine;
 
+import fr.geoventure.geontm.util.Txt;
 import net.minecraft.server.level.ServerLevel;
 import fr.geoventure.geontm.api.energymk2.IEnergyProviderMK2;
 import fr.geoventure.geontm.api.energymk2.IEnergyReceiverMK2;
@@ -125,7 +126,7 @@ public class TileEntityCustomMachine extends TileEntityMachineBase
 
     @Override
     public String getName() {
-        return config != null ? config.localizedName : "INVALID";
+        return config != null ? config.localizedName : Txt.s("geontm.txt.invalid");
     }
 
     @Override
@@ -662,7 +663,7 @@ public class TileEntityCustomMachine extends TileEntityMachineBase
 
     @Override
     public Component getDisplayName() {
-        return Component.literal(config != null ? config.displayName() : "INVALID");
+        return Component.literal(config != null ? config.displayName() : Txt.s("geontm.txt.invalid"));
     }
 
     @Override

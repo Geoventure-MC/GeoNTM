@@ -1,5 +1,6 @@
 package fr.geoventure.geontm.inventory.gui;
 
+import fr.geoventure.geontm.util.Txt;
 import fr.geoventure.geontm.inventory.container.ContainerMachineTurbineGas;
 import fr.geoventure.geontm.inventory.fluid.FluidCombustion;
 import fr.geoventure.geontm.inventory.fluid.FluidType;
@@ -139,14 +140,14 @@ public class GUIMachineTurbineGas extends CompatContainerScreen<ContainerMachine
                 FluidType type = turbine.tanks[0].getTankType();
                 double consumption = type == Fluids.GAS ? 50D : type == Fluids.SYNGAS ? 10D : type == Fluids.OXYHYDROGEN ? 100D : 5D;
                 int throttle = turbine.powerSliderPos * 100 / 60; // the block entity's own throttle formula
-                GuiUtil.tooltip(graphics, font, GuiUtil.lines("Fuel consumption: " + 20 * (consumption * 0.05D + consumption * throttle / 100) + " mb/s"), mouseX, mouseY);
+                GuiUtil.tooltip(graphics, font, GuiUtil.lines(Txt.s("geontm.txt.fuel_consumption") + 20 * (consumption * 0.05D + consumption * throttle / 100) + " mb/s"), mouseX, mouseY);
             } else {
-                GuiUtil.tooltip(graphics, font, GuiUtil.lines("Generator offline"), mouseX, mouseY);
+                GuiUtil.tooltip(graphics, font, GuiUtil.lines(Txt.s("geontm.txt.generator_offline")), mouseX, mouseY);
             }
             return;
         }
         if (GuiUtil.hover(mouseX, mouseY, gl + 133, gt + 23, 8, 72)) {
-            GuiUtil.tooltip(graphics, font, GuiUtil.lines("Temperature: " + (turbine.temp >= 20 ? turbine.temp : 20) + "°C"), mouseX, mouseY);
+            GuiUtil.tooltip(graphics, font, GuiUtil.lines(Txt.s("geontm.txt.temperature_2") + (turbine.temp >= 20 ? turbine.temp : 20) + "°C"), mouseX, mouseY);
             return;
         }
         if (GuiUtil.hover(mouseX, mouseY, gl + 8, gt + 16, 16, 48)) { GuiUtil.tooltip(graphics, font, GuiUtil.tankTooltip(turbine.tanks[0]), mouseX, mouseY); return; }
