@@ -46,9 +46,9 @@ public final class GUIMachineReactorBreeding extends CompatContainerScreen<Conta
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isHovering(-16, 16, 16, 16, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font, List.of(
-                    Component.literal("The reactor has to recieve"),
-                    Component.literal("neutron flux from adjacent"),
-                    Component.literal("research reactors to breed.")), Optional.empty(), mouseX, mouseY);
+                    Component.translatable("geontm.txt.the_reactor_has_to_recieve"),
+                    Component.translatable("geontm.txt.neutron_flux_from_adjacent"),
+                    Component.translatable("geontm.txt.research_reactors_to_breed")), Optional.empty(), mouseX, mouseY);
         }
     }
 }

@@ -31,7 +31,7 @@ public class ItemMS extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Lost but not forgotten"));
+        list.add(Component.translatable("geontm.txt.lost_but_not_forgotten"));
     }
 
     @Override

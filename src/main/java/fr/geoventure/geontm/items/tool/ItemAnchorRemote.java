@@ -63,9 +63,8 @@ public class ItemAnchorRemote extends CompatItem implements IBatteryItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
         long charge = getCharge(stack);
-        tooltip.add(Component.literal("Energy stored: " + Library.getShortNumber(charge) + "/"
-                + Library.getShortNumber(MAX_CHARGE) + "HE"));
-        tooltip.add(Component.literal("Charge rate: " + Library.getShortNumber(CHARGE_RATE) + "HE/t"));
+        tooltip.add(Component.translatable("geontm.txt.energy_stored_he", String.valueOf(Library.getShortNumber(charge)), String.valueOf(Library.getShortNumber(MAX_CHARGE))));
+        tooltip.add(Component.translatable("geontm.txt.charge_rate_he_t", String.valueOf(Library.getShortNumber(CHARGE_RATE))));
     }
 
     @Override

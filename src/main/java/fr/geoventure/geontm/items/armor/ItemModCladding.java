@@ -20,7 +20,7 @@ public final class ItemModCladding extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("+" + ArmorDataMaps.cladding(this) + " rad-resistance").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.rad_resistance", String.valueOf(ArmorDataMaps.cladding(this))).withStyle(ChatFormatting.YELLOW));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
@@ -28,6 +28,6 @@ public final class ItemModCladding extends ItemArmorMod {
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
         tooltip.add(Component.literal("  ").append(stack.getHoverName().copy().withStyle(ChatFormatting.YELLOW))
-                .append(Component.literal(" (+" + ArmorDataMaps.cladding(this) + " radiation resistance)").withStyle(ChatFormatting.YELLOW)));
+                .append(Component.translatable("geontm.txt.radiation_resistance", String.valueOf(ArmorDataMaps.cladding(this))).withStyle(ChatFormatting.YELLOW)));
     }
 }

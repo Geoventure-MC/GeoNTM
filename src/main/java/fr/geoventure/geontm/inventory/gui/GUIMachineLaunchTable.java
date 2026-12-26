@@ -57,8 +57,8 @@ public class GUIMachineLaunchTable extends GUICustomMissileLauncher<ContainerLau
 
     @Override
     protected List<Component> sizeHint() {
-        return List.of(Component.literal("Accepts custom missiles"), Component.literal("of all sizes, as long as the"),
-                Component.literal("correct size setting is selected."));
+        return List.of(Component.translatable("geontm.txt.accepts_custom_missiles"), Component.translatable("geontm.txt.of_all_sizes_as_long_as_the"),
+                Component.translatable("geontm.txt.correct_size_setting_is_selected"));
     }
 
     @Override

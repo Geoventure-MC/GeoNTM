@@ -96,9 +96,9 @@ public class GUIFEL extends CompatContainerScreen<ContainerFEL> {
 
         // 1.7 centres both status words on the width of the machine's name, not their own.
         if (te.missingValidSilex && te.isOn) {
-            GuiDraw.text(graphics, this.font, Component.literal("ERR."), 55 + this.imageWidth / 2 - nameWidth / 2, 9, 0xFF0000, false);
+            GuiDraw.text(graphics, this.font, Component.translatable("geontm.txt.err"), 55 + this.imageWidth / 2 - nameWidth / 2, 9, 0xFF0000, false);
         } else if (te.isOn) {
-            GuiDraw.text(graphics, this.font, Component.literal("LIVE"), 54 + this.imageWidth / 2 - nameWidth / 2, 9, 0x00FF00, false);
+            GuiDraw.text(graphics, this.font, Component.translatable("geontm.txt.live"), 54 + this.imageWidth / 2 - nameWidth / 2, 9, 0x00FF00, false);
         }
     }
 

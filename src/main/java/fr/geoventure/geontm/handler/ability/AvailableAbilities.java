@@ -98,14 +98,14 @@ public class AvailableAbilities {
                 .collect(Collectors.toList());
 
         if (!toolAbilities.isEmpty()) {
-            list.add(Component.literal("Abilities: "));
+            list.add(Component.translatable("geontm.txt.abilities"));
 
             toolAbilities.forEach(entry -> list.add(Component.literal("  ")
                     .append(entry.getKey().getFullName(entry.getValue()).copy().withStyle(ChatFormatting.GOLD))));
 
-            list.add(Component.literal("Right click to cycle through presets!"));
-            list.add(Component.literal("Sneak-click to go to first preset!"));
-            list.add(Component.literal("Alt-click to open customization GUI!"));
+            list.add(Component.translatable("geontm.txt.right_click_to_cycle_through_presets"));
+            list.add(Component.translatable("geontm.txt.sneak_click_to_go_to_first_preset"));
+            list.add(Component.translatable("geontm.txt.alt_click_to_open_customization_gui"));
         }
 
         List<Map.Entry<IBaseAbility, Integer>> weaponAbilities = abilities.entrySet().stream()
@@ -115,7 +115,7 @@ public class AvailableAbilities {
                 .collect(Collectors.toList());
 
         if (!weaponAbilities.isEmpty()) {
-            list.add(Component.literal("Weapon modifiers: "));
+            list.add(Component.translatable("geontm.txt.weapon_modifiers"));
 
             weaponAbilities.forEach(entry -> list.add(Component.literal("  ")
                     .append(entry.getKey().getFullName(entry.getValue()).copy().withStyle(ChatFormatting.RED))));

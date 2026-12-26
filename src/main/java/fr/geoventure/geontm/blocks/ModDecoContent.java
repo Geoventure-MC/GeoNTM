@@ -114,10 +114,10 @@ public final class ModDecoContent {
     public static final String[] PLATEMETAL_COLORS = {"base", "black", "white", "red", "green", "light_gray", "blue", "purple",
             "cyan", "pink", "lime", "yellow", "light_blue", "magenta", "orange"};
 
-    private static final Supplier<Component> PURELY_DECORATIVE = () -> Component.literal("Purely decorative");
+    private static final Supplier<Component> PURELY_DECORATIVE = () -> Component.translatable("geontm.txt.purely_decorative");
     private static final Supplier<Component> NO_SPAWN = () -> Component.translatable("tile.nospawn").withStyle(ChatFormatting.RED);
     private static final Supplier<Component> DEPTH = () -> Component.translatable("trait.tile.depth").withStyle(ChatFormatting.YELLOW);
-    private static final Supplier<Component> SPEEDY = () -> Component.literal("Increases speed by 50%").withStyle(ChatFormatting.BLUE);
+    private static final Supplier<Component> SPEEDY = () -> Component.translatable("geontm.txt.increases_speed_by_50pct").withStyle(ChatFormatting.BLUE);
     private static final Supplier<Component> GRATE_WIDE = () -> Component.translatable("tile.steel_grate_wide.desc");
 
     // Declaration bundles

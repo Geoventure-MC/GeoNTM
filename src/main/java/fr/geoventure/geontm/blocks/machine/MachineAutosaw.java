@@ -71,7 +71,7 @@ public class MachineAutosaw extends CompatBlock
             if (TileEntityMachineAutosaw.acceptedFuels.contains(type)) {
                 saw.tank.setTankType(type);
                 saw.setChanged();
-                player.sendSystemMessage(Component.literal("Changed type to ")
+                player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to")
                         .append(type.getDisplayName()).append("!").withStyle(ChatFormatting.YELLOW));
                 return InteractionResult.SUCCESS;
             }

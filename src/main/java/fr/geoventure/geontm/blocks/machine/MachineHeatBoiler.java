@@ -72,7 +72,7 @@ public class MachineHeatBoiler extends BlockMultiblockMachine implements IFluidC
                 FluidType type = identifier.getType(level, core.getX(), core.getY(), core.getZ(), stack);
                 boiler.tanks[0].setTankType(type);
                 boiler.setChanged();
-                player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+                player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to").withStyle(ChatFormatting.YELLOW)
                         .append(type.getDisplayName())
                         .append(Component.literal("!")));
             }

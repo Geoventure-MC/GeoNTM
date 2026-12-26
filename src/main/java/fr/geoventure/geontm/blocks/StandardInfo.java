@@ -54,9 +54,9 @@ public final class StandardInfo {
 
     /** {@code Hold <LSHIFT> to display <what>}. */
     public static Component holdShift(String what) {
-        return Component.literal("Hold <").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
-                .append(Component.literal("LSHIFT").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC))
-                .append(Component.literal("> to display " + what)
+        return Component.translatable("geontm.txt.hold").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
+                .append(Component.translatable("geontm.txt.lshift").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC))
+                .append(Component.translatable("geontm.txt.to_display", String.valueOf(what))
                         .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 }

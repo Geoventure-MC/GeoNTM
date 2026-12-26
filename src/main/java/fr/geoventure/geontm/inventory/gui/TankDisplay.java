@@ -46,10 +46,10 @@ public final class TankDisplay {
         lines.add(client ? type.clientMetadata().getDisplayName() : type.getDisplayName());
         lines.add(Component.literal(tank.getFill() + "/" + tank.getMaxFill() + "mB"));
         if (tank.getPressure() != 0) {
-            lines.add(Component.literal("Pressure: " + tank.getPressure() + " PU")
+            lines.add(Component.translatable("geontm.txt.pressure_pu", String.valueOf(tank.getPressure()))
                     .withStyle(ChatFormatting.RED));
             // 1.7 FluidTank.renderTankInfo: the blinking compressor warning under the pressure line.
-            lines.add(Component.literal("Pressurized, use compressor!").withStyle(
+            lines.add(Component.translatable("geontm.txt.pressurized_use_compressor").withStyle(
                     BobMathUtil.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_RED));
         }
         if (client) tank.getFluid().clientMetadata().addInfo(lines, StandardInfo.shiftHeld());

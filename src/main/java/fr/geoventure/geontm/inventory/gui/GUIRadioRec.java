@@ -67,9 +67,9 @@ public class GUIRadioRec extends CompatScreen {
     protected void extractForegroundCompat(GuiGraphicsExtractor g, int x, int y, float partialTick) {
         GuiDraw.text(g, font, title, guiLeft + xSize / 2 - font.width(title) / 2, guiTop + 6, 0xFF404040, false);
         if (guiLeft + 137 <= x && guiLeft + 137 + 18 > x && guiTop + 17 < y && guiTop + 17 + 18 >= y)
-            GuiDraw.tooltip(g, font, List.of(Component.literal("Save Settings")), Optional.empty(), x, y);
+            GuiDraw.tooltip(g, font, List.of(Component.translatable("geontm.txt.save_settings")), Optional.empty(), x, y);
         if (guiLeft + 173 <= x && guiLeft + 173 + 18 > x && guiTop + 17 < y && guiTop + 17 + 18 >= y)
-            GuiDraw.tooltip(g, font, List.of(Component.literal("Toggle")), Optional.empty(), x, y);
+            GuiDraw.tooltip(g, font, List.of(Component.translatable("geontm.txt.toggle")), Optional.empty(), x, y);
     }
 
     @Override

@@ -120,8 +120,8 @@ public class ItemPipette extends CompatItem implements IFillableItem, ModelState
             list.add(Component.translatable("desc.item.pipette.corrosive"));
         if (this == ModUtilityToolItems.pipette.get())
             list.add(Component.translatable("desc.item.pipette.noCorrosive"));
-        list.add(Component.literal("Fluid: ").append(this.getType(stack).getDisplayName()));
-        list.add(Component.literal("Amount: " + this.getFill(stack) + "/" + this.getCapacity(stack) + "mB (" + this.getMaxFill() + "mB)"));
+        list.add(Component.translatable("geontm.txt.fluid").append(this.getType(stack).getDisplayName()));
+        list.add(Component.translatable("geontm.txt.amount_mb_mb", String.valueOf(this.getFill(stack)), String.valueOf(this.getCapacity(stack)), String.valueOf(this.getMaxFill())));
     }
 
     @Override

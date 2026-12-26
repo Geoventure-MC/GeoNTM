@@ -65,7 +65,7 @@ public class GUICraneExtractor extends CompatContainerScreen<ContainerCraneExtra
             for (int i = 0; i < 9; i++) {
                 Slot slot = menu.slots.get(i);
                 if (overSlot(slot, mouseX, mouseY) && ejector.matcher.modes[i] != null) {
-                    tooltip(graphics, List.of(Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                    tooltip(graphics, List.of(Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                             Component.literal(ModulePatternMatcher.getLabel(ejector.matcher.modes[i]))), mouseX, mouseY - 30);
                     return;
                 }
@@ -73,7 +73,7 @@ public class GUICraneExtractor extends CompatContainerScreen<ContainerCraneExtra
         }
 
         if (legacyHover(187, 34, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Only take maximum possible: ").append(onOff(ejector.maxEject))), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.only_take_maximum_possible").append(onOff(ejector.maxEject))), mouseX, mouseY);
         }
     }
 
@@ -115,7 +115,7 @@ public class GUICraneExtractor extends CompatContainerScreen<ContainerCraneExtra
     }
 
     protected static Component onOff(boolean on) {
-        return on ? Component.literal("ON").withStyle(ChatFormatting.GREEN) : Component.literal("OFF").withStyle(ChatFormatting.RED);
+        return on ? Component.translatable("geontm.txt.on").withStyle(ChatFormatting.GREEN) : Component.translatable("geontm.txt.off").withStyle(ChatFormatting.RED);
     }
 
     /** 1.7 {@code isMouseOverSlot}. */

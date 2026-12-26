@@ -53,12 +53,12 @@ public class BlockGraphiteFuel extends BlockGraphiteDrilledTE implements IBlowab
             }
 
             if (tool == ToolType.HAND_DRILL && level.getBlockEntity(pos) instanceof TileEntityPileFuel pile) {
-                player.sendSystemMessage(Component.literal("CP1 FUEL ASSEMBLY " + pos.getX() + " " + pos.getY() + " " + pos.getZ()).withStyle(ChatFormatting.GOLD));
-                player.sendSystemMessage(Component.literal("HEAT: " + pile.heat + "/" + TileEntityPileFuel.maxHeat).withStyle(ChatFormatting.YELLOW));
-                player.sendSystemMessage(Component.literal("DEPLETION: " + pile.progress + "/" + TileEntityPileFuel.maxProgress).withStyle(ChatFormatting.YELLOW));
-                player.sendSystemMessage(Component.literal("FLUX: " + pile.lastNeutrons).withStyle(ChatFormatting.YELLOW));
+                player.sendSystemMessage(Component.translatable("geontm.txt.cp1_fuel_assembly", String.valueOf(pos.getX()), String.valueOf(pos.getY()), String.valueOf(pos.getZ())).withStyle(ChatFormatting.GOLD));
+                player.sendSystemMessage(Component.translatable("geontm.txt.heat", String.valueOf(pile.heat), String.valueOf(TileEntityPileFuel.maxHeat)).withStyle(ChatFormatting.YELLOW));
+                player.sendSystemMessage(Component.translatable("geontm.txt.depletion", String.valueOf(pile.progress), String.valueOf(TileEntityPileFuel.maxProgress)).withStyle(ChatFormatting.YELLOW));
+                player.sendSystemMessage(Component.translatable("geontm.txt.flux", String.valueOf(pile.lastNeutrons)).withStyle(ChatFormatting.YELLOW));
                 if (state.getValue(OUT)) {
-                    player.sendSystemMessage(Component.literal("PU-239 RICH").withStyle(ChatFormatting.DARK_GREEN));
+                    player.sendSystemMessage(Component.translatable("geontm.txt.pu_239_rich").withStyle(ChatFormatting.DARK_GREEN));
                 }
             }
         }

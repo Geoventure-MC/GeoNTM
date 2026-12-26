@@ -31,7 +31,7 @@ public class ItemMeteorRemote extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Right click to summon a meteorite!"));
+        list.add(Component.translatable("geontm.txt.right_click_to_summon_a_meteorite"));
     }
 
     @Override
@@ -41,7 +41,7 @@ public class ItemMeteorRemote extends CompatItem {
 
         if (!level.isClientSide()) {
             spawnMeteorAtPlayer(player, false);
-            player.sendSystemMessage(Component.literal("Watch your head!"));
+            player.sendSystemMessage(Component.translatable("geontm.txt.watch_your_head"));
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BLEEP.get(),

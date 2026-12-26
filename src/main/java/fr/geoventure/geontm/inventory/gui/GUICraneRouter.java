@@ -65,10 +65,10 @@ public class GUICraneRouter extends CompatContainerScreen<ContainerCraneRouter> 
                 if (legacyHover(7 + j * 222, 16 + k * 26, 18, 18, mouseX, mouseY)) {
                     int index = j * 3 + k;
                     List<Component> text = switch (router.modes[index]) {
-                        case 1 -> List.of(Component.literal("WHITELIST"), Component.literal("Route if filter matches"));
-                        case 2 -> List.of(Component.literal("BLACKLIST"), Component.literal("Route if filter doesn't match"));
-                        case 3 -> List.of(Component.literal("WILDCARD"), Component.literal("Route if no other route is valid"));
-                        default -> List.of(Component.literal("OFF"));
+                        case 1 -> List.of(Component.translatable("geontm.txt.whitelist"), Component.translatable("geontm.txt.route_if_filter_matches"));
+                        case 2 -> List.of(Component.translatable("geontm.txt.blacklist"), Component.translatable("geontm.txt.route_if_filter_doesn_t_match"));
+                        case 3 -> List.of(Component.translatable("geontm.txt.wildcard"), Component.translatable("geontm.txt.route_if_no_other_route_is_valid"));
+                        default -> List.of(Component.translatable("geontm.txt.off"));
                     };
                     tooltip(graphics, text, mouseX, mouseY);
                     return;
@@ -82,7 +82,7 @@ public class GUICraneRouter extends CompatContainerScreen<ContainerCraneRouter> 
                 ModulePatternMatcher matcher = router.patterns[i / 5];
                 int index = i % 5;
                 if (overSlot(slot, mouseX, mouseY) && matcher.modes[index] != null) {
-                    tooltip(graphics, List.of(Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                    tooltip(graphics, List.of(Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                             Component.literal(ModulePatternMatcher.getLabel(matcher.modes[index]))), mouseX, mouseY - 30);
                     return;
                 }
@@ -124,7 +124,7 @@ public class GUICraneRouter extends CompatContainerScreen<ContainerCraneRouter> 
     }
 
     protected static Component onOff(boolean on) {
-        return on ? Component.literal("ON").withStyle(ChatFormatting.GREEN) : Component.literal("OFF").withStyle(ChatFormatting.RED);
+        return on ? Component.translatable("geontm.txt.on").withStyle(ChatFormatting.GREEN) : Component.translatable("geontm.txt.off").withStyle(ChatFormatting.RED);
     }
 
     /** 1.7 {@code isMouseOverSlot}. */

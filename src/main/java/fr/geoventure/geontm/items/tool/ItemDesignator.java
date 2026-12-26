@@ -45,11 +45,11 @@ public class ItemDesignator extends CompatItem implements IDesignatorItem {
     /** Shared by the target-recording designators: the recorded X/Z, or the 1.7 hint. */
     static void appendTargetTooltip(ItemStack stack, List<Component> tooltip) {
         if (ModDataComponents.DESIGNATOR_X.has(stack)) {
-            tooltip.add(Component.literal("Target Coordinates:"));
+            tooltip.add(Component.translatable("geontm.txt.target_coordinates"));
             tooltip.add(Component.literal("X: " + ModDataComponents.DESIGNATOR_X.getOr(stack, 0)));
             tooltip.add(Component.literal("Z: " + ModDataComponents.DESIGNATOR_Z.getOr(stack, 0)));
         } else {
-            tooltip.add(Component.literal("Please select a target."));
+            tooltip.add(Component.translatable("geontm.txt.please_select_a_target"));
         }
     }
 
@@ -76,7 +76,7 @@ public class ItemDesignator extends CompatItem implements IDesignatorItem {
         // A block on a moving sub-level (Create Aeronautics) is targeted where it is seen, not in its plot.
         BlockPos target = SubLevels.toWorldBlock(level, pos);
         setTarget(level, context.getPlayer(), context.getItemInHand(), target.getX(), target.getZ(),
-                Component.literal("Position set!"));
+                Component.translatable("geontm.txt.position_set"));
         return InteractionResult.SUCCESS;
     }
 

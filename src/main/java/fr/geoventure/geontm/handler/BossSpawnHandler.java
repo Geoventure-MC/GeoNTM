@@ -161,7 +161,7 @@ public final class BossSpawnHandler {
                     data.maskManTimer++;
 
                     if (data.maskManTimer == MobConfig.maskmanDelay - 60) {
-                        player.sendSystemMessage(Component.literal("The mask man draws near.").withStyle(ChatFormatting.RED));
+                        player.sendSystemMessage(Component.translatable("geontm.txt.the_mask_man_draws_near").withStyle(ChatFormatting.RED));
                     }
 
                     if (data.maskManTimer >= MobConfig.maskmanDelay) {
@@ -170,9 +170,9 @@ public final class BossSpawnHandler {
                         double spawnZ = player.getZ() + rand.nextGaussian() * 20;
                         double spawnY = heightValue(level, spawnX, spawnZ);
                         if (trySpawn(level, (float) spawnX, (float) spawnY, (float) spawnZ, ModNtmEntities.MASK_MAN.get())) {
-                            player.sendSystemMessage(Component.literal("The mask man is about to claim another victim.").withStyle(ChatFormatting.RED));
+                            player.sendSystemMessage(Component.translatable("geontm.txt.the_mask_man_is_about_to_claim_another_victi").withStyle(ChatFormatting.RED));
                         } else {
-                            player.sendSystemMessage(Component.literal("Seems like mask man couldn't come today.").withStyle(ChatFormatting.BLUE));
+                            player.sendSystemMessage(Component.translatable("geontm.txt.seems_like_mask_man_couldn_t_come_today").withStyle(ChatFormatting.BLUE));
                         }
                     }
                 } else {
@@ -226,7 +226,7 @@ public final class BossSpawnHandler {
     /** One FBI raid on {@code player} (1.7's raid body, after the roll). */
     public static void raid(ServerLevel level, ServerPlayer player) {
         RandomSource rand = level.getRandom();
-        player.sendSystemMessage(Component.literal("FBI, OPEN UP!").withStyle(ChatFormatting.RED));
+        player.sendSystemMessage(Component.translatable("geontm.txt.fbi_open_up").withStyle(ChatFormatting.RED));
         Vec3 vec = new Vec3(MobConfig.raidAttackDistance, 0, 0).yRot((float) (Math.PI * 2) * rand.nextFloat());
 
         for (int i = 0; i < MobConfig.raidAmount; i++) {
@@ -247,7 +247,7 @@ public final class BossSpawnHandler {
     /** The radiation beast pack of 1.7's elemental branch; each beast gets its own heading, the first leads. */
     public static void elementals(ServerLevel level, ServerPlayer player) {
         RandomSource rand = level.getRandom();
-        player.sendSystemMessage(Component.literal("You hear a faint clicking...").withStyle(ChatFormatting.YELLOW));
+        player.sendSystemMessage(Component.translatable("geontm.txt.you_hear_a_faint_clicking").withStyle(ChatFormatting.YELLOW));
         Vec3 vec = new Vec3(MobConfig.raidAttackDistance, 0, 0);
 
         for (int i = 0; i < MobConfig.elementalAmount; i++) {

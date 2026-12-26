@@ -40,7 +40,7 @@ public class ItemModDefuser extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Defuses nearby creepers").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.defuses_nearby_creepers").withStyle(ChatFormatting.YELLOW));
         tooltip.add(Component.literal(""));
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }

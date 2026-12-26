@@ -170,7 +170,7 @@ public class GUISILEX extends CompatContainerScreen<ContainerSILEX> {
                     Component.literal(te.currentFill + "/" + TileEntitySILEX.maxFill + "mB"),
                     te.current.getHoverName()), Optional.empty(), mouseX, mouseY);
         } else if (this.isHovering(VOID_X, VOID_Y, VOID_W, VOID_W, mouseX, mouseY)) {
-            GuiDraw.tooltip(graphics, this.font, List.of(Component.literal("Void contents")),
+            GuiDraw.tooltip(graphics, this.font, List.of(Component.translatable("geontm.txt.void_contents")),
                     Optional.empty(), mouseX, mouseY);
         }
     }

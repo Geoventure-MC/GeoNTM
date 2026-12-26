@@ -254,7 +254,7 @@ public class ItemToolAbility extends CompatToolItem implements IDepthRockTool, H
 
         if (this.rockBreaker) {
             list.add(Component.literal(""));
-            list.add(Component.literal("Can break depth rock!").withStyle(ChatFormatting.RED));
+            list.add(Component.translatable("geontm.txt.can_break_depth_rock").withStyle(ChatFormatting.RED));
         }
     }
 

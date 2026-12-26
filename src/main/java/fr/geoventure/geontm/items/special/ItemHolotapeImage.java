@@ -35,8 +35,8 @@ public class ItemHolotapeImage extends ItemEnumMulti {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
         EnumHoloImage holo = (EnumHoloImage) getType(stack);
-        list.add(Component.literal("Band Color: ").append(Component.literal(holo.colorName).withStyle(holo.colorCode)));
-        list.add(Component.literal("Label: " + holo.name));
+        list.add(Component.translatable("geontm.txt.band_color").append(Component.literal(holo.colorName).withStyle(holo.colorCode)));
+        list.add(Component.translatable("geontm.txt.label", String.valueOf(holo.name)));
     }
 
     public enum EnumHoloImage {

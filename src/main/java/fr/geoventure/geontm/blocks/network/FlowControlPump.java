@@ -81,7 +81,7 @@ public class FlowControlPump extends BlockMultiblockMachine implements IFluidCon
             FluidType type = id.getType(level, pos.getX(), pos.getY(), pos.getZ(), stack);
             pump.tank[0].setTankType(type);
             pump.setChanged();
-            player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to").withStyle(ChatFormatting.YELLOW)
                     .append(type.getDisplayName()).append(Component.literal("!")));
         }
         return InteractionResult.SUCCESS;

@@ -60,7 +60,7 @@ public class ItemToolAbilityFueled extends ItemToolAbility implements IFillableI
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Fuel: " + this.getFill(stack) + "/" + this.maxFuel + "mB").withStyle(ChatFormatting.GOLD));
+        list.add(Component.translatable("geontm.txt.fuel_mb", String.valueOf(this.getFill(stack)), String.valueOf(this.maxFuel)).withStyle(ChatFormatting.GOLD));
 
         for (FluidType type : acceptedFuels) {
             list.add(Component.literal("- ").append(type.getDisplayName()).withStyle(ChatFormatting.YELLOW));

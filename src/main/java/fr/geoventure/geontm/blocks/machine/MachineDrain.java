@@ -65,7 +65,7 @@ public class MachineDrain extends BlockMultiblockMachine implements IFluidConnec
             FluidType type = identifier.getType(level, drain.getBlockPos().getX(), drain.getBlockPos().getY(),
                     drain.getBlockPos().getZ(), stack);
             drain.setTankType(type);
-            player.sendSystemMessage(Component.literal("Changed type to ")
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to")
                     .withStyle(ChatFormatting.YELLOW).append(type.getDisplayName()).append("!"));
         }
         return InteractionResult.SUCCESS;

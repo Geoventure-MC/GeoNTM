@@ -75,15 +75,15 @@ public class BlockVolcano extends CompatBlock implements TickingBlock {
         protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                              List<Component> tooltip, TooltipFlag flag) {
             if (mode == Mode.SMOLDERING) {
-                tooltip.add(Component.literal("SHIELD VOLCANO").withStyle(ChatFormatting.GOLD));
+                tooltip.add(Component.translatable("geontm.txt.shield_volcano").withStyle(ChatFormatting.GOLD));
                 return;
             }
             tooltip.add(mode.growing
-                    ? Component.literal("DOES GROW").withStyle(ChatFormatting.RED)
-                    : Component.literal("DOES NOT GROW").withStyle(ChatFormatting.DARK_GRAY));
+                    ? Component.translatable("geontm.txt.does_grow").withStyle(ChatFormatting.RED)
+                    : Component.translatable("geontm.txt.does_not_grow").withStyle(ChatFormatting.DARK_GRAY));
             tooltip.add(mode.extinguishing
-                    ? Component.literal("DOES EXTINGUISH").withStyle(ChatFormatting.RED)
-                    : Component.literal("DOES NOT EXTINGUISH").withStyle(ChatFormatting.DARK_GRAY));
+                    ? Component.translatable("geontm.txt.does_extinguish").withStyle(ChatFormatting.RED)
+                    : Component.translatable("geontm.txt.does_not_extinguish").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 }

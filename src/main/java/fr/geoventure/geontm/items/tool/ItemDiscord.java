@@ -80,13 +80,13 @@ public class ItemDiscord extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("I've seen the Rod of Discord and honestly").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
-        list.add(Component.literal("it's not as amazing as people say.").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
+        list.add(Component.translatable("geontm.txt.i_ve_seen_the_rod_of_discord_and_honestly").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
+        list.add(Component.translatable("geontm.txt.it_s_not_as_amazing_as_people_say").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
         list.add(Component.literal(""));
-        list.add(Component.literal("Rod of Discord is crucial in so many boss fights.").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
-        list.add(Component.literal("Imagine getting coiled by worm bosses.").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+        list.add(Component.translatable("geontm.txt.rod_of_discord_is_crucial_in_so_many_boss_fi").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+        list.add(Component.translatable("geontm.txt.imagine_getting_coiled_by_worm_bosses").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
         list.add(Component.literal(""));
-        list.add(Component.literal("Oh, you mean the Terraria item.").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
-        list.add(Component.literal("Idk about that thing.").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
+        list.add(Component.translatable("geontm.txt.oh_you_mean_the_terraria_item").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
+        list.add(Component.translatable("geontm.txt.idk_about_that_thing").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
     }
 }

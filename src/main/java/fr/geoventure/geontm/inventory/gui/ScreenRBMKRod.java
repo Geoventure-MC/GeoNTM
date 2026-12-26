@@ -35,14 +35,14 @@ public final class ScreenRBMKRod extends RBMKContainerScreen<MenuRBMKRod> {
         ItemStack fuel = menu.getSlot(0).getItem();
         if (!(fuel.getItem() instanceof ItemRBMKRod)) return;
         if (region(34, 21, 18, 67, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Depletion: " + format((1D - ItemRBMKRod.getEnrichment(fuel)) * 100D) + "%")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.depletion_pct", String.valueOf(format((1D - ItemRBMKRod.getEnrichment(fuel)) * 100D)))), mouseX, mouseY);
         } else if (region(126, 24, 14, 58, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Xenon poison: " + format(ItemRBMKRod.getPoison(fuel)) + "%")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.xenon_poison_pct", String.valueOf(format(ItemRBMKRod.getPoison(fuel))))), mouseX, mouseY);
         }
         if (ItemRBMKRod.getHullHeat(fuel) > 1_000D && region(-16, 20, 16, 16, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Fuel skin temperature has exceeded 1,000 C,"), Component.literal("autoloaders can no longer cycle fuel!")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.fuel_skin_temperature_has_exceeded_1_000_c"), Component.translatable("geontm.txt.autoloaders_can_no_longer_cycle_fuel")), mouseX, mouseY);
         } else if (ItemRBMKRod.getHullHeat(fuel) > 200D && region(-16, 36, 16, 16, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Fuel skin temperature has exceeded 200 C,"), Component.literal("fuel can no longer be removed by hand!")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.fuel_skin_temperature_has_exceeded_200_c"), Component.translatable("geontm.txt.fuel_can_no_longer_be_removed_by_hand")), mouseX, mouseY);
         }
     }
 

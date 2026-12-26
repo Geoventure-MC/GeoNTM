@@ -80,7 +80,7 @@ public class ItemBatterySC extends CompatItem implements IBatteryItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         if (power() > 0) {
-            tooltip.add(Component.literal("Discharge rate: " + Library.getShortNumber(power()) + "HE/t")
+            tooltip.add(Component.translatable("geontm.txt.discharge_rate_he_t", String.valueOf(Library.getShortNumber(power())))
                     .withStyle(ChatFormatting.YELLOW));
         }
         // 1.7 I18nUtil.resolveKeyArray("item.battery_sc.desc"), one red line per '$'-separated part

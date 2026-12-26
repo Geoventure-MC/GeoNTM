@@ -80,7 +80,7 @@ public class BlockFluidBarrel extends CompatBlock implements TickingBlock, ICapa
                 barrel.setChanged();
                 level.updateNeighborsAt(pos, this);
                 if (level instanceof ServerLevel server) LevelNodeGraph.invalidateEndpointsAt(server, pos);
-                player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+                player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to").withStyle(ChatFormatting.YELLOW)
                         .append(type.getDisplayName()).append(Component.literal("!")));
             }
             return InteractionResult.SUCCESS;

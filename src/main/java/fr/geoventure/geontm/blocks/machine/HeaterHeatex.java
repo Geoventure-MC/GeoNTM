@@ -70,7 +70,7 @@ public class HeaterHeatex extends BlockMultiblockMachine implements IFluidConnec
             FluidType type = identifier.getType(level, pos.getX(), pos.getY(), pos.getZ(), stack);
             heater.tanks[0].setTankType(type);
             heater.setChanged();
-            player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to").withStyle(ChatFormatting.YELLOW)
                     .append(type.getDisplayName()).append(Component.literal("!")));
             return InteractionResult.SUCCESS;
         }

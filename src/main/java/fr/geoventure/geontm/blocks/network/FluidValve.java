@@ -80,7 +80,7 @@ public class FluidValve extends CompatBlock
                     valve.setFluidType(type);
                     for (Direction side : Direction.values()) BlockFluidDuct.portChanged(level, pos.relative(side));
                 }
-                player.sendSystemMessage(Component.literal("Valve fluid: ")
+                player.sendSystemMessage(Component.translatable("geontm.txt.valve_fluid")
                         .append(type.getDisplayName()).withStyle(ChatFormatting.AQUA));
             }
         }

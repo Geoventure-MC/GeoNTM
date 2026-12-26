@@ -44,7 +44,7 @@ public class GUIDroneRequester extends PneumaticScreenBase<ContainerDroneRequest
             Slot slot = menu.slots.get(i);
             if (isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY) && requester.matcher.modes[i] != null) {
                 GuiDraw.tooltip(graphics, font, List.of(
-                        Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                        Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                         Component.literal(ModulePatternMatcher.getLabel(requester.matcher.modes[i]))),
                         Optional.empty(), mouseX, mouseY - 30);
                 return;

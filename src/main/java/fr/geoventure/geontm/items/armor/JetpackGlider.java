@@ -52,12 +52,12 @@ public class JetpackGlider extends ItemArmorMod implements IFillableItem {
                                          List<Component> tooltip, TooltipFlag flag) {
         FluidTankNTM tank = getTank(stack);
         FluidType type = tank.getTankType();
-        tooltip.add(Component.literal("Fuel Type: " + (type == Fluids.NONE ? "None" : type.getDisplayNameString()))
+        tooltip.add(Component.translatable("geontm.txt.fuel_type", String.valueOf(type == Fluids.NONE ? "None" : type.getDisplayNameString()))
                 .withStyle(ChatFormatting.RED));
-        tooltip.add(Component.literal("Fuel Speed: " + JetpackHandler.getSpeed(type == Fluids.NONE ? null : type))
+        tooltip.add(Component.translatable("geontm.txt.fuel_speed", String.valueOf(JetpackHandler.getSpeed(type == Fluids.NONE ? null : type)))
                 .withStyle(ChatFormatting.RED));
         int percent = capacity <= 0 ? 0 : (int) ((float) tank.getFill() / capacity * 100F);
-        tooltip.add(Component.literal("Fuel Amount: " + tank.getFill() + "/" + capacity + " (" + percent + "%)")
+        tooltip.add(Component.translatable("geontm.txt.fuel_amount_pct", String.valueOf(tank.getFill()), String.valueOf(capacity), String.valueOf(percent))
                 .withStyle(ChatFormatting.RED));
     }
 

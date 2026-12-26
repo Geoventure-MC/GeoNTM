@@ -19,7 +19,7 @@ public final class ItemModPolish extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("5% chance to nullify damage").withStyle(ChatFormatting.BLUE));
+        tooltip.add(Component.translatable("geontm.txt.5pct_chance_to_nullify_damage_2").withStyle(ChatFormatting.BLUE));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }
@@ -32,6 +32,6 @@ public final class ItemModPolish extends ItemArmorMod {
     @Override
     public void addArmorModDescription(List<Component> tooltip, ItemStack stack, ItemStack armor) {
         tooltip.add(Component.literal("  ").append(stack.getHoverName().copy().withStyle(ChatFormatting.BLUE))
-                .append(Component.literal(" (5% chance to nullify damage)").withStyle(ChatFormatting.BLUE)));
+                .append(Component.translatable("geontm.txt.5pct_chance_to_nullify_damage").withStyle(ChatFormatting.BLUE)));
     }
 }

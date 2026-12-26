@@ -82,7 +82,7 @@ public final class GUIMachineDiFurnaceRTG extends CompatContainerScreen<Containe
                 Slot slot = menu.slots.get(i);
                 if (isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY)) {
                     byte dir = i == 0 ? furnace.sideUpper : furnace.sideLower;
-                    Component label = Component.literal("Accepts items from: " + ForgeDirection.getOrientation(dir)).withStyle(ChatFormatting.YELLOW);
+                    Component label = Component.translatable("geontm.txt.accepts_items_from", String.valueOf(ForgeDirection.getOrientation(dir))).withStyle(ChatFormatting.YELLOW);
                     GuiDraw.tooltip(graphics, font, List.of(label), Optional.empty(), mouseX, mouseY - (slot.hasItem() ? 15 : 0));
                     return;
                 }

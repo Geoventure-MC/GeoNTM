@@ -41,7 +41,7 @@ public class SatelliteRecipeHandler extends GeoNtmRecipeCategory<SatelliteRecipe
     protected final Drawable opRecycle;
 
     public SatelliteRecipeHandler() {
-        super(TYPE, Component.literal("Satellite"), new ItemStack(ModSatelliteBlocks.sat_dock.get()),
+        super(TYPE, Component.translatable("geontm.txt.satellite"), new ItemStack(ModSatelliteBlocks.sat_dock.get()),
                 "gui_nei_anvil.png");
         this.smallSlot = Drawable.texture(tex("gui_nei_anvil.png"), 113, 105, 18, 18);
         this.area108 = Drawable.texture(tex("gui_nei_anvil.png"), 5, 87, 108, 54);

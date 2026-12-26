@@ -53,8 +53,8 @@ public record ItemBobmazonPayload(int offer) implements GeoCorePayload {
         Offer offer = offers != null && m.offer >= 0 && m.offer < offers.size() ? offers.get(m.offer) : null;
 
         if (offer == null) {
-            p.sendSystemMessage(Component.literal("[BOBMAZON] There appears to be a mismatch between the offer you have requested and the offers that exist."));
-            p.sendSystemMessage(Component.literal("[BOBMAZON] Engaging fail-safe..."));
+            p.sendSystemMessage(Component.translatable("geontm.txt.bobmazon_there_appears_to_be_a_mismatch_betw"));
+            p.sendSystemMessage(Component.translatable("geontm.txt.bobmazon_engaging_fail_safe"));
             Compat.hurt(p, world, ModDamageSources.source(world, ModDamageSources.NUCLEAR_BLAST), 1000);
             p.setDeltaMovement(p.getDeltaMovement().x, 2.0D, p.getDeltaMovement().z);
             p.syncVelocity = true;
@@ -74,10 +74,10 @@ public record ItemBobmazonPayload(int offer) implements GeoCorePayload {
                 bob.payload = stack.copy();
                 world.addFreshEntity(bob);
             } else {
-                p.sendSystemMessage(Component.literal("[BOBMAZON] Not enough caps!"));
+                p.sendSystemMessage(Component.translatable("geontm.txt.bobmazon_not_enough_caps"));
             }
         } else {
-            p.sendSystemMessage(Component.literal("[BOBMAZON] Achievement requirement not met!"));
+            p.sendSystemMessage(Component.translatable("geontm.txt.bobmazon_achievement_requirement_not_met"));
         }
     }
 

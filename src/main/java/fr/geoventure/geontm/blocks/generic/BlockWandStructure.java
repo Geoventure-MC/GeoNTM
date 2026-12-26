@@ -194,24 +194,24 @@ public class BlockWandStructure extends CompatBlock implements TickingBlock, ILo
             if (world == null) return;
 
             if (name.isEmpty()) {
-                player.sendSystemMessage(Component.literal("Could not save: invalid name").withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Component.translatable("geontm.txt.could_not_save_invalid_name").withStyle(ChatFormatting.RED));
                 return;
             }
 
             if (sizeX <= 0 || sizeY <= 0 || sizeZ <= 0) {
-                player.sendSystemMessage(Component.literal("Could not save: invalid dimensions").withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Component.translatable("geontm.txt.could_not_save_invalid_dimensions").withStyle(ChatFormatting.RED));
                 return;
             }
 
             if ((long) sizeX * sizeY > MAX_SAVE_VOLUME / sizeZ) {
-                player.sendSystemMessage(Component.literal("Could not save: selection exceeds " + MAX_SAVE_VOLUME + " blocks")
+                player.sendSystemMessage(Component.translatable("geontm.txt.could_not_save_selection_exceeds_blocks", String.valueOf(MAX_SAVE_VOLUME))
                         .withStyle(ChatFormatting.RED));
                 return;
             }
 
             Path target = structuresFile(name);
             if (target == null) {
-                player.sendSystemMessage(Component.literal("Could not save: invalid name").withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Component.translatable("geontm.txt.could_not_save_invalid_name").withStyle(ChatFormatting.RED));
                 return;
             }
 
@@ -224,13 +224,13 @@ public class BlockWandStructure extends CompatBlock implements TickingBlock, ILo
             if (!hadAir) blacklist.remove(air);
 
             if (file == null) {
-                player.sendSystemMessage(Component.literal("Failed to save structure").withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Component.translatable("geontm.txt.failed_to_save_structure").withStyle(ChatFormatting.RED));
                 return;
             }
 
             // 1.7 made the name a clickable OPEN_FILE link to the folder; the underlined name is kept
             Component fileText = Component.literal(file.getFileName().toString()).withStyle(ChatFormatting.UNDERLINE);
-            player.sendSystemMessage(Component.literal("Saved structure as ").append(fileText));
+            player.sendSystemMessage(Component.translatable("geontm.txt.saved_structure_as").append(fileText));
         }
 
         public void loadStructure(Player player) {
@@ -238,14 +238,14 @@ public class BlockWandStructure extends CompatBlock implements TickingBlock, ILo
             if (world == null) return;
 
             if (name.isEmpty()) {
-                player.sendSystemMessage(Component.literal("Could not load: no filename specified").withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Component.translatable("geontm.txt.could_not_load_no_filename_specified").withStyle(ChatFormatting.RED));
                 return;
             }
 
             Path structureFile = structuresFile(name);
 
             if (structureFile == null) {
-                player.sendSystemMessage(Component.literal("Could not load: invalid name").withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Component.translatable("geontm.txt.could_not_load_invalid_name").withStyle(ChatFormatting.RED));
                 return;
             }
 
@@ -261,7 +261,7 @@ public class BlockWandStructure extends CompatBlock implements TickingBlock, ILo
 
             try {
                 if (!Files.isRegularFile(structureFile)) {
-                    player.sendSystemMessage(Component.literal("Could not load: file not found").withStyle(ChatFormatting.RED));
+                    player.sendSystemMessage(Component.translatable("geontm.txt.could_not_load_file_not_found").withStyle(ChatFormatting.RED));
                     return;
                 }
 
@@ -276,10 +276,10 @@ public class BlockWandStructure extends CompatBlock implements TickingBlock, ILo
                 world.setBlock(worldPosition, getBlockState().setValue(MODE, Mode.SAVE), 3);
                 setChanged();
 
-                player.sendSystemMessage(Component.literal("Structure loaded"));
+                player.sendSystemMessage(Component.translatable("geontm.txt.structure_loaded"));
 
             } catch (Exception ex) {
-                player.sendSystemMessage(Component.literal("Could not load: file not found").withStyle(ChatFormatting.RED));
+                player.sendSystemMessage(Component.translatable("geontm.txt.could_not_load_file_not_found").withStyle(ChatFormatting.RED));
             } finally {
                 ServerConfig.STRUCTURE_DEBUG.set(previousDebug);
             }

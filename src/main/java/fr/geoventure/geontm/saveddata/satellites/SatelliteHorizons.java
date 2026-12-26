@@ -137,6 +137,6 @@ public class SatelliteHorizons extends Satellite {
         for (ServerPlayer p : level.players()) GeoNtmCriteria.satelliteAction(p, chip);
 
         level.getServer().getPlayerList().broadcastSystemMessage(
-                Component.literal("Horizons has been activated.").withStyle(ChatFormatting.RED), false);
+                Component.translatable("geontm.txt.horizons_has_been_activated").withStyle(ChatFormatting.RED), false);
     }
 }

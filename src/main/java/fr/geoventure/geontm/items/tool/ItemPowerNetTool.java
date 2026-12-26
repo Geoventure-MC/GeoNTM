@@ -91,12 +91,12 @@ public class ItemPowerNetTool extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Right-click cable to analyze the power net.").withStyle(ChatFormatting.RED));
-        list.add(Component.literal("Links (cables, poles, etc.) are YELLOW").withStyle(ChatFormatting.RED));
-        list.add(Component.literal("Subscribers (any receiver) are BLUE").withStyle(ChatFormatting.RED));
-        list.add(Component.literal("Links with mismatching network info (BUGGED!) are RED").withStyle(ChatFormatting.RED));
-        list.add(Component.literal("Displays stats such as link and subscriber count").withStyle(ChatFormatting.RED));
-        list.add(Component.literal("Proxies are connection points for multiblock links (e.g. 4 for substations)").withStyle(ChatFormatting.RED));
-        list.add(Component.literal("Particles only spawn in a " + radius + " block radius!").withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("geontm.txt.right_click_cable_to_analyze_the_power_net").withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("geontm.txt.links_cables_poles_etc_are_yellow").withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("geontm.txt.subscribers_any_receiver_are_blue").withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("geontm.txt.links_with_mismatching_network_info_bugged_a").withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("geontm.txt.displays_stats_such_as_link_and_subscriber_c").withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("geontm.txt.proxies_are_connection_points_for_multiblock").withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("geontm.txt.particles_only_spawn_in_a_block_radius", String.valueOf(radius)).withStyle(ChatFormatting.RED));
     }
 }

@@ -229,7 +229,7 @@ public class TileEntityMachineCentrifuge extends TileEntityMachineBase
             info.add(Component.translatable(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%")
                     .withStyle(ChatFormatting.GREEN));
         } else if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink()
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink()
                     ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }

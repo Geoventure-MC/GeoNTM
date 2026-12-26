@@ -74,7 +74,7 @@ public class MachineSatLink extends BlockMultiblockMachine implements ILookOverl
         link.freq = ISatChip.getFreqS(chip);
         link.setChanged();
         if (player != null) {
-            player.sendSystemMessage(Component.literal("Set frequency to " + link.freq)
+            player.sendSystemMessage(Component.translatable("geontm.txt.set_frequency_to", String.valueOf(link.freq))
                     .withStyle(ChatFormatting.YELLOW));
         }
         // 1.7 playSoundAtEntity(player, ...)

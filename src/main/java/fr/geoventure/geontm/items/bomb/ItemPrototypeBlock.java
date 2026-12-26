@@ -23,8 +23,8 @@ public class ItemPrototypeBlock extends ItemNukeBlock {
                                          TooltipFlag flag) {
         super.appendCompatHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.literal(""));
-        tooltip.add(Component.literal("It didn't have to be like this."));
+        tooltip.add(Component.translatable("geontm.txt.it_didn_t_have_to_be_like_this"));
         tooltip.add(Component.literal(""));
-        tooltip.add(Component.literal("You monster."));
+        tooltip.add(Component.translatable("geontm.txt.you_monster"));
     }
 }

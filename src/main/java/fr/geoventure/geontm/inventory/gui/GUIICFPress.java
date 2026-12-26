@@ -58,9 +58,9 @@ public class GUIICFPress extends CompatContainerScreen<ContainerICFPress> {
         } else if (hover(152, 18, 16, 52, mouseX, mouseY)) {
             tooltip(graphics, GuiUtil.tankTooltip(press.tanks[1]), mouseX, mouseY);
         } else if (overEmpty(menu.slots.get(4), mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Item input: Top/Bottom").withStyle(ChatFormatting.YELLOW)), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.item_input_top_bottom").withStyle(ChatFormatting.YELLOW)), mouseX, mouseY);
         } else if (overEmpty(menu.slots.get(5), mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Item input: Sides").withStyle(ChatFormatting.YELLOW)), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.item_input_sides").withStyle(ChatFormatting.YELLOW)), mouseX, mouseY);
         }
     }
 

@@ -30,9 +30,9 @@ public class ItemColtanCompass extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Points towards the coltan deposit."));
-        list.add(Component.literal("The deposit is a large area where coltan ore spawns like standard ore,"));
-        list.add(Component.literal("it's not one large blob of ore on that exact location."));
+        list.add(Component.translatable("geontm.txt.points_towards_the_coltan_deposit"));
+        list.add(Component.translatable("geontm.txt.the_deposit_is_a_large_area_where_coltan_ore"));
+        list.add(Component.translatable("geontm.txt.it_s_not_one_large_blob_of_ore_on_that_exact"));
     }
 
     @Override

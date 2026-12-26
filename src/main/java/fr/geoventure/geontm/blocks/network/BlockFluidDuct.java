@@ -303,7 +303,7 @@ public class BlockFluidDuct extends CompatBlock implements TickingBlock, SimpleW
                     if (!player.isShiftKeyDown()) {
                         level.setBlock(pos, recomputeConnections(state, level, pos), 3); // refresh this duct + notify neighbours
                     }
-                    player.sendSystemMessage(Component.literal("Duct fluid: ").append(duct.getFluidType().getDisplayName())
+                    player.sendSystemMessage(Component.translatable("geontm.txt.duct_fluid").append(duct.getFluidType().getDisplayName())
                             .withStyle(ChatFormatting.AQUA));
                 }
             }

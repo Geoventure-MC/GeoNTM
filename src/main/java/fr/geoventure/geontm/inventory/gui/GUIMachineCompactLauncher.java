@@ -16,6 +16,6 @@ public class GUIMachineCompactLauncher extends GUICustomMissileLauncher<Containe
 
     @Override
     protected List<Component> sizeHint() {
-        return List.of(Component.literal("Only accepts custom missiles"), Component.literal("of size 10 and 10/15."));
+        return List.of(Component.translatable("geontm.txt.only_accepts_custom_missiles"), Component.translatable("geontm.txt.of_size_10_and_10_15"));
     }
 }

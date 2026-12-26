@@ -130,7 +130,7 @@ public final class GUIMachineRotaryFurnace extends CompatContainerScreen<Contain
         }
         if (isHovering(98, 18, 16, 52, mouseX, mouseY)) {
             if (furnace.output == null) {
-                GuiDraw.tooltip(graphics, font, List.of(Component.literal("Empty").withStyle(ChatFormatting.RED)),
+                GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.empty").withStyle(ChatFormatting.RED)),
                         Optional.empty(), mouseX, mouseY);
             } else {
                 boolean shift = Minecraft.getInstance().player != null && Minecraft.getInstance().player.isShiftKeyDown();

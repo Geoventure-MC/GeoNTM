@@ -74,7 +74,7 @@ public final class RadioControllerScreen extends CompatContainerScreen<RadioCont
             IRORInfo info = menu.controller() == null ? null : menu.controller().attachedInfo();
             if (info == null) return;
             List<Component> lines = new ArrayList<>();
-            lines.add(Component.literal("Usable functions:"));
+            lines.add(Component.translatable("geontm.txt.usable_functions"));
             for (String function : info.getFunctionInfo()) {
                 if (function.startsWith(IRORInfo.PREFIX_FUNCTION)) {
                     lines.add(Component.literal(function.substring(IRORInfo.PREFIX_FUNCTION.length()))

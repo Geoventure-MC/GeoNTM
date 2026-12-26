@@ -524,8 +524,8 @@ public class TileEntityMachineArcFurnaceLarge extends TileEntityMachineBase
     @Override public void provideInfo(ItemMachineUpgrade.UpgradeType type, int level, List<Component> info, boolean extendedInfo) {
         info.add(IUpgradeInfoProvider.getStandardLabel(ModMachineBlocks.machine_arc_furnace.get()));
         if (type == ItemMachineUpgrade.UpgradeType.SPEED) {
-            info.add(Component.literal("Delay: -" + (100 - 100 / (level * 2 + 1)) + "%"));
-            info.add(Component.literal("Consumption: +" + ((int) Math.pow(5, level) * 100 - 100) + "%"));
+            info.add(Component.translatable("geontm.txt.delay_pct", String.valueOf(100 - 100 / (level * 2 + 1))));
+            info.add(Component.translatable("geontm.txt.consumption_pct", String.valueOf((int) Math.pow(5, level) * 100 - 100)));
         }
     }
     @Override public HashMap<ItemMachineUpgrade.UpgradeType, Integer> getValidUpgrades() {

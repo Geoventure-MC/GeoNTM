@@ -102,7 +102,7 @@ public class GUIBlastFurnace extends CompatContainerScreen<ContainerBlastFurnace
         }
         if (in17(79, 62, 18, 18, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font,
-                    List.of(Component.literal("Speed: " + (int) (furnace.speed * 100) + "%")),
+                    List.of(Component.translatable("geontm.txt.speed_pct", String.valueOf((int) (furnace.speed * 100)))),
                     Optional.empty(), mouseX, mouseY);
         } else if (in17(25, 71, 18, 18, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font, GuiUtil.tankTooltip(furnace.tanks[0]), Optional.empty(), mouseX, mouseY);

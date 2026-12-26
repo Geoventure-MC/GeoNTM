@@ -19,6 +19,6 @@ public class ItemBlockTaint extends CompatBlockItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("DO NOT TOUCH, BREATHE OR STARE AT.").withStyle(ChatFormatting.DARK_PURPLE));
+        tooltip.add(Component.translatable("geontm.txt.do_not_touch_breathe_or_stare_at").withStyle(ChatFormatting.DARK_PURPLE));
     }
 }

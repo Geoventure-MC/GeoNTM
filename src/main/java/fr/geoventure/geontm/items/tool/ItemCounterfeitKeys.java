@@ -60,9 +60,9 @@ public class ItemCounterfeitKeys extends CompatItem {
                 return InteractionResult.SUCCESS;
             } else if (!locked.cheesable) {
                 if (!level.isClientSide()) {
-                    player.sendSystemMessage(Component.literal("This lock is too elaborate for a counterfeit key to be made")
+                    player.sendSystemMessage(Component.translatable("geontm.txt.this_lock_is_too_elaborate_for_a_counterfeit")
                             .withStyle(ChatFormatting.LIGHT_PURPLE));
-                    player.sendSystemMessage(Component.literal("Perhaps there is another way around here to unlock it")
+                    player.sendSystemMessage(Component.translatable("geontm.txt.perhaps_there_is_another_way_around_here_to")
                             .withStyle(ChatFormatting.LIGHT_PURPLE));
                 }
             }
@@ -74,6 +74,6 @@ public class ItemCounterfeitKeys extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Use on a locked container to create two counterfeit keys!"));
+        tooltip.add(Component.translatable("geontm.txt.use_on_a_locked_container_to_create_two_coun"));
     }
 }

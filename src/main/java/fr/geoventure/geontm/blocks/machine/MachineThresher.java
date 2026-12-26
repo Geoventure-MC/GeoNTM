@@ -106,7 +106,7 @@ public class MachineThresher extends CompatBlock
             if (TileEntityMachineAutosaw.acceptedFuels.contains(type)) {
                 thresher.tank.setTankType(type);
                 thresher.setChanged();
-                player.sendSystemMessage(Component.literal("Changed type to ")
+                player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to")
                         .append(type.getDisplayName()).append("!").withStyle(ChatFormatting.YELLOW));
                 return InteractionResult.SUCCESS;
             }

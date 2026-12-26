@@ -96,7 +96,7 @@ public class ItemFluidIcon extends CompatItem {
         int pressure = ModDataComponents.fluidPressure(stack);
         if (pressure > 0) {
             tooltip.add(Component.literal(pressure + "PU").withStyle(ChatFormatting.RED));
-            tooltip.add(Component.literal("Pressurized, use compressor!")
+            tooltip.add(Component.translatable("geontm.txt.pressurized_use_compressor")
                     .withStyle(BobMathUtil.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_RED));
         }
         getFluid(stack).clientMetadata().addInfo(tooltip, StandardInfo.shiftHeld());

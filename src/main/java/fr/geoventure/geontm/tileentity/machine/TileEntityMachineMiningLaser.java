@@ -570,7 +570,7 @@ public class TileEntityMachineMiningLaser extends TileEntityMachineBase
             info.add(Component.translatable(KEY_FORTUNE, "+" + level).withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }
 

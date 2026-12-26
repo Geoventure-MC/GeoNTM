@@ -60,6 +60,6 @@ public class ItemWandD extends CompatItem {
 
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list, TooltipFlag flag) {
-        list.add(Component.literal("Used for debugging purposes."));
+        list.add(Component.translatable("geontm.txt.used_for_debugging_purposes"));
     }
 }

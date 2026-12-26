@@ -181,18 +181,17 @@ public class ItemICFPellet extends CompatItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
         boolean muon = ModIcfItems.PELLET_MUON.getOr(stack, false);
-        list.add(Component.literal("Depletion: " + String.format(Locale.US, "%.1f", getDurabilityForDisplay(stack) * 100D) + "%")
+        list.add(Component.translatable("geontm.txt.depletion_pct", String.valueOf(String.format(Locale.US, "%.1f", getDurabilityForDisplay(stack) * 100D)))
                 .withStyle(ChatFormatting.GREEN));
-        list.add(Component.literal("Fuel: ")
+        list.add(Component.translatable("geontm.txt.fuel")
                 .append(Component.translatable("icffuel." + getType(stack, true).name().toLowerCase(Locale.US)))
                 .append(" / ")
                 .append(Component.translatable("icffuel." + getType(stack, false).name().toLowerCase(Locale.US)))
                 .withStyle(ChatFormatting.YELLOW));
-        list.add(Component.literal("Heat required: " + BobMathUtil.getShortNumber(getFusingDifficulty(stack)) + "TU")
+        list.add(Component.translatable("geontm.txt.heat_required_tu", String.valueOf(BobMathUtil.getShortNumber(getFusingDifficulty(stack))))
                 .withStyle(ChatFormatting.YELLOW));
-        list.add(Component.literal("Reactivity multiplier: x"
-                + (int) (getType(stack, true).reactionMult * getType(stack, false).reactionMult * 100) / 100D)
+        list.add(Component.translatable("geontm.txt.reactivity_multiplier_x", String.valueOf((int) (getType(stack, true).reactionMult * getType(stack, false).reactionMult * 100) / 100D))
                 .withStyle(ChatFormatting.YELLOW));
-        if (muon) list.add(Component.literal("Muon catalyzed!").withStyle(ChatFormatting.DARK_AQUA));
+        if (muon) list.add(Component.translatable("geontm.txt.muon_catalyzed").withStyle(ChatFormatting.DARK_AQUA));
     }
 }

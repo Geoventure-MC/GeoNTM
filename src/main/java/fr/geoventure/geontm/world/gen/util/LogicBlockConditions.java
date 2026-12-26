@@ -79,9 +79,9 @@ public class LogicBlockConditions {
 
         if (tile.phase == 0 && world.hasNeighborSignal(pos)) {
             Player closest = world.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 25, false);
-            if (closest != null) closest.sendSystemMessage(Component.literal("Find a ")
-                    .append(Component.literal("great").withStyle(ChatFormatting.GOLD))
-                    .append(Component.literal(" ancient weapon, of questionable use in the modern age")));
+            if (closest != null) closest.sendSystemMessage(Component.translatable("geontm.txt.find_a")
+                    .append(Component.translatable("geontm.txt.great_2").withStyle(ChatFormatting.GOLD))
+                    .append(Component.translatable("geontm.txt.ancient_weapon_of_questionable_use_in_the_mo")));
             world.setBlockAndUpdate(pos.above(), ModDungeonBlocks.pedestal.get().defaultBlockState());
             return true;
         }

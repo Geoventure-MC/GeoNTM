@@ -118,13 +118,12 @@ public class ItemWatzPellet extends CompatItem {
         var type = stats(this);
         if (type == null) return;
 
-        tooltip.add(Component.literal("Depletion: "
-                + String.format(Locale.US, "%.1f", (1D - getEnrichment(stack)) * 100D) + "%")
+        tooltip.add(Component.translatable("geontm.txt.depletion_pct", String.valueOf(String.format(Locale.US, "%.1f", (1D - getEnrichment(stack)) * 100D)))
                 .withStyle(ChatFormatting.GREEN));
 
         if (type.passive() > 0) {
             tooltip.add(gold("Base fission rate: ", String.valueOf(type.passive())));
-            tooltip.add(Component.literal("Self-igniting!").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.self_igniting").withStyle(ChatFormatting.RED));
         }
         if (type.heat() > 0) tooltip.add(gold("Heat per flux: ", type.heat() + " TU"));
         if (type.burn().isPresent()) {

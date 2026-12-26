@@ -34,8 +34,8 @@ public class ItemCatalyst extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Adds spice to the core."));
-        tooltip.add(Component.literal("Look at all those colors!"));
+        tooltip.add(Component.translatable("geontm.txt.adds_spice_to_the_core"));
+        tooltip.add(Component.translatable("geontm.txt.look_at_all_those_colors"));
     }
 
     public static long getPowerAbs(ItemStack stack) {

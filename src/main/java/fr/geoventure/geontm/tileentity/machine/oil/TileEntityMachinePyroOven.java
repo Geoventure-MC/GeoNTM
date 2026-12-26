@@ -318,7 +318,7 @@ public class TileEntityMachinePyroOven extends TileEntityMachinePolluting
             info.add(Component.translatable(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%").withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }
 

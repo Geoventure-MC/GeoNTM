@@ -369,12 +369,12 @@ public class ItemStarterKit extends CompatItem {
                                          TooltipFlag flag) {
         switch (kind) {
             case NUKE_STARTER, NUKE_ADVANCED, NUKE_COMMERCIALLY, NUKE_ELECTRIC, GADGET, BOY, MAN, MIKE, TSAR,
-                 PROTOTYPE, FLEIJA, SOLINIUM, MISSILE, MULTI -> list.add(Component.literal("Please empty inventory before opening!"));
+                 PROTOTYPE, FLEIJA, SOLINIUM, MISSILE, MULTI -> list.add(Component.translatable("geontm.txt.please_empty_inventory_before_opening"));
             default -> { }
         }
         switch (kind) {
             case NUKE_STARTER, NUKE_ADVANCED, NUKE_COMMERCIALLY, GADGET, BOY, MAN, MIKE, TSAR, PROTOTYPE, FLEIJA,
-                 SOLINIUM, HAZMAT -> list.add(Component.literal("Armor will be displaced by hazmat suit."));
+                 SOLINIUM, HAZMAT -> list.add(Component.translatable("geontm.txt.armor_will_be_displaced_by_hazmat_suit"));
             default -> { }
         }
     }

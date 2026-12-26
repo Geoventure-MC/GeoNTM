@@ -38,7 +38,7 @@ public class ItemUnstable extends CompatItem {
 
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Decay: " + (getTimer(stack) * 100 / timer) + "%"));
+        tooltip.add(Component.translatable("geontm.txt.decay_pct", String.valueOf(getTimer(stack) * 100 / timer)));
     }
 
     /** {@link #compatInventoryTick} rewrites the stack while held; 1.7 re-equipped only on a new item or damage. */

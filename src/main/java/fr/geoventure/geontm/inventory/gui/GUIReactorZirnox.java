@@ -89,11 +89,11 @@ public class GUIReactorZirnox extends CompatContainerScreen<ContainerReactorZirn
         } else if (this.isHovering(153, 103, 18, 18, mouseX, mouseY)) {
             tooltip(graphics, GuiUtil.tankTooltip(reactor.carbonDioxide), mouseX, mouseY);
         } else if (this.isHovering(189, 5, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Temperature:"),
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.temperature"),
                     Component.literal("   " + Math.round((reactor.heat) * 0.00001 * 780 + 20) + "°C")), mouseX, mouseY);
         } else if (this.isHovering(189, 25, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Pressure:"),
-                    Component.literal("   " + Math.round((reactor.pressure) * 0.00001 * 30) + " bar")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.pressure"),
+                    Component.translatable("geontm.txt.bar", String.valueOf(Math.round((reactor.pressure) * 0.00001 * 30)))), mouseX, mouseY);
         } else if (this.isHovering(-16, 36, 16, 16, mouseX, mouseY)) {
             tooltip(graphics, lines("desc.gui.zirnox.coolant"), mouseX, mouseY);
         } else if (this.isHovering(-16, 36 + 16, 16, 16, mouseX, mouseY)) {

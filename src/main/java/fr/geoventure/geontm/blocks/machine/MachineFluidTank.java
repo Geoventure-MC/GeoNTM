@@ -178,7 +178,7 @@ public class MachineFluidTank extends BlockMultiblockMachine implements IFluidCo
             FluidType type = identifier.getType(level, core.getX(), core.getY(), core.getZ(), stack);
             tank.tank.setTankType(type);
             tank.setChanged();
-            player.sendSystemMessage(Component.literal("Changed type to ")
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to")
                     .withStyle(ChatFormatting.YELLOW).append(type.getDisplayName()).append("!"));
         }
         return InteractionResult.SUCCESS;
@@ -207,10 +207,10 @@ public class MachineFluidTank extends BlockMultiblockMachine implements IFluidCo
 
     @Override
     public void appendBlockTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Capacity: 256,000mB").withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.literal("Can store hot fluids").withStyle(ChatFormatting.GREEN));
-        tooltip.add(Component.literal("Can store corrosive fluids").withStyle(ChatFormatting.GREEN));
-        tooltip.add(Component.literal("Cannot store highly corrosive fluids").withStyle(ChatFormatting.YELLOW));
-        tooltip.add(Component.literal("Cannot store antimatter").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.capacity_256_000mb").withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("geontm.txt.can_store_hot_fluids").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.can_store_corrosive_fluids").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.cannot_store_highly_corrosive_fluids").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.cannot_store_antimatter").withStyle(ChatFormatting.YELLOW));
     }
 }

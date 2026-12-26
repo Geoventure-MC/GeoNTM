@@ -57,8 +57,7 @@ public class ItemTeleLink extends CompatItem {
             ModRadarUtilityItems.TELE_LINK.set(stack, tag);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BLEEP.get(),
                     SoundSource.PLAYERS, 1.0F, 1.0F);
-            player.sendSystemMessage(Component.literal("[TeleLink] Set teleporter exit to "
-                    + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + ".").withStyle(ChatFormatting.AQUA));
+            player.sendSystemMessage(Component.translatable("geontm.txt.telelink_set_teleporter_exit_to", String.valueOf(pos.getX()), String.valueOf(pos.getY()), String.valueOf(pos.getZ())).withStyle(ChatFormatting.AQUA));
             player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
             return InteractionResult.SUCCESS;
         }
@@ -67,7 +66,7 @@ public class ItemTeleLink extends CompatItem {
         if (tag == null) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(),
                     SoundSource.PLAYERS, 1.0F, 1.0F);
-            player.sendSystemMessage(Component.literal("[TeleLink] No destination set!").withStyle(ChatFormatting.RED));
+            player.sendSystemMessage(Component.translatable("geontm.txt.telelink_no_destination_set").withStyle(ChatFormatting.RED));
             return InteractionResult.FAIL;
         }
 
@@ -76,7 +75,7 @@ public class ItemTeleLink extends CompatItem {
                 new BlockPos(Tags.getIntOr(tag, "x", 0), Tags.getIntOr(tag, "y", 0), Tags.getIntOr(tag, "z", 0))));
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BLEEP.get(),
                 SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.sendSystemMessage(Component.literal("[TeleLink] Teleporters destination has been set!")
+        player.sendSystemMessage(Component.translatable("geontm.txt.telelink_teleporters_destination_has_been_se")
                 .withStyle(ChatFormatting.AQUA));
         player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         return InteractionResult.SUCCESS;
@@ -92,7 +91,7 @@ public class ItemTeleLink extends CompatItem {
             tooltip.add(Component.literal("Z: " + Tags.getIntOr(tag, "z", 0)));
             tooltip.add(Component.literal("D: " + Tags.getStringOr(tag, "dim", "")));
         } else {
-            tooltip.add(Component.literal("Select exit location first!").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.select_exit_location_first").withStyle(ChatFormatting.RED));
         }
     }
 }

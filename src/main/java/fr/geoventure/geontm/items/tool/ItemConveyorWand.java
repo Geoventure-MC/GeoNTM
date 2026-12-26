@@ -276,11 +276,11 @@ public class ItemConveyorWand extends CompatItem implements IItemLookOverlay {
                 player.inventoryMenu.broadcastChanges();
             }
 
-            player.sendSystemMessage(Component.literal("Conveyor built!"));
+            player.sendSystemMessage(Component.translatable("geontm.txt.conveyor_built"));
         } else if (planned == 0) {
-            player.sendSystemMessage(Component.literal("Not enough conveyors, build cancelled"));
+            player.sendSystemMessage(Component.translatable("geontm.txt.not_enough_conveyors_build_cancelled"));
         } else {
-            player.sendSystemMessage(Component.literal("Conveyor obstructed, build cancelled"));
+            player.sendSystemMessage(Component.translatable("geontm.txt.conveyor_obstructed_build_cancelled"));
         }
     }
 

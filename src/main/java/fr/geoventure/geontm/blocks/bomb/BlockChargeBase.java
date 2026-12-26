@@ -215,9 +215,9 @@ public abstract class BlockChargeBase extends CompatBlock implements TickingBloc
     /** The shared 1.7 addInformation lines; subclasses append their own. */
     public List<Component> tooltip() {
         return List.of(
-                Component.literal("Right-click to change timer.").withStyle(ChatFormatting.YELLOW),
-                Component.literal("Sneak-click to arm.").withStyle(ChatFormatting.YELLOW),
-                Component.literal("Can only be disarmed and removed with defuser.").withStyle(ChatFormatting.RED));
+                Component.translatable("geontm.txt.right_click_to_change_timer").withStyle(ChatFormatting.YELLOW),
+                Component.translatable("geontm.txt.sneak_click_to_arm").withStyle(ChatFormatting.YELLOW),
+                Component.translatable("geontm.txt.can_only_be_disarmed_and_removed_with_defuse").withStyle(ChatFormatting.RED));
     }
 
     /** Removes the block without re-entering {@link #explode}; every subclass detonation starts with this. */

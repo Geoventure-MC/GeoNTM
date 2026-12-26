@@ -50,7 +50,7 @@ public class GUIScreenSlicePrinter extends CompatScreen {
     protected boolean finished;
 
     public GUIScreenSlicePrinter(int x1, int y1, int z1, int x2, int y2, int z2, ForgeDirection dir, Set<Block> whitelist) {
-        super(Component.literal("PWR Printer"));
+        super(Component.translatable("geontm.txt.pwr_printer"));
         this.x1 = Math.min(x1, x2);
         this.y1 = Math.min(y1, y2);
         this.z1 = Math.min(z1, z2);
@@ -120,7 +120,7 @@ public class GUIScreenSlicePrinter extends CompatScreen {
 
         // Once we've reached the top slice, close the GUI
         if (finished || yIndex >= sizeY) {
-            minecraft.player.sendSystemMessage(Component.literal("Slices saved to: .minecraft/printer/" + dirname));
+            minecraft.player.sendSystemMessage(Component.translatable("geontm.txt.slices_saved_to_minecraft_printer", String.valueOf(dirname)));
             minecraft.gui.setScreen(null);
             return;
         }
@@ -129,7 +129,7 @@ public class GUIScreenSlicePrinter extends CompatScreen {
 
         File printerDir = new File(new File(minecraft.gameDirectory, "printer"), dirname);
         if (!printerDir.isDirectory() && !printerDir.mkdirs()) {
-            minecraft.player.sendSystemMessage(Component.literal("Could not create " + printerDir).withStyle(ChatFormatting.RED));
+            minecraft.player.sendSystemMessage(Component.translatable("geontm.txt.could_not_create", String.valueOf(printerDir)).withStyle(ChatFormatting.RED));
             finished = true;
             return;
         }

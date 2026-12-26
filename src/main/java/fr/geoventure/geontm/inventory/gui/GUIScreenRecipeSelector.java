@@ -183,10 +183,10 @@ public class GUIScreenRecipeSelector extends CompatScreen {
             GuiDraw.tooltip(graphics, this.font, selected.print(), Optional.empty(), mouseX, mouseY);
         }
         if (isOver(mouseX, mouseY, 152, 90, 16, 16)) {
-            GuiDraw.tooltip(graphics, this.font, List.of(Component.literal("Close").withStyle(ChatFormatting.YELLOW)), Optional.empty(), mouseX, mouseY);
+            GuiDraw.tooltip(graphics, this.font, List.of(Component.translatable("geontm.txt.close").withStyle(ChatFormatting.YELLOW)), Optional.empty(), mouseX, mouseY);
         }
         if (isOver(mouseX, mouseY, 134, 108, 16, 16)) {
-            GuiDraw.tooltip(graphics, this.font, List.of(Component.literal("Clear search").withStyle(ChatFormatting.YELLOW)), Optional.empty(), mouseX, mouseY);
+            GuiDraw.tooltip(graphics, this.font, List.of(Component.translatable("geontm.txt.clear_search").withStyle(ChatFormatting.YELLOW)), Optional.empty(), mouseX, mouseY);
         }
     }
 

@@ -240,11 +240,11 @@ public class PneumoTube extends CompatBlock implements TickingBlock, IToolable, 
             tube.compair.setTankTypeByIdentifier(type);
             tube.setChanged();
             tube.refreshAirMask();
-            player.sendSystemMessage(Component.literal("Changed type to ")
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to")
                     .withStyle(ChatFormatting.YELLOW).append(type.getDisplayName())
                     .append(Component.literal("!")));
         } else {
-            player.sendSystemMessage(Component.literal("Invalid gas!")
+            player.sendSystemMessage(Component.translatable("geontm.txt.invalid_gas")
                     .withStyle(ChatFormatting.RED));
         }
     }

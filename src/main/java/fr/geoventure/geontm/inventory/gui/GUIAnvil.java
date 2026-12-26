@@ -236,7 +236,7 @@ public class GUIAnvil extends CompatContainerScreen<ContainerAnvil> {
         for (AStack stack : recipe.input) {
             ItemStack display = stack.getCyclingDisplayStack();
             if (display.isEmpty()) {
-                list.add(Component.literal("I AM ERROR"));
+                list.add(Component.translatable("geontm.txt.i_am_error"));
                 continue;
             }
             int amount = 0;

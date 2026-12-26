@@ -142,8 +142,8 @@ public class GUIPADipole extends GUIPABase<ContainerPADipole> {
 
     protected static List<Component> dialTooltip(int dir) {
         return List.of(
-                Component.literal("Player orientation").withStyle(ChatFormatting.BLUE),
-                Component.literal("Output orientation:").withStyle(ChatFormatting.RED),
+                Component.translatable("geontm.txt.player_orientation").withStyle(ChatFormatting.BLUE),
+                Component.translatable("geontm.txt.output_orientation").withStyle(ChatFormatting.RED),
                 Component.literal(TileEntityPADipole.ditToForgeDir(dir).name()));
     }
 

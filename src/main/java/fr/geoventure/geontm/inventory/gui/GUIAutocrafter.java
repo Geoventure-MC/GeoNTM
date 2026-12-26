@@ -58,7 +58,7 @@ public final class GUIAutocrafter extends CompatContainerScreen<ContainerAutocra
             Slot slot = menu.slots.get(i);
             if (isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY) && crafter.matcher.modes[i] != null) {
                 GuiDraw.tooltip(graphics, font, List.of(
-                        Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                        Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                         Component.literal(ModulePatternMatcher.getLabel(crafter.matcher.modes[i]))),
                         Optional.empty(), mouseX, mouseY - 30);
                 return;
@@ -68,7 +68,7 @@ public final class GUIAutocrafter extends CompatContainerScreen<ContainerAutocra
         Slot slot = menu.slots.get(9);
         if (isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY) && slot.hasItem()) {
             GuiDraw.tooltip(graphics, font, List.of(
-                    Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                    Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                     Component.literal((crafter.recipeIndex + 1) + " / " + crafter.recipeCount).withStyle(ChatFormatting.YELLOW)),
                     Optional.empty(), mouseX, mouseY - 30);
         }

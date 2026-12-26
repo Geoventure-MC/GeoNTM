@@ -34,7 +34,7 @@ public class HazardTypeDigamma implements IHazardType {
 
         if (stack.getCount() > 1) {
             final double stackLevel = Math.floor(level * 10000D * stack.getCount()) / 10D;
-            list.add(Component.literal("Stack: " + stackLevel + "mDRX/s").withStyle(ChatFormatting.DARK_RED));
+            list.add(Component.translatable("geontm.txt.stack_mdrx_s", String.valueOf(stackLevel)).withStyle(ChatFormatting.DARK_RED));
         }
     }
 }

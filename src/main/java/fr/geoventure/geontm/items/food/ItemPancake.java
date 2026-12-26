@@ -36,7 +36,7 @@ public class ItemPancake extends ItemModFood {
             return compatVanillaUse(level, player, hand);
         }
         if (!level.isClientSide()) {
-            player.sendSystemMessage(Component.literal("Your teeth are too soft to eat this.")
+            player.sendSystemMessage(Component.translatable("geontm.txt.your_teeth_are_too_soft_to_eat_this")
                     .withStyle(ChatFormatting.YELLOW));
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -55,9 +55,9 @@ public class ItemPancake extends ItemModFood {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Can be eaten to recharge lunar cybernetic armor"));
-        tooltip.add(Component.literal("Not for people with weak molars"));
+        tooltip.add(Component.translatable("geontm.txt.can_be_eaten_to_recharge_lunar_cybernetic_ar"));
+        tooltip.add(Component.translatable("geontm.txt.not_for_people_with_weak_molars"));
         tooltip.add(Component.literal(""));
-        tooltip.add(Component.literal("Half burnt and smells horrible"));
+        tooltip.add(Component.translatable("geontm.txt.half_burnt_and_smells_horrible"));
     }
 }

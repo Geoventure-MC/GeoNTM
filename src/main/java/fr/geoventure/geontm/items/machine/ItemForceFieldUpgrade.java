@@ -27,12 +27,12 @@ public class ItemForceFieldUpgrade extends ItemMachineUpgrade {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
         if (radius) {
-            tooltip.add(Component.literal("Forcefield Range Upgrade").withStyle(ChatFormatting.RED));
-            tooltip.add(Component.literal("Radius +16 / Consumption +500"));
+            tooltip.add(Component.translatable("geontm.txt.forcefield_range_upgrade").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.radius_16_consumption_500"));
         } else {
-            tooltip.add(Component.literal("Forcefield Health Upgrade").withStyle(ChatFormatting.RED));
-            tooltip.add(Component.literal("Max. Health +50 / Consumption +250"));
+            tooltip.add(Component.translatable("geontm.txt.forcefield_health_upgrade").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.max_health_50_consumption_250"));
         }
-        tooltip.add(Component.literal("Stacks to 16"));
+        tooltip.add(Component.translatable("geontm.txt.stacks_to_16"));
     }
 }

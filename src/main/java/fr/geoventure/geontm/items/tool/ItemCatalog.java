@@ -42,8 +42,8 @@ public class ItemCatalog extends CompatItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
         if (hidden) {
-            list.add(Component.literal("For a guide on how to obtain this, visit https://bit.ly/2TPgcqT"));
-            list.add(Component.literal("No tricks this time, i promise."));
+            list.add(Component.translatable("geontm.txt.for_a_guide_on_how_to_obtain_this_visit_http"));
+            list.add(Component.translatable("geontm.txt.no_tricks_this_time_i_promise"));
         }
     }
 }

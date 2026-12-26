@@ -146,14 +146,14 @@ public class GUIFusionTorus extends CompatContainerScreen<ContainerFusionTorus> 
             tooltip(graphics, List.of(recipe != null
                     ? arrow("-> ", ChatFormatting.GREEN, BobMathUtil.getShortNumber(torus.klystronEnergy) + "KyU / "
                             + BobMathUtil.getShortNumber(recipe.ignitionTemp) + "KyU")
-                    : Component.literal("0KyU / 0KyU")), mouseX, mouseY);
+                    : Component.translatable("geontm.txt.0kyu_0kyu")), mouseX, mouseY);
             return;
         }
         if (this.isHovering(79, 115, 18, 18, mouseX, mouseY)) {
             tooltip(graphics, List.of(recipe != null
                     ? arrow("<- ", ChatFormatting.RED, BobMathUtil.getShortNumber(torus.plasmaEnergy) + "TU / "
                             + BobMathUtil.getShortNumber(recipe.outputTemp) + "TU")
-                    : Component.literal("0TU / 0TU")), mouseX, mouseY);
+                    : Component.translatable("geontm.txt.0tu_0tu")), mouseX, mouseY);
             return;
         }
         if (this.isHovering(115, 115, 18, 18, mouseX, mouseY) && recipe != null && recipe.inputFluid != null) {

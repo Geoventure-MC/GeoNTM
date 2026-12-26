@@ -91,27 +91,27 @@ public final class ItemConsumable extends CompatItem implements ConsumableTreatm
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         switch (id) {
-            case "syringe_antidote" -> tooltip.add(Component.literal("Removes all potion effects"));
-            case "syringe_awesome" -> tooltip.add(Component.literal("§2Every good effect for 50 seconds"));
-            case "syringe_metal_stimpak" -> tooltip.add(Component.literal("§aHeals 2.5 hearts"));
-            case "syringe_metal_medx" -> tooltip.add(Component.literal("§dResistance III for 4 minutes"));
+            case "syringe_antidote" -> tooltip.add(Component.translatable("geontm.txt.removes_all_potion_effects"));
+            case "syringe_awesome" -> tooltip.add(Component.translatable("geontm.txt.every_good_effect_for_50_seconds"));
+            case "syringe_metal_stimpak" -> tooltip.add(Component.translatable("geontm.txt.heals_2_5_hearts"));
+            case "syringe_metal_medx" -> tooltip.add(Component.translatable("geontm.txt.resistance_iii_for_4_minutes"));
             case "syringe_metal_psycho" -> {
-                tooltip.add(Component.literal("§dResistance I for 2 minutes"));
-                tooltip.add(Component.literal("§6Strength I for 2 minutes"));
+                tooltip.add(Component.translatable("geontm.txt.resistance_i_for_2_minutes"));
+                tooltip.add(Component.translatable("geontm.txt.strength_i_for_2_minutes"));
             }
             case "syringe_metal_super" -> {
-                tooltip.add(Component.literal("§aHeals 25 hearts"));
-                tooltip.add(Component.literal("§bSlowness I for 10 seconds"));
+                tooltip.add(Component.translatable("geontm.txt.heals_25_hearts"));
+                tooltip.add(Component.translatable("geontm.txt.slowness_i_for_10_seconds"));
             }
-            case "syringe_poison" -> tooltip.add(Component.literal("Deadly"));
+            case "syringe_poison" -> tooltip.add(Component.translatable("geontm.txt.deadly"));
             case "syringe_taint" -> {
-                tooltip.add(Component.literal("§5Tainted I for 60 seconds"));
-                tooltip.add(Component.literal("§eNausea I for 5 seconds"));
-                tooltip.add(Component.literal("Cloud damage + taint = ghoulified effect"));
+                tooltip.add(Component.translatable("geontm.txt.tainted_i_for_60_seconds"));
+                tooltip.add(Component.translatable("geontm.txt.nausea_i_for_5_seconds"));
+                tooltip.add(Component.translatable("geontm.txt.cloud_damage_taint_ghoulified_effect"));
             }
             case "med_bag" -> {
-                tooltip.add(Component.literal("§aFull heal, regardless of max health"));
-                tooltip.add(Component.literal("Removes negative effects"));
+                tooltip.add(Component.translatable("geontm.txt.full_heal_regardless_of_max_health"));
+                tooltip.add(Component.translatable("geontm.txt.removes_negative_effects"));
             }
             case "syringe_mkunicorn" -> tooltip.add(Component.literal("§c?"));
             default -> {

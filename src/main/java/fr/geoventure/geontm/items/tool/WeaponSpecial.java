@@ -204,43 +204,43 @@ public class WeaponSpecial extends CompatSwordItem {
                                          TooltipFlag flag) {
         switch (kind) {
             case SCHRABIDIUM_HAMMER -> {
-                list.add(Component.literal("Even though it says \"+1000000000"));
-                list.add(Component.literal("damage\", it's actually \"onehit anything\""));
+                list.add(Component.translatable("geontm.txt.even_though_it_says_1000000000"));
+                list.add(Component.translatable("geontm.txt.damage_it_s_actually_onehit_anything"));
             }
             case BOTTLE_OPENER -> {
-                list.add(Component.literal("My very own bottle opener."));
-                list.add(Component.literal("Use with caution!"));
+                list.add(Component.translatable("geontm.txt.my_very_own_bottle_opener"));
+                list.add(Component.translatable("geontm.txt.use_with_caution"));
             }
             case ULLAPOOL_CABER -> {
-                list.add(Component.literal("High-yield Scottish face removal."));
-                list.add(Component.literal("A sober person would throw it..."));
+                list.add(Component.translatable("geontm.txt.high_yield_scottish_face_removal"));
+                list.add(Component.translatable("geontm.txt.a_sober_person_would_throw_it"));
             }
             case SHIMMER_SLEDGE -> {
                 if (MainRegistry.polaroidID == 11) {
-                    list.add(Component.literal("shimmer no"));
-                    list.add(Component.literal("drop that hammer"));
-                    list.add(Component.literal("you're going to hurt somebody"));
-                    list.add(Component.literal("shimmer no"));
-                    list.add(Component.literal("shimmer pls"));
+                    list.add(Component.translatable("geontm.txt.shimmer_no"));
+                    list.add(Component.translatable("geontm.txt.drop_that_hammer"));
+                    list.add(Component.translatable("geontm.txt.you_re_going_to_hurt_somebody"));
+                    list.add(Component.translatable("geontm.txt.shimmer_no"));
+                    list.add(Component.translatable("geontm.txt.shimmer_pls"));
                 } else {
-                    list.add(Component.literal("Breaks everything, even portals."));
+                    list.add(Component.translatable("geontm.txt.breaks_everything_even_portals"));
                 }
             }
             case SHIMMER_AXE -> list.add(Component.literal(MainRegistry.polaroidID == 11
                     ? "shim's toolbox does an e-x-p-a-n-d" : "Timber!"));
-            case WRENCH_FLIPPED -> list.add(Component.literal("Wrench 2: The Wrenchening"));
+            case WRENCH_FLIPPED -> list.add(Component.translatable("geontm.txt.wrench_2_the_wrenchening"));
             case MEMESPOON -> {
-                list.add(Component.literal("Level 10 Shovel").withStyle(ChatFormatting.DARK_GRAY));
-                list.add(Component.literal("Deals crits while the wielder is rocket jumping").withStyle(ChatFormatting.AQUA));
-                list.add(Component.literal("20% slower firing speed").withStyle(ChatFormatting.RED));
-                list.add(Component.literal("No random critical hits").withStyle(ChatFormatting.RED));
+                list.add(Component.translatable("geontm.txt.level_10_shovel").withStyle(ChatFormatting.DARK_GRAY));
+                list.add(Component.translatable("geontm.txt.deals_crits_while_the_wielder_is_rocket_jump").withStyle(ChatFormatting.AQUA));
+                list.add(Component.translatable("geontm.txt.20pct_slower_firing_speed").withStyle(ChatFormatting.RED));
+                list.add(Component.translatable("geontm.txt.no_random_critical_hits").withStyle(ChatFormatting.RED));
             }
-            case WOOD_GAVEL -> list.add(Component.literal("Thunk!"));
-            case LEAD_GAVEL -> list.add(Component.literal("You are hereby sentenced to lead poisoning."));
+            case WOOD_GAVEL -> list.add(Component.translatable("geontm.txt.thunk"));
+            case LEAD_GAVEL -> list.add(Component.translatable("geontm.txt.you_are_hereby_sentenced_to_lead_poisoning"));
             case DIAMOND_GAVEL -> {
-                list.add(Component.literal("The joke! It makes sense now!!"));
+                list.add(Component.translatable("geontm.txt.the_joke_it_makes_sense_now"));
                 list.add(Component.literal(""));
-                list.add(Component.literal("Deals as much damage as it needs to.").withStyle(ChatFormatting.BLUE));
+                list.add(Component.translatable("geontm.txt.deals_as_much_damage_as_it_needs_to").withStyle(ChatFormatting.BLUE));
             }
             default -> { }
         }

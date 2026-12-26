@@ -42,7 +42,7 @@ public class GUIScreenBobble extends CompatScreen {
 
     protected GUIScreenBobble(String name, @Nullable String contribution,
                             @Nullable String inscription, boolean mellow) {
-        super(Component.literal("Bobblehead"));
+        super(Component.translatable("geontm.txt.bobblehead"));
         this.name = name;
         this.contribution = contribution;
         this.inscription = inscription;

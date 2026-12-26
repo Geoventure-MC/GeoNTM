@@ -94,7 +94,7 @@ public abstract class MachineGiantTank extends BlockMultiblockMachine
             BlockPos core = tank.getBlockPos();
             FluidType type = identifier.getType(level, core.getX(), core.getY(), core.getZ(), stack);
             tank.setTankType(type);
-            player.sendSystemMessage(Component.literal("Changed type to ")
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to")
                     .withStyle(ChatFormatting.YELLOW).append(type.getDisplayName()).append("!"));
         }
         return InteractionResult.SUCCESS;

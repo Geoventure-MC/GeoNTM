@@ -32,6 +32,6 @@ public final class FT_Poison {
 
     /** 1.7 {@code addInfoHidden}: a literal, untranslated green {@code [Toxic Fumes]}. */
     public void addInfoHidden(List<Component> info) {
-        info.add(Component.literal("[Toxic Fumes]").withStyle(ChatFormatting.GREEN));
+        info.add(Component.translatable("geontm.txt.toxic_fumes").withStyle(ChatFormatting.GREEN));
     }
 }

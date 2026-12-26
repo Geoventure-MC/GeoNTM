@@ -52,8 +52,8 @@ public class ArmorNo9 extends ArmorModel implements IAttackHandler, IDamageHandl
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("+0.5 DT").withStyle(ChatFormatting.BLUE));
-        tooltip.add(Component.literal("Lets you breathe coal, neat!").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.0_5_dt").withStyle(ChatFormatting.BLUE));
+        tooltip.add(Component.translatable("geontm.txt.lets_you_breathe_coal_neat").withStyle(ChatFormatting.YELLOW));
     }
 
     @Override

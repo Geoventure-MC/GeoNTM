@@ -123,10 +123,9 @@ public class ItemBatteryPack extends CompatItem implements IBatteryItem {
                                          List<Component> tooltip, TooltipFlag flag) {
         long c = getCharge(stack);
         var pack = stats();
-        tooltip.add(Component.literal("Energy stored: " + Library.getShortNumber(c) + "/" + Library.getShortNumber(pack.capacity())
-                + "HE (" + (pack.capacity() <= 0 ? 0 : c * 100 / pack.capacity()) + "%)").withStyle(ChatFormatting.GREEN));
-        tooltip.add(Component.literal("Charge rate: " + Library.getShortNumber(pack.chargeRate()) + "HE/t").withStyle(ChatFormatting.YELLOW));
-        tooltip.add(Component.literal("Discharge rate: " + Library.getShortNumber(pack.dischargeRate()) + "HE/t").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.energy_stored_he_pct", String.valueOf(Library.getShortNumber(c)), String.valueOf(Library.getShortNumber(pack.capacity())), String.valueOf(pack.capacity() <= 0 ? 0 : c * 100 / pack.capacity())).withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.charge_rate_he_t", String.valueOf(Library.getShortNumber(pack.chargeRate()))).withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.discharge_rate_he_t", String.valueOf(Library.getShortNumber(pack.dischargeRate()))).withStyle(ChatFormatting.YELLOW));
     }
 
     /**

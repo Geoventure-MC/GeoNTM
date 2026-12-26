@@ -142,7 +142,7 @@ public class MachineChungus extends BlockMultiblockMachine
                     level.playSound(null, pos, ModSounds.CHUNGUS_LEVER.get(), SoundSource.BLOCKS, 1.5F, 1.0F);
                     turbine.onLeverPull();
                 } else {
-                    player.sendSystemMessage(Component.literal("Cannot change compressor setting while operational!")
+                    player.sendSystemMessage(Component.translatable("geontm.txt.cannot_change_compressor_setting_while_opera")
                             .withStyle(ChatFormatting.RED));
                 }
             }

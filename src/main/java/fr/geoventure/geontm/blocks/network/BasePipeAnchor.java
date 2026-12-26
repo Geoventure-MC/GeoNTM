@@ -48,7 +48,7 @@ public interface BasePipeAnchor extends BlockTooltip {
 
     @Override
     default void appendBlockTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Connection Type: ").withStyle(ChatFormatting.GOLD).append(Component.literal("Single").withStyle(ChatFormatting.YELLOW)));
-        tooltip.add(Component.literal("Connection Range: ").withStyle(ChatFormatting.GOLD).append(Component.literal("10m").withStyle(ChatFormatting.YELLOW)));
+        tooltip.add(Component.translatable("geontm.txt.connection_type").withStyle(ChatFormatting.GOLD).append(Component.translatable("geontm.txt.single").withStyle(ChatFormatting.YELLOW)));
+        tooltip.add(Component.translatable("geontm.txt.connection_range").withStyle(ChatFormatting.GOLD).append(Component.literal("10m").withStyle(ChatFormatting.YELLOW)));
     }
 }

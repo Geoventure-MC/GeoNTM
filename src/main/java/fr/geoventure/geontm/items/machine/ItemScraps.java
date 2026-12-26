@@ -91,7 +91,7 @@ public class ItemScraps extends CompatItem {
             tooltip.add(Component.literal(Mats.formatAmount(contents.amount, false)).withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.literal(Mats.formatAmount(contents.amount, true)).withStyle(ChatFormatting.DARK_GRAY));
             if (isLiquid(stack) && contents.material.smeltable == NTMMaterial.SmeltingBehavior.ADDITIVE) {
-                tooltip.add(Component.literal("Additive, not castable!").withStyle(ChatFormatting.DARK_RED));
+                tooltip.add(Component.translatable("geontm.txt.additive_not_castable").withStyle(ChatFormatting.DARK_RED));
             }
         }
     }

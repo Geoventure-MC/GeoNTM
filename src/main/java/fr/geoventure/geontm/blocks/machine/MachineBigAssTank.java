@@ -105,9 +105,9 @@ public class MachineBigAssTank extends MachineGiantTank implements ICapabilityBl
 
     @Override
     public void appendBlockTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Capacity: 16,000,000mB").withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.literal("Can store hot fluids").withStyle(ChatFormatting.GREEN));
-        tooltip.add(Component.literal("Can store highly corrosive fluids").withStyle(ChatFormatting.GREEN));
-        tooltip.add(Component.literal("Cannot store antimatter").withStyle(ChatFormatting.YELLOW));
+        tooltip.add(Component.translatable("geontm.txt.capacity_16_000_000mb").withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("geontm.txt.can_store_hot_fluids").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.can_store_highly_corrosive_fluids").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.cannot_store_antimatter").withStyle(ChatFormatting.YELLOW));
     }
 }

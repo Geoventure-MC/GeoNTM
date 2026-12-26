@@ -40,8 +40,8 @@ public class ItemAMSCore extends ItemCustomLore {
                                          List<Component> tooltip, TooltipFlag flag) {
         super.appendCompatHoverText(stack, context, tooltip, flag);
 
-        tooltip.add(Component.literal("[DFC Core]").withStyle(ChatFormatting.DARK_AQUA));
-        tooltip.add(Component.literal(" Power: " + Library.getShortNumber(powerBase))
+        tooltip.add(Component.translatable("geontm.txt.dfc_core").withStyle(ChatFormatting.DARK_AQUA));
+        tooltip.add(Component.translatable("geontm.txt.power", String.valueOf(Library.getShortNumber(powerBase)))
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(percent(" Heat: ", heatBase));
         tooltip.add(percent(" Fuel: ", fuelBase));

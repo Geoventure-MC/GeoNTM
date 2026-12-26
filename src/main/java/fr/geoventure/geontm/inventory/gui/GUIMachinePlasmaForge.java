@@ -162,7 +162,7 @@ public class GUIMachinePlasmaForge extends CompatContainerScreen<ContainerMachin
         } else if (isHovering(25, 115, 18, 18, mouseX, mouseY)) {
             PlasmaForgeRecipe plasma = recipe instanceof PlasmaForgeRecipe p ? p : null;
             Component ignition = plasma == null
-                    ? Component.literal("0TU / 0TU")
+                    ? Component.translatable("geontm.txt.0tu_0tu")
                     : Component.literal("-> ").withStyle(ChatFormatting.GREEN)
                     .append(Component.literal(Library.getShortNumber(forge.plasmaEnergySync) + "TU / "
                             + Library.getShortNumber(plasma.ignitionTemp) + "TU"));

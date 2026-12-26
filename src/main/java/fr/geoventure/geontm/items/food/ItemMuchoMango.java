@@ -16,6 +16,6 @@ public class ItemMuchoMango extends ItemModFood {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("The Comically Large Can"));
+        tooltip.add(Component.translatable("geontm.txt.the_comically_large_can"));
     }
 }

@@ -42,6 +42,6 @@ public class PartEmitter extends CompatBlock implements TickingBlock, IToolable 
     }
 
     public static void addInformation(List<Component> list) {
-        list.add(Component.literal("Use hand drill to cycle special effects").withStyle(ChatFormatting.GOLD));
+        list.add(Component.translatable("geontm.txt.use_hand_drill_to_cycle_special_effects").withStyle(ChatFormatting.GOLD));
     }
 }

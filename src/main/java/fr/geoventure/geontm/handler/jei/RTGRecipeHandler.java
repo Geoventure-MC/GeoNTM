@@ -17,7 +17,7 @@ public final class RTGRecipeHandler extends JEIUniversalHandler<RTGRecipeHandler
     public record Entry(ItemStack input, ItemStack output) {}
 
     public RTGRecipeHandler() {
-        super(TYPE, Component.literal("RTG"), new ItemStack(ModMachineBlocks.machine_rtg_grey.get()));
+        super(TYPE, Component.translatable("geontm.txt.rtg"), new ItemStack(ModMachineBlocks.machine_rtg_grey.get()));
     }
 
     public static List<Entry> buildRecipes() {

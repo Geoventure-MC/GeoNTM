@@ -88,7 +88,7 @@ public class ItemDroneLinker extends CompatItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
         ModDroneContent.LINKER_POSITION.get(stack).ifPresent(pos ->
-                tooltip.add(Component.literal("Prev pos: " + pos.getX() + " / " + pos.getY() + " / " + pos.getZ())
+                tooltip.add(Component.translatable("geontm.txt.prev_pos", String.valueOf(pos.getX()), String.valueOf(pos.getY()), String.valueOf(pos.getZ()))
                         .withStyle(ChatFormatting.GRAY)));
     }
 }

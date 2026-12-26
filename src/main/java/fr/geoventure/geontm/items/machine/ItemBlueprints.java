@@ -121,9 +121,9 @@ public class ItemBlueprints extends CompatItem implements ModelState {
 
         List<Component> tooltip = new ArrayList<>();
         if (poolName.startsWith(GenericRecipes.POOL_PREFIX_SECRET)) {
-            tooltip.add(Component.literal("Cannot be copied!").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.cannot_be_copied").withStyle(ChatFormatting.RED));
         } else {
-            tooltip.add(Component.literal("Right-click to copy (requires paper)")
+            tooltip.add(Component.translatable("geontm.txt.right_click_to_copy_requires_paper")
                     .withStyle(ChatFormatting.YELLOW));
         }
         for (String name : pool) {

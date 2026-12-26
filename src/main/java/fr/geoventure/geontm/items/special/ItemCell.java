@@ -199,11 +199,11 @@ public final class ItemCell extends CompatItem implements IFillableItem, ModelSt
         // 1.7 ItemDrop.addInformation: plain grey lines, no drop badge.
         FluidType fluid = getFluidType(stack);
         if (fluid == Fluids.AMAT) {
-            tooltip.add(Component.literal("Warning: Exposure to matter will"));
-            tooltip.add(Component.literal("lead to violent annihilation!"));
+            tooltip.add(Component.translatable("geontm.txt.warning_exposure_to_matter_will"));
+            tooltip.add(Component.translatable("geontm.txt.lead_to_violent_annihilation"));
         } else if (fluid == Fluids.ASCHRAB) {
-            tooltip.add(Component.literal("Warning: Exposure to matter will"));
-            tooltip.add(Component.literal("create a fólkvangr field!"));
+            tooltip.add(Component.translatable("geontm.txt.warning_exposure_to_matter_will"));
+            tooltip.add(Component.translatable("geontm.txt.create_a_f_lkvangr_field"));
         }
     }
 }

@@ -97,7 +97,7 @@ public class GUIScreenToolAbility extends CompatScreen {
     protected int hoverIdxExtraBtn = -1;
 
     public GUIScreenToolAbility(AvailableAbilities availableAbilities) {
-        super(Component.literal("Tool Abilities"));
+        super(Component.translatable("geontm.txt.tool_abilities"));
 
         this.availableAbilities = availableAbilities;
 

@@ -101,9 +101,8 @@ public class ItemBattery extends CompatItem implements IBatteryItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Energy stored: " + Library.getShortNumber(getCharge(stack)) + "/"
-                + Library.getShortNumber(maxCharge) + "HE"));
-        tooltip.add(Component.literal("Charge rate: " + Library.getShortNumber(chargeRate) + "HE/t"));
-        tooltip.add(Component.literal("Discharge rate: " + Library.getShortNumber(dischargeRate) + "HE/t"));
+        tooltip.add(Component.translatable("geontm.txt.energy_stored_he", String.valueOf(Library.getShortNumber(getCharge(stack))), String.valueOf(Library.getShortNumber(maxCharge))));
+        tooltip.add(Component.translatable("geontm.txt.charge_rate_he_t", String.valueOf(Library.getShortNumber(chargeRate))));
+        tooltip.add(Component.translatable("geontm.txt.discharge_rate_he_t", String.valueOf(Library.getShortNumber(dischargeRate))));
     }
 }

@@ -59,7 +59,7 @@ public class ItemKitNBT extends CompatItem {
         List<ItemStack> stacks = contents(stack);
         if (!ModMeleeKitItems.KIT_CONTENTS.has(stack)) return;
 
-        list.add(Component.literal("Contains:"));
+        list.add(Component.translatable("geontm.txt.contains"));
         for (ItemStack item : stacks) {
             list.add(Component.literal("-").append(item.getHoverName())
                     .append(item.getCount() > 1 ? " x" + item.getCount() : ""));

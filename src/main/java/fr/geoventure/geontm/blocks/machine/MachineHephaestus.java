@@ -96,7 +96,7 @@ public class MachineHephaestus extends BlockMultiblockMachine implements IFluidC
             FluidType type = identifier.getType(level, core.getX(), core.getY(), core.getZ(), stack);
             heatex.input.setTankType(type);
             heatex.setChanged();
-            player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to").withStyle(ChatFormatting.YELLOW)
                     .append(type.getDisplayName()).append(Component.literal("!")));
         }
         return InteractionResult.SUCCESS;

@@ -181,7 +181,7 @@ public class TileEntityMachinePumpjack extends TileEntityOilDrillBase {
             info.add(Component.translatable(KEY_BURN, level * 10, level * 50).withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }
 }

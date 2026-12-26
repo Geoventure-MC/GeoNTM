@@ -168,17 +168,14 @@ public class GUIPWR extends CompatContainerScreen<ContainerPWR> {
         if (controller == null) return;
 
         if (legacyHover(115, 31, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Core: " + String.format(Locale.US, "%,d", controller.coreHeat)
-                    + " / " + String.format(Locale.US, "%,d", controller.coreHeatCapacity) + " TU")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.core_tu", String.valueOf(String.format(Locale.US, "%,d", controller.coreHeat)), String.valueOf(String.format(Locale.US, "%,d", controller.coreHeatCapacity)))), mouseX, mouseY);
         } else if (legacyHover(151, 31, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Hull: " + String.format(Locale.US, "%,d", controller.hullHeat)
-                    + " / " + String.format(Locale.US, "%,d", TileEntityPWRController.hullHeatCapacityBase) + " TU")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.hull_tu", String.valueOf(String.format(Locale.US, "%,d", controller.hullHeat)), String.valueOf(String.format(Locale.US, "%,d", TileEntityPWRController.hullHeatCapacityBase)))), mouseX, mouseY);
         } else if (legacyHover(52, 31, 36, 18, mouseX, mouseY)) {
             int percent = controller.processTime <= 0 ? 0 : (int) (controller.progress * 100 / controller.processTime);
             tooltip(graphics, List.of(Component.literal(percent + "%")), mouseX, mouseY);
         } else if (legacyHover(52, 53, 54, 4, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Control rod level: "
-                    + (100 - (Math.round(controller.rodLevel * 100) / 100)) + "%")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.control_rod_level_pct", String.valueOf(100 - (Math.round(controller.rodLevel * 100) / 100)))), mouseX, mouseY);
         } else if (legacyHover(88, 4, 18, 18, mouseX, mouseY)) {
             if (controller.typeLoaded >= 0 && controller.amountLoaded > 0) {
                 ItemStack display = new ItemStack(BuiltInRegistries.ITEM.byId(controller.typeLoaded));

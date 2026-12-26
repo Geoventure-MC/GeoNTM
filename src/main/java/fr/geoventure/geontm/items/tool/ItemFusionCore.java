@@ -58,8 +58,8 @@ public class ItemFusionCore extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Charges all worn armor pieces by " + Library.getShortNumber(charge) + "HE")
+        tooltip.add(Component.translatable("geontm.txt.charges_all_worn_armor_pieces_by_he", String.valueOf(Library.getShortNumber(charge)))
                 .withStyle(ChatFormatting.YELLOW));
-        tooltip.add(Component.literal("[Requires full electric set to be worn]"));
+        tooltip.add(Component.translatable("geontm.txt.requires_full_electric_set_to_be_worn"));
     }
 }

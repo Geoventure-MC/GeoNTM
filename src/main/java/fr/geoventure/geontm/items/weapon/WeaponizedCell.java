@@ -73,7 +73,7 @@ public class WeaponizedCell extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("A charged energy cell, rigged to explode"));
-        list.add(Component.literal("when left on the floor for too long."));
+        list.add(Component.translatable("geontm.txt.a_charged_energy_cell_rigged_to_explode"));
+        list.add(Component.translatable("geontm.txt.when_left_on_the_floor_for_too_long"));
     }
 }

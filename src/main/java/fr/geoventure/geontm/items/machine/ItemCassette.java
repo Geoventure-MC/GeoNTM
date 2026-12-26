@@ -41,10 +41,10 @@ public class ItemCassette extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Siren sound cassette:"));
-        tooltip.add(Component.literal("   Name: " + track.getTrackTitle()));
-        tooltip.add(Component.literal("   Type: " + track.getType().name()));
-        tooltip.add(Component.literal("   Volume: " + track.getVolume()));
+        tooltip.add(Component.translatable("geontm.txt.siren_sound_cassette"));
+        tooltip.add(Component.translatable("geontm.txt.name", String.valueOf(track.getTrackTitle())));
+        tooltip.add(Component.translatable("geontm.txt.type", String.valueOf(track.getType().name())));
+        tooltip.add(Component.translatable("geontm.txt.volume", String.valueOf(track.getVolume())));
     }
 
     /** 1.7 {@code ItemCassette.getType}: the track a stack carries, {@code NULL} for anything else. */

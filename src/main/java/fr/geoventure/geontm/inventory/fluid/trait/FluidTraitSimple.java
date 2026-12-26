@@ -42,7 +42,7 @@ public final class FluidTraitSimple {
     /** Deprecated in 1.7 but still on the six plasmas; its tag is a literal, untranslated {@code [Plasma]}. */
     public static final class FT_Plasma {
         public void addInfoHidden(List<Component> info) {
-            info.add(Component.literal("[Plasma]").withStyle(ChatFormatting.LIGHT_PURPLE));
+            info.add(Component.translatable("geontm.txt.plasma").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
     }
 

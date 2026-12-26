@@ -125,7 +125,7 @@ public class GUICrucible extends CompatContainerScreen<ContainerCrucible> {
 
     protected static List<Component> stackInfo(List<Mats.MaterialStack> stack) {
         List<Component> list = new ArrayList<>();
-        if (stack.isEmpty()) list.add(Component.literal("Empty").withStyle(ChatFormatting.RED));
+        if (stack.isEmpty()) list.add(Component.translatable("geontm.txt.empty").withStyle(ChatFormatting.RED));
         for (Mats.MaterialStack sta : stack) {
             list.add(sta.material.getLocalizedName().copy().append(": " + Mats.formatAmount(sta.amount, false)).withStyle(ChatFormatting.YELLOW));
         }

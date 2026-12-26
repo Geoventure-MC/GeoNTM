@@ -56,15 +56,15 @@ public class ItemPACoil extends CompatItem {
                                          List<Component> tooltip, TooltipFlag flag) {
         var type = stats(stack);
         if (type == null) return;
-        tooltip.add(Component.literal("Quadrupole operational range: ").withStyle(ChatFormatting.BLUE)
+        tooltip.add(Component.translatable("geontm.txt.quadrupole_operational_range").withStyle(ChatFormatting.BLUE)
                 .append(Component.literal(range(type.quadMin(), type.quadMax())).withStyle(ChatFormatting.WHITE)));
-        tooltip.add(Component.literal("Dipole operational range: ").withStyle(ChatFormatting.BLUE)
+        tooltip.add(Component.translatable("geontm.txt.dipole_operational_range").withStyle(ChatFormatting.BLUE)
                 .append(Component.literal(range(type.diMin(), type.diMax())).withStyle(ChatFormatting.WHITE)));
-        tooltip.add(Component.literal("Dipole minimum side length: ").withStyle(ChatFormatting.BLUE)
+        tooltip.add(Component.translatable("geontm.txt.dipole_minimum_side_length").withStyle(ChatFormatting.BLUE)
                 .append(Component.literal("" + type.diDistMin()).withStyle(ChatFormatting.WHITE)));
-        tooltip.add(Component.literal("Minimums not met result in a power draw penalty!").withStyle(ChatFormatting.RED));
-        tooltip.add(Component.literal("Maximums exceeded result in the particle crashing!").withStyle(ChatFormatting.RED));
-        tooltip.add(Component.literal("Particles will crash in dipoles if both penalties take effect!").withStyle(ChatFormatting.RED));
+        tooltip.add(Component.translatable("geontm.txt.minimums_not_met_result_in_a_power_draw_pena").withStyle(ChatFormatting.RED));
+        tooltip.add(Component.translatable("geontm.txt.maximums_exceeded_result_in_the_particle_cra").withStyle(ChatFormatting.RED));
+        tooltip.add(Component.translatable("geontm.txt.particles_will_crash_in_dipoles_if_both_pena").withStyle(ChatFormatting.RED));
     }
 
     protected static String range(int min, int max) {

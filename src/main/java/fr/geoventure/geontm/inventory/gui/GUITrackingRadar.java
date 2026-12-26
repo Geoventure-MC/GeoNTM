@@ -102,13 +102,13 @@ public class GUITrackingRadar extends CompatContainerScreen<ContainerTrackingRad
 
         // no mode
         if (tracking.mode < 0) {
-            GuiDraw.text(graphics, font, Component.literal("No mode selected"), 48, 22, 0xFF00FF00, false);
+            GuiDraw.text(graphics, font, Component.translatable("geontm.txt.no_mode_selected"), 48, 22, 0xFF00FF00, false);
 
         // primary
         } else if (tracking.mode == 0) {
 
             if (tracking.knownSats.isEmpty()) {
-                GuiDraw.text(graphics, font, Component.literal("No known satellites"), 48, 22, 0xFF00FF00, false);
+                GuiDraw.text(graphics, font, Component.translatable("geontm.txt.no_known_satellites"), 48, 22, 0xFF00FF00, false);
 
             } else for (int k = 0; k < 7; k++) {
                 int index = k + scrollIndex;
@@ -127,11 +127,11 @@ public class GUITrackingRadar extends CompatContainerScreen<ContainerTrackingRad
             }
         // secondary
         } else if (tracking.mode == 1) {
-            GuiDraw.text(graphics, font, Component.literal("Secondary tracking radar"), 48, 22, 0xFF00FF00, false);
+            GuiDraw.text(graphics, font, Component.translatable("geontm.txt.secondary_tracking_radar"), 48, 22, 0xFF00FF00, false);
 
         // tertiary
         } else if (tracking.mode == 2) {
-            GuiDraw.text(graphics, font, Component.literal("Tertiary tracking radar"), 48, 22, 0xFF00FF00, false);
+            GuiDraw.text(graphics, font, Component.translatable("geontm.txt.tertiary_tracking_radar"), 48, 22, 0xFF00FF00, false);
         }
     }
 

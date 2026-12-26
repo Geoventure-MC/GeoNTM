@@ -128,7 +128,7 @@ public abstract class GUIMachineElectrolyser extends CompatContainerScreen<Conta
     }
 
     protected void materialTooltip(GuiGraphicsExtractor graphics, Mats.@Nullable MaterialStack stack, int x, int y) {
-        GuiDraw.tooltip(graphics, font, stack == null ? List.of(Component.literal("Empty").withStyle(ChatFormatting.RED))
+        GuiDraw.tooltip(graphics, font, stack == null ? List.of(Component.translatable("geontm.txt.empty").withStyle(ChatFormatting.RED))
                 : List.of(stack.material.getLocalizedName().copy().append(": "
                         // 1.7: Keyboard.isKeyDown(KEY_LSHIFT): the physical left shift key, not the sneak state.
                         + Mats.formatAmount(stack.amount, KeyMappings.isKeyDown(

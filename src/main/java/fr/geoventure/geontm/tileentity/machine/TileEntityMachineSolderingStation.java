@@ -244,7 +244,7 @@ public class TileEntityMachineSolderingStation extends TileEntityMachineBase
             info.add(Component.translatable(KEY_DELAY, "+" + (level * 100 / 3) + "%").withStyle(ChatFormatting.RED));
         }
         if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }
 

@@ -82,11 +82,11 @@ public class GUIMachineSolderingStation extends CompatContainerScreen<ContainerM
             GuiUtil.tooltip(graphics, this.font, GuiUtil.energyTooltip(te.power, te.maxPower), mouseX, mouseY);
         } else if (GuiUtil.hover(mouseX, mouseY, gl + 5, gt + 66, 10, 10)) {
             GuiUtil.tooltip(graphics, this.font, List.of(
-                    Component.literal("Recipe Collision Prevention: ").append(te.collisionPrevention
-                            ? Component.literal("ON").withStyle(ChatFormatting.GREEN)
-                            : Component.literal("OFF").withStyle(ChatFormatting.RED)),
-                    Component.literal("Prevents no-fluid recipes from being processed"),
-                    Component.literal("when fluid is present.")), mouseX, mouseY);
+                    Component.translatable("geontm.txt.recipe_collision_prevention").append(te.collisionPrevention
+                            ? Component.translatable("geontm.txt.on").withStyle(ChatFormatting.GREEN)
+                            : Component.translatable("geontm.txt.off").withStyle(ChatFormatting.RED)),
+                    Component.translatable("geontm.txt.prevents_no_fluid_recipes_from_being_process"),
+                    Component.translatable("geontm.txt.when_fluid_is_present")), mouseX, mouseY);
         } else if (GuiUtil.hover(mouseX, mouseY, gl + INFO_X, gt + INFO_Y, 8, 8)) {
             GuiUtil.tooltip(graphics, this.font, GuiUtil.upgradeInfo(te), gl + INFO_X, gt + INFO_Y);
         }

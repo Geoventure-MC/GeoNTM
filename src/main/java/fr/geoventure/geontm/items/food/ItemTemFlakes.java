@@ -24,9 +24,9 @@ public class ItemTemFlakes extends ItemModFood {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
         switch (tier) {
-            case 0 -> tooltip.add(Component.literal("Heals 2HP DISCOUNT FOOD OF TEM!!!"));
-            case 1 -> tooltip.add(Component.literal("Heals 2HP food of tem"));
-            default -> tooltip.add(Component.literal("Heals food of tem (expensiv)"));
+            case 0 -> tooltip.add(Component.translatable("geontm.txt.heals_2hp_discount_food_of_tem"));
+            case 1 -> tooltip.add(Component.translatable("geontm.txt.heals_2hp_food_of_tem"));
+            default -> tooltip.add(Component.translatable("geontm.txt.heals_food_of_tem_expensiv"));
         }
     }
 }

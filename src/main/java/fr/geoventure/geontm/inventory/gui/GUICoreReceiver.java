@@ -41,10 +41,10 @@ public class GUICoreReceiver extends GUIDFCBase<ContainerCoreReceiver> {
         TileEntityCoreReceiver receiver = menu.getReceiver();
         if (receiver != null) {
             // 1.7 GUICoreReceiver: input in Spk, output as joules * 5000 HE, all in 0xFF7F7F.
-            GuiDraw.text(graphics, font, Component.literal("Input:"), 40, 25, 0xFF7F7F, false);
+            GuiDraw.text(graphics, font, Component.translatable("geontm.txt.input"), 40, 25, 0xFF7F7F, false);
             GuiDraw.text(graphics, font, Component.literal(BobMathUtil.getShortNumber(receiver.joules) + "Spk"),
                     50, 35, 0xFF7F7F, false);
-            GuiDraw.text(graphics, font, Component.literal("Output:"), 40, 45, 0xFF7F7F, false);
+            GuiDraw.text(graphics, font, Component.translatable("geontm.txt.output"), 40, 45, 0xFF7F7F, false);
             GuiDraw.text(graphics, font, Component.literal(BobMathUtil.getShortNumber(receiver.joules * 5000) + "HE"),
                     50, 55, 0xFF7F7F, false);
         }

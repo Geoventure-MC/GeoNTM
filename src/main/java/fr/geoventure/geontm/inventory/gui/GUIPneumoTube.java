@@ -84,7 +84,7 @@ public class GUIPneumoTube extends PneumaticScreenBase<ContainerPneumoTube> {
                 Slot slot = menu.slots.get(i);
                 if (isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY) && tube.pattern.modes[i] != null) {
                     GuiDraw.tooltip(graphics, font, List.of(
-                            Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                            Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                             Component.literal(ModulePatternMatcher.getLabel(tube.pattern.modes[i]))),
                             Optional.empty(), mouseX, mouseY - 30);
                     return;

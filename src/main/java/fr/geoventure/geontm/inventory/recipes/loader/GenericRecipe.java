@@ -523,7 +523,7 @@ public class GenericRecipe {
     protected void header(List<Component> list) {
         list.add(Component.literal(getLocalizedName()).withStyle(ChatFormatting.YELLOW));
         if (StandardInfo.shiftHeld()) {
-            list.add(Component.literal("Internal: " + getInternalName()).withStyle(ChatFormatting.DARK_GRAY));
+            list.add(Component.translatable("geontm.txt.internal", String.valueOf(getInternalName())).withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 
@@ -565,7 +565,7 @@ public class GenericRecipe {
         if (outputChoices != null) {
             float total = 0F;
             for (OutputChoice choice : outputChoices) total += Math.max(0F, choice.weight());
-            list.add(Component.literal("  One of:"));
+            list.add(Component.translatable("geontm.txt.one_of"));
             for (OutputChoice choice : outputChoices) {
                 float chance = total <= 0F ? 0F : choice.weight() / total;
                 ItemStack out = choice.stack();
@@ -588,7 +588,7 @@ public class GenericRecipe {
     }
 
     protected static Component fluidLine(FluidStack fluid) {
-        MutableComponent line = Component.literal("  " + fluid.fill + "mB " + fluid.type.getDisplayNameString())
+        MutableComponent line = Component.translatable("geontm.txt.mb", String.valueOf(fluid.fill), String.valueOf(fluid.type.getDisplayNameString()))
                 .withStyle(ChatFormatting.BLUE);
         if (fluid.pressure != 0) {
             line.append(" ").append(Component.translatable("gui.recipe.atPressure")).append(" ")

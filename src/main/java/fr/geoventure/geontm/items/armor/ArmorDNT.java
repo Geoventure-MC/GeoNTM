@@ -46,8 +46,7 @@ public class ArmorDNT extends ArmorFSBPowered {
     // 1.7 replaces the full-set lines here: always shown, one effect per line.
     @Override
     public void addInformation(ItemStack stack, List<Component> tooltip) {
-        tooltip.add(Component.literal("Charge: " + Library.getShortNumber(getCharge(stack)) + " / "
-                + Library.getShortNumber(getMaxCharge(stack))));
+        tooltip.add(Component.translatable("geontm.txt.charge", String.valueOf(Library.getShortNumber(getCharge(stack))), String.valueOf(Library.getShortNumber(getMaxCharge(stack)))));
         tooltip.add(Component.translatable("armor.fullSetBonus").withStyle(ChatFormatting.GOLD));
         for (MobEffectInstance effect : effects) tooltip.add(line(ChatFormatting.AQUA, effect.getDescriptionId()));
         tooltip.add(line(ChatFormatting.RED, "armor.vats"));

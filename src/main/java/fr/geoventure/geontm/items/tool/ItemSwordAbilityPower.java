@@ -62,8 +62,7 @@ public class ItemSwordAbilityPower extends ItemSwordAbility implements IBatteryI
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Charge: " + BobMathUtil.getShortNumber(getCharge(stack)) + " / "
-                + BobMathUtil.getShortNumber(maxPower)));
+        list.add(Component.translatable("geontm.txt.charge", String.valueOf(BobMathUtil.getShortNumber(getCharge(stack))), String.valueOf(BobMathUtil.getShortNumber(maxPower))));
         super.appendCompatHoverText(stack, context, list, flag);
     }
 

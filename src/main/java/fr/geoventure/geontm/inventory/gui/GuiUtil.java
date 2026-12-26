@@ -80,11 +80,11 @@ public final class GuiUtil {
         List<Component> list = new ArrayList<>();
         list.add(Component.literal(Library.getShortNumber(power) + "/" + Library.getShortNumber(maxPower) + "HE"));
         if (delta > 0) {
-            list.add(Component.literal("+" + Library.getShortNumber(delta) + "HE/s").withStyle(ChatFormatting.GREEN));
+            list.add(Component.translatable("geontm.txt.he_s_2", String.valueOf(Library.getShortNumber(delta))).withStyle(ChatFormatting.GREEN));
         } else if (delta < 0) {
-            list.add(Component.literal("-" + Library.getShortNumber(Math.abs(delta)) + "HE/s").withStyle(ChatFormatting.RED));
+            list.add(Component.translatable("geontm.txt.he_s", String.valueOf(Library.getShortNumber(Math.abs(delta)))).withStyle(ChatFormatting.RED));
         } else {
-            list.add(Component.literal("+0HE/s").withStyle(ChatFormatting.YELLOW)); // 1.7 prefixes "+" at zero too
+            list.add(Component.translatable("geontm.txt.0he_s").withStyle(ChatFormatting.YELLOW)); // 1.7 prefixes "+" at zero too
         }
         return list;
     }

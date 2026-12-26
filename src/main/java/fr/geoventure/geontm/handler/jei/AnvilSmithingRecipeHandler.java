@@ -39,7 +39,7 @@ public class AnvilSmithingRecipeHandler extends GeoNtmRecipeCategory<AnvilSmithi
         builder.addSlot(Role.OUTPUT, 111, 24) // old init 110,23
                 .addItemStacks(List.of(recipe.getSimpleOutput())).setStandardSlotBackground()
                 .addTooltipCallback((shown, tooltip) ->
-                        tooltip.add(Component.literal("Tier " + recipe.tier).withStyle(ChatFormatting.DARK_GRAY)));
+                        tooltip.add(Component.translatable("geontm.txt.tier", String.valueOf(recipe.tier)).withStyle(ChatFormatting.DARK_GRAY)));
     }
 
     @Override

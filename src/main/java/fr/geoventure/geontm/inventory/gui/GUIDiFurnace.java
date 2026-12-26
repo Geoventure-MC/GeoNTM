@@ -83,7 +83,7 @@ public class GUIDiFurnace extends CompatContainerScreen<ContainerDiFurnace> {
                 byte side = i == 0 ? furnace.sideUpper : i == 1 ? furnace.sideLower : furnace.sideFuel;
                 String name = DirectionNames.name(side);
                 GuiDraw.tooltip(graphics, font, List.of(
-                        Component.literal("Accepts items from: " + name).withStyle(ChatFormatting.YELLOW)),
+                        Component.translatable("geontm.txt.accepts_items_from", String.valueOf(name)).withStyle(ChatFormatting.YELLOW)),
                         Optional.empty(), mouseX, mouseY);
                 return;
             }

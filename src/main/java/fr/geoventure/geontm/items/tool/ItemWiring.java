@@ -47,22 +47,22 @@ public class ItemWiring extends CompatItem {
         BlockPos start = ModEnergyNetContent.WIRE_START.get(stack).orElse(null);
         if (start == null) {
             ModEnergyNetContent.WIRE_START.set(stack, pos.immutable());
-            if (!level.isClientSide()) player.sendSystemMessage(Component.literal("Wire start"));
+            if (!level.isClientSide()) player.sendSystemMessage(Component.translatable("geontm.txt.wire_start"));
         } else if (!level.isClientSide()) {
             if (level.getBlockEntity(start) instanceof TileEntityPylonBase first) {
                 switch (TileEntityPylonBase.canConnect(first, second)) {
                     case 0 -> {
                         first.addConnection(pos);
                         second.addConnection(start);
-                        player.sendSystemMessage(Component.literal("Wire end"));
+                        player.sendSystemMessage(Component.translatable("geontm.txt.wire_end"));
                     }
-                    case 1 -> player.sendSystemMessage(Component.literal("Wire error - Pylons are not the same type"));
-                    case 2 -> player.sendSystemMessage(Component.literal("Wire error - Cannot connect to the same pylon"));
-                    case 3 -> player.sendSystemMessage(Component.literal("Wire error - Pylon is too far away"));
+                    case 1 -> player.sendSystemMessage(Component.translatable("geontm.txt.wire_error_pylons_are_not_the_same_type"));
+                    case 2 -> player.sendSystemMessage(Component.translatable("geontm.txt.wire_error_cannot_connect_to_the_same_pylon"));
+                    case 3 -> player.sendSystemMessage(Component.translatable("geontm.txt.wire_error_pylon_is_too_far_away"));
                     default -> { }
                 }
             } else {
-                player.sendSystemMessage(Component.literal("Wire error"));
+                player.sendSystemMessage(Component.translatable("geontm.txt.wire_error"));
             }
             ModEnergyNetContent.WIRE_START.remove(stack);
         }
@@ -76,11 +76,11 @@ public class ItemWiring extends CompatItem {
                                          List<Component> tooltip, TooltipFlag flag) {
         BlockPos start = ModEnergyNetContent.WIRE_START.get(stack).orElse(null);
         if (start != null) {
-            tooltip.add(Component.literal("Wire start x: " + start.getX()));
-            tooltip.add(Component.literal("Wire start y: " + start.getY()));
-            tooltip.add(Component.literal("Wire start z: " + start.getZ()));
+            tooltip.add(Component.translatable("geontm.txt.wire_start_x", String.valueOf(start.getX())));
+            tooltip.add(Component.translatable("geontm.txt.wire_start_y", String.valueOf(start.getY())));
+            tooltip.add(Component.translatable("geontm.txt.wire_start_z", String.valueOf(start.getZ())));
         } else {
-            tooltip.add(Component.literal("Right-click poles to connect"));
+            tooltip.add(Component.translatable("geontm.txt.right_click_poles_to_connect"));
         }
     }
 }

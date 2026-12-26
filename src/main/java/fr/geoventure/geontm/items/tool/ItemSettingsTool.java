@@ -92,15 +92,15 @@ public class ItemSettingsTool extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Can copy the settings (filters, fluid ID, etc) of machines"));
-        list.add(Component.literal("Shift right-click to copy, right click to paste"));
-        list.add(Component.literal("Ctrl click on pipes to paste settings to multiple pipes"));
+        list.add(Component.translatable("geontm.txt.can_copy_the_settings_filters_fluid_id_etc_o"));
+        list.add(Component.translatable("geontm.txt.shift_right_click_to_copy_right_click_to_pas"));
+        list.add(Component.translatable("geontm.txt.ctrl_click_on_pipes_to_paste_settings_to_mul"));
         CompoundTag nbt = tag(stack);
         if (nbt != null) {
             if (Tags.contains(nbt, "tileName")) {
                 list.add(Component.translatable(Tags.getStringOr(nbt, "tileName", "")).withStyle(ChatFormatting.BLUE));
             } else {
-                list.add(Component.literal(" None ").withStyle(ChatFormatting.RED));
+                list.add(Component.translatable("geontm.txt.none").withStyle(ChatFormatting.RED));
             }
         }
     }
@@ -136,13 +136,12 @@ public class ItemSettingsTool extends CompatItem {
                 if (!world.isClientSide()) ModUtilityToolItems.SETTINGS.set(stack, settings);
 
                 if (world.isClientSide()) {
-                    player.sendSystemMessage(prefix().append(Component.literal("Copied settings of ")
+                    player.sendSystemMessage(prefix().append(Component.translatable("geontm.txt.copied_settings_of")
                             .append(copiable.getSettingsSourceDisplay(world, pos)).withStyle(ChatFormatting.AQUA)));
                 }
             } else {
                 // 1.7 printed this on both sides, so the player reads it twice in singleplayer.
-                player.sendSystemMessage(prefix().append(Component.literal(
-                        "Copy failed, machine has no settings tool support: ")
+                player.sendSystemMessage(prefix().append(Component.translatable("geontm.txt.copy_failed_machine_has_no_settings_tool_sup")
                         .append(copiable.getSettingsSourceDisplay(world, pos)).withStyle(ChatFormatting.RED)));
             }
 

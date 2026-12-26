@@ -330,7 +330,7 @@ public final class GeoNtmRecipeViewer implements ViewerPlugin {
                 stack(ModMachineBlocks.machine_furnace_combination.get()));
         compressor = new CompressorRecipeHandler(GeoNtmJeiRecipeTypes.COMPRESSOR,
                 title("compressor"), stack(ModMachineBlocks.machine_compressor.get()));
-        storageDrum = new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.STORAGE_DRUM, Component.literal("Nuclear Waste Decay"),
+        storageDrum = new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.STORAGE_DRUM, Component.translatable("geontm.txt.nuclear_waste_decay"),
                 stack(ModMachineBlocks.machine_storage_drum.get()));
         fuelPool = new FuelPoolRecipeHandler(GeoNtmJeiRecipeTypes.FUEL_POOL,
                 Component.translatable("block.geontm.machine_waste_drum"), stack(ModMachineBlocks.machine_waste_drum.get()));
@@ -354,13 +354,13 @@ public final class GeoNtmRecipeViewer implements ViewerPlugin {
                  arcWelder, arcFurnaceSolid, arcFurnaceFluid, diFurnace, rotaryFurnace,
                  fluidContainers, construction, tooling, ashpit, crucibleSmelting, crucibleCasting, book);
         // 1.7's display names: literal strings or the machine's name
-        reg.add(new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.ANNIHILATOR, Component.literal("Annihilator"),
+        reg.add(new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.ANNIHILATOR, Component.translatable("geontm.txt.annihilator"),
                         stack(ModProduction2Blocks.MACHINE_ANNIHILATOR.get())),
                 new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.ORE_SLOPPER, ModProduction2Blocks.MACHINE_ORE_SLOPPER.get().getName(),
                         stack(ModProduction2Blocks.MACHINE_ORE_SLOPPER.get())),
-                new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.RBMK_DISASSEMBLY, Component.literal("RBMK Rod Disassembly"),
+                new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.RBMK_DISASSEMBLY, Component.translatable("geontm.txt.rbmk_rod_disassembly"),
                         stack(Blocks.CRAFTING_TABLE)),
-                new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.GRENADE, Component.literal("Grenade Crafting"), stack(Blocks.CRAFTING_TABLE)),
+                new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.GRENADE, Component.translatable("geontm.txt.grenade_crafting"), stack(Blocks.CRAFTING_TABLE)),
                 new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.ZIRNOX, ModMachineBlocks.machine_zirnox.get().getName(),
                         stack(ModMachineBlocks.machine_zirnox.get())),
                 new UniversalRecipeHandler(GeoNtmJeiRecipeTypes.PWR, ModPwrBlocks.PWR_CONTROLLER.get().getName(),

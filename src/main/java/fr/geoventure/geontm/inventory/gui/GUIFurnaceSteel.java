@@ -61,7 +61,7 @@ public class GUIFurnaceSteel extends CompatContainerScreen<ContainerFurnaceSteel
                 return;
             }
             if (in17(53, 26 + 18 * i, 70, 7, mouseX, mouseY)) {
-                GuiDraw.tooltip(graphics, font, List.of(Component.literal("Bonus: " + furnace.bonus[i] + "%")),
+                GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.bonus_pct", String.valueOf(furnace.bonus[i]))),
                         Optional.empty(), mouseX, mouseY);
                 return;
             }

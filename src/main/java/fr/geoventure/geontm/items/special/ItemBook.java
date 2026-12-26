@@ -27,7 +27,7 @@ public class ItemBook extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Edition 4, gold lined pages"));
+        list.add(Component.translatable("geontm.txt.edition_4_gold_lined_pages"));
     }
 
     @Override

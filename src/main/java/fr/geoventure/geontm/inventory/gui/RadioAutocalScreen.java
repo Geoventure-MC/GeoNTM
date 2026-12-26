@@ -58,30 +58,30 @@ public final class RadioAutocalScreen extends CompatContainerScreen<RadioAutocal
     @Override
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (over(mouseX, mouseY, 8, 36, 18, 18)) {
-            tooltip(graphics, List.of(Component.literal("ON/OFF").withStyle(ChatFormatting.RED)), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.on_off").withStyle(ChatFormatting.RED)), mouseX, mouseY);
         } else if (over(mouseX, mouseY, 28, 36, 18, 18)) {
             tooltip(graphics, List.of(
-                    Component.literal("Ignore Errors").withStyle(ChatFormatting.RED),
-                    Component.literal("Skips instructions that error,"),
-                    Component.literal("leaving the computer turned on."),
-                    Component.literal("May cause unintended behavior"),
-                    Component.literal("and inconsistencies.")), mouseX, mouseY);
+                    Component.translatable("geontm.txt.ignore_errors").withStyle(ChatFormatting.RED),
+                    Component.translatable("geontm.txt.skips_instructions_that_error"),
+                    Component.translatable("geontm.txt.leaving_the_computer_turned_on"),
+                    Component.translatable("geontm.txt.may_cause_unintended_behavior"),
+                    Component.translatable("geontm.txt.and_inconsistencies")), mouseX, mouseY);
         } else if (over(mouseX, mouseY, 48, 36, 18, 18)) {
             tooltip(graphics, List.of(
-                    Component.literal("Automatic Reboot").withStyle(ChatFormatting.RED),
-                    Component.literal("Restarts the computer automatically when"),
-                    Component.literal("the program stops due to an error"),
-                    Component.literal("or after finishing.")), mouseX, mouseY);
+                    Component.translatable("geontm.txt.automatic_reboot").withStyle(ChatFormatting.RED),
+                    Component.translatable("geontm.txt.restarts_the_computer_automatically_when"),
+                    Component.translatable("geontm.txt.the_program_stops_due_to_an_error"),
+                    Component.translatable("geontm.txt.or_after_finishing")), mouseX, mouseY);
         } else if (over(mouseX, mouseY, 84, 36, 18, 18)) {
-            tooltip(graphics, List.of(Component.literal("Upload Program").withStyle(ChatFormatting.BLUE)), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.upload_program").withStyle(ChatFormatting.BLUE)), mouseX, mouseY);
         } else if (over(mouseX, mouseY, 104, 36, 18, 18)) {
-            tooltip(graphics, List.of(Component.literal("Open Program File").withStyle(ChatFormatting.BLUE)), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.open_program_file").withStyle(ChatFormatting.BLUE)), mouseX, mouseY);
         } else if (over(mouseX, mouseY, 124, 36, 18, 18)) {
             tooltip(graphics, List.of(
-                    Component.literal("Download Program").withStyle(ChatFormatting.BLUE),
-                    Component.literal("Currently unsupported!").withStyle(ChatFormatting.RED)), mouseX, mouseY);
+                    Component.translatable("geontm.txt.download_program").withStyle(ChatFormatting.BLUE),
+                    Component.translatable("geontm.txt.currently_unsupported").withStyle(ChatFormatting.RED)), mouseX, mouseY);
         } else if (over(mouseX, mouseY, 144, 36, 18, 18)) {
-            tooltip(graphics, List.of(Component.literal("Open Documentation").withStyle(ChatFormatting.BLUE)), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.open_documentation").withStyle(ChatFormatting.BLUE)), mouseX, mouseY);
         }
     }
 

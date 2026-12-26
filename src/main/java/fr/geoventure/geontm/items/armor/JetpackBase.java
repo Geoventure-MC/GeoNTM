@@ -43,7 +43,7 @@ public abstract class JetpackBase extends ArmorFSB {
     @Override
     public void addInformation(ItemStack stack, List<Component> tooltip) {
         super.addInformation(stack, tooltip);
-        tooltip.add(Component.literal("Can be worn on its own!").withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("geontm.txt.can_be_worn_on_its_own").withStyle(ChatFormatting.GOLD));
     }
 
     /** The old module table treats every JetpackBase as the chestplate-only module. */

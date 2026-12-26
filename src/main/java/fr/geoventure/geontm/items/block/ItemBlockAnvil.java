@@ -22,7 +22,7 @@ public class ItemBlockAnvil extends CompatBlockItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> lines, TooltipFlag flag) {
         if (getBlock() instanceof NTMAnvil anvil) {
-            lines.add(Component.literal("Tier: " + anvil.tier).withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("geontm.txt.tier_2", String.valueOf(anvil.tier)).withStyle(ChatFormatting.GOLD));
         }
     }
 }

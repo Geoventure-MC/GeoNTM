@@ -63,7 +63,7 @@ public class GUICraneUnboxer extends CompatContainerScreen<ContainerCraneUnboxer
     }
 
     protected static Component onOff(boolean on) {
-        return on ? Component.literal("ON").withStyle(ChatFormatting.GREEN) : Component.literal("OFF").withStyle(ChatFormatting.RED);
+        return on ? Component.translatable("geontm.txt.on").withStyle(ChatFormatting.GREEN) : Component.translatable("geontm.txt.off").withStyle(ChatFormatting.RED);
     }
 
     /** 1.7 {@code isMouseOverSlot}. */

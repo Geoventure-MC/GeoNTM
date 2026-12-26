@@ -22,7 +22,7 @@ public class ItemModTwoKick extends ItemArmorMod {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("\"I've had worse\"").withStyle(ChatFormatting.ITALIC));
+        tooltip.add(Component.translatable("geontm.txt.i_ve_had_worse").withStyle(ChatFormatting.ITALIC));
         tooltip.add(coloured(ChatFormatting.YELLOW, "Punches fire 12 gauge shells"));
         tooltip.add(Component.empty());
         super.appendCompatHoverText(stack, context, tooltip, flag);

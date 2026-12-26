@@ -61,9 +61,9 @@ public class GUICore extends GUIDFCBase<ContainerCore> {
         } else if (isHovering(134, 17, 16, 52, mouseX, mouseY)) {
             tooltip(graphics, GuiUtil.tankTooltip(core.tanks[1]), mouseX, mouseY);
         } else if (isHovering(8, 17, 16, 52, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Restriction Field: " + core.field + "%")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.restriction_field_pct", String.valueOf(core.field))), mouseX, mouseY);
         } else if (isHovering(152, 17, 16, 52, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Heat Saturation: " + core.heat + "%")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.heat_saturation_pct", String.valueOf(core.heat))), mouseX, mouseY);
         }
     }
 }

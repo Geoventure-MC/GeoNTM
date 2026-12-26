@@ -21,7 +21,7 @@ public class ItemModQuartz extends ItemArmorMod {
 
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Taking damage removes 10 RAD").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("geontm.txt.taking_damage_removes_10_rad").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal(""));
         super.appendCompatHoverText(stack, context, tooltip, flag);
     }

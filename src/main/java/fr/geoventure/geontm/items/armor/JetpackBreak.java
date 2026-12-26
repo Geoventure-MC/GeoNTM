@@ -21,9 +21,9 @@ public class JetpackBreak extends JetpackFueledBase {
 
     @Override
     public void addInformation(ItemStack stack, List<Component> tooltip) {
-        tooltip.add(Component.literal("Regular jetpack that will automatically hover mid-air."));
-        tooltip.add(Component.literal("Sneaking will stop hover mode."));
-        tooltip.add(Component.literal("Hover mode will consume less fuel and increase air-mobility."));
+        tooltip.add(Component.translatable("geontm.txt.regular_jetpack_that_will_automatically_hove"));
+        tooltip.add(Component.translatable("geontm.txt.sneaking_will_stop_hover_mode"));
+        tooltip.add(Component.translatable("geontm.txt.hover_mode_will_consume_less_fuel_and_increa"));
         super.addInformation(stack, tooltip);
     }
 

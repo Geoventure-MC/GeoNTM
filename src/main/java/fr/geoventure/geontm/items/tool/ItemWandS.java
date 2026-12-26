@@ -53,10 +53,10 @@ public class ItemWandS extends CompatItem {
 
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list, TooltipFlag flag) {
-        list.add(Component.literal("Creative-only item"));
-        list.add(Component.literal("\"Replication breeds decadence\""));
-        list.add(Component.literal("(Saves an area defined by two right-clicks,"));
-        list.add(Component.literal("adds a block to the blacklist by crouch right-clicking!)"));
+        list.add(Component.translatable("geontm.txt.creative_only_item"));
+        list.add(Component.translatable("geontm.txt.replication_breeds_decadence"));
+        list.add(Component.translatable("geontm.txt.saves_an_area_defined_by_two_right_clicks"));
+        list.add(Component.translatable("geontm.txt.adds_a_block_to_the_blacklist_by_crouch_righ"));
 
         CompoundTag tag = ModDataComponents.PERSISTENT_DATA.get(stack).orElse(null);
         if (tag == null) return;
@@ -66,14 +66,14 @@ public class ItemWandS extends CompatItem {
         int pz = Tags.getIntOr(tag, "z", 0);
 
         if (px != 0 || py != 0 || pz != 0) {
-            list.add(Component.literal("From: " + px + ", " + py + ", " + pz).withStyle(ChatFormatting.AQUA));
+            list.add(Component.translatable("geontm.txt.from", String.valueOf(px), String.valueOf(py), String.valueOf(pz)).withStyle(ChatFormatting.AQUA));
         } else {
-            list.add(Component.literal("No start position set").withStyle(ChatFormatting.AQUA));
+            list.add(Component.translatable("geontm.txt.no_start_position_set").withStyle(ChatFormatting.AQUA));
         }
 
         Set<BlockState> blocks = getBlocks(tag);
         if (!blocks.isEmpty()) {
-            list.add(Component.literal("Blacklist:"));
+            list.add(Component.translatable("geontm.txt.blacklist_2"));
             for (BlockState block : blocks) {
                 list.add(Component.literal("- " + blockName(block)).withStyle(ChatFormatting.RED));
             }
@@ -98,10 +98,10 @@ public class ItemWandS extends CompatItem {
 
             if (blocks.contains(target)) {
                 blocks.remove(target);
-                player.sendSystemMessage(Component.literal("Removed from blacklist " + blockName(target)));
+                player.sendSystemMessage(Component.translatable("geontm.txt.removed_from_blacklist", String.valueOf(blockName(target))));
             } else {
                 blocks.add(target);
-                player.sendSystemMessage(Component.literal("Added to blacklist " + blockName(target)));
+                player.sendSystemMessage(Component.translatable("geontm.txt.added_to_blacklist", String.valueOf(blockName(target))));
             }
 
             setBlocks(tag, blocks);
@@ -112,7 +112,7 @@ public class ItemWandS extends CompatItem {
 
             if (px == 0 && py == 0 && pz == 0) {
                 setPosition(tag, x, y, z);
-                player.sendSystemMessage(Component.literal("First position set!"));
+                player.sendSystemMessage(Component.translatable("geontm.txt.first_position_set"));
             } else {
                 setPosition(tag, 0, 0, 0);
 
@@ -136,13 +136,12 @@ public class ItemWandS extends CompatItem {
                     structure.blacklist.addAll(getBlocks(tag));
                     structure.setChanged();
                 } else {
-                    player.sendSystemMessage(Component.literal("Could not add a structure block!"));
+                    player.sendSystemMessage(Component.translatable("geontm.txt.could_not_add_a_structure_block"));
                     ModDataComponents.PERSISTENT_DATA.set(stack, tag);
                     return InteractionResult.SUCCESS;
                 }
 
-                player.sendSystemMessage(Component.literal("Structure block configured and added at: "
-                        + minX + ", " + minY + ", " + minZ));
+                player.sendSystemMessage(Component.translatable("geontm.txt.structure_block_configured_and_added_at", String.valueOf(minX), String.valueOf(minY), String.valueOf(minZ)));
             }
         }
 
@@ -174,7 +173,7 @@ public class ItemWandS extends CompatItem {
         if (player.isShiftKeyDown()) {
             tag.put("blocks", SavedIds.stateList(List.of()));
             tag.remove("metas");
-            player.sendSystemMessage(Component.literal("Cleared blacklist"));
+            player.sendSystemMessage(Component.translatable("geontm.txt.cleared_blacklist"));
         }
         ModDataComponents.PERSISTENT_DATA.set(stack, tag);
 

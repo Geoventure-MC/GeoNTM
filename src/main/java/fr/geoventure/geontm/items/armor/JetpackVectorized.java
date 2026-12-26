@@ -21,8 +21,8 @@ public class JetpackVectorized extends JetpackFueledBase {
 
     @Override
     public void addInformation(ItemStack stack, List<Component> tooltip) {
-        tooltip.add(Component.literal("High-mobility jetpack."));
-        tooltip.add(Component.literal("Higher fuel consumption."));
+        tooltip.add(Component.translatable("geontm.txt.high_mobility_jetpack"));
+        tooltip.add(Component.translatable("geontm.txt.higher_fuel_consumption"));
         super.addInformation(stack, tooltip);
     }
 

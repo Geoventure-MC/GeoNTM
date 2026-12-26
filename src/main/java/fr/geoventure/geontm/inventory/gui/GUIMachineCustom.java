@@ -44,8 +44,7 @@ public final class GUIMachineCustom extends CompatContainerScreen<ContainerMachi
             return;
         }
         if (custom.config.maxHeat > 0 && isHovering(61, 53, 18, 18, x, y)) {
-            GuiDraw.tooltip(graphics, font, List.of(Component.literal("Heat:" + String.format(Locale.US, "%,d", custom.heat)
-                    + " / " + String.format(Locale.US, "%,d", custom.config.maxHeat))), Optional.empty(), x, y);
+            GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.heat_2", String.valueOf(String.format(Locale.US, "%,d", custom.heat)), String.valueOf(String.format(Locale.US, "%,d", custom.config.maxHeat)))), Optional.empty(), x, y);
             return;
         }
         if (menu.getCarried().isEmpty()) {
@@ -54,7 +53,7 @@ public final class GUIMachineCustom extends CompatContainerScreen<ContainerMachi
                 if (slot instanceof SlotPattern && isHovering(slot.x, slot.y, 16, 16, x, y)
                         && tileIndex - 10 < custom.matcher.modes.length && custom.matcher.modes[tileIndex - 10] != null) {
                     GuiDraw.tooltip(graphics, font, List.of(
-                            Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                            Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                             Component.literal(ModulePatternMatcher.getLabel(custom.matcher.modes[tileIndex - 10]))),
                             Optional.empty(), x, y - 30);
                     return;

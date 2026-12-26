@@ -44,13 +44,13 @@ public class ItemMultiDetonator extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Shift right-click block to add position,"));
-        tooltip.add(Component.literal("right-click to detonate!"));
-        tooltip.add(Component.literal("Shift right-click in the air to clear positions."));
+        tooltip.add(Component.translatable("geontm.txt.shift_right_click_block_to_add_position"));
+        tooltip.add(Component.translatable("geontm.txt.right_click_to_detonate"));
+        tooltip.add(Component.translatable("geontm.txt.shift_right_click_in_the_air_to_clear_positi"));
 
         List<BlockPos> locations = getLocations(stack);
         if (locations.isEmpty()) {
-            tooltip.add(Component.literal("No position set!").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.no_position_set").withStyle(ChatFormatting.RED));
         } else {
             for (BlockPos pos : locations) {
                 tooltip.add(Component.literal(pos.getX() + " / " + pos.getY() + " / " + pos.getZ())
@@ -67,7 +67,7 @@ public class ItemMultiDetonator extends CompatItem {
         Level level = context.getLevel();
         addLocation(context.getItemInHand(), context.getClickedPos());
         if (!level.isClientSide()) {
-            player.sendSystemMessage(prefix().append(Component.literal("Position added!").withStyle(ChatFormatting.GREEN)));
+            player.sendSystemMessage(prefix().append(Component.translatable("geontm.txt.position_added").withStyle(ChatFormatting.GREEN)));
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(),
                 SoundSource.PLAYERS, 2.0F, 1.0F);
@@ -81,7 +81,7 @@ public class ItemMultiDetonator extends CompatItem {
 
         if (locations.isEmpty()) {
             if (!level.isClientSide()) {
-                player.sendSystemMessage(prefix().append(Component.literal("No position set!").withStyle(ChatFormatting.RED)));
+                player.sendSystemMessage(prefix().append(Component.translatable("geontm.txt.no_position_set").withStyle(ChatFormatting.RED)));
             }
             return InteractionResult.SUCCESS;
         }
@@ -121,7 +121,7 @@ public class ItemMultiDetonator extends CompatItem {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(),
                     SoundSource.PLAYERS, 2.0F, 1.0F);
             if (!level.isClientSide()) {
-                player.sendSystemMessage(prefix().append(Component.literal("Locations cleared!").withStyle(ChatFormatting.RED)));
+                player.sendSystemMessage(prefix().append(Component.translatable("geontm.txt.locations_cleared").withStyle(ChatFormatting.RED)));
             }
         }
         return InteractionResult.SUCCESS;

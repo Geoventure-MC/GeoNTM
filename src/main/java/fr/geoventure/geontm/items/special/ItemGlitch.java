@@ -166,27 +166,27 @@ public class ItemGlitch extends CompatItem implements IBatteryItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("It's a gamble!"));
+        list.add(Component.translatable("geontm.txt.it_s_a_gamble"));
         list.add(Component.literal(""));
         switch (MainRegistry.polaroidID) {
-            case 1 -> list.add(Component.literal("Click-click-click!"));
-            case 2 -> list.add(Component.literal("Creek!"));
-            case 3 -> list.add(Component.literal("Bzzzt!"));
-            case 4 -> list.add(Component.literal("TS staring off into space."));
-            case 5 -> list.add(Component.literal("BANG!!"));
-            case 6 -> list.add(Component.literal("Woop!"));
-            case 7 -> list.add(Component.literal("Poow!"));
-            case 8 -> list.add(Component.literal("Pft!"));
+            case 1 -> list.add(Component.translatable("geontm.txt.click_click_click"));
+            case 2 -> list.add(Component.translatable("geontm.txt.creek"));
+            case 3 -> list.add(Component.translatable("geontm.txt.bzzzt"));
+            case 4 -> list.add(Component.translatable("geontm.txt.ts_staring_off_into_space"));
+            case 5 -> list.add(Component.translatable("geontm.txt.bang"));
+            case 6 -> list.add(Component.translatable("geontm.txt.woop"));
+            case 7 -> list.add(Component.translatable("geontm.txt.poow"));
+            case 8 -> list.add(Component.translatable("geontm.txt.pft"));
             case 9 -> list.add(Component.literal("GF fgnevat bss vagb fcnpr."));
-            case 10 -> list.add(Component.literal("Backup memory #8 on 1.44 million bytes."));
-            case 11 -> list.add(Component.literal("PTANG!"));
-            case 12 -> list.add(Component.literal("Bzzt-zrrt!"));
-            case 13 -> list.add(Component.literal("Clang, click-brrthththrtrtrtrtrtr!"));
-            case 14 -> list.add(Component.literal("KABLAM!"));
-            case 15 -> list.add(Component.literal("PLENG!"));
-            case 16 -> list.add(Component.literal("Wheeeeeeee-"));
-            case 17 -> list.add(Component.literal("Thump."));
-            case 18 -> list.add(Component.literal("BANG! Choo-chooo! B A N G ! ! !"));
+            case 10 -> list.add(Component.translatable("geontm.txt.backup_memory_8_on_1_44_million_bytes"));
+            case 11 -> list.add(Component.translatable("geontm.txt.ptang"));
+            case 12 -> list.add(Component.translatable("geontm.txt.bzzt_zrrt"));
+            case 13 -> list.add(Component.translatable("geontm.txt.clang_click_brrthththrtrtrtrtrtr"));
+            case 14 -> list.add(Component.translatable("geontm.txt.kablam"));
+            case 15 -> list.add(Component.translatable("geontm.txt.pleng"));
+            case 16 -> list.add(Component.translatable("geontm.txt.wheeeeeeee"));
+            case 17 -> list.add(Component.translatable("geontm.txt.thump"));
+            case 18 -> list.add(Component.translatable("geontm.txt.bang_choo_chooo_b_a_n_g"));
             default -> { }
         }
     }

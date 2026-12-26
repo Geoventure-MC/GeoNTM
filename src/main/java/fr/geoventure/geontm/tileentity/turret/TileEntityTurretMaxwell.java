@@ -249,7 +249,7 @@ public class TileEntityTurretMaxwell extends TileEntityTurretBaseNT implements I
         info.add(IUpgradeInfoProvider.getStandardLabel(
                 ModTurretBlocks.turret_maxwell.get()));
         if (type == UpgradeType.SPEED) {
-            info.add(Component.literal("Damage +0." + (level * 25) + "/t").withStyle(ChatFormatting.GREEN));
+            info.add(Component.translatable("geontm.txt.damage_0_t", String.valueOf(level * 25)).withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.POWER) {
             info.add(Component.translatable(IUpgradeInfoProvider.KEY_CONSUMPTION, "-" + (level * 3) + "%")
@@ -260,10 +260,10 @@ public class TileEntityTurretMaxwell extends TileEntityTurretBaseNT implements I
                               .withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.AFTERBURN) {
-            info.add(Component.literal("Afterburn +3s").withStyle(ChatFormatting.GREEN));
+            info.add(Component.translatable("geontm.txt.afterburn_3s").withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(
+            info.add(Component.translatable("geontm.txt.yes").withStyle(
                     IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }

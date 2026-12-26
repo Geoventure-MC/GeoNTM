@@ -227,7 +227,7 @@ public class GUIMachineRadarNT extends CompatScreen {
 
                 if (mouseX + 5 > x && mouseX - 4 <= x && mouseY + 5 > z && mouseY - 4 <= z) {
                     tip(graphics, List.of(Component.literal(I18n.get(m.unlocalizedName)),
-                            Component.literal(m.posX + " / " + m.posZ), Component.literal("Alt.: " + m.posY)), x, z);
+                            Component.literal(m.posX + " / " + m.posZ), Component.translatable("geontm.txt.alt", String.valueOf(m.posY))), x, z);
                     return;
                 }
             }

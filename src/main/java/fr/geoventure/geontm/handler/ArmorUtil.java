@@ -237,11 +237,11 @@ public class ArmorUtil {
         if (mask.isEmpty() || !(mask.getItem() instanceof IGasMask gasMask)) return;
         ItemStack filter = gasMask.getFilter(mask);
         if (filter.isEmpty()) {
-            list.add(Component.literal("No filter installed!")
+            list.add(Component.translatable("geontm.txt.no_filter_installed")
                     .withStyle(ChatFormatting.RED));
             return;
         }
-        list.add(Component.literal("Installed filter:")
+        list.add(Component.translatable("geontm.txt.installed_filter")
                 .withStyle(ChatFormatting.GOLD));
         int meta = filter.getDamageValue();
         int max = filter.getMaxDamage();

@@ -45,8 +45,8 @@ public class BlockChargeMiner extends BlockChargeBase {
     @Override
     public List<Component> tooltip() {
         List<Component> list = new ArrayList<>(super.tooltip());
-        list.add(Component.literal("Will drop all blocks.").withStyle(ChatFormatting.BLUE));
-        list.add(Component.literal("Does not do damage.").withStyle(ChatFormatting.BLUE));
+        list.add(Component.translatable("geontm.txt.will_drop_all_blocks").withStyle(ChatFormatting.BLUE));
+        list.add(Component.translatable("geontm.txt.does_not_do_damage").withStyle(ChatFormatting.BLUE));
         return list;
     }
 }

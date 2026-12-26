@@ -80,7 +80,7 @@ public class ItemBombCaller extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Aim & click to call an airstrike!"));
+        tooltip.add(Component.translatable("geontm.txt.aim_click_to_call_an_airstrike"));
         tooltip.add(Component.literal(label));
     }
 

@@ -78,7 +78,7 @@ public class MachineIndustrialTurbine extends BlockMultiblockMachine
                     turbine.onLeverPull();
                 } else {
                     player.sendSystemMessage(
-                            Component.literal("Cannot change compressor setting while operational!")
+                            Component.translatable("geontm.txt.cannot_change_compressor_setting_while_opera")
                                     .withStyle(ChatFormatting.RED));
                 }
             }

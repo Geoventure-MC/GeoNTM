@@ -101,12 +101,12 @@ public class GUIMachineDiesel extends CompatContainerScreen<ContainerMachineDies
         } else if (this.isHovering(141, 17, 16, 52, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, this.font, GuiUtil.energyTooltip(te.power, te.powerCap), Optional.empty(), mouseX, mouseY);
         } else if (this.isHovering(-8, 36, 16, 16, mouseX, mouseY)) {
-            GuiDraw.tooltip(graphics, this.font, List.of(Component.literal("Fuel consumption rate:"),
-                    Component.literal("  1 mB/t"), Component.literal("  20 mB/s"),
-                    Component.literal("(Consumption rate is constant)")), Optional.empty(), mouseX, mouseY);
+            GuiDraw.tooltip(graphics, this.font, List.of(Component.translatable("geontm.txt.fuel_consumption_rate"),
+                    Component.translatable("geontm.txt.1_mb_t"), Component.translatable("geontm.txt.20_mb_s"),
+                    Component.translatable("geontm.txt.consumption_rate_is_constant")), Optional.empty(), mouseX, mouseY);
         } else if (!te.hasAcceptableFuel() && this.isHovering(-8, 68, 16, 16, mouseX, mouseY)) {
-            GuiDraw.tooltip(graphics, this.font, List.of(Component.literal("Error: The currently set fuel type"),
-                    Component.literal("is not supported by this engine!")), Optional.empty(), mouseX, mouseY);
+            GuiDraw.tooltip(graphics, this.font, List.of(Component.translatable("geontm.txt.error_the_currently_set_fuel_type"),
+                    Component.translatable("geontm.txt.is_not_supported_by_this_engine")), Optional.empty(), mouseX, mouseY);
         }
     }
 }

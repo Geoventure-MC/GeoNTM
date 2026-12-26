@@ -20,7 +20,7 @@ public class JetpackRegular extends JetpackFueledBase {
 
     @Override
     public void addInformation(ItemStack stack, List<Component> tooltip) {
-        tooltip.add(Component.literal("Regular jetpack for simple upwards momentum."));
+        tooltip.add(Component.translatable("geontm.txt.regular_jetpack_for_simple_upwards_momentum"));
         super.addInformation(stack, tooltip);
     }
 

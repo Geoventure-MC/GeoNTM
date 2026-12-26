@@ -98,7 +98,7 @@ public class MachineOrbus extends BlockMultiblockMachine implements IFluidConnec
             FluidType type = ident.getType(level, core.getX(), core.getY(), core.getZ(), stack);
             orbus.tank.setTankType(type);
             orbus.setChanged();
-            player.sendSystemMessage(Component.literal("Changed type to ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.changed_type_to").withStyle(ChatFormatting.YELLOW)
                     .append(type.getDisplayName()).append(Component.literal("!")));
         }
         return InteractionResult.SUCCESS;
@@ -127,9 +127,9 @@ public class MachineOrbus extends BlockMultiblockMachine implements IFluidConnec
 
     @Override
     public void appendBlockTooltip(ItemStack stack, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Capacity: 512,000mB").withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.literal("Can store hot fluids").withStyle(ChatFormatting.GREEN));
-        tooltip.add(Component.literal("Can store highly corrosive fluids").withStyle(ChatFormatting.GREEN));
-        tooltip.add(Component.literal("Can store antimatter").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.capacity_512_000mb").withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("geontm.txt.can_store_hot_fluids").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.can_store_highly_corrosive_fluids").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.translatable("geontm.txt.can_store_antimatter").withStyle(ChatFormatting.GREEN));
     }
 }

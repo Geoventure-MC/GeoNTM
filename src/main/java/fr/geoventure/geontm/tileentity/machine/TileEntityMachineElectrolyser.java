@@ -377,7 +377,7 @@ public class TileEntityMachineElectrolyser extends TileEntityMachineBase
         } else if (type == UpgradeType.POWER) {
             info.add(Component.translatable(KEY_CONSUMPTION, "-" + level * 25 + "%").withStyle(ChatFormatting.GREEN));
         } else if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }
     @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {

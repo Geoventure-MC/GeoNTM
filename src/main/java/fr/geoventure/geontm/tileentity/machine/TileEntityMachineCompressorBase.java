@@ -200,16 +200,16 @@ public abstract class TileEntityMachineCompressorBase extends TileEntityMachineB
     public void provideInfo(UpgradeType type, int level, List<Component> info, boolean extendedInfo) {
         info.add(IUpgradeInfoProvider.getStandardLabel(ModMachineBlocks.machine_compressor.get()));
         if (type == UpgradeType.SPEED) {
-            info.add(Component.literal("Generic compression: ").append(
+            info.add(Component.translatable("geontm.txt.generic_compression").append(
                     Component.translatable(KEY_DELAY, "-" + (level == 3 ? 90 : level == 2 ? 80 : level == 1 ? 40 : 0) + "%")).withStyle(ChatFormatting.GREEN));
-            info.add(Component.literal("Recipe: ").append(
+            info.add(Component.translatable("geontm.txt.recipe").append(
                     Component.translatable(KEY_DELAY, "-" + (100 - 100 / (level + 1)) + "%")).withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.POWER) {
             info.add(Component.translatable(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%").withStyle(ChatFormatting.GREEN));
         }
         if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink() ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }
 

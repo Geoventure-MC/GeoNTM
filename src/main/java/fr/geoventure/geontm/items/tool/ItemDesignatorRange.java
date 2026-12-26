@@ -49,7 +49,7 @@ public class ItemDesignatorRange extends CompatItem implements IDesignatorItem {
         BlockPos pos = SubLevels.toWorldBlock(level, hitPos);
 
         ItemDesignator.setTarget(level, player, player.getItemInHand(hand), pos.getX(), pos.getZ(),
-                Component.literal("Position set to X:" + pos.getX() + ", Z:" + pos.getZ()));
+                Component.translatable("geontm.txt.position_set_to_x_z", String.valueOf(pos.getX()), String.valueOf(pos.getZ())));
         return InteractionResult.SUCCESS;
     }
 

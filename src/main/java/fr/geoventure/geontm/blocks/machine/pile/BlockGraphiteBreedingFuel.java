@@ -40,9 +40,9 @@ public class BlockGraphiteBreedingFuel extends BlockGraphiteDrilledTE {
             }
 
             if (tool == ToolType.HAND_DRILL && level.getBlockEntity(pos) instanceof TileEntityPileBreedingFuel pile) {
-                player.sendSystemMessage(Component.literal("CP1 FUEL ASSEMBLY " + pos.getX() + " " + pos.getY() + " " + pos.getZ()).withStyle(ChatFormatting.GOLD));
-                player.sendSystemMessage(Component.literal("DEPLETION: " + pile.progress + "/" + TileEntityPileBreedingFuel.maxProgress).withStyle(ChatFormatting.YELLOW));
-                player.sendSystemMessage(Component.literal("FLUX: " + pile.lastNeutrons).withStyle(ChatFormatting.YELLOW));
+                player.sendSystemMessage(Component.translatable("geontm.txt.cp1_fuel_assembly", String.valueOf(pos.getX()), String.valueOf(pos.getY()), String.valueOf(pos.getZ())).withStyle(ChatFormatting.GOLD));
+                player.sendSystemMessage(Component.translatable("geontm.txt.depletion", String.valueOf(pile.progress), String.valueOf(TileEntityPileBreedingFuel.maxProgress)).withStyle(ChatFormatting.YELLOW));
+                player.sendSystemMessage(Component.translatable("geontm.txt.flux", String.valueOf(pile.lastNeutrons)).withStyle(ChatFormatting.YELLOW));
             }
         }
         return true;

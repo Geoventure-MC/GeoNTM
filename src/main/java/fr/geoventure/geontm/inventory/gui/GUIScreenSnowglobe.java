@@ -24,7 +24,7 @@ public class GUIScreenSnowglobe extends CompatScreen {
     protected final TileEntitySnowglobe snowglobe;
 
     public GUIScreenSnowglobe(TileEntitySnowglobe snowglobe) {
-        super(Component.literal("Snowglobe"));
+        super(Component.translatable("geontm.txt.snowglobe"));
         this.snowglobe = snowglobe;
     }
 

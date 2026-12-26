@@ -107,11 +107,11 @@ public class ItemPWRFuel extends CompatItem {
                                          TooltipFlag flag) {
         ReactorDataMaps.PWRFuel fuel = stats(this);
         if (fuel == null) return;
-        tooltip.add(Component.literal("Heat per flux: ").withStyle(ChatFormatting.GOLD)
+        tooltip.add(Component.translatable("geontm.txt.heat_per_flux").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(fuel.heat() + " TU").withStyle(ChatFormatting.WHITE)));
-        tooltip.add(Component.literal("Reaction function: ").withStyle(ChatFormatting.GOLD)
+        tooltip.add(Component.translatable("geontm.txt.reaction_function").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(fuel.function().getLabelForFuel()).withStyle(ChatFormatting.WHITE)));
-        tooltip.add(Component.literal("Fuel type: ").withStyle(ChatFormatting.GOLD)
+        tooltip.add(Component.translatable("geontm.txt.fuel_type_2").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(fuel.function().getDangerFromFuel()).withStyle(ChatFormatting.WHITE)));
     }
 }

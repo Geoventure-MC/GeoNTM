@@ -51,7 +51,7 @@ public final class CanneryClient {
         try {
             cannery = Jars.get(stack);
         } catch (Exception ex) {
-            lines.add(Component.literal("Error loading cannery: " + ex.getLocalizedMessage()).withStyle(ChatFormatting.RED));
+            lines.add(Component.translatable("geontm.txt.error_loading_cannery", String.valueOf(ex.getLocalizedMessage())).withStyle(ChatFormatting.RED));
             return;
         }
         if (cannery == null || GeoNtmKeybindsClient.qmawKey == null) return;

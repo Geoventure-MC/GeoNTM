@@ -146,7 +146,7 @@ public final class ModMachineBlocks {
             (block, p) -> new CompatBlockItem(block, p) {
                 @Override
                 public Component getName(ItemStack stack) {
-                    return Component.literal("RT Generator");
+                    return Component.translatable("geontm.txt.rt_generator");
                 }
             }, p -> Compat.blockDescription(p));
     public static final RegistryObject<RadSensor> radsensor = REG.<RadSensor>block(

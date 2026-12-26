@@ -36,31 +36,31 @@ public class ItemPolaroid extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Fate chosen"));
+        list.add(Component.translatable("geontm.txt.fate_chosen"));
         list.add(Component.literal(""));
         switch (MainRegistry.polaroidID) {
             case 1 -> list.add(Component.literal("..."));
-            case 2 -> list.add(Component.literal("Clear as glass."));
+            case 2 -> list.add(Component.translatable("geontm.txt.clear_as_glass"));
             case 3 -> list.add(Component.literal("'M"));
-            case 4 -> list.add(Component.literal("It's about time."));
-            case 5 -> list.add(Component.literal("If you stare long into the abyss, the abyss stares back."));
+            case 4 -> list.add(Component.translatable("geontm.txt.it_s_about_time"));
+            case 5 -> list.add(Component.translatable("geontm.txt.if_you_stare_long_into_the_abyss_the_abyss_s"));
             case 6 -> list.add(Component.literal("public Party celebration = new Party();"));
             case 7 -> list.add(Component.literal("V urnerq lbh yvxr EBG13!"));
             case 8 -> list.add(Component.literal("11011100"));
             case 9 -> list.add(Component.literal("Vg'f nobhg gvzr."));
-            case 10 -> list.add(Component.literal("Schrabidium dislikes the breeding reactor."));
+            case 10 -> list.add(Component.translatable("geontm.txt.schrabidium_dislikes_the_breeding_reactor"));
             case 11 -> list.add(Component.literal("yss stares back.6public Party cel"));
-            case 12 -> list.add(Component.literal("Red streaks."));
+            case 12 -> list.add(Component.translatable("geontm.txt.red_streaks"));
             case 13 -> list.add(Component.literal("Q1"));
             case 14 -> list.add(Component.literal("Q4"));
             case 15 -> list.add(Component.literal("Q3"));
             case 16 -> list.add(Component.literal("Q2"));
-            case 17 -> list.add(Component.literal("Two friends before christmas."));
+            case 17 -> list.add(Component.translatable("geontm.txt.two_friends_before_christmas"));
             case 18 -> {
-                list.add(Component.literal("Duchess of the boxcars."));
+                list.add(Component.translatable("geontm.txt.duchess_of_the_boxcars"));
                 list.add(Component.literal(""));
-                list.add(Component.literal("\"P.S.: Thirty-one.\""));
-                list.add(Component.literal("\"Huh, what does thirty-one mean?\""));
+                list.add(Component.translatable("geontm.txt.p_s_thirty_one"));
+                list.add(Component.translatable("geontm.txt.huh_what_does_thirty_one_mean"));
             }
             default -> { }
         }

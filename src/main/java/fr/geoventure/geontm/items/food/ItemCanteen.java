@@ -67,11 +67,11 @@ public class ItemCanteen extends CompatItem implements ConsumableTreatments.Hand
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Cooldown: 3 minutes"));
-        tooltip.add(Component.literal("Nausea I for 10 seconds"));
-        tooltip.add(Component.literal("Strength III for 30 seconds"));
+        tooltip.add(Component.translatable("geontm.txt.cooldown_3_minutes"));
+        tooltip.add(Component.translatable("geontm.txt.nausea_i_for_10_seconds"));
+        tooltip.add(Component.translatable("geontm.txt.strength_iii_for_30_seconds"));
         tooltip.add(Component.literal(""));
         // 1.7 swaps this line for a hammer-and-sickle joke when the session's random polaroid id is 11
-        tooltip.add(Component.literal("Smells like disinfectant, tastes like disinfectant."));
+        tooltip.add(Component.translatable("geontm.txt.smells_like_disinfectant_tastes_like_disinfe"));
     }
 }

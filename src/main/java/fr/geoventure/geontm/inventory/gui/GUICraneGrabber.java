@@ -63,7 +63,7 @@ public class GUICraneGrabber extends CompatContainerScreen<ContainerCraneGrabber
             for (int i = 0; i < 9; i++) {
                 Slot slot = menu.slots.get(i);
                 if (overSlot(slot, mouseX, mouseY) && grabber.matcher.modes[i] != null) {
-                    tooltip(graphics, List.of(Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                    tooltip(graphics, List.of(Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                             Component.literal(ModulePatternMatcher.getLabel(grabber.matcher.modes[i]))), mouseX, mouseY - 30);
                     return;
                 }
@@ -100,7 +100,7 @@ public class GUICraneGrabber extends CompatContainerScreen<ContainerCraneGrabber
     }
 
     protected static Component onOff(boolean on) {
-        return on ? Component.literal("ON").withStyle(ChatFormatting.GREEN) : Component.literal("OFF").withStyle(ChatFormatting.RED);
+        return on ? Component.translatable("geontm.txt.on").withStyle(ChatFormatting.GREEN) : Component.translatable("geontm.txt.off").withStyle(ChatFormatting.RED);
     }
 
     /** 1.7 {@code isMouseOverSlot}. */

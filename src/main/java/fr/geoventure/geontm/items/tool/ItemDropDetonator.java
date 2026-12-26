@@ -47,16 +47,16 @@ public class ItemDropDetonator extends CompatItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
         if (kind == Kind.DEADMAN) {
-            tooltip.add(Component.literal("Shift right-click to set position,"));
-            tooltip.add(Component.literal("drop to detonate!"));
+            tooltip.add(Component.translatable("geontm.txt.shift_right_click_to_set_position"));
+            tooltip.add(Component.translatable("geontm.txt.drop_to_detonate"));
             BlockPos pos = ModDataComponents.DETONATOR_TARGET.get(stack).orElse(null);
             if (pos == null) {
-                tooltip.add(Component.literal("No position set!"));
+                tooltip.add(Component.translatable("geontm.txt.no_position_set"));
             } else {
-                tooltip.add(Component.literal("Set pos to " + pos.getX() + ", " + pos.getY() + ", " + pos.getZ()));
+                tooltip.add(Component.translatable("geontm.txt.set_pos_to", String.valueOf(pos.getX()), String.valueOf(pos.getY()), String.valueOf(pos.getZ())));
             }
         } else {
-            tooltip.add(Component.literal("Explodes when dropped!"));
+            tooltip.add(Component.translatable("geontm.txt.explodes_when_dropped"));
         }
         tooltip.add(Component.literal("[").append(Component.translatable("trait.drop")).append("]")
                 .withStyle(ChatFormatting.RED));
@@ -70,7 +70,7 @@ public class ItemDropDetonator extends CompatItem {
         ModDataComponents.DETONATOR_TARGET.set(context.getItemInHand(), context.getClickedPos());
         Level level = context.getLevel();
         if (level.isClientSide()) {
-            player.sendSystemMessage(Component.literal("Position set!"));
+            player.sendSystemMessage(Component.translatable("geontm.txt.position_set"));
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(),
                 SoundSource.PLAYERS, 2.0F, 1.0F);

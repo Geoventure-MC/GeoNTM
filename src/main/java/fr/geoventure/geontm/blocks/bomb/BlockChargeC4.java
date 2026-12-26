@@ -45,7 +45,7 @@ public class BlockChargeC4 extends BlockChargeBase {
     @Override
     public List<Component> tooltip() {
         List<Component> list = new ArrayList<>(super.tooltip());
-        list.add(Component.literal("Does not drop blocks.").withStyle(ChatFormatting.BLUE));
+        list.add(Component.translatable("geontm.txt.does_not_drop_blocks").withStyle(ChatFormatting.BLUE));
         return list;
     }
 }

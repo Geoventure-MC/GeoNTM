@@ -55,10 +55,10 @@ public class GUIMassStorage extends CompatContainerScreen<ContainerMassStorage> 
                     Component.literal(percent + "%")), Optional.empty(), mouseX, mouseY);
         } else if (isHovering(62, 72, 14, 14, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font,
-                    List.of(Component.literal("Click: Provide one"), Component.literal("Shift-click: Provide stack")),
+                    List.of(Component.translatable("geontm.txt.click_provide_one"), Component.translatable("geontm.txt.shift_click_provide_stack")),
                     Optional.empty(), mouseX, mouseY);
         } else if (isHovering(80, 72, 14, 14, mouseX, mouseY)) {
-            GuiDraw.tooltip(graphics, font, List.of(Component.literal("Toggle output")), Optional.empty(), mouseX, mouseY);
+            GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.toggle_output")), Optional.empty(), mouseX, mouseY);
         }
     }
 

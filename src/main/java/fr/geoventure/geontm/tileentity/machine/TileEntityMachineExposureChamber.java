@@ -259,7 +259,7 @@ public class TileEntityMachineExposureChamber extends TileEntityMachineBase impl
                     "-" + (100 - 100 / (level + 1)) + "%").withStyle(ChatFormatting.GREEN));
             info.add(Component.translatable(KEY_DELAY, "+" + level * 50 + "%").withStyle(ChatFormatting.RED));
         } else if (type == UpgradeType.OVERDRIVE) {
-            info.add(Component.literal("YES").withStyle(IUpgradeInfoProvider.getBlink()
+            info.add(Component.translatable("geontm.txt.yes").withStyle(IUpgradeInfoProvider.getBlink()
                     ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
         }
     }

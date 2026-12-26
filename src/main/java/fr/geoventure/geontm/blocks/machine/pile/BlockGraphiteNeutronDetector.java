@@ -65,8 +65,8 @@ public class BlockGraphiteNeutronDetector extends BlockGraphiteDrilledTE {
                         ejectItem(level, pos, side, getInsertedItem());
                     }
                 } else if (level.getBlockEntity(pos) instanceof TileEntityPileNeutronDetector pile) {
-                    player.sendSystemMessage(Component.literal("CP1 FUEL ASSEMBLY " + pos.getX() + " " + pos.getY() + " " + pos.getZ()).withStyle(ChatFormatting.GOLD));
-                    player.sendSystemMessage(Component.literal("FLUX: " + pile.lastNeutrons + "/" + pile.maxNeutrons).withStyle(ChatFormatting.YELLOW));
+                    player.sendSystemMessage(Component.translatable("geontm.txt.cp1_fuel_assembly", String.valueOf(pos.getX()), String.valueOf(pos.getY()), String.valueOf(pos.getZ())).withStyle(ChatFormatting.GOLD));
+                    player.sendSystemMessage(Component.translatable("geontm.txt.flux_2", String.valueOf(pile.lastNeutrons), String.valueOf(pile.maxNeutrons)).withStyle(ChatFormatting.YELLOW));
                 }
             }
 

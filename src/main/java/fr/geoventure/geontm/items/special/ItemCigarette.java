@@ -69,18 +69,18 @@ public class ItemCigarette extends CompatItem implements ConsumableTreatments.Ha
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
         if (this == ModFinalConsumableItems.cigarette.get()) {
-            tooltip.add(Component.literal("✓ Asbestos filter").withStyle(ChatFormatting.RED));
-            tooltip.add(Component.literal("✓ High in tar").withStyle(ChatFormatting.RED));
-            tooltip.add(Component.literal("✓ Tobacco contains 100% Polonium-210").withStyle(ChatFormatting.RED));
-            tooltip.add(Component.literal("✓ Yum").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.asbestos_filter").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.high_in_tar").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.tobacco_contains_100pct_polonium_210").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.yum").withStyle(ChatFormatting.RED));
         } else {
             ChatFormatting[] colors = {ChatFormatting.RED, ChatFormatting.GOLD, ChatFormatting.YELLOW,
                     ChatFormatting.GREEN, ChatFormatting.AQUA, ChatFormatting.BLUE, ChatFormatting.DARK_PURPLE,
                     ChatFormatting.LIGHT_PURPLE};
             int len = 2000;
             ChatFormatting color = colors[(int) (System.currentTimeMillis() % len * colors.length / len)];
-            tooltip.add(Component.literal("This can't be good for me, but I feel ")
-                    .append(Component.literal("GREAT").withStyle(color)));
+            tooltip.add(Component.translatable("geontm.txt.this_can_t_be_good_for_me_but_i_feel")
+                    .append(Component.translatable("geontm.txt.great").withStyle(color)));
         }
     }
 }

@@ -180,6 +180,6 @@ public class ItemPWRPrinter extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Use on a constructed PWR controller to generate construction diagrams"));
+        tooltip.add(Component.translatable("geontm.txt.use_on_a_constructed_pwr_controller_to_gener"));
     }
 }

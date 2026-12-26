@@ -42,6 +42,6 @@ public class ItemCustomMachine extends CompatBlockItem {
     public Component getName(ItemStack stack) {
         MachineConfiguration conf = CustomMachineConfigJSON.byName(ModDataComponents.CUSTOM_MACHINE.getOr(stack, null));
         if (conf != null) return Component.literal(conf.displayName());
-        return Component.literal("INVALID MACHINE CONTROLLER");
+        return Component.translatable("geontm.txt.invalid_machine_controller");
     }
 }

@@ -60,10 +60,10 @@ public class RailGeneric extends CompatRailBlock {
         float speed = this.maxSpeed / baseSpeed;
 
         if (speed != 1F) {
-            list.add(Component.literal("Speed: " + ((int) (speed * 100)) + "%")
+            list.add(Component.translatable("geontm.txt.speed_pct", String.valueOf((int) (speed * 100)))
                     .withStyle(speed > 1 ? ChatFormatting.BLUE : ChatFormatting.RED));
         }
-        if (!flexible) list.add(Component.literal("Cannot be used for turns!").withStyle(ChatFormatting.RED));
-        if (!slopable) list.add(Component.literal("Cannot be used for slopes!").withStyle(ChatFormatting.RED));
+        if (!flexible) list.add(Component.translatable("geontm.txt.cannot_be_used_for_turns").withStyle(ChatFormatting.RED));
+        if (!slopable) list.add(Component.translatable("geontm.txt.cannot_be_used_for_slopes").withStyle(ChatFormatting.RED));
     }
 }

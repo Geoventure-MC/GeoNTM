@@ -120,11 +120,11 @@ public class GUILaunchPadRusted extends CompatContainerScreen<ContainerLaunchPad
     protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isHovering(26, 36, 16, 16, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font, List.of(
-                    Component.literal("Release Missile").withStyle(ChatFormatting.YELLOW),
-                    Component.literal("Missile is locked in lauch position,"),
-                    Component.literal("releasing may cause damage to the missile."),
-                    Component.literal("Damaged missile can not be put back"),
-                    Component.literal("into launching position.")), Optional.empty(), mouseX, mouseY);
+                    Component.translatable("geontm.txt.release_missile").withStyle(ChatFormatting.YELLOW),
+                    Component.translatable("geontm.txt.missile_is_locked_in_lauch_position"),
+                    Component.translatable("geontm.txt.releasing_may_cause_damage_to_the_missile"),
+                    Component.translatable("geontm.txt.damaged_missile_can_not_be_put_back"),
+                    Component.translatable("geontm.txt.into_launching_position")), Optional.empty(), mouseX, mouseY);
         }
     }
 }

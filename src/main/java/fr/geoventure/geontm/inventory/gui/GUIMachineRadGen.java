@@ -51,7 +51,7 @@ public class GUIMachineRadGen extends CompatContainerScreen<ContainerMachineRadG
             if (generator.maxProgress[i] <= 0 || !isHovering(65, 18 + i * 5, 46, 5, mouseX, mouseY)) continue;
             int remaining = generator.maxProgress[i] - generator.progress[i];
             GuiDraw.tooltip(graphics, font, List.of(
-                    Component.literal("Slot " + (i + 1) + ":"),
+                    Component.translatable("geontm.txt.slot", String.valueOf(i + 1)),
                     Component.literal(generator.production[i] + "HE/t for"),
                     Component.literal(remaining + " ticks (" + remaining * 100 / generator.maxProgress[i] + "%)")),
                     Optional.empty(), mouseX, mouseY);

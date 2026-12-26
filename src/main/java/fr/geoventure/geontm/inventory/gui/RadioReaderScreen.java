@@ -53,7 +53,7 @@ public final class RadioReaderScreen extends CompatContainerScreen<RadioReaderMe
     }
     @Override protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (mouseX >= leftPos + 29 && mouseX < leftPos + 47 && mouseY >= topPos + 17 && mouseY < topPos + 35) {
-            List<Component> lines = new ArrayList<>(); lines.add(Component.literal("Readable values:"));
+            List<Component> lines = new ArrayList<>(); lines.add(Component.translatable("geontm.txt.readable_values"));
             TileEntityRadioTorchReader reader = menu.reader();
             if (reader != null && reader.getLevel() != null) {
                 var provider = RadioTargets.valueProvider(reader.getLevel(),
@@ -67,7 +67,7 @@ public final class RadioReaderScreen extends CompatContainerScreen<RadioReaderMe
         } else if (mouseX >= leftPos + 173 && mouseX < leftPos + 191 && mouseY >= topPos + 17 && mouseY < topPos + 35) {
             GuiDraw.tooltip(graphics, font, List.of(Component.literal(polling ? "Polling" : "State Change")), Optional.empty(), mouseX, mouseY);
         } else if (mouseX >= leftPos + 209 && mouseX < leftPos + 227 && mouseY >= topPos + 17 && mouseY < topPos + 35) {
-            GuiDraw.tooltip(graphics, font, List.of(Component.literal("Save Settings")), Optional.empty(), mouseX, mouseY);
+            GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.save_settings")), Optional.empty(), mouseX, mouseY);
         }
     }
     @Override protected boolean mouseClicked(MouseInput event, boolean doubleClick) {

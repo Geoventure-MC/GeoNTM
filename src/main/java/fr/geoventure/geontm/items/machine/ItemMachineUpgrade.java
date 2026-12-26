@@ -89,9 +89,9 @@ public class ItemMachineUpgrade extends CompatItem {
             tooltip.add(Component.literal(" ").append(Component.translatable("desc.upgrade16")));
             tooltip.add(Component.literal(" ").append(Component.translatable("desc.upgrade17")));
         } else if (this == ModUpgradeItems.upgrade_gc_speed.get()) {
-            tooltip.add(Component.literal("Gas Centrifuge Upgrade").withStyle(ChatFormatting.RED));
-            tooltip.add(Component.literal("Allows total isotopic separation of HEUF6"));
-            tooltip.add(Component.literal("Also makes the centrifuge go sicko mode").withStyle(ChatFormatting.YELLOW));
+            tooltip.add(Component.translatable("geontm.txt.gas_centrifuge_upgrade").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.allows_total_isotopic_separation_of_heuf6"));
+            tooltip.add(Component.translatable("geontm.txt.also_makes_the_centrifuge_go_sicko_mode").withStyle(ChatFormatting.YELLOW));
         }
     }
 

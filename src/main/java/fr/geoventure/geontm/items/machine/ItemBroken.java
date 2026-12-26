@@ -31,7 +31,7 @@ public final class ItemBroken extends CompatItem {
     @Override
     public Component getName(ItemStack stack) {
         ItemStack original = original(stack);
-        return original == null ? Component.literal("Broken Item")
-                : Component.literal("Broken ").append(original.getHoverName());
+        return original == null ? Component.translatable("geontm.txt.broken_item")
+                : Component.translatable("geontm.txt.broken").append(original.getHoverName());
     }
 }

@@ -78,7 +78,6 @@ public abstract class JetpackFueledBase extends JetpackBase implements IFillable
                 ArmorModHandler.plate_only);
         if (jetpack.isEmpty()) return;
         tooltip.add(Component.literal("  ").append(stack.getHoverName().copy().withStyle(ChatFormatting.RED))
-                .append(Component.literal(" (" + fuel.getDisplayNameString() + ": " + getFuel(jetpack)
-                        + "mB / " + maxFuel + "mB)").withStyle(ChatFormatting.RED)));
+                .append(Component.translatable("geontm.txt.mb_mb", String.valueOf(fuel.getDisplayNameString()), String.valueOf(getFuel(jetpack)), String.valueOf(maxFuel)).withStyle(ChatFormatting.RED)));
     }
 }

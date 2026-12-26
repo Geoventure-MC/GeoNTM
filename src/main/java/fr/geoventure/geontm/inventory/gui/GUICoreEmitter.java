@@ -79,7 +79,7 @@ public class GUICoreEmitter extends GUIDFCBase<ContainerCoreEmitter> {
         GuiDraw.text(graphics, font, title, imageWidth / 2 - font.width(title) / 2, 6, 4210752, false);
         TileEntityCoreEmitter emitter = menu.getEmitter();
         if (emitter != null) {
-            GuiDraw.text(graphics, font, Component.literal("Output: " + BobMathUtil.getShortNumber(emitter.prev) + "Spk"),
+            GuiDraw.text(graphics, font, Component.translatable("geontm.txt.output_spk", String.valueOf(BobMathUtil.getShortNumber(emitter.prev))),
                     50, 30, 0xFF7F7F, false);
         }
         GuiDraw.text(graphics, font, playerInventoryTitle, 8, imageHeight - 96 + 2, 4210752, false);

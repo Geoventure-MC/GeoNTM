@@ -39,16 +39,16 @@ public class GUIMachineMiningLaser extends CompatContainerScreen<ContainerMachin
 
     /** 1.7's hard-coded acceptable-upgrades text block, verbatim (1.7 does not list the Scream upgrade it accepts). */
     protected static final List<Component> UPGRADE_TEXT = List.of(
-            Component.literal("Acceptable upgrades:"),
-            Component.literal(" -Speed (stacks to level 12)"),
-            Component.literal(" -Effectiveness (stacks to level 12)"),
-            Component.literal(" -Overdrive (stacks to level 3)"),
-            Component.literal(" -Fortune (stacks to level 3)"),
-            Component.literal(" -Smelter (exclusive)"),
-            Component.literal(" -Shredder (exclusive)"),
-            Component.literal(" -Centrifuge (exclusive)"),
-            Component.literal(" -Crystallizer (exclusive)"),
-            Component.literal(" -Nullifier"));
+            Component.translatable("geontm.txt.acceptable_upgrades"),
+            Component.translatable("geontm.txt.speed_stacks_to_level_12"),
+            Component.translatable("geontm.txt.effectiveness_stacks_to_level_12"),
+            Component.translatable("geontm.txt.overdrive_stacks_to_level_3"),
+            Component.translatable("geontm.txt.fortune_stacks_to_level_3"),
+            Component.translatable("geontm.txt.smelter_exclusive"),
+            Component.translatable("geontm.txt.shredder_exclusive"),
+            Component.translatable("geontm.txt.centrifuge_exclusive"),
+            Component.translatable("geontm.txt.crystallizer_exclusive"),
+            Component.translatable("geontm.txt.nullifier"));
 
     public GUIMachineMiningLaser(ContainerMachineMiningLaser menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, 176, 222);

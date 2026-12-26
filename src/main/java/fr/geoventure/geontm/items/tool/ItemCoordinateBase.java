@@ -74,7 +74,7 @@ public abstract class ItemCoordinateBase extends CompatItem {
             if (includeY()) tooltip.add(Component.literal("Y: " + pos.getY()));
             tooltip.add(Component.literal("Z: " + pos.getZ()));
         } else {
-            tooltip.add(Component.literal("No position set!").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.no_position_set").withStyle(ChatFormatting.RED));
         }
     }
 }

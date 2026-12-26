@@ -46,15 +46,15 @@ public class RadSensor extends CompatBlock implements TickingBlock, BlockTooltip
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof TileEntityRadSensor sensor) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(),
                     SoundSource.BLOCKS, 1.0F, 1.0F);
-            player.sendSystemMessage(Component.literal("===== \u2622 Radiaton Sensor \u2622 =====")
+            player.sendSystemMessage(Component.translatable("geontm.txt.radiaton_sensor")
                     .withStyle(ChatFormatting.GOLD));
-            player.sendSystemMessage(Component.literal("Current chunk radiation: ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.current_chunk_radiation").withStyle(ChatFormatting.YELLOW)
                     .append(Component.literal(sensor.chunkRads + " RAD/s").withStyle(ChatFormatting.GREEN)));
-            player.sendSystemMessage(Component.literal("Redstone signal output: ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.redstone_signal_output").withStyle(ChatFormatting.YELLOW)
                     .append(Component.literal(Integer.toString(sensor.redstoneOutput)).withStyle(ChatFormatting.RED)));
-            player.sendSystemMessage(Component.literal("Recieved radiation dose: ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.recieved_radiation_dose").withStyle(ChatFormatting.YELLOW)
                     .append(Component.literal(sensor.recievedDose + " RAD").withStyle(ChatFormatting.GREEN)));
-            player.sendSystemMessage(Component.literal("Comparator signal output: ").withStyle(ChatFormatting.YELLOW)
+            player.sendSystemMessage(Component.translatable("geontm.txt.comparator_signal_output").withStyle(ChatFormatting.YELLOW)
                     .append(Component.literal(Integer.toString(sensor.comparatorOutput)).withStyle(ChatFormatting.RED)));
         }
         return InteractionResult.SUCCESS;

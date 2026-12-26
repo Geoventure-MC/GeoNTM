@@ -29,9 +29,9 @@ public final class ArmorModTooltips {
         Minecraft minecraft = Minecraft.getInstance();
         boolean show = KeyMappings.isHeld(minecraft.options.keyShift) || minecraft.gui.screen() instanceof GUIArmorTable;
         if (!show) {
-            lines.add(Component.literal("Hold <").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
-                    .append(Component.literal("LSHIFT").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC))
-                    .append(Component.literal("> to display installed armor mods")
+            lines.add(Component.translatable("geontm.txt.hold").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
+                    .append(Component.translatable("geontm.txt.lshift").withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC))
+                    .append(Component.translatable("geontm.txt.to_display_installed_armor_mods")
                             .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)));
             return;
         }

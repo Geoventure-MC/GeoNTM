@@ -49,22 +49,22 @@ public class ItemBlockLockableCrate extends CompatBlockItem {
         boolean locked = ItemStacks.carriedInt(stack, "lock") != 0;
 
         if (ItemStacks.carriedBoolean(stack, "spiders")) {
-            if (locked) list.add(Component.literal("This container is locked.").withStyle(ChatFormatting.RED));
-            list.add(Component.literal("Skittering emanates from within...") // lamo
+            if (locked) list.add(Component.translatable("geontm.txt.this_container_is_locked").withStyle(ChatFormatting.RED));
+            list.add(Component.translatable("geontm.txt.skittering_emanates_from_within") // lamo
                     .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             return;
         }
 
         if (locked) {
             // Sorry people who want to see what's in it while it's locked...
-            list.add(Component.literal("This container is locked.").withStyle(ChatFormatting.RED));
+            list.add(Component.translatable("geontm.txt.this_container_is_locked").withStyle(ChatFormatting.RED));
             for (int i = 0; i < slots; i++) {
                 if (!ItemStacks.carriedItem(stack, "inventory", slots, i).isEmpty()) {
-                    list.add(Component.literal("It feels heavy...").withStyle(ChatFormatting.YELLOW));
+                    list.add(Component.translatable("geontm.txt.it_feels_heavy").withStyle(ChatFormatting.YELLOW));
                     return;
                 }
             }
-            list.add(Component.literal("It feels empty...").withStyle(ChatFormatting.YELLOW));
+            list.add(Component.translatable("geontm.txt.it_feels_empty").withStyle(ChatFormatting.YELLOW));
             return;
         }
 
@@ -81,10 +81,10 @@ public class ItemBlockLockableCrate extends CompatBlockItem {
         }
 
         if (!contents.isEmpty()) {
-            list.add(Component.literal("Contains:").withStyle(ChatFormatting.AQUA));
+            list.add(Component.translatable("geontm.txt.contains").withStyle(ChatFormatting.AQUA));
             list.addAll(contents);
             amount -= contents.size();
-            if (amount > 0) list.add(Component.literal("...and " + amount + " more.").withStyle(ChatFormatting.AQUA));
+            if (amount > 0) list.add(Component.translatable("geontm.txt.and_more", String.valueOf(amount)).withStyle(ChatFormatting.AQUA));
         }
     }
 

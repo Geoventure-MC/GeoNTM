@@ -26,13 +26,13 @@ public class ItemKeyPin extends CompatItem {
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
         if (pins(stack) != 0)
-            tooltip.add(Component.literal("Pin configuration: " + pins(stack)));
+            tooltip.add(Component.translatable("geontm.txt.pin_configuration", String.valueOf(pins(stack))));
         else
-            tooltip.add(Component.literal("Pins not set!"));
+            tooltip.add(Component.translatable("geontm.txt.pins_not_set"));
 
         if (this == ModItems.key_fake.get()) {
             tooltip.add(Component.literal(""));
-            tooltip.add(Component.literal("Pins can neither be changed, nor copied."));
+            tooltip.add(Component.translatable("geontm.txt.pins_can_neither_be_changed_nor_copied"));
         }
     }
 

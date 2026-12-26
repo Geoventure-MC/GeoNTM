@@ -93,7 +93,7 @@ public class GUIPASource extends GUIPABase<ContainerPASource> {
 
         if (isHovering(105, 16, 10, 10, mouseX, mouseY)) {
             List<Component> info = new ArrayList<>();
-            info.add(Component.literal("Last momentum: ").withStyle(ChatFormatting.BLUE)
+            info.add(Component.translatable("geontm.txt.last_momentum").withStyle(ChatFormatting.BLUE)
                     .append(Component.literal(comma(source.lastSpeed)).withStyle(ChatFormatting.RESET)));
             String base = stateKey(source) + ".desc.";
             Language language = Language.getInstance();
@@ -102,7 +102,7 @@ public class GUIPASource extends GUIPABase<ContainerPASource> {
             }
             tooltip(graphics, info, mouseX, mouseY);
         } else if (isHovering(105, 28, 10, 10, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Cancel operation").withStyle(ChatFormatting.RED)),
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.cancel_operation").withStyle(ChatFormatting.RED)),
                     mouseX, mouseY);
         }
     }

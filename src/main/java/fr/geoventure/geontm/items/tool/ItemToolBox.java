@@ -53,8 +53,8 @@ public class ItemToolBox extends CompatItem implements ModelState {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list,
                                          TooltipFlag flag) {
-        list.add(Component.literal("Click with the toolbox to swap hotbars in/out of the toolbox."));
-        list.add(Component.literal("Shift-click with the toolbox to open the toolbox."));
+        list.add(Component.translatable("geontm.txt.click_with_the_toolbox_to_swap_hotbars_in_ou"));
+        list.add(Component.translatable("geontm.txt.shift_click_with_the_toolbox_to_open_the_too"));
     }
 
     /** 1.7 {@code ItemStackUtil.readStacksFromNBT(box, 24)}: null when the box never held anything. */
@@ -176,7 +176,7 @@ public class ItemToolBox extends CompatItem implements ModelState {
     public static boolean checkSize(ItemStack box, Player player, ItemStack[] slots) {
         if (ItemStacks.compressedSize(box, player.level().registryAccess()) <= 6000) return false;
 
-        player.sendSystemMessage(Component.literal("Warning: Container NBT exceeds 6kB, contents will be ejected!")
+        player.sendSystemMessage(Component.translatable("geontm.txt.warning_container_nbt_exceeds_6kb_contents_w")
                 .withStyle(ChatFormatting.RED));
         RandomSource random = player.getRandom();
         for (ItemStack itemstack : slots) {

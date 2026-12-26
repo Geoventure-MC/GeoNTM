@@ -95,7 +95,7 @@ public class FluidPipeAnchor extends BlockFluidDuct implements BasePipeAnchor {
                         }
                     }
                 }
-                player.sendSystemMessage(Component.literal("Duct fluid: ").append(type.getDisplayName())
+                player.sendSystemMessage(Component.translatable("geontm.txt.duct_fluid").append(type.getDisplayName())
                         .withStyle(ChatFormatting.AQUA));
             }
         }

@@ -145,7 +145,7 @@ public final class ItemRTGPellet extends CompatItem {
         tooltip.add(Component.literal(NumberFormat.getPercentInstance()
                 .format((float) getLifespan(stack) / (float) getMaxLifespan())));
         if (flag.isAdvanced()) {
-            tooltip.add(Component.literal("EXTENDED INFO:"));
+            tooltip.add(Component.translatable("geontm.txt.extended_info"));
             tooltip.add(Component.literal(String.format(Locale.US, "%s / %s ticks", getLifespan(stack), getMaxLifespan())));
             String[] timeLeft = BobMathUtil.ticksToDate(getLifespan(stack));
             String[] maxLife = BobMathUtil.ticksToDate(getMaxLifespan());

@@ -17,6 +17,6 @@ public class ItemArcElectrodeBurnt extends CompatItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.literal("Molten " + type.displayName);
+        return Component.translatable("geontm.txt.molten", String.valueOf(type.displayName));
     }
 }

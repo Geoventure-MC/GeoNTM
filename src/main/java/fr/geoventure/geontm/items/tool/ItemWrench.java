@@ -58,23 +58,23 @@ public class ItemWrench extends CompatSwordItem {
         BlockPos start = ModEnergyNetContent.WIRE_START.get(stack).orElse(null);
         if (start == null) {
             ModEnergyNetContent.WIRE_START.set(stack, pos.immutable());
-            if (!level.isClientSide()) player.sendSystemMessage(Component.literal("Pipe start"));
+            if (!level.isClientSide()) player.sendSystemMessage(Component.translatable("geontm.txt.pipe_start"));
         } else if (!level.isClientSide()) {
             if (level.getBlockEntity(start) instanceof TileEntityPipelineBase first) {
                 switch (TileEntityPipelineBase.canConnect(first, second)) {
                     case 0 -> {
                         first.addConnection(pos);
                         second.addConnection(start);
-                        player.sendSystemMessage(Component.literal("Pipe end"));
+                        player.sendSystemMessage(Component.translatable("geontm.txt.pipe_end"));
                     }
-                    case 1 -> player.sendSystemMessage(Component.literal("Pipe error - Pipes are not the same type"));
-                    case 2 -> player.sendSystemMessage(Component.literal("Pipe error - Cannot connect to the same pipe anchor"));
-                    case 3 -> player.sendSystemMessage(Component.literal("Pipe error - Pipe anchor is too far away"));
-                    case 4 -> player.sendSystemMessage(Component.literal("Pipe error - Pipe anchor fluid types do not match"));
+                    case 1 -> player.sendSystemMessage(Component.translatable("geontm.txt.pipe_error_pipes_are_not_the_same_type"));
+                    case 2 -> player.sendSystemMessage(Component.translatable("geontm.txt.pipe_error_cannot_connect_to_the_same_pipe_a"));
+                    case 3 -> player.sendSystemMessage(Component.translatable("geontm.txt.pipe_error_pipe_anchor_is_too_far_away"));
+                    case 4 -> player.sendSystemMessage(Component.translatable("geontm.txt.pipe_error_pipe_anchor_fluid_types_do_not_ma"));
                     default -> { }
                 }
             } else {
-                player.sendSystemMessage(Component.literal("Pipe error"));
+                player.sendSystemMessage(Component.translatable("geontm.txt.pipe_error"));
             }
             ModEnergyNetContent.WIRE_START.remove(stack);
         }
@@ -97,11 +97,11 @@ public class ItemWrench extends CompatSwordItem {
                                          TooltipFlag flag) {
         BlockPos start = ModEnergyNetContent.WIRE_START.get(stack).orElse(null);
         if (start != null) {
-            list.add(Component.literal("Pipe start x: " + start.getX()));
-            list.add(Component.literal("Pipe start y: " + start.getY()));
-            list.add(Component.literal("Pipe start z: " + start.getZ()));
+            list.add(Component.translatable("geontm.txt.pipe_start_x", String.valueOf(start.getX())));
+            list.add(Component.translatable("geontm.txt.pipe_start_y", String.valueOf(start.getY())));
+            list.add(Component.translatable("geontm.txt.pipe_start_z", String.valueOf(start.getZ())));
         } else {
-            list.add(Component.literal("Right-click anchor to connect"));
+            list.add(Component.translatable("geontm.txt.right_click_anchor_to_connect"));
         }
     }
 }

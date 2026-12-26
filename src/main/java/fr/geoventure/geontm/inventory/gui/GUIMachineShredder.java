@@ -74,7 +74,7 @@ public class GUIMachineShredder extends CompatContainerScreen<ContainerMachineSh
         } else if (shredder.bladesBroken() && this.isHovering(-16, 36, 16, 16, mouseX, mouseY)) {
             // 1.7 hard-codes "Error: Shredder blades are broken or missing!".
             GuiDraw.tooltip(graphics, this.font,
-                    List.of(Component.literal("Error: ").append(Component.translatable("gui.shredder.bladesBroken"))),
+                    List.of(Component.translatable("geontm.txt.error").append(Component.translatable("gui.shredder.bladesBroken"))),
                     Optional.empty(), mouseX, mouseY);
         }
     }

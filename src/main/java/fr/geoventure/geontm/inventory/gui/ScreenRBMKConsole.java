@@ -137,12 +137,12 @@ public final class ScreenRBMKConsole extends RBMKContainerScreen<MenuRBMKConsole
             int index = (mouseX - leftPos - 86) / 10 + (mouseY - topPos - 11) / 10 * 15;
             if (console.columns[index] != null) { List<Component> lines = new ArrayList<>(); lines.add(Component.literal(console.columns[index].type.toString())); lines.addAll(console.columns[index].getFancyStats()); tooltip(graphics, lines, mouseX, mouseY); }
         }
-        if (region(61, 70, 10, 10, mouseX, mouseY)) tooltip(graphics, List.of(Component.literal("Select all control rods")), mouseX, mouseY);
-        else if (region(72, 70, 10, 10, mouseX, mouseY)) tooltip(graphics, List.of(Component.literal("Deselect all")), mouseX, mouseY);
-        else if (region(70, 82, 12, 12, mouseX, mouseY)) tooltip(graphics, List.of(Component.literal("Cycle steam channel compressor setting")), mouseX, mouseY);
+        if (region(61, 70, 10, 10, mouseX, mouseY)) tooltip(graphics, List.of(Component.translatable("geontm.txt.select_all_control_rods")), mouseX, mouseY);
+        else if (region(72, 70, 10, 10, mouseX, mouseY)) tooltip(graphics, List.of(Component.translatable("geontm.txt.deselect_all")), mouseX, mouseY);
+        else if (region(70, 82, 12, 12, mouseX, mouseY)) tooltip(graphics, List.of(Component.translatable("geontm.txt.cycle_steam_channel_compressor_setting")), mouseX, mouseY);
         String[] groups = {"red", "yellow", "green", "blue", "purple"};
         ChatFormatting[] colors = {ChatFormatting.RED, ChatFormatting.YELLOW, ChatFormatting.GREEN, ChatFormatting.BLUE, ChatFormatting.LIGHT_PURPLE};
-        for (int i = 0; i < groups.length; i++) if (region(6 + i * 11, 70, 10, 10, mouseX, mouseY)) tooltip(graphics, List.of(Component.literal("Left click: Select " + groups[i] + " group").withStyle(colors[i]), Component.literal("Right click: Assign " + groups[i] + " group").withStyle(colors[i])), mouseX, mouseY);
+        for (int i = 0; i < groups.length; i++) if (region(6 + i * 11, 70, 10, 10, mouseX, mouseY)) tooltip(graphics, List.of(Component.translatable("geontm.txt.left_click_select_group", String.valueOf(groups[i])).withStyle(colors[i]), Component.translatable("geontm.txt.right_click_assign_group", String.valueOf(groups[i])).withStyle(colors[i])), mouseX, mouseY);
         if (console != null) for (int j = 0; j < 3; j++) for (int k = 0; k < 2; k++) {
             int slot = j * 2 + k, screen = slot + 1;
             if (region(6 + 40 * k, 8 + 21 * j, 18, 18, mouseX, mouseY)) {

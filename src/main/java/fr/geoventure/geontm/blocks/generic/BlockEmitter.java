@@ -102,10 +102,10 @@ public class BlockEmitter extends CompatBlock implements TickingBlock, IToolable
     }
 
     public static void addInformation(List<Component> list) {
-        list.add(Component.literal("Use screwdriver to widen beam").withStyle(ChatFormatting.GOLD));
-        list.add(Component.literal("Use defuser to narrow beam").withStyle(ChatFormatting.GOLD));
-        list.add(Component.literal("Use hand drill to cycle special effects").withStyle(ChatFormatting.GOLD));
-        list.add(Component.literal("Use dye to change color").withStyle(ChatFormatting.GOLD));
+        list.add(Component.translatable("geontm.txt.use_screwdriver_to_widen_beam").withStyle(ChatFormatting.GOLD));
+        list.add(Component.translatable("geontm.txt.use_defuser_to_narrow_beam").withStyle(ChatFormatting.GOLD));
+        list.add(Component.translatable("geontm.txt.use_hand_drill_to_cycle_special_effects").withStyle(ChatFormatting.GOLD));
+        list.add(Component.translatable("geontm.txt.use_dye_to_change_color").withStyle(ChatFormatting.GOLD));
     }
 
     /** Structure rotation and mirroring turn the placed facing, as vanilla's directional blocks do. */

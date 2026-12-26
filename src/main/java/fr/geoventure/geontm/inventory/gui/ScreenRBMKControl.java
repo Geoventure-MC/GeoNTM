@@ -47,7 +47,7 @@ public final class ScreenRBMKControl extends RBMKContainerScreen<MenuRBMKControl
             tooltip(graphics, List.of(Component.literal(BobMathUtil.getShortNumber(control.power) + " / " + BobMathUtil.getShortNumber(BlockEntityRBMKControl.maxPower) + "HE")), mouseX, mouseY);
         } else if (control instanceof BlockEntityRBMKControlManual) {
             for (int i = 0; i < 5; i++) if (region(28, 26 + i * 11, 12, 10, mouseX, mouseY)) {
-                tooltip(graphics, List.of(Component.literal("Assign colour group " + (i + 1))), mouseX, mouseY);
+                tooltip(graphics, List.of(Component.translatable("geontm.txt.assign_colour_group", String.valueOf(i + 1))), mouseX, mouseY);
                 return;
             }
         }

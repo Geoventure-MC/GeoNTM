@@ -63,9 +63,9 @@ public class ItemRTTYDesignator extends CompatItem implements IItemControlReceiv
                                          TooltipFlag flag) {
         String chan = ItemRTTYPager.channel(stack);
         if (chan == null || chan.isEmpty()) {
-            list.add(Component.literal("No channel set!").withStyle(ChatFormatting.RED));
+            list.add(Component.translatable("geontm.txt.no_channel_set").withStyle(ChatFormatting.RED));
         } else {
-            list.add(Component.literal("Channel: " + chan).withStyle(ChatFormatting.YELLOW));
+            list.add(Component.translatable("geontm.txt.channel", String.valueOf(chan)).withStyle(ChatFormatting.YELLOW));
         }
     }
 

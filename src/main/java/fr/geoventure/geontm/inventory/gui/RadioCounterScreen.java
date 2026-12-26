@@ -86,7 +86,7 @@ public final class RadioCounterScreen extends CompatContainerScreen<RadioCounter
             String mode = counter.matcher.modes[i];
             if (mode != null) {
                 GuiDraw.tooltip(graphics, font,
-                        List.of(Component.literal("Right click to change").withStyle(ChatFormatting.RED),
+                        List.of(Component.translatable("geontm.txt.right_click_to_change").withStyle(ChatFormatting.RED),
                                 Component.literal(ModulePatternMatcher.getLabel(mode))),
                         Optional.empty(), mouseX, mouseY - 30);
             }

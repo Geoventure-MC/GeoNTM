@@ -44,8 +44,8 @@ public final class ItemAntimatterPellet extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Very heavy antimatter cluster."));
-        tooltip.add(Component.literal("Gets rid of black holes."));
-        tooltip.add(Component.literal("[Dangerous Drop]").withStyle(ChatFormatting.RED));
+        tooltip.add(Component.translatable("geontm.txt.very_heavy_antimatter_cluster"));
+        tooltip.add(Component.translatable("geontm.txt.gets_rid_of_black_holes"));
+        tooltip.add(Component.translatable("geontm.txt.dangerous_drop").withStyle(ChatFormatting.RED));
     }
 }

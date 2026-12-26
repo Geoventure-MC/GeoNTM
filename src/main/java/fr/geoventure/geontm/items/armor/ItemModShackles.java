@@ -29,7 +29,7 @@ public class ItemModShackles extends ItemArmorMod {
                                          List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(coloured(ChatFormatting.RED, "You will speak when I ask you to."));
         tooltip.add(coloured(ChatFormatting.RED, "You will eat when I tell you to."));
-        tooltip.add(Component.literal("You will die when I allow you to.").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        tooltip.add(Component.translatable("geontm.txt.you_will_die_when_i_allow_you_to").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
         tooltip.add(Component.empty());
         tooltip.add(coloured(ChatFormatting.GOLD, "∞ revives left"));
         tooltip.add(Component.empty());

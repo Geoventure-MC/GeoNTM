@@ -41,8 +41,8 @@ public final class ScreenRBMKBoiler extends RBMKContainerScreen<MenuRBMKBoiler> 
         fluidTooltip(graphics, boiler.feed, 126, 24, 16, 58, mouseX, mouseY);
         fluidTooltip(graphics, boiler.steam, 89, 39, 8, 28, mouseX, mouseY);
         if (region(33, 21, 20, 64, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Compress steam (cycle tier)"),
-                    Component.literal("Column heat: " + (int) boiler.heat + " °C")), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.compress_steam_cycle_tier"),
+                    Component.translatable("geontm.txt.column_heat_c", String.valueOf((int) boiler.heat))), mouseX, mouseY);
         }
     }
 

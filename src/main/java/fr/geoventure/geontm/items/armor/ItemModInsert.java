@@ -106,7 +106,6 @@ public final class ItemModInsert extends ItemArmorMod {
         if (isPolonium()) descriptions.add("+2000 RAD/s");
         String details = String.join(" / ", descriptions);
         tooltip.add(Component.literal("  ").append(stack.getHoverName().copy().withStyle(ChatFormatting.DARK_PURPLE))
-                .append(Component.literal(" (" + details + " / " + (stack.getMaxDamage() - stack.getDamageValue())
-                        + "HP)").withStyle(ChatFormatting.DARK_PURPLE)));
+                .append(Component.translatable("geontm.txt.hp", String.valueOf(details), String.valueOf(stack.getMaxDamage() - stack.getDamageValue())).withStyle(ChatFormatting.DARK_PURPLE)));
     }
 }

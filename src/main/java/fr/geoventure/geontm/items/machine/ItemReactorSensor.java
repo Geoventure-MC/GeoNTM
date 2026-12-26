@@ -46,7 +46,7 @@ public class ItemReactorSensor extends CompatItem {
                 player.sendSystemMessage(Component.literal("[").withStyle(ChatFormatting.DARK_AQUA)
                         .append(Component.translatable(getDescriptionId()).withStyle(ChatFormatting.DARK_AQUA))
                         .append(Component.literal("] ").withStyle(ChatFormatting.DARK_AQUA))
-                        .append(Component.literal("Position set!").withStyle(ChatFormatting.GREEN)));
+                        .append(Component.translatable("geontm.txt.position_set").withStyle(ChatFormatting.GREEN)));
             }
             TARGET.set(stack, pos.asLong());
             if (player != null) {
@@ -86,7 +86,7 @@ public class ItemReactorSensor extends CompatItem {
             tooltip.add(Component.literal("y: " + target.getY()));
             tooltip.add(Component.literal("z: " + target.getZ()));
         } else {
-            tooltip.add(Component.literal("No reactor selected!"));
+            tooltip.add(Component.translatable("geontm.txt.no_reactor_selected"));
         }
     }
 }

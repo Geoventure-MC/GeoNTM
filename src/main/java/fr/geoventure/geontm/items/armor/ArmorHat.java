@@ -34,7 +34,7 @@ public class ArmorHat extends ArmorModel implements IAttackHandler, IDamageHandl
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("+2 DT").withStyle(ChatFormatting.BLUE));
+        tooltip.add(Component.translatable("geontm.txt.2_dt").withStyle(ChatFormatting.BLUE));
     }
 
     @Override

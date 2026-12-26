@@ -151,7 +151,7 @@ public abstract class GUICustomMissileLauncher<M extends ContainerCustomMissileL
         } else if (isHovering(134, 36, 16, 34, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font, GuiUtil.tankTooltip(launcher.tanks[1]), Optional.empty(), mouseX, mouseY);
         } else if (isHovering(152, 88 - 52, 16, 52, mouseX, mouseY)) {
-            GuiDraw.tooltip(graphics, font, List.of(Component.literal("Solid Fuel: " + launcher.solid + "l")),
+            GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.solid_fuel_l", String.valueOf(launcher.solid))),
                     Optional.empty(), mouseX, mouseY);
         } else if (isHovering(134, 113, 34, 6, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font, GuiUtil.energyTooltip(launcher.power, TileEntityCustomMissileLauncher.maxPower),
@@ -159,7 +159,7 @@ public abstract class GUICustomMissileLauncher<M extends ContainerCustomMissileL
         } else if (isHovering(-16, 36, 16, 16, mouseX, mouseY)) {
             GuiDraw.tooltip(graphics, font, sizeHint(), Optional.empty(), mouseX, mouseY);
         } else if (isHovering(-16, 36 + 16, 16, 16, mouseX, mouseY)) {
-            GuiDraw.tooltip(graphics, font, List.of(Component.literal("Detonator can only trigger center block.")),
+            GuiDraw.tooltip(graphics, font, List.of(Component.translatable("geontm.txt.detonator_can_only_trigger_center_block")),
                     Optional.empty(), mouseX, mouseY);
         } else {
             extraTooltip(graphics, mouseX, mouseY);

@@ -40,14 +40,14 @@ public class ItemDetonator extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context,
                                          List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Shift right-click to set position,"));
-        tooltip.add(Component.literal("right-click to detonate!"));
+        tooltip.add(Component.translatable("geontm.txt.shift_right_click_to_set_position"));
+        tooltip.add(Component.translatable("geontm.txt.right_click_to_detonate"));
 
         BlockPos bound = ModDataComponents.DETONATOR_TARGET.get(stack).orElse(null);
         if (bound == null) {
-            tooltip.add(Component.literal("No position set!").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("geontm.txt.no_position_set").withStyle(ChatFormatting.RED));
         } else {
-            tooltip.add(Component.literal("Linked to " + bound.getX() + ", " + bound.getY() + ", " + bound.getZ())
+            tooltip.add(Component.translatable("geontm.txt.linked_to", String.valueOf(bound.getX()), String.valueOf(bound.getY()), String.valueOf(bound.getZ()))
                     .withStyle(ChatFormatting.YELLOW));
         }
     }
@@ -61,7 +61,7 @@ public class ItemDetonator extends CompatItem {
         BlockPos pos = context.getClickedPos();
         ModDataComponents.DETONATOR_TARGET.set(context.getItemInHand(), pos);
         if (!level.isClientSide()) {
-            player.sendSystemMessage(prefix().append(Component.literal("Position set!").withStyle(ChatFormatting.GREEN)));
+            player.sendSystemMessage(prefix().append(Component.translatable("geontm.txt.position_set").withStyle(ChatFormatting.GREEN)));
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(),
                 SoundSource.PLAYERS, 2.0F, 1.0F);
@@ -74,7 +74,7 @@ public class ItemDetonator extends CompatItem {
         BlockPos bound = ModDataComponents.DETONATOR_TARGET.get(stack).orElse(null);
         if (bound == null) {
             if (!level.isClientSide()) {
-                player.sendSystemMessage(prefix().append(Component.literal("No position set!").withStyle(ChatFormatting.RED)));
+                player.sendSystemMessage(prefix().append(Component.translatable("geontm.txt.no_position_set").withStyle(ChatFormatting.RED)));
             }
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }

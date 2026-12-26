@@ -186,10 +186,10 @@ public class ItemCMStructure extends CompatItem implements IItemLookOverlay {
 
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list, TooltipFlag flag) {
-        list.add(Component.literal("Click Custom Machine Structure Positioning Anchor to").withStyle(ChatFormatting.YELLOW));
-        list.add(Component.literal("Confirm the location of the custom machine core block.").withStyle(ChatFormatting.YELLOW));
-        list.add(Component.literal("Output all blocks between Position1 and Position2 with").withStyle(ChatFormatting.YELLOW));
-        list.add(Component.literal("metadata to \"CMstructureOutput.txt\" in geontmConfig.").withStyle(ChatFormatting.YELLOW));
+        list.add(Component.translatable("geontm.txt.click_custom_machine_structure_positioning_a").withStyle(ChatFormatting.YELLOW));
+        list.add(Component.translatable("geontm.txt.confirm_the_location_of_the_custom_machine_c").withStyle(ChatFormatting.YELLOW));
+        list.add(Component.translatable("geontm.txt.output_all_blocks_between_position1_and_posi").withStyle(ChatFormatting.YELLOW));
+        list.add(Component.translatable("geontm.txt.metadata_to_cmstructureoutput_txt_in_geontmc").withStyle(ChatFormatting.YELLOW));
     }
 
     /** 1.7 {@code printHook}: the anchor and whichever corners are set. */

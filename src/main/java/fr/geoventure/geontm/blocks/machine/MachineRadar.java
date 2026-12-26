@@ -60,7 +60,7 @@ public class MachineRadar extends CompatBlock implements TickingBlock {
 
         if (clicked.getY() < TileEntityMachineRadarNT.radarAltitude) {
             if (!level.isClientSide()) {
-                player.sendSystemMessage(Component.literal("[Radar] Error: Radar altitude not sufficient.")
+                player.sendSystemMessage(Component.translatable("geontm.txt.radar_error_radar_altitude_not_sufficient")
                         .withStyle(ChatFormatting.RED));
             }
             return InteractionResult.SUCCESS;

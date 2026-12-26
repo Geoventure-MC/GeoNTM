@@ -54,7 +54,7 @@ public class GUICraneInserter extends CompatContainerScreen<ContainerCraneInsert
         TileEntityCraneInserter inserter = menu.getTile();
         if (inserter == null) return;
         if (legacyHover(151, 34, 18, 18, mouseX, mouseY)) {
-            tooltip(graphics, List.of(Component.literal("Destroy overflow: ").append(onOff(inserter.destroyer))), mouseX, mouseY);
+            tooltip(graphics, List.of(Component.translatable("geontm.txt.destroy_overflow").append(onOff(inserter.destroyer))), mouseX, mouseY);
         }
     }
 
@@ -87,7 +87,7 @@ public class GUICraneInserter extends CompatContainerScreen<ContainerCraneInsert
     }
 
     protected static Component onOff(boolean on) {
-        return on ? Component.literal("ON").withStyle(ChatFormatting.GREEN) : Component.literal("OFF").withStyle(ChatFormatting.RED);
+        return on ? Component.translatable("geontm.txt.on").withStyle(ChatFormatting.GREEN) : Component.translatable("geontm.txt.off").withStyle(ChatFormatting.RED);
     }
 
     /** 1.7 {@code isMouseOverSlot}. */

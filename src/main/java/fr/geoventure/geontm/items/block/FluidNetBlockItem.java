@@ -35,34 +35,34 @@ public final class FluidNetBlockItem extends CompatBlockItem {
                         .append(Fluids.byRegistryName(ItemStacks.carriedString(stack, "type")).getDisplayName()));
             }
             if (barrel == ModFluidNetBlocks.barrel_plastic.get()) {
-                tooltip.add(Component.literal("Capacity: 12,000mB").withStyle(ChatFormatting.AQUA));
-                tooltip.add(Component.literal("Cannot store hot fluids").withStyle(ChatFormatting.YELLOW));
-                tooltip.add(Component.literal("Cannot store corrosive fluids").withStyle(ChatFormatting.YELLOW));
-                tooltip.add(Component.literal("Cannot store antimatter").withStyle(ChatFormatting.YELLOW));
+                tooltip.add(Component.translatable("geontm.txt.capacity_12_000mb").withStyle(ChatFormatting.AQUA));
+                tooltip.add(Component.translatable("geontm.txt.cannot_store_hot_fluids").withStyle(ChatFormatting.YELLOW));
+                tooltip.add(Component.translatable("geontm.txt.cannot_store_corrosive_fluids").withStyle(ChatFormatting.YELLOW));
+                tooltip.add(Component.translatable("geontm.txt.cannot_store_antimatter").withStyle(ChatFormatting.YELLOW));
             } else if (barrel == ModFluidNetBlocks.barrel_corroded.get()) {
-                tooltip.add(Component.literal("Capacity: 16,000mB").withStyle(ChatFormatting.AQUA));
-                tooltip.add(Component.literal("Leaky").withStyle(ChatFormatting.RED));
+                tooltip.add(Component.translatable("geontm.txt.capacity_16_000mb").withStyle(ChatFormatting.AQUA));
+                tooltip.add(Component.translatable("geontm.txt.leaky").withStyle(ChatFormatting.RED));
             } else if (barrel == ModFluidNetBlocks.barrel_steel.get()) {
-                tooltip.add(Component.literal("Capacity: 16,000mB").withStyle(ChatFormatting.AQUA));
-                tooltip.add(Component.literal("Can store hot fluids").withStyle(ChatFormatting.GREEN));
-                tooltip.add(Component.literal("Can store corrosive fluids").withStyle(ChatFormatting.GREEN));
-                tooltip.add(Component.literal("Cannot store highly corrosive fluids properly").withStyle(ChatFormatting.YELLOW));
-                tooltip.add(Component.literal("Cannot store antimatter").withStyle(ChatFormatting.YELLOW));
+                tooltip.add(Component.translatable("geontm.txt.capacity_16_000mb").withStyle(ChatFormatting.AQUA));
+                tooltip.add(Component.translatable("geontm.txt.can_store_hot_fluids").withStyle(ChatFormatting.GREEN));
+                tooltip.add(Component.translatable("geontm.txt.can_store_corrosive_fluids").withStyle(ChatFormatting.GREEN));
+                tooltip.add(Component.translatable("geontm.txt.cannot_store_highly_corrosive_fluids_properl").withStyle(ChatFormatting.YELLOW));
+                tooltip.add(Component.translatable("geontm.txt.cannot_store_antimatter").withStyle(ChatFormatting.YELLOW));
             } else if (barrel == ModFluidNetBlocks.barrel_antimatter.get()) {
-                tooltip.add(Component.literal("Capacity: 16,000mB").withStyle(ChatFormatting.AQUA));
-                tooltip.add(Component.literal("Can store hot fluids").withStyle(ChatFormatting.GREEN));
-                tooltip.add(Component.literal("Can store highly corrosive fluids").withStyle(ChatFormatting.GREEN));
-                tooltip.add(Component.literal("Can store antimatter").withStyle(ChatFormatting.GREEN));
+                tooltip.add(Component.translatable("geontm.txt.capacity_16_000mb").withStyle(ChatFormatting.AQUA));
+                tooltip.add(Component.translatable("geontm.txt.can_store_hot_fluids").withStyle(ChatFormatting.GREEN));
+                tooltip.add(Component.translatable("geontm.txt.can_store_highly_corrosive_fluids").withStyle(ChatFormatting.GREEN));
+                tooltip.add(Component.translatable("geontm.txt.can_store_antimatter").withStyle(ChatFormatting.GREEN));
             } else if (barrel == ModFluidNetBlocks.barrel_tcalloy.get()) {
-                tooltip.add(Component.literal("Capacity: 24,000mB").withStyle(ChatFormatting.AQUA));
-                tooltip.add(Component.literal("Can store hot fluids").withStyle(ChatFormatting.GREEN));
-                tooltip.add(Component.literal("Can store highly corrosive fluids").withStyle(ChatFormatting.GREEN));
-                tooltip.add(Component.literal("Cannot store antimatter").withStyle(ChatFormatting.YELLOW));
+                tooltip.add(Component.translatable("geontm.txt.capacity_24_000mb").withStyle(ChatFormatting.AQUA));
+                tooltip.add(Component.translatable("geontm.txt.can_store_hot_fluids").withStyle(ChatFormatting.GREEN));
+                tooltip.add(Component.translatable("geontm.txt.can_store_highly_corrosive_fluids").withStyle(ChatFormatting.GREEN));
+                tooltip.add(Component.translatable("geontm.txt.cannot_store_antimatter").withStyle(ChatFormatting.YELLOW));
             }
         }
         // 1.7 ItemBlockLore: the red/pink/lox/taint barrels carry this one line.
         if (getBlock() instanceof RedBarrel) {
-            tooltip.add(Component.literal("Static fluid barrel"));
+            tooltip.add(Component.translatable("geontm.txt.static_fluid_barrel"));
         }
     }
 }

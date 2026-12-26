@@ -122,7 +122,7 @@ public final class ArmorSetClient {
             return;
         }
         if (ArmorUtil.isWearingEmptyMask(player)) {
-            RenderInfoSystem.displayTooltip(Component.literal("Your mask has no filter!").withStyle(ChatFormatting.RED),
+            RenderInfoSystem.displayTooltip(Component.translatable("geontm.txt.your_mask_has_no_filter").withStyle(ChatFormatting.RED),
                     1000, ID_FILTER);
         }
         // isHeld polls the physical key: on 1.20.1 vanilla gives a key to one mapping only, and the default

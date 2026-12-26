@@ -43,7 +43,7 @@ public class ItemLaserDetonator extends CompatItem {
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag) {
-        tooltip.add(Component.literal("Aim & click to detonate!"));
+        tooltip.add(Component.translatable("geontm.txt.aim_click_to_detonate"));
     }
 
     @Override

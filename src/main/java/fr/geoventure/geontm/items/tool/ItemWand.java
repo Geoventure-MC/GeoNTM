@@ -59,10 +59,10 @@ public class ItemWand extends CompatItem {
 
     @Override
     protected void appendCompatHoverText(ItemStack stack, CompatTooltipContext context, List<Component> list, TooltipFlag flag) {
-        list.add(Component.literal("Creative-only item"));
-        list.add(Component.literal("\"Destruction brings creation\""));
-        list.add(Component.literal("(Set positions with right click,"));
-        list.add(Component.literal("set block with shift-right click!)"));
+        list.add(Component.translatable("geontm.txt.creative_only_item"));
+        list.add(Component.translatable("geontm.txt.destruction_brings_creation"));
+        list.add(Component.translatable("geontm.txt.set_positions_with_right_click"));
+        list.add(Component.translatable("geontm.txt.set_block_with_shift_right_click"));
 
         CompoundTag tag = ModDataComponents.PERSISTENT_DATA.get(stack).orElse(null);
         int x = tag == null ? 0 : Tags.getIntOr(tag, "x", 0);
@@ -70,12 +70,12 @@ public class ItemWand extends CompatItem {
         int z = tag == null ? 0 : Tags.getIntOr(tag, "z", 0);
 
         if (tag != null && !(x == 0 && y == 0 && z == 0)) {
-            list.add(Component.literal("Pos: " + x + ", " + y + ", " + z));
+            list.add(Component.translatable("geontm.txt.pos", String.valueOf(x), String.valueOf(y), String.valueOf(z)));
         } else {
-            list.add(Component.literal("Positions not set!"));
+            list.add(Component.translatable("geontm.txt.positions_not_set"));
         }
         if (tag != null) {
-            list.add(Component.literal("Block saved: " + blockName(savedBlock(tag))));
+            list.add(Component.translatable("geontm.txt.block_saved", String.valueOf(blockName(savedBlock(tag)))));
         }
     }
 
@@ -94,13 +94,13 @@ public class ItemWand extends CompatItem {
         if (player.isShiftKeyDown()) {
             SavedIds.putState(tag, "block", level.getBlockState(pos));
             tag.putInt("meta", 0);
-            player.sendSystemMessage(Component.literal("Set block " + blockName(savedBlock(tag))));
+            player.sendSystemMessage(Component.translatable("geontm.txt.set_block", String.valueOf(blockName(savedBlock(tag)))));
         } else {
             if (Tags.getIntOr(tag, "x", 0) == 0 && Tags.getIntOr(tag, "y", 0) == 0 && Tags.getIntOr(tag, "z", 0) == 0) {
                 tag.putInt("x", x);
                 tag.putInt("y", y);
                 tag.putInt("z", z);
-                player.sendSystemMessage(Component.literal("Position set!"));
+                player.sendSystemMessage(Component.translatable("geontm.txt.position_set"));
             } else {
                 int ox = Tags.getIntOr(tag, "x", 0);
                 int oy = Tags.getIntOr(tag, "y", 0);
@@ -124,7 +124,7 @@ public class ItemWand extends CompatItem {
                         }
                     }
                 }
-                player.sendSystemMessage(Component.literal("Selection filled!"));
+                player.sendSystemMessage(Component.translatable("geontm.txt.selection_filled"));
             }
         }
 
@@ -140,7 +140,7 @@ public class ItemWand extends CompatItem {
         if (player.isShiftKeyDown() && !level.isClientSide()) {
             SavedIds.putState(tag, "block", Blocks.AIR.defaultBlockState()); // 1.7 block id 0 = air
             tag.putInt("meta", 0);
-            player.sendSystemMessage(Component.literal("Set block " + blockName(Blocks.AIR.defaultBlockState())));
+            player.sendSystemMessage(Component.translatable("geontm.txt.set_block", String.valueOf(blockName(Blocks.AIR.defaultBlockState()))));
         }
         // 1.7 created an empty tag on any right-click, which makes the "Block saved" tooltip line appear.
         if (!level.isClientSide()) ModDataComponents.PERSISTENT_DATA.set(stack, tag);

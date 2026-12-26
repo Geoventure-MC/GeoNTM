@@ -92,9 +92,9 @@ public class ItemPileRodMK2 extends ItemEnumMulti {
         if (rod == null || stats == null) return;
 
         if (stats.life() > 0) {
-            tooltip.add(Component.literal("Lifetime: " + (int) Math.round(stats.life())));
+            tooltip.add(Component.translatable("geontm.txt.lifetime", String.valueOf((int) Math.round(stats.life()))));
             double depletion = getDepletionPercent(stack);
-            if (depletion > 0) tooltip.add(Component.literal("Depletion: " + (int) Math.round(depletion) + "%"));
+            if (depletion > 0) tooltip.add(Component.translatable("geontm.txt.depletion_pct", String.valueOf((int) Math.round(depletion))));
         }
 
         tooltip.add(Component.translatable("item.geontm.pile_rod." + rod.name().toLowerCase(Locale.US) + ".desc")

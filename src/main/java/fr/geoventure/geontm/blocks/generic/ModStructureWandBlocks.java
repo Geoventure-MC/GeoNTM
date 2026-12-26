@@ -95,17 +95,17 @@ public final class ModStructureWandBlocks {
     static {
         REG.blockItem(wand_air, Compat::blockDescription).transform(Presets.sprite("geontm:blocks/wand_air"));
         tooltipItem("wand_loot", wand_loot, List.of(
-                Component.literal("Define loot crates/piles in .nbt structures"),
-                Component.literal("Use screwdriver to increase/decrease minimum loot").withStyle(ChatFormatting.GOLD),
-                Component.literal("Use hand drill to increase/decrease maximum loot").withStyle(ChatFormatting.GOLD),
-                Component.literal("Use defuser to cycle loot types").withStyle(ChatFormatting.GOLD),
-                Component.literal("Use container block to set the block that spawns with loot inside").withStyle(ChatFormatting.GOLD)));
+                Component.translatable("geontm.txt.define_loot_crates_piles_in_nbt_structures"),
+                Component.translatable("geontm.txt.use_screwdriver_to_increase_decrease_minimum").withStyle(ChatFormatting.GOLD),
+                Component.translatable("geontm.txt.use_hand_drill_to_increase_decrease_maximum").withStyle(ChatFormatting.GOLD),
+                Component.translatable("geontm.txt.use_defuser_to_cycle_loot_types").withStyle(ChatFormatting.GOLD),
+                Component.translatable("geontm.txt.use_container_block_to_set_the_block_that_sp").withStyle(ChatFormatting.GOLD)));
         REG.blockItem(wand_jigsaw, Compat::blockDescription);
         tooltipItem("wand_logic", wand_logic, List.of(
-                Component.literal("Use screwdriver to cycle forwards through the action list, shift click to go back").withStyle(ChatFormatting.GOLD),
-                Component.literal("Use defuser to cycle forwards through the condition list, shift click to go back").withStyle(ChatFormatting.GOLD),
-                Component.literal("Use hand drill to cycle forwards through the interaction list, shift click to go back").withStyle(ChatFormatting.GOLD),
-                Component.literal("Use a detonator to transform").withStyle(ChatFormatting.YELLOW)));
+                Component.translatable("geontm.txt.use_screwdriver_to_cycle_forwards_through_th").withStyle(ChatFormatting.GOLD),
+                Component.translatable("geontm.txt.use_defuser_to_cycle_forwards_through_the_co").withStyle(ChatFormatting.GOLD),
+                Component.translatable("geontm.txt.use_hand_drill_to_cycle_forwards_through_the").withStyle(ChatFormatting.GOLD),
+                Component.translatable("geontm.txt.use_a_detonator_to_transform").withStyle(ChatFormatting.YELLOW)));
         REG.blockItem(wand_tandem, Compat::blockDescription);
         // 1.7 wand_structure metadata 0/1 (save/load), one item each
         REG.item("wand_structure_load", p -> new MaterialCompletionBlockItem(wand_structure.get(), p,

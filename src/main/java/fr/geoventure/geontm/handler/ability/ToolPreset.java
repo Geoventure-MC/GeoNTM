@@ -39,13 +39,13 @@ public class ToolPreset {
      */
     public Component getMessage() {
         if (isNone()) {
-            return Component.literal("[Tool ability deactivated]").withStyle(ChatFormatting.GOLD);
+            return Component.translatable("geontm.txt.tool_ability_deactivated").withStyle(ChatFormatting.GOLD);
         }
 
         boolean hasArea = areaAbility != IToolAreaAbility.NONE;
         boolean hasHarvest = harvestAbility != IToolHarvestAbility.NONE;
 
-        MutableComponent builder = Component.literal("[Enabled ");
+        MutableComponent builder = Component.translatable("geontm.txt.enabled");
 
         if (hasArea) {
             builder.append(Component.translatable(areaAbility.getName()));
