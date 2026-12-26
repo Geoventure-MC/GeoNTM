@@ -29,11 +29,11 @@
  },
  "Chlorine Gas": {
   "title": "Chlore gazeux",
-  "content": "Les premières méthodes pour obtenir du chlore gazeux consistent à utiliser de la glowstone ou de la sodalite obtenue à partir de minerai de lapis-lazuli dans le [[Combination Oven|four combiné]]. Sinon, il peut être fabriqué avec une machine d'électrolyse ou, petit à petit, avec le moulinet de chlore. Il a de nombreuses utilisations, notamment le traitement des minerais du substrat rocheux et la production de [[High-Performance Solvent|solvant haute performance]]. L'une de ses principales utilisations est la production de PVC, ou de plastique dur grâce au phosgène.<br><br>Voir aussi :<br>[[Vacuum Oil Processing|Traitement du pétrole sous vide]]"
+  "content": "Les premières méthodes pour obtenir du chlore gazeux consistent à utiliser de la glowstone ou de la sodalite obtenue à partir de minerai de lapis-lazuli dans le [[Combination Oven|four combiné]]. Sinon, il peut être fabriqué avec une [[Electrolysis Machine|machine d'électrolyse]] ou, petit à petit, avec le moulinet de chlore. Il a de nombreuses utilisations, notamment le traitement des minerais du substrat rocheux et la production de [[High-Performance Solvent|solvant haute performance]]. L'une de ses principales utilisations est la production de PVC, ou de plastique dur grâce au phosgène.<br><br>Voir aussi :<br>[[Vacuum Oil Processing|Traitement du pétrole sous vide]]"
  },
  "Chlorocalcite Solution": {
   "title": "Solution de chlorocalcite",
-  "content": "La solution de chlorocalcite s'obtient en [[Chemical Plant|traitant]] de la chlorocalcite pour la rendre liquide. Elle sert dans un long procédé de production de [[Chlorine Gas|chlore gazeux]] et de poudre de calcium.<br><br>Ce procédé demande de [[Chemical Plant|mélanger]] la solution de chlorocalcite avec de l'[[Sulfuric Acid|acide sulfurique]] et du fondant, pour obtenir une solution de chlorocalcite mélangée. Elle peut ensuite être [[Fractioning Tower|fractionnée]] en colloïde et en solution de chlorocalcite nettoyée. En [[Chemical Plant|traitant]] la solution de chlorocalcite nettoyée avec de l'[[Sulfuric Acid|acide sulfurique]], on obtient une solution de chlorure de potassium et une solution de chlorure de calcium. La solution de chlorure de potassium peut être électrolysée en [[Chlorine Gas|chlore gazeux]]. Le chlorure de calcium est aussi électrolysé pour produire du [[Chlorine Gas|chlore gazeux]], ainsi qu'une solution de calcium. Enfin, la solution de calcium peut être [[Coker Unit|cokéfiée]] pour produire de la poudre de calcium et de la [[Steam|vapeur]] basse pression."
+  "content": "La solution de chlorocalcite s'obtient en [[Chemical Plant|traitant]] de la chlorocalcite pour la rendre liquide. Elle sert dans un long procédé de production de [[Chlorine Gas|chlore gazeux]] et de poudre de calcium.<br><br>Ce procédé demande de mélanger la solution de chlorocalcite avec de l'[[Sulfuric Acid|acide sulfurique]] et du fondant, pour obtenir une solution de chlorocalcite mélangée. Elle peut ensuite être [[Fractioning Tower|fractionnée]] en colloïde et en solution de chlorocalcite nettoyée. En [[Chemical Plant|traitant]] la solution de chlorocalcite nettoyée avec de l'[[Sulfuric Acid|acide sulfurique]], on obtient une solution de chlorure de potassium et une solution de chlorure de calcium. La solution de chlorure de potassium peut être [[Electrolysis Machine|électrolysée]] en [[Chlorine Gas|chlore gazeux]]. Le chlorure de calcium est aussi [[Electrolysis Machine|électrolysé]] pour produire du [[Chlorine Gas|chlore gazeux]], ainsi qu'une solution de calcium. Enfin, la solution de calcium peut être [[Coker Unit|cokéfiée]] pour produire de la poudre de calcium et de la [[Steam|vapeur]] basse pression."
  },
  "Cholesterol Solution": {
   "title": "Solution de cholestérol",
@@ -49,11 +49,11 @@
  },
  "Coal Tar Creosote": {
   "title": "Créosote de goudron de houille",
-  "content": "La créosote de goudron de houille peut être produite en [[Combination Oven|cokéfiant]] n'importe quelle forme de charbon ou de lignite dans un [[Combination Oven|four combiné]]. Elle est surtout [[Fractioning Tower|fractionnée]] pour obtenir de l'[[Coal Oil|huile de charbon]] et du [[Bitumen|bitume]]."
+  "content": "La créosote de goudron de houille peut être produite en cokéfiant n'importe quelle forme de charbon ou de lignite dans un [[Combination Oven|four combiné]]. Elle est surtout [[Fractioning Tower|fractionnée]] pour obtenir de l'[[Coal Oil|huile de charbon]] et du [[Bitumen|bitume]]."
  },
  "Coker Gas": {
   "title": "Gaz de cokéfaction",
-  "content": "Le gaz de cokéfaction s'obtient en [[Coker Unit|cokéfiant]] divers fluides. Il sert surtout à créer de l'[[Weapon Steel|acier d'arme]] dans le [[Rotary Furnace|four rotatif]]. Il peut aussi être [[Fractioning Tower|fractionné]] pour obtenir des [[Aromatic Hydrocarbons|hydrocarbures aromatiques]] et du dioxyde de carbone."
+  "content": "Le gaz de cokéfaction s'obtient en [[Coker Unit|cokéfiant]] divers fluides. Il sert surtout à créer de l'[[Weapon Steel|acier d'arme]] dans le [[Rotary Furnace|four rotatif]]. Il peut aussi être [[Fractioning Tower|fractionné]] pour obtenir des [[Aromatic Hydrocarbons|hydrocarbures aromatiques]] et du [[Carbon Dioxide|dioxyde de carbone]]."
  },
  "Coker Naphtha": {
   "title": "Naphta de cokéfaction",
@@ -77,7 +77,7 @@
  },
  "Cracked Oil": {
   "title": "Huile craquée",
-  "content": "L'huile craquée peut d'abord être obtenue par [[Catalytic Cracking Tower|craquage]] de pétrole brut [[Boiler|chauffé]]. Lorsqu'elle est [[Oil Refinery|raffinée]], elle produit des sous-produits tels que :<br>[[Cracked Naphtha|Naphta craqué]] <br>[[Cracked Light Oil|Huile légère craquée]] <br>[[Aromatic Hydrocarbons|Hydrocarbures aromatiques]] <br>[[Unsaturated Hydrocarbons|Hydrocarbures insaturés]]<br><br>Elle peut aussi être plus tard [[Hydrotreater|hydrotraitée]] pour obtenir de l'[[Desulfurized Cracked Oil|huile craquée désulfurée]], pour un traitement ultérieur.<br><br>{{Template:Oil2}}"
+  "content": "L'huile craquée peut d'abord être obtenue par [[Catalytic Cracking Tower|craquage]] de [[Crude Oil|pétrole brut]] [[Boiler|chauffé]]. Lorsqu'elle est [[Oil Refinery|raffinée]], elle produit des sous-produits tels que :<br>[[Cracked Naphtha|Naphta craqué]] <br>[[Cracked Light Oil|Huile légère craquée]] <br>[[Aromatic Hydrocarbons|Hydrocarbures aromatiques]] <br>[[Unsaturated Hydrocarbons|Hydrocarbures insaturés]]<br><br>Elle peut aussi être plus tard [[Hydrotreater|hydrotraitée]] pour obtenir de l'[[Desulfurized Cracked Oil|huile craquée désulfurée]], pour un traitement ultérieur.<br><br>{{Template:Oil2}}"
  },
  "Crude Oil": {
   "title": "Pétrole brut",
@@ -85,11 +85,11 @@
  },
  "Desulfurized Cracked Oil": {
   "title": "Huile craquée désulfurée",
-  "content": "L'huile craquée désulfurée peut être produite par [[Hydrotreater|hydrotraitement]] d'[[Cracked Oil|huile craquée]] avec de l'hydrogène liquide [[Compressor|sous pression]]. Après [[Boiler|chauffage]], elle peut être [[Oil Refinery|raffinée]] pour produire des produits tels que :<br>[[Desulfurized Naphtha|Naphta désulfuré]] <br>[[Desulfurized Light Oil|Huile légère désulfurée]] <br>[[Aromatic Hydrocarbons|Hydrocarbures aromatiques]] <br>[[Unsaturated Hydrocarbons|Hydrocarbures insaturés]] <br>Cire de paraffine<br><br>{{Template:Oil3.5}}"
+  "content": "L'huile craquée désulfurée peut être produite par [[Hydrotreater|hydrotraitement]] d'[[Cracked Oil|huile craquée]] avec de l'[[Liquid Hydrogen|hydrogène liquide]] [[Compressor|sous pression]]. Après [[Boiler|chauffage]], elle peut être [[Oil Refinery|raffinée]] pour produire des produits tels que :<br>[[Desulfurized Naphtha|Naphta désulfuré]] <br>[[Desulfurized Light Oil|Huile légère désulfurée]] <br>[[Aromatic Hydrocarbons|Hydrocarbures aromatiques]] <br>[[Unsaturated Hydrocarbons|Hydrocarbures insaturés]] <br>Cire de paraffine<br><br>{{Template:Oil3.5}}"
  },
  "Desulfurized Crude Oil": {
   "title": "Pétrole brut désulfuré",
-  "content": "Le pétrole brut désulfuré peut être produit par [[Hydrotreater|hydrotraitement]] de [[Crude Oil|pétrole brut]] avec de l'hydrogène liquide [[Compressor|sous pression]]. Il peut être [[Vacuum Refinery|raffiné sous vide]] pour produire des produits tels que :<br>[[Vacuum Heavy Oil|Pétrole lourd sous vide]] <br>[[Vacuum Light Oil|Huile légère sous vide]] <br>[[Reformate|Reformat]] <br>[[Reformate Gas|Gaz de reformat]] <br><br>Il peut aussi être [[Boiler|chauffé]] pour obtenir du [[Desulfurized Hot Crude Oil|pétrole brut chaud désulfuré]].<br><br>{{Template:Oil3.5}}"
+  "content": "Le pétrole brut désulfuré peut être produit par [[Hydrotreater|hydrotraitement]] de [[Crude Oil|pétrole brut]] avec de l'[[Liquid Hydrogen|hydrogène liquide]] [[Compressor|sous pression]]. Il peut être [[Vacuum Refinery|raffiné sous vide]] pour produire des produits tels que :<br>[[Vacuum Heavy Oil|Pétrole lourd sous vide]] <br>[[Vacuum Light Oil|Huile légère sous vide]] <br>[[Reformate|Reformat]] <br>[[Reformate Gas|Gaz de reformat]] <br><br>Il peut aussi être [[Boiler|chauffé]] pour obtenir du [[Desulfurized Hot Crude Oil|pétrole brut chaud désulfuré]].<br><br>{{Template:Oil3.5}}"
  },
  "Desulfurized Hot Crude Oil": {
   "title": "Pétrole brut chaud désulfuré",
@@ -105,7 +105,7 @@
  },
  "Deuterium": {
   "title": "Deutérium",
-  "content": "Le deutérium peut être produit par électrolyse d'eau lourde. Il sert surtout à produire divers plasmas à l'intérieur du [[Fusion Reactor|réacteur à fusion]]."
+  "content": "Le deutérium peut être produit en [[Electrolysis Machine|électrolysant]] de l'[[Heavy Water|eau lourde]], tirée de l'eau ordinaire par un [[Deuterium Extractor|extracteur de deutérium]]. Il sert surtout à produire divers plasmas à l'intérieur du [[Fusion Reactor|réacteur à fusion]].<br><br>Voir aussi :<br>* [[Tritium]]"
  },
  "Diesel": {
   "title": "Diesel",
@@ -149,7 +149,7 @@
  },
  "High-Performance Solvent": {
   "title": "Solvant haute performance",
-  "content": "Il s'obtient soit en combinant du [[Reformate Gas|gaz de reformat]] avec du [[Chlorine Gas|chlore gazeux]], soit par surgénération de cire de pétrole chlorée. Les deux méthodes de production nécessitent un RBMK, en raison du [[Bismuth|bismuth]] nécessaire au gaz de reformat ou de l'utilisation du canal d'irradiation. Le solvant haute performance sert surtout au traitement avancé des minerais du substrat rocheux ou à la production de solution de fullerène pour la fullerite cristalline.<br><br>{{Template:Oil3}}"
+  "content": "Il s'obtient soit en combinant du [[Reformate Gas|gaz de reformat]] avec du [[Chlorine Gas|chlore gazeux]], soit par [[RBMK Irradiation Channel|surgénération]] de cire de pétrole chlorée. Les deux méthodes de production nécessitent un [[RBMK]], en raison du [[Bismuth|bismuth]] nécessaire au [[Reformate Gas|gaz de reformat]] ou de l'utilisation du [[RBMK Irradiation Channel|canal d'irradiation]]. Le solvant haute performance sert surtout au traitement avancé des minerais du substrat rocheux ou à la production de solution de fullerène pour la fullerite cristalline.<br><br>{{Template:Oil3}}"
  },
  "Hydrogen Peroxide": {
   "title": "Peroxyde d'hydrogène",
@@ -165,7 +165,7 @@
  },
  "Kerosene": {
   "title": "Kérosène",
-  "content": "Le kérosène peut être produit par [[Fractioning Tower|fractionnement]] de [[Light Oil|variantes d'huile légère]], par [[Catalytic Cracking Tower|craquage]], ou en effectuant une radiolyse sur des [[Diesel|variantes de diesel]]. Le kérosène sert à de nombreuses fonctions, notamment au plasma de Balefire, comme solvant pour les combustibles usés et radioactifs dans le [[PUREX|Purex]], pour alimenter la plupart des jetpacks, ou comme [[Fuels|combustible]].<br><br>{{Template:Oil1}}"
+  "content": "Le kérosène peut être produit par [[Fractioning Tower|fractionnement]] de [[Light Oil|variantes d'huile légère]], par [[Catalytic Cracking Tower|craquage]], ou en effectuant une radiolyse sur des [[Diesel|variantes de diesel]]. Le kérosène sert à de nombreuses fonctions, notamment au plasma de Balefire, comme solvant pour les combustibles usés et radioactifs dans le PUREX, pour alimenter la plupart des jetpacks, ou comme [[Fuels|combustible]].<br><br>{{Template:Oil1}}"
  },
  "Leaded Coal Gasoline": {
   "title": "Essence de charbon plombée",
@@ -205,7 +205,7 @@
  },
  "Nitroglycerin": {
   "title": "Nitroglycérine",
-  "content": "La nitroglycérine peut être produite en mélangeant de l'acide nitrique avec de l'[[Fish Oil|huile de poisson]] ou du [[Petroleum Gas|gaz de pétrole]]. Par [[Ore Acidizer|acidification]], elle peut servir à produire du Dynamite lorsqu'elle est mélangée à de la poudre de quartz, ou de la cordite lorsqu'elle est mélangée à de la sciure de bois."
+  "content": "La nitroglycérine peut être produite en mélangeant de l'[[Nitric Acid|acide nitrique]] avec de l'[[Fish Oil|huile de poisson]] ou du [[Petroleum Gas|gaz de pétrole]]. Par [[Ore Acidizer|acidification]], elle peut servir à produire de la dynamite lorsqu'elle est mélangée à de la poudre de quartz, ou de la cordite lorsqu'elle est mélangée à de la sciure de bois."
  },
  "Osmiridic Solution": {
   "title": "Solution osmiridique",
@@ -213,7 +213,7 @@
  },
  "Oxyhydrogen": {
   "title": "Oxyhydrogène",
-  "content": "L'oxyhydrogène peut être produit en mélangeant de l'hydrogène liquide avec de l'oxygène liquide ou de l'air comprimé. Il peut servir de source de [[Fuels|combustible]] pour une énergie supplémentaire, bien que minime."
+  "content": "L'oxyhydrogène peut être produit en mélangeant de l'[[Liquid Hydrogen|hydrogène liquide]] avec de l'oxygène liquide ou de l'air comprimé. Il peut servir de source de [[Fuels|combustible]] pour une énergie supplémentaire, bien que minime."
  },
  "Petroil": {
   "title": "Petroil",
@@ -245,11 +245,11 @@
  },
  "Steam": {
   "title": "Vapeur",
-  "content": "La vapeur peut être obtenue en [[Boiler|chauffant]] de l'eau. Cette méthode peut se faire par la [[RBMK Steam Channel|chaîne Steam RBMK]] ou par la [[Boiler|chaudière]]. La vapeur existe aussi en plusieurs variantes selon sa température. La vapeur ultra dense est la plus chaude, suivie de la vapeur super dense, puis de la vapeur dense, de la vapeur et enfin de la vapeur basse pression. Tout niveau supérieur à la basse pression peut être produit à partir d'eau dans la [[RBMK Steam Channel|chaîne Steam RBMK]].<br><br>Il est impossible d'augmenter la densité et le niveau de la vapeur : elle doit donc être produite au niveau souhaité. Il est possible de baisser le niveau de la vapeur grâce à une turbine à vapeur. Chaque turbine réduit le niveau d'un cran, ce qui signifie qu'il faut quatre turbines pour passer de la vapeur ultra dense à la vapeur basse pression.<br><br>La vapeur basse pression peut être reconvertie en eau par [[Condenser|condensation]], ce qui permet de créer une boucle de refroidissement complète. La vapeur basse pression est aussi produite par la [[Catalytic Cracking Tower|tour de craquage catalytique]] comme sous-produit de l'entrée de vapeur requise.<br><br>Certaines machines ne produisent que certains niveaux de vapeur, comme le ZIRNOX et la [[Fusion Reactor Boiler|chaudière du réacteur à fusion]], qui ne produisent que de la vapeur super dense."
+  "content": "La vapeur peut être obtenue en [[Boiler|chauffant]] de l'eau. Cette méthode peut se faire par le [[RBMK Steam Channel|canal de vapeur RBMK]] ou par la [[Boiler|chaudière]]. La vapeur existe aussi en plusieurs variantes selon sa température. La vapeur ultra dense est la plus chaude, suivie de la vapeur super dense, puis de la vapeur dense, de la vapeur et enfin de la vapeur basse pression. Tout niveau supérieur à la basse pression peut être produit à partir d'eau dans le [[RBMK Steam Channel|canal de vapeur RBMK]].<br><br>Il est impossible d'augmenter la densité et le niveau de la vapeur : elle doit donc être produite au niveau souhaité. Il est possible de baisser le niveau de la vapeur grâce à une [[Steam Turbine|turbine à vapeur]]. Chaque turbine réduit le niveau d'un cran, ce qui signifie qu'il faut quatre [[Steam Turbine|turbines]] pour passer de la vapeur ultra dense à la vapeur basse pression.<br><br>La vapeur basse pression peut être reconvertie en eau par [[Condenser|condensation]], ce qui permet de créer une boucle de refroidissement complète. La vapeur basse pression est aussi produite par la [[Catalytic Cracking Tower|tour de craquage catalytique]] comme sous-produit de l'entrée de vapeur requise.<br><br>Certaines machines ne produisent que certains niveaux de vapeur, comme le ZIRNOX et la [[Fusion Reactor Boiler|chaudière du réacteur à fusion]], qui ne produisent que de la vapeur super dense."
  },
  "Sulfuric Acid": {
   "title": "Acide sulfurique",
-  "content": "L'acide sulfurique s'obtient d'abord en mélangeant du [[Hydrogen Peroxide|peroxyde d'hydrogène]] avec de l'eau et du soufre. C'est l'un des fluides les plus essentiels, car il est utilisé à chaque étape de la progression. <br>Il sert d'abord à [[Ore Acidizer|acidifier]] les minerais pour en faire des cristaux. Il est aussi un élément clé du traitement du minerai du substrat rocheux. Il sert également à dissoudre certains combustibles radioactifs dans le [[PUREX|Purex]]. L'acide sulfurique est aussi utilisé pour produire des cartes de circuit de qualité militaire. Enfin, il peut être mélangé pour produire de la solution de fracturation ou de l'acide nitrique, pour le traitement du minerai de substrat rocheux et le traitement du pétrole du substrat rocheux. Il peut aussi être obtenu par [[Coker Unit|cokéfaction]] ou par électrolyse de vitriol."
+  "content": "L'acide sulfurique s'obtient d'abord en mélangeant du [[Hydrogen Peroxide|peroxyde d'hydrogène]] avec de l'eau et du soufre. C'est l'un des fluides les plus essentiels, car il est utilisé à chaque étape de la progression. <br>Il sert d'abord à [[Ore Acidizer|acidifier]] les minerais pour en faire des cristaux. Il est aussi un élément clé du traitement du minerai du substrat rocheux. Il sert également à dissoudre certains combustibles radioactifs dans le PUREX. L'acide sulfurique est aussi utilisé pour produire des cartes de circuit de qualité militaire. Enfin, il peut être mélangé pour produire de la solution de fracturation ou de l'[[Nitric Acid|acide nitrique]], pour le traitement du minerai de substrat rocheux et le traitement du pétrole du substrat rocheux. Il peut aussi être obtenu par [[Coker Unit|cokéfaction]] ou par [[Electrolysis Machine|électrolyse]] de vitriol."
  },
  "Sunflower Seed Oil": {
   "title": "Huile de graines de tournesol",
@@ -305,7 +305,7 @@
  },
  "Derrick": {
   "title": "Derrick",
-  "content": "Le moyen le moins cher d'extraire le [[Crude Oil|pétrole]]. Lorsqu'il est placé au-dessus d'un [[Oil Collection|gisement de pétrole]] et alimenté, il fore lentement vers le bas et pompe le pétrole ainsi que du gaz naturel. C'est une version moins puissante de la [[Pumpjack|pompe à balancier]].<br><br>Un voyant vert signifie que le derrick fore ou pompe actuellement du pétrole. Un voyant rouge signifie que le foret est bloqué, que les réservoirs sont pleins ou que le derrick n'a plus d'énergie. Une goutte barrée signifie que le foret du derrick a atteint la profondeur maximale, et qu'il n'y a plus de pétrole à récupérer.<br><br>Voir aussi :<br>[[Basic Oil Processing|Traitement de base du pétrole]]"
+  "content": "Le moyen le moins cher d'extraire le [[Crude Oil|pétrole]]. Lorsqu'il est placé au-dessus d'un [[Oil Collection|gisement de pétrole]] et alimenté, il fore lentement vers le bas et pompe le pétrole ainsi que du [[Natural Gas|gaz naturel]]. C'est une version moins puissante de la [[Pumpjack|pompe à balancier]].<br><br>Un voyant vert signifie que le derrick fore ou pompe actuellement du pétrole. Un voyant rouge signifie que le foret est bloqué, que les réservoirs sont pleins ou que le derrick n'a plus d'énergie. Une goutte barrée signifie que le foret du derrick a atteint la profondeur maximale, et qu'il n'y a plus de pétrole à récupérer.<br><br>Voir aussi :<br>[[Basic Oil Processing|Traitement de base du pétrole]]"
  },
  "Diesel Generator": {
   "title": "Générateur diesel",
@@ -349,7 +349,7 @@
  },
  "Pumpjack": {
   "title": "Pompe à balancier",
-  "content": "Une manière plus rapide et plus efficace d'extraire le [[Crude Oil|pétrole]]. Lorsqu'elle est placée au-dessus d'un [[Oil Collection|gisement de pétrole]] et alimentée, elle fore lentement vers le bas et pompe le pétrole ainsi que du gaz naturel. C'est une version plus puissante du [[Derrick|derrick]].<br><br>Un voyant vert signifie que le derrick fore ou pompe actuellement du pétrole. Un voyant rouge signifie que le foret est bloqué, que les réservoirs sont pleins ou que le derrick n'a plus d'énergie. Une goutte barrée signifie que le foret du derrick a atteint la profondeur maximale, et qu'il n'y a plus de pétrole à récupérer.<br><br>Voir aussi :<br>[[Basic Oil Processing|Traitement de base du pétrole]]"
+  "content": "Une manière plus rapide et plus efficace d'extraire le [[Crude Oil|pétrole]]. Lorsqu'elle est placée au-dessus d'un [[Oil Collection|gisement de pétrole]] et alimentée, elle fore lentement vers le bas et pompe le pétrole ainsi que du [[Natural Gas|gaz naturel]]. C'est une version plus puissante du [[Derrick|derrick]].<br><br>Un voyant vert signifie que le derrick fore ou pompe actuellement du pétrole. Un voyant rouge signifie que le foret est bloqué, que les réservoirs sont pleins ou que le derrick n'a plus d'énergie. Une goutte barrée signifie que le foret du derrick a atteint la profondeur maximale, et qu'il n'y a plus de pétrole à récupérer.<br><br>Voir aussi :<br>[[Basic Oil Processing|Traitement de base du pétrole]]"
  },
  "Pyrolysis Oven": {
   "title": "Four de pyrolyse",
@@ -357,7 +357,7 @@
  },
  "Oil Refinery": {
   "title": "Raffinerie de pétrole",
-  "content": "Utilisée pour le [[Basic Oil Processing|traitement]] du [[Crude Oil|pétrole brut]] ou de l'[[Cracked Oil|huile craquée]]. Le pétrole doit être [[Boiler|chauffé]] au préalable dans une [[Boiler|chaudière]]. Elle a quatre sorties de fluides et une sortie solide."
+  "content": "Utilisée pour le [[Basic Oil Processing|traitement]] du [[Crude Oil|pétrole brut]] ou de l'[[Cracked Oil|huile craquée]]. Le pétrole doit être chauffé au préalable dans une [[Boiler|chaudière]]. Elle a quatre sorties de fluides et une sortie solide."
  },
  "Shredder": {
   "title": "Broyeur",
@@ -377,7 +377,7 @@
  },
  "Aluminium": {
   "title": "Aluminium",
-  "content": "Métal courant et léger. Disponible tôt en faisant fondre de la cryolite (« minerai d'aluminium ») dans un [[Combination Oven|four combiné]]. Peut être fabriqué plus tard en traitant de la bauxite, puis en électrolysant la solution d'alumine obtenue.<br><br>Utilisé dans la tuyauterie et la manipulation générale des fluides, ainsi que dans le [[Gunmetal|gunmetal]] et les fuselages de missiles."
+  "content": "Métal courant et léger. Disponible tôt en faisant fondre de la cryolite (« minerai d'aluminium ») dans un [[Combination Oven|four combiné]]. Peut être fabriqué plus tard en traitant de la bauxite, puis en [[Electrolysis Machine|électrolysant]] la solution d'alumine obtenue.<br><br>Utilisé dans la tuyauterie et la manipulation générale des fluides, ainsi que dans le [[Gunmetal|gunmetal]] et les fuselages de missiles."
  },
  "Arsenic": {
   "title": "Arsenic",
@@ -421,7 +421,7 @@
  },
  "Coke": {
   "title": "Coke",
-  "content": "Carbone de haute pureté, qui a deux fois la valeur de combustion du charbon. Peut être pressé en [[Graphite|graphite]], utilisé dans diverses recettes d'[[Steel|acier]] ou comme source de carbone pour le [[Crucible|creuset]].<br><br>Le coke de charbon peut être fabriqué en fondant des briquettes de charbon, ou en fondant du charbon sous ses différentes formes dans un four combiné.<br><br>Le coke de lignite est fabriqué de la même manière à partir du lignite, bien moins cher et moins puissant ; malgré cela, il a les mêmes caractéristiques.<br><br>Le coke de pétrole est fabriqué soit à partir de goudrons non houillers dans un [[Combination Oven|four combiné]], soit en [[Coker Unit|cokéfiant]] différents types d'huile dans une [[Coker Unit|unité de cokéfaction]]."
+  "content": "Carbone de haute pureté, qui a deux fois la valeur de combustion du charbon. Peut être pressé en [[Graphite|graphite]], utilisé dans diverses recettes d'[[Steel|acier]] ou comme source de carbone pour le [[Crucible|creuset]].<br><br>Le coke de charbon peut être fabriqué en fondant des briquettes de charbon, ou en fondant du charbon sous ses différentes formes dans un four combiné.<br><br>Le coke de lignite est fabriqué de la même manière à partir du lignite, bien moins cher et moins puissant ; malgré cela, il a les mêmes caractéristiques.<br><br>Le coke de pétrole est fabriqué soit à partir de goudrons non houillers dans un [[Combination Oven|four combiné]], soit en cokéfiant différents types d'huile dans une [[Coker Unit|unité de cokéfaction]]."
  },
  "Copper": {
   "title": "Cuivre",
@@ -537,7 +537,7 @@
  },
  "RBMK Fuel Channel": {
   "title": "Canal de combustible RBMK",
-  "content": "La barre de combustible RBMK est la pièce la plus importante du RBMK, car elle contient le combustible RBMK, ce qui permet à la réaction de se produire. Le flux de neutrons créé par le combustible est émis dans les quatre directions cardinales, sur une portée maximale de cinq blocs.<br><br>Les canaux de combustible modérés sont presque identiques à la version standard, à la différence que le flux rapide entrant est converti en flux lent, à la manière des [[RBMK Graphite Moderator|modérateurs RBMK Graphite]], bien que le flux sortant ne soit pas affecté.<br><br>Le barre de combustible RBMK (ReaSim) est une version alternative de la barre de combustible RBMK, avec une propagation des neutrons différente."
+  "content": "Le canal de combustible RBMK est la pièce la plus importante du [[RBMK]], car il contient le [[RBMK Fuel Rod|combustible]] qui permet à la réaction de se produire. Le flux de neutrons créé par le combustible est émis dans les quatre directions cardinales, sur une portée maximale de cinq blocs.<br><br>Les canaux de combustible modérés sont presque identiques à la version standard, à la différence que le flux rapide entrant est converti en flux lent, à la manière des [[RBMK Graphite Moderator|modérateurs]], bien que le flux sortant ne soit pas affecté.<br><br>Le [[RBMK Fuel Channel (ReaSim)|canal de combustible ReaSim]] est une autre version du canal de combustible RBMK, avec une propagation des neutrons différente.<br><br>{{Template:RBMK}}"
  },
  "Redstone-over-Radio Controller": {
   "title": "Contrôleur Redstone-over-Radio",
@@ -658,5 +658,125 @@
  "White Phosphorus Munitions": {
   "title": "Munitions au phosphore blanc",
   "content": "Le phosphore blanc s'enflamme facilement et est très difficile à éteindre, ce qui cause d'importants dégâts de combustion résiduelle qui ne peuvent pas être éteints définitivement avec de l'eau. Le feu persistant causé par les explosions au WP dure plus longtemps que celui des explosifs incendiaires conventionnels.<br><br>L'usage d'armes incendiaires contre des civils, ou à proximité de ceux-ci, est interdit par les conventions de Genève.<br><br>{{Template:Shotshells}}<br>{{Template:Explosives}}"
+ },
+ "Carbon Dioxide": {
+  "title": "Dioxyde de carbone",
+  "content": "Gaz inerte, sous-produit de certains procédés, ou fabriqué directement dans une usine chimique à partir de [[Natural Gas|gaz naturel]]. Sert surtout de liquide de refroidissement dans le [[ZIRNOX]]."
+ },
+ "Heavy Water": {
+  "title": "Eau lourde",
+  "content": "L'eau lourde peut être extraite de l'eau ordinaire par un [[Deuterium Extractor|extracteur de deutérium]], avec un rendement de 2 % (1 mB d'eau lourde pour 50 mB d'eau). Elle sert surtout d'étape intermédiaire pour fabriquer du [[Deuterium|deutérium]].<br><br>Elle peut aussi servir de liquide de refroidissement dans le [[PWR]], où elle accorde un bonus de flux de +25 %."
+ },
+ "Liquid Hydrogen": {
+  "title": "Hydrogène liquide",
+  "content": "Liquide extrêmement froid. Utilisable comme combustible, ainsi que dans de nombreux procédés, comme le [[Bedrock Ore Processing|traitement du minerai de socle]], l'[[Hydrotreater|hydrotraiteur]] ou l'[[Particle Accelerator|accélérateur de particules]]. Peut être produit à partir d'eau, dans une [[Chemical Plant|usine chimique]] ou une [[Electrolysis Machine|machine d'électrolyse]]."
+ },
+ "Natural Gas": {
+  "title": "Gaz naturel",
+  "content": "Sous-produit du pompage du pétrole par un [[Derrick|derrick]]. Souvent brûlé sur place, il peut aussi être transformé de plusieurs façons, par exemple pour fabriquer de la cordite, du [[Carbon Dioxide|dioxyde de carbone]], ou comme source supplémentaire de [[Petroleum Gas|gaz de pétrole]].<br><br>{{Template:Oil1}}"
+ },
+ "Nitric Acid": {
+  "title": "Acide nitrique",
+  "content": "Acide dérivé du [[Niter|salpêtre]]. Utilisable pour le combustible solide de fusée, le retraitement du combustible nucléaire dans le [[PUREX]] et le traitement d'objets dans la [[Electrolysis Machine|machine d'électrolyse]]."
+ },
+ "Tritium": {
+  "title": "Tritium",
+  "content": "Le tritium est un type lourd d'[[Hydrogen|hydrogène]], créé à partir de [[Lithium|lithium]] par irradiation. Cela peut se faire dans un [[ZIRNOX]], un [[RBMK Irradiation Channel|canal d'irradiation RBMK]] ou une [[Fusion Reactor Breeding Chamber|chambre de surgénération du réacteur à fusion]]. Il sert surtout de combustible au [[Fusion Reactor|réacteur à fusion]]."
+ },
+ "Ammo Press": {
+  "title": "Presse à munitions",
+  "content": "Machine simple pour fabriquer la plupart des munitions. La recette choisie reste sélectionnée même quand l'interface est fermée : la presse peut donc être automatisée en choisissant une recette, puis en l'alimentant automatiquement en objets. Fonctionne sans énergie."
+ },
+ "Electric Arc Furnace": {
+  "title": "Four à arc électrique",
+  "content": "Puissante machine de fusion en gros, dotée de plusieurs modes. Le mode se change avec le bouton rouge, en haut à droite. Sert d'abord à fondre du sable ou de l'[[Asbestos|amiante]] en [[Silicon|silicium]], ingrédient indispensable des [[Soldering Station|circuits]].<br><br>Pour fonctionner, le four à arc a besoin de trois électrodes dans les emplacements marqués, en haut. Il existe plusieurs matériaux d'électrode, plus ou moins durables. Les électrodes en graphite sont les moins chères, mais ne traitent que dix lots.<br><br>En mode solide, il fond des objets en d'autres objets. Cela comprend ses propres recettes, ainsi que de nombreuses recettes du four classique, surtout celles des blocs, lingots, plaques et poudres.<br><br>En mode liquide, les objets fondus deviennent du métal en fusion, comme l'indique la jauge de droite, qui peut être versé par la sortie avant puis coulé. Le réservoir de métal en fusion doit être entièrement vidé avant que le four puisse redémarrer.<br><br>Le four à arc accepte les améliorations de vitesse, qui accélèrent les recettes et augmentent aussi la taille des piles dans les emplacements internes. Avec la vitesse III, chaque emplacement contient 16 objets, soit jusqu'à 320 objets par lot.<br><br>Les emplacements du bas marqués « IO » forment la file d'entrée. Les objets qui y attendent montent automatiquement dans les emplacements de fusion quand le couvercle du four est ouvert. Il est impossible d'ajouter des objets dans les emplacements de fusion pendant que le four travaille : il faut les mettre dans la file. Les automatismes comme les entonnoirs et les convoyeurs insèrent eux aussi les objets dans la file."
+ },
+ "Bricked Furnace": {
+  "title": "Four en briques",
+  "content": "Variante du four classique qui cuit plus vite certains matériaux de construction, dont plusieurs types de briques, la pierre lisse, le verre et le charbon de bois.<br><br>Comme le [[Wood-Burning Generator|générateur à bois]], il récupère les cendres de son combustible, qui peuvent être brûlées de nouveau ou recyclées de diverses façons, ce qui le rend un peu plus économe qu'un four standard."
+ },
+ "Deuterium Extractor": {
+  "title": "Extracteur de deutérium",
+  "content": "L'extracteur de deutérium, comme son grand frère la tour d'extraction de deutérium, filtre l'[[Heavy Water|eau lourde]] contenue dans l'eau ordinaire. L'eau lourde est l'ingrédient de base du [[Deuterium|deutérium]]. La tour d'extraction est 50 fois plus rapide que le petit extracteur."
+ },
+ "Electric Furnace": {
+  "title": "Four électrique",
+  "content": "C'est un four, mais électrique. Je ne vois pas ce que vous voulez de plus."
+ },
+ "Electrolysis Machine": {
+  "title": "Machine d'électrolyse",
+  "content": "Machine de traitement avancée, souvent utilisée pour augmenter le rendement du [[Bedrock Ore Processing|traitement du minerai de socle]]. Elle a deux modes : l'un électrolyse des fluides, par exemple l'eau en [[Liquid Hydrogen|hydrogène]] et en [[Liquid Oxygen|oxygène]] ; l'autre traite les cristaux de minerai avec de l'[[Nitric Acid|acide nitrique]] pour obtenir des métaux en fusion à couler. Indispensable à la création de [[Deuterium|deutérium]]."
+ },
+ "Geothermal Heat Exchanger": {
+  "title": "Échangeur de chaleur géothermique",
+  "content": "L'échangeur de chaleur géothermique chauffe des fluides grâce à la lave. Il analyse une zone de 15x15 sur dix blocs de profondeur et utilise la chaleur des blocs détectés. La lave immobile et la lave qui coule ont la même valeur de chaleur. La lave volcanique est nettement plus chaude, mais instable, car elle refroidit vite. Les cheminées géothermiques sont encore plus chaudes et accordent un bonus à la chaleur de tous les autres blocs de lave détectés.<br><br>Réglé par défaut pour chauffer du pétrole, il peut changer de fluide avec un identificateur de fluide. Les fluides chauds peuvent servir dans un [[Heat Exchanging Heater|chauffage à échange de chaleur]] pour alimenter certaines [[External Heat Source|machines qui ont besoin de chaleur]]."
+ },
+ "Iron Furnace": {
+  "title": "Four à fer",
+  "content": "Le four à fer est une version améliorée du four classique. Il a deux emplacements de combustible au lieu d'un, cuit un peu plus vite et ne gaspille pas de combustible quand il ne sert pas. Beaucoup de combustibles supérieurs, comme le charbon et le coke, durent aussi plus longtemps : le charbon, par exemple, cuit dix objets au lieu de huit.<br><br>Le four à fer accepte aussi les améliorations de vitesse, qui accélèrent la cuisson sans changer la consommation de combustible. Un four accéléré est donc encore plus économe."
+ },
+ "Mass Storage Unit": {
+  "title": "Unité de stockage de masse",
+  "content": "Les unités de stockage de masse (MSU) stockent une grande quantité d'un seul type d'objet. L'emplacement central est un filtre : si l'unité est vide, il définit le type accepté. L'emplacement du haut sert à ajouter des objets, celui du bas à en retirer. Les objets peuvent être éjectés à la main avec le bouton fléché, ou l'emplacement de sortie peut être alimenté en continu grâce à un interrupteur. Les unités en bois ne sont que de petits tampons de 100 objets. Celles en titane contiennent 10 000 objets, celles en desh 100 000 et celles en alliage 1 000 000.<br><br>Un écran à l'avant de l'unité montre le type configuré et le nombre d'objets stockés."
+ },
+ "Groundwater Pump": {
+  "title": "Pompe à eau souterraine",
+  "content": "Les pompes à eau souterraine sont des sources d'eau infinies. Elles ne puisent que dans la nappe souterraine, ce qui exige un emplacement particulier ; elles n'utilisent pas les blocs d'eau.<br><br>Pour fonctionner, une pompe doit être placée à la coordonnée Y 70 ou plus bas, sur des blocs poreux comme la terre, le sable ou le gravier. Elle vérifie une zone de 3x3 sur quatre blocs de profondeur : si au moins la moitié des blocs détectés sont poreux, elle peut fonctionner.<br><br>Il existe deux variantes : la pompe à vapeur, qui consomme de la vapeur et rejette de la vapeur basse pression, et la pompe électrique, nettement plus rapide."
+ },
+ "Catalytic Reformer": {
+  "title": "Reformeur catalytique",
+  "content": "Machine avancée de traitement du pétrole, disponible après le [[Vacuum Oil Processing|traitement du pétrole sous vide]]. Permet de fabriquer certains produits du pétrole sous vide, comme le [[Reformate|reformat]], à partir de pétroles de palier inférieur.<br><br>A besoin d'un convertisseur catalytique pour fonctionner, fabriqué avec du [[Bismuth|bismuth]] ou de l'[[Arsenic|arsenic]]."
+ },
+ "Rock Mill": {
+  "title": "Broyeur à roche",
+  "content": "Machine simple de début de partie qui réduit en poudre divers types de roches et de pierres. Les recettes demandent en général de l'eau et donnent du colloïde comme sous-produit. Avec un générateur de pierres ou une autre source automatique de roche, le broyeur fournit tôt quelques matériaux, comme le quartz, le silex, la [[Fluorite|fluorite]] et le [[Boron|bore]], parmi d'autres sous-produits mineurs."
+ },
+ "Stirling Sawmill": {
+  "title": "Scierie Stirling",
+  "content": "A besoin d'une [[External Heat Source|source de chaleur externe]] pour fonctionner. Sert surtout à débiter les bûches en planches et les planches en bâtons plus efficacement, en donnant de la sciure comme sous-produit.<br><br>N'a pas d'interface : les objets s'insèrent un par un à la main, ou automatiquement par les ports latéraux. La sortie doit être vidée avant de lancer une autre recette.<br><br>N'accepte qu'une quantité limitée de chaleur : une scierie trop chaude perd sa lame."
+ },
+ "Soldering Station": {
+  "title": "Station de soudure",
+  "content": "Sert à fabriquer la plupart des circuits. Ils se composent en général d'un circuit imprimé, de [[Lead|fil de plomb]] pour la soudure et de composants comme les tubes à vide et les [[Silicon|micropuces]].<br><br>Dispose d'un mode anti-collision de recettes : s'il est activé, les recettes sans fluide ne se lancent pas tant qu'un fluide est présent. C'est utile pour la carte de circuit de qualité militaire, car il suffirait qu'un ingrédient manque pour obtenir des circuits intégrés ordinaires. Dans ce mode, tant que de l'acide sulfurique est présent, la recette du circuit intégré ne se lance pas."
+ },
+ "Steam Turbine": {
+  "title": "Turbine à vapeur",
+  "content": "Les turbines à vapeur produisent de l'énergie à partir de [[Steam|vapeur]]. Contrairement au [[Steam Engine|moteur à vapeur]], elles peuvent être réglées pour accepter des vapeurs de plus haute pression. La vapeur ordinaire devient de la vapeur basse pression, inutilisable par les turbines : il faut la reconvertir en eau avec un [[Condenser|condenseur]] ou la rejeter.<br><br>La plus petite et la moins chère est la turbine à vapeur industrielle. Elle se règle en cliquant sur la vanne à l'avant. La quantité de vapeur qu'elle traite à la fois est limitée et dépend du niveau de compression. C'est la machine à vapeur la plus efficace ; son volant d'inertie accélère lentement et fait tourner le générateur un moment, même quand la vapeur s'arrête.<br><br>La plus grande est la turbine à vapeur Léviathan. Elle traite une quantité presque infinie de vapeur à la fois, avec un rendement légèrement inférieur. Le niveau de compression se règle avec un levier sur le côté."
+ },
+ "Supercomputer": {
+  "title": "Superordinateur",
+  "content": "Sert à traiter les données de vol créées par les [[Space Laboratory|laboratoires spatiaux]], à simuler les données de particules pour fabriquer la [[Fusion Reactor Vessel|cuve du réacteur à fusion]], et les données de simulation de vol du [[Soyuz]]. Ne peut pas être accéléré par des améliorations : il propose à la place d'autres recettes, avec différents refroidissements, plus rapides mais avec moins de chances de réussite.<br><br>Peut aussi créer Klaus, même si nous ne savons toujours pas qui pourrait vouloir ça."
+ },
+ "Vacuum Refinery": {
+  "title": "Raffinerie sous vide",
+  "content": "Raffinerie avancée pour le [[Vacuum Oil Processing|raffinage du pétrole sous vide]], capable de traiter du [[Crude Oil|pétrole brut]] non chauffé. Les entrées doivent d'abord être [[Compressor|mises sous pression]] à 2 PU. Ne donne pas de sous-produit solide, contrairement à la [[Oil Refinery|raffinerie]] standard."
+ },
+ "RBMK Irradiation Channel": {
+  "title": "Canal d'irradiation RBMK",
+  "content": "Le canal d'irradiation permet à un [[RBMK]] de bombarder des objets de neutrons pour effectuer certaines recettes. Il doit être placé de façon qu'un [[RBMK Fuel Channel|canal de combustible]] lui fournisse le flux de neutrons nécessaire. Vide, il devient transparent aux neutrons. Plus la réactivité du réacteur est élevée, plus les recettes sont rapides.<br><br>Les canaux d'irradiation sont le premier moyen d'obtenir du [[High-Performance Solvent|solvant haute performance]] et une source fiable de [[Tritium|tritium]], entre autres recettes. Toutes ces recettes peuvent aussi être effectuées par la [[Fusion Reactor Breeding Chamber|chambre de surgénération du réacteur à fusion]].<br><br>{{Template:RBMK}}"
+ },
+ "Template:RBMK": {
+  "title": "Modèle : RBMK",
+  "content": "§2[ §2RBMK §2]<br>[[RBMK]]<br>[[RBMK Structural Column|Colonne structurelle RBMK]]<br>[[RBMK Fuel Channel|Canal de combustible RBMK]]<br>[[RBMK Graphite Moderator|Modérateur en graphite RBMK]]<br>[[RBMK Boron Neutron Absorber|Absorbeur de neutrons au bore RBMK]]<br>[[RBMK Tungsten Carbide Neutron Reflector|Réflecteur de neutrons en carbure de tungstène RBMK]]<br>[[RBMK Steam Channel|Canal de vapeur RBMK]]<br>[[RBMK Fluid Heater|Réchauffeur de fluide RBMK]]<br>[[RBMK Cooler|Refroidisseur RBMK]]<br>[[RBMK Control Rods|Barres de contrôle RBMK]]<br>[[RBMK Automatic Control Rods|Barres de contrôle automatiques RBMK]]<br>[[RBMK Storage Column|Colonne de stockage RBMK]]<br>[[RBMK Steam Connector|Connecteur de vapeur RBMK]]<br>[[RBMK Console|Console RBMK]]<br>[[RBMK Crane Console|Console de grue RBMK]]<br>[[RBMK Autoloader|Chargeur automatique RBMK]]"
+ },
+ "FM Radio": {
+  "title": "Radio FM",
+  "content": "Récepteur [[Redstone over Radio|redstone sur radio]] qui lit un signal radio textuel et tente de l'interpréter comme un son de bloc musical. Le format à envoyer est :<br><instrument [0-21]>:<note [0-11]>:<octave [0-2]><br><br>La hauteur plafonne au fa dièse de l'octave haute : les notes supérieures de cette octave sonnent toutes comme ce fa dièse.<br><br>Les instruments 0 à 4 datent de la version 1.7, les instruments 5 à 15 sont les nouveaux et 16 à 21 sont des sons de créatures. Plusieurs sons peuvent être joués au même tick en les séparant par « - ».<br><br>Exemples :<br>* 0:3:1 joue un la médian au piano<br>* 4:1:0-2:0:0 joue un sol grave à la basse et une caisse claire<br>* 8:6:0-8:10:0-8:1:1 joue un accord de do majeur à la guitare"
+ },
+ "Orbital Anti-Satellite Platform": {
+  "title": "Plateforme orbitale antisatellite",
+  "content": "Satellite militaire capable de détruire d'autres satellites en orbite. A besoin de missiles antisatellites et des données de ciblage du [[Satellite Tracking Radar|radar de suivi satellitaire]]. Les missiles se chargent en les envoyant sur la même fréquence orbitale que la plateforme. Chaque lot contient deux missiles, et la plateforme peut en porter quatre au total. Les missiles n'atteignent leur cible qu'une fois sur deux : il en faut parfois plusieurs pour abattre un satellite ennemi.<br><br>* '§egetmissilecount§r' écrit le nombre de missiles chargés sur RX.<br>* '§efire §e<target §eid>§r' tire un missile sur la position de satellite indiquée, soit trois groupes de chiffres séparés par une virgule. Il est possible de tirer sur un identifiant incorrect, mais le missile manquera toujours sa cible. Sans munitions, 'NO AMMO' est écrit sur RX. Sinon, la plateforme répond 'TARGET DESTROYED' (cible détruite) ou 'TARGET MISSED' (cible manquée).<br><br>La plateforme ne vérifie rien : elle ignore à qui appartient un satellite et tire sur toute cible donnée. Dans un système automatisé, il faut donc prévoir des exceptions pour certains satellites. Elle peut aussi se détruire elle-même, avec une précision de 100 % et un seul tir.<br><br>{{Template:SatOverview}}"
+ },
+ "Satellite Tracking Radar": {
+  "title": "Radar de suivi satellitaire",
+  "content": "Le radar de suivi satellitaire recherche les satellites en orbite et recueille leurs données de ciblage. Ces données servent aux [[Orbital Anti-Satellite Platform|plateformes orbitales antisatellites]] pour détruire d'autres satellites.<br><br>Il faut en réalité trois radars : un primaire, un secondaire et un tertiaire. Le mode se règle dans l'interface du radar. Chaque radar consomme 20 MHE/s en permanence, même sans recherche en cours. Seul le radar primaire effectue la recherche ; le secondaire et le tertiaire lui fournissent des flux de données supplémentaires. Un seul [[Redstone-over-Radio Reader|lecteur RoR]] et un seul [[Redstone-over-Radio Controller|contrôleur RoR]] suffisent pour établir une liaison : les flux créés par les radars secondaire et tertiaire sont des valeurs lisibles, au format exact attendu par le contrôleur.<br><br>Quand les trois radars sont alimentés et que le secondaire et le tertiaire fournissent leurs données, la barre de progression du primaire se remplit ; à la fin, il affiche un satellite en orbite pris au hasard. La vitesse dépend de la distance entre les radars. L'idéal est de les placer à égale distance les uns des autres ; la vitesse est maximale à 1 000 m. Le radar primaire affiche en jaune les radars secondaire et tertiaire quand il reçoit leurs données. Les satellites détectés se consultent dans l'interface ou automatiquement par un contrôleur RoR.<br><br>Les données des radars secondaires et tertiaires peuvent servir à plusieurs radars primaires, mais chaque primaire n'utilise qu'un seul secondaire et un seul tertiaire.<br><br>Comme ces radars émettent des ondes directement vers les satellites, ils sont facilement repérés par les [[Wideband Radio Emission Detector Satellite|détecteurs d'émissions à large bande]] et [[Narrowband Emission Scanning Satellite|à bande étroite]].<br><br>{{Template:SatOverview}}"
+ },
+ "Anthrax Buckshot": {
+  "title": "Chevrotine à l'anthrax",
+  "content": "Variante spécialisée de la chevrotine standard, enduite de bactéries d'anthrax. Les dégâts initiaux sont plus faibles que ceux de la chevrotine standard, mais elle a deux effets supplémentaires :<br>* Poison II pendant 15 secondes<br>* L'effet Anthrax pendant 15 secondes, un effet caché et incurable qui augmente de 50 % tous les dégâts subis et empêche (ou annule) toute forme de soin<br><br>L'emploi d'armes biologiques est un crime de guerre selon le protocole de Genève de 1925.<br><br>{{Template:Shotshells}}"
+ },
+ "█████████ ███████": {
+  "title": "█████████ ███████",
+  "content": "███ §k█████████ §k███████ ███ ████████ ██ █ KEY ████ ███████ ███ ████ ████ █████████ █████ ██ ███ BLACK ROOM ███ ████ ██ ██████ ███ ████████ WALL ██ █████ ███ BEYOND §k█████ §k████<br><br>████ ██████ █████████ ███ WRATH ██ §k███"
  }
 }
