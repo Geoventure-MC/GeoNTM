@@ -57,3 +57,8 @@ Le jar se trouve dans `versions/1.20.1-forge/build/libs/`. La compilation est au
 ## Licence
 
 LGPL-3.0, comme le projet d'origine. Voir [NOTICE.md](NOTICE.md).
+
+## Attribution & licence
+
+Adapté et maintenu par **Peterdu1109 — GeoVenture** (<https://geoventure.fr>) à partir de **HBM's Nuclear Tech Mod / NTM-Continuum (GPL-3.0)**.
+La licence et les droits d'auteur d'origine (voir `LICENSE`) sont intégralement préservés. Voir [NOTICE.md](NOTICE.md).
